@@ -10,7 +10,7 @@ Agentes Inteligentes — Master in Management (MiM), IAE Business School, Univer
 
 ## Presenter
 
-Paulo Veiga, Marco Sorondo y Claudio Riguetti
+Paulo Veiga, Marco Sorondo y Claudio Righetti
 
 ## How my presentations are consumed
 

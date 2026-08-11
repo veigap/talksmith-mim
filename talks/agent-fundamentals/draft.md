@@ -3,7 +3,7 @@ presentation: Agentes Inteligentes — Master in Management (MiM), IAE Business 
 class: Clase 4 — Agent Fundamentals: adopción, historia y métricas
 research: research/corpus/
 description: Slides are grouped into Sections. Each Section contains one or more Slides.
-presenter: Paulo Veiga, Marco Sorondo y Claudio Riguetti
+presenter: Paulo Veiga, Marco Sorondo y Claudio Righetti
 audience: Profesionales y estudiantes de negocios con fundamentos de programación — Master in Management (MiM). Buscan aplicar AI a problemas de gestión y comprender cómo se construyen, revisan y gobiernan herramientas de software.
 duration: 2 horas
 date: 2026-08-11
@@ -57,6 +57,8 @@ date: 2026-08-11
 - **B** 35 %
 - **C** 15 %
 - **D** 5 %
+
+**Respuesta: D — 5 %.** El otro 95 % no mostró impacto medible en el P&L.
 
 ### Sources
 
@@ -498,6 +500,8 @@ La 5 es la que se conecta con el bloque de historia: las tres olas anteriores mu
 - **C** Unos 130
 - **D** Unos 40
 
+**Respuesta: C — unos 130.**
+
 ### Sources
 
 - `corpus/clase-4-agent-fundamentals-v3.pptx.md`
@@ -849,6 +853,8 @@ El callback a Faro es lo que cierra la lámina. No lo saltees: es la única prue
 - **C** 74 %
 - **D** 60 %
 
+**Respuesta: D — 60 %.** 0,95 elevado a 10 da 0,60.
+
 ### Sources
 
 - `corpus/clase-4-agent-fundamentals-v3.pptx.md`
@@ -922,8 +928,6 @@ Esta lámina justifica el bloque siguiente entero. Si la cadena larga se rompe, 
 
 ### Content
 
-Cómo se reparte hoy el uso real: la organización automatiza lo acotado y verificable, la persona se aumenta en lo ambiguo.
-
 ```ascii
         AUMENTACION [   ]          AUTOMATIZACION [###]
 
@@ -945,7 +949,10 @@ Cómo se reparte hoy el uso real: la organización automatiza lo acotado y verif
 intent: grafico de barras agrupadas — el uso personal se reparte parejo, el empresarial se vuelca a automatizacion
 emphasize: la inversion entre los dos grupos; la barra de 75% de automatizacion empresarial contra el 24% de aumentacion
 labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 52 45 24 75
+no-caption: el dibujo lleva solo ejes, barras, valores y leyenda. La bajada y la fuente las pone la lamina, no el SVG.
 -->
+
+La organización automatiza lo acotado y verificable. La persona se aumenta en lo ambiguo.
 
 [Anthropic Economic Index](https://www.anthropic.com/economic-index). Las cifras no suman 100: el resto es uso no clasificable.
 
@@ -1191,7 +1198,7 @@ La regla de oro es la que más veces se viola. Decila última y en voz alta.
 - **C** Los dos cuestan parecido
 - **D** No está medido
 
-Acá no hay respuesta correcta.
+**Acá no hay respuesta correcta.** La elección de cada uno es su umbral.
 
 ### Sources
 
