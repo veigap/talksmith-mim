@@ -5,7 +5,10 @@ sources:
   - talk: hiperparametros-ai
     date: 2026-07-07
     contributed: El modelo mental de generación token a token (candidatos con confianza → ruleta ponderada), la mecánica del softmax con temperatura (fórmula + ejemplo numérico), el pipeline completo del sampling, y el fundamento de por qué "razonar más" equivale a "generar más tokens" (cómputo fijo por token, contexto como scratchpad, test-time compute).
-last_updated: 2026-07-07
+  - talk: claude-desktop-chat
+    date: 2026-08-11
+    contributed: El in-context learning como única palanca disponible sobre un modelo ya entrenado, y las dos formas de enriquecer el contexto (búsqueda web y conectores) que se derivan de esa restricción.
+last_updated: 2026-08-11
 ---
 
 # Cómo genera texto un LLM
@@ -75,8 +78,23 @@ Mismo seed **no** garantiza misma salida. Cuatro razones: (1) hardware/paraleliz
 
 Un transformer hace una cantidad **FIJA** de cómputo por token (mismo forward pass); un token "fácil" y uno "difícil" consumen exactamente lo mismo. La única forma de gastar más cómputo en un problema es **generar más tokens**. Los "reasoning tokens" son tokens comunes (mismo mecanismo next-token: logits → temperature → sampler → token; indistinguibles a nivel de máquina). El **contexto funciona como memoria de trabajo**: cada token generado se appendea y los siguientes lo leen vía self-attention → un problema difícil se convierte en una secuencia de muchos forward passes. Esto es **test-time compute** (cómputo en serie; el contexto como "la cinta de una máquina de Turing improvisada"). Es el fundamento mecánico del razonamiento/"effort" — desarrollado en [`../razonamiento-y-effort-en-llms/index.md`](../razonamiento-y-effort-en-llms/index.md).
 
+## In-context learning: por qué el contexto es la única palanca
+
+Consecuencia directa de toda la mecánica anterior, y la bisagra con el uso cotidiano del producto. Un modelo desplegado tiene los pesos congelados: responde desde su **memoria de entrenamiento**, una foto que llega hasta la fecha de corte. De ahí sus dos límites conocidos: la información posterior al corte no existe para él, y ante un vacío inventa con confianza.
+
+**In-context learning** es la capacidad de un modelo de lenguaje de adaptar su comportamiento, o de aprender una tarea nueva, **solo a partir de lo que ve en el prompt**, sin que se actualicen sus pesos ni se lo reentrene. Cada token que entra al contexto condiciona la distribución del token siguiente, que es exactamente el mecanismo curado más arriba: el contexto no es un anexo, participa en cada forward pass.
+
+Consecuencia práctica: sobre un modelo ya entrenado, **enriquecer el contexto es la única palanca disponible** para cambiar lo que responde. Solo hay dos formas de llenarlo, y las dos son las mismas que enseña el bloque de producto:
+
+1. **Traer información al contexto.** Búsqueda web, documentos pegados, archivos leídos. La respuesta pasa a apoyarse en texto presente, y por eso se pueden citar fuentes.
+2. **Conectar el modelo a los sistemas del usuario.** Mail, calendario, documentos, sistemas internos, vía conectores. Además de traer información, habilita acciones.
+
+Nota de encuadre: el mismo mecanismo explica por qué el contexto funciona como memoria de trabajo en el razonamiento (ver *Test-time compute* arriba) y por qué funciona como fuente de datos en un agente. Es una sola cosa vista desde dos usos. La bajada de producto, con la regla de cuándo exigir búsqueda y cómo se autorizan los conectores, vive en [`../chat-de-claude-connectors-y-schedule/index.md`](../chat-de-claude-connectors-y-schedule/index.md).
+
 ## Definiciones
 
+- **in-context learning:** adaptación del comportamiento a partir de lo que entra en el prompt, sin actualizar pesos ni reentrenar.
+- **fecha de corte de entrenamiento:** hasta dónde llega la memoria del modelo; lo posterior no existe para él salvo que entre por contexto.
 - **logits:** puntajes crudos sin normalizar por token candidato.
 - **softmax:** convierte logits en probabilidades (fórmula arriba).
 - **temperature (T):** factor que divide los logits antes del softmax; reescala la distribución. No selecciona el token.
@@ -88,4 +106,5 @@ Un transformer hace una cantidad **FIJA** de cómputo por token (mismo forward p
 
 ## References
 
+- [`../../talks/claude-desktop-chat/final.md`](../../talks/claude-desktop-chat/final.md). Sección 2 «Context augmentation»: la definición de in-context learning aportada por el presentador y las dos palancas que se derivan. La documentación de Anthropic sobre búsqueda web sostiene el encuadre (sin búsqueda, el modelo responde limitado a su información de entrenamiento).
 - `../../talks/hiperparametros-ai/research/corpus/parametros-llm.md.md` — record único (transcripción Q&A con un LLM, 2025+). Secciones fuente: "Key claims" (mecánica de temperature, sampler, seed, transformer y test-time compute), "Definitions and terminology", "Evidence and examples" (ejemplo numérico, ruleta/CDF, pipeline), y "Raw / preserved excerpts" (fórmula del softmax verbatim, "Resumen encadenado — transformer, effort y tokens").

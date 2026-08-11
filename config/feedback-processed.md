@@ -480,3 +480,214 @@
   tags: [slide-content, visual, trim]
   promoted_to: Lámina de captura: la imagen sola, el recorrido hablado
   promoted_at: 2026-08-04
+- talk: claude-cowork
+  date: 2026-07-09
+  location: Slide "1. Tareas programadas desde el chat" (seccion 3)
+  origin: presenter-chat
+  feedback: "hay tareas programadas en claude.ai en el navegador, lo estoy usando ahora"
+  resolution: Slide 3.1 reescrita con Claude como ejemplo de primera clase junto a ChatGPT; tareas programadas en claude.ai desde el navegador, corren en la nube (sin compu prendida), beta con rollout desde julio 2026 empezando por Max. Removido el hedge que remitia "la forma Claude" a Cowork. Atribucion triple per L002: observacion firsthand del presentador + release notes oficiales (12138966, verificadas 2026-07-09) + TechCrunch 2026-07-07 (encuadre de terceros). Slug de ChatGPT tasks corregido al canonico 10291617-tasks-in-chatgpt.
+  tags: [accuracy, sources, slide-content]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-09
+  location: Slide "11. Schedule en Cowork" (seccion 4)
+  origin: presenter-chat
+  feedback: "El hecho round-3 'Schedule corre LOCAL (compu despierta + app abierta), NO en la nube' quedo desactualizado: desde 2026-07-07 las tareas programadas corren remoto/en la nube, sin dispositivo online (beta, Max primero)."
+  resolution: ACCURACY FIX en 4.11: Content reescrito ("Corren en la nube desde julio 2026"; laptop apagada SI genera el reporte; planes pagos; beta rollout Max-first; nota de que la limitacion vieja ya no aplica); Speaker notes y Sources actualizadas (13854387 re-fetcheada 2026-07-09: "Scheduled tasks run remotely... even when your computer is asleep or the Claude Desktop app is closed"; + release notes 12138966 + TechCrunch; caveats del corpus marcadas desactualizadas). Grep por otros claims "corre local": solo quedan el [closed] historico (audit trail, intacto) y la locality de Live Artifacts en 4.12, claim distinto RE-VERIFICADO vigente contra 14729249 el 2026-07-09 (vigilancia anotada en Open questions).
+  tags: [accuracy, sources, slide-content]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-09
+  location: Slide "5. Los conectores tambien actuan" (seccion 2)
+  origin: presenter-chat
+  feedback: "ya esta chequeado lo del calendario"
+  resolution: Accion de Calendar (agendar/crear eventos) marcada como verificada de primera mano por el presentador (2026-07-09) en Sources y Speaker notes de 2.5; sumadas dos fuentes oficiales verificadas que respaldan la capacidad ejecutiva general (11175166 "access and take action in these services"; modelcontextprotocol.io "take actions on your behalf"). Hedge conservado SOLO para tickets y mensajes (sin verificacion por conector). Open question actualizada al estado por-accion.
+  tags: [accuracy, sources]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-09
+  location: Open questions (URLs round 4)
+  origin: presenter-chat
+  feedback: "Re-verificar las 6 URLs pendientes de round 4 ahora que volvio el acceso web; si alguna 404ea o contradice la slide, corregir y reemplazar la fuente."
+  resolution: Las 6 verificadas el 2026-07-09: 4 OK sin cambios (web search 10684626; custom connectors 11175166; modelcontextprotocol.io; ChatGPT search 9237897 — corroborado via busqueda por 403 anti-bot del fetch directo); 2 corregidas/reemplazadas (claude.com/directory -> claude.com/blog/connectors-directory + support 11176164, por login-gate; slug de ChatGPT tasks -> 10291617-tasks-in-chatgpt). Citas de slides 2.1/2.2/2.4 actualizadas con quotes y fecha de verificacion; entradas de Open questions marcadas resueltas en draft y memory.
+  tags: [sources, accuracy]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-09
+  location: Slide "1. Tareas programadas desde el chat" + nueva "2. ¿Donde corre tu tarea?" (seccion 3) y "11. Schedule en Cowork" (seccion 4)
+  origin: presenter-chat
+  feedback: "La parte de schedule hay que expandir. Sobre todo con temas como tengan en cuenta que la computadora este prendida etc."
+  resolution: Expandido en slide NUEVA 3.2 '¿Donde corre tu tarea? Local vs nube' (para mantener 3.1 compacta): ambas realidades — nube beta desde jul-2026 (rollout gradual, Max primero) Y modo local mientras no llegue (compu prendida + app abierta; apagada/suspendida => se saltea y corre al volver; ojo notebooks que se suspenden); excepcion documentada: tareas con archivos/apps locales corren local SIEMPRE. ASCII nuevo de bifurcacion '¿donde corre?' con ascii-note. Moraleja: 'antes de confiarle algo, sabe DONDE corre'. 4.11 sincronizada con el mismo marco (cross-ref 3.2 + matiz Cowork: usa archivos locales => corre local => planifica con la compu prendida) y con la quote de la excepcion sumada a Sources. Comportamiento 'se saltea y corre al volver' atribuido a la version anterior del articulo 13854387 (la actual ya no lo detalla) segun L002. Caveat de aprobacion/review de acciones NO agregada: los docs verificados no la documentan.
+  tags: [slide-content, accuracy, sources, expand, add-slide, add-visual]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-15
+  location: Slide 4.5 ("Bloques que se apilan") -> bloque ASCII del mapa
+  origin: presenter-chat
+  feedback: "El ASCII del mapa manda al publico a la seccion equivocada: dice 'seccion 5' para Skills/Subagentes y hoy esa seccion es la 7. Arreglalo en el draft antes del freeze, no en el render."
+  resolution: Ultima escritura de contenido a `draft.md` antes del freeze de Step 6. Corregida la etiqueta del bloque `SKILLS / SUBAGENTES` en el ASCII del mapa: `(avanzado, seccion 5)` -> `(avanzado, seccion 7)`. Es el ultimo cross-ref stale de la renumeracion de round 8 (la ex-seccion 5 "Advanced" es hoy la 7 "Piezas avanzadas") y el unico que vivia dentro de un diagrama, razon por la que los ocho dispatches del pase de densidad lo reportaron sin tocarlo: tenian instruccion de no editar ASCII. Se arreglo en `draft.md` y no en `final.md` ni en el SVG porque una etiqueta con el numero de seccion equivocado es un defecto de contenido de Step 4, no de renderizado (principles.md: el renderer nunca arregla contenido); un fix aguas abajo lo taparia y volveria en cada re-render. Sustitucion de un solo caracter, mismo ancho: verificado post-edit que las 28 lineas de la caja siguen midiendo 84 caracteres y que los bordes `||` y `+===+` no se movieron; cero cambio de geometria. El `ascii-note` se reviso y no requeria cambios: `intent`, `emphasize` y `labels` nombran Skills/Subagentes como bloque de la pila pero no citan ningun numero de seccion. Barrido independiente de los 17 bloques ASCII del deck y sus notes (extraidos por tag de fence, no por heuristica): no queda ninguna otra referencia stale a seccion o slide dentro de un diagrama; los unicos numeros en otros bloques son horas ("lunes 8:00"), pasos de un procedimiento, "CAMINO 1/2", "(1 clic)" y "~40 anios", ninguno un cross-ref. Confirma independientemente el reporte del dispatch final: era el unico stale vivo, y ya no queda ninguno en el deck, ni en prosa ni en diagrama. Podada la entrada de Open questions que lo flageaba, con la convencion de tachado del archivo. Sin tocar: el resto del ASCII, el ascii-note, image refs, claims verificados, atribuciones L002, audit trail [closed] previo.
+  tags: [accuracy, visual, slide-content]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: intro-curso-mim
+  date: 2026-07-16
+  location: Slide "4. El valor no llegó solo"
+  feedback: "Borrar este slide. Podriamos remplazar esto con un slide de mas el impacto en el usu.y eficiencia. Algo que sean numeros."
+  resolution: Slide "El manager es la palanca" reemplazada por la nueva 1.4 "El valor no llegó solo", con números verificados de Bain (37% apuntaba a recortar 11%–20% vs. casi 40% *de los que midieron resultados* en 0%–10%; 90% aumenta el presupuesto igual) y su tesis: "la tecnología funcionó, el valor no llegó — el arreglo es organizacional, no tecnológico". Atribución visible en lámina ("Bain 2026"); canónica en Sources: Bain Automation and AI Pathfinder Survey 2026 (n=951). Se conservó el 67/32 de Microsoft como bisagra hacia el manager (a confirmar); los +17/+22/+30 de People Science se cortaron a Cut material por densidad. Ninguna cifra fabricada llegó a lámina.
+  tags: [slide-content, accuracy, sources, rewrite]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-16
+  location: Slides 1.1, 2.1, 2.2, 2.3, 2.5
+  origin: presenter-chat
+  feedback: "Correcciones s1-s2: 'la charla arranca ahi' slop; 'fecha de corte'->'fecha de entrenamiento'; 'se activa con un clic' es slop y mentira; 'la distincion de la charla' no se entiende; AHORA en minuscula; MCP redefinido; permisos en vez de 'borrador antes que envio'."
+  resolution: Aplicado inline: fecha de entrenamiento en bullet+diagrama+notas; "Se activa a través de la biblioteca de conectores. Muchos requieren autenticación."; "Dos modos de responder:"; "busca información real, actualizada"; MCP = "el nombre técnico que se le da a los conectores..."; cierre de 2.5 = cuidado con autorizaciones + mail automático sin revisión humana.
+  tags: [style, accuracy, terminology, rewrite]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-16
+  location: Slides 3.1, 3.2
+  origin: presenter-chat
+  feedback: "Tarea programada = prompt que se ejecuta automaticamente en momento preestablecido y frecuencia definida; sacar 'suscribirse a una respuesta'; sacar 'mientras la nube no llega'; 'sin la computadora prendida'; que significa 'las notebooks se suspenden solas'?"
+  resolution: Definición reemplazada; bullet de suscripción eliminado; nube = "corre sin la computadora prendida"; Local sin la cláusula temporal; "notebooks" -> "laptops" en bullet, diagrama y notas (ambigüedad con notebooks de código).
+  tags: [terminology, accuracy, rewrite]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-21
+  location: Nueva slide 5.2 + 5.1 adelgazada + Open questions
+  origin: whatsapp-paulo
+  feedback: "Se perdio como se crea un skill. En Cowork tenes que usar /create-skill si o si... hay cosas que se crean desde la UI... falta la lista de comandos /." (presentador confirma 2026-07-21: Cowork incluye slash commands reducidos, /skill-creator entre ellos)
+  resolution: Nueva 5.2 'Como se crea una Skill en Cowork': /skill-creator como camino principal (guia y revisa el SKILL.md), ZIP desde la UI como alternativa, tip de tipear / para listar comandos, Code execution y trampa del Save; diagrama de compuerta actualizado. 5.1 queda conceptual. Watch item reescrito: confirmar lista de comandos, existencia de /skill-optimizer y si el camino por comando tambien exige Save.
+  tags: [accuracy, add-slide, product-change, verify]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-21
+  location: Slide 6.1 + goal seccion 6
+  origin: presenter-chat
+  feedback: "'Regla de una linea: chico y visible -> Skill. Grande o ruidoso -> Subagente' es AI slop y ademas la regla esta mal: skills y subagentes no son disjuntos (una skill puede usar un subagente y al reves). Directamente no los compares ni aclares que oscurece."
+  resolution: Bullet eliminado de 6.1; goal de la seccion 6 sin la comparacion; notas reescritas (el subagente se ensena por su uso, sin oponerlo a Skills). Regla nueva en desrobotizar/reglas-propias: "Nada de reglas de dedo con flechas ni falsas dicotomias".
+  tags: [accuracy, slop-pattern, slide-content]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-30
+  location: Section "1. Advance Chat: el chat de uso diario, llevado más lejos"
+  feedback: "Vamos a agregar una slide sobre Claude and Antropic."
+  resolution: Agregada nueva slide 'Claude y Anthropic' (Apertura, slide 2) con 3 bullets verificados: fundacion en enero de 2021 por Dario y Daniela Amodei y equipo ex-OpenAI, mision de desarrollo responsable de IA como Public Benefit Corporation, y Claude como familia de modelos bajo el criterio util/inofensivo/honesto. Se consolidaron los dos bullets casi duplicados del presentador sobre la fundacion en uno solo. Fuentes: company page oficial de Anthropic + Wikipedia (verificado 2026-07-30).
+  tags: [add-slide, accuracy, sources, compact]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-30
+  location: Section "1. Advance Chat: el chat de uso diario, llevado más lejos"
+  feedback: "Vamos a agregar tambien un slide sobre Claude tools y los sabores que tiene. cual es el uso de cada uno y audiencia."
+  resolution: Agregada nueva slide 'Los sabores de Claude' (Apertura, slide 3): Claude Code (developers), Claude Cowork (knowledge workers, angulo de esta charla), Claude Chat/Web (uso diario, cualquier usuario) y Claude Design (research preview abril 2026, para quien no tiene formacion de diseno); corregido el nombre 'Claude Designer' del borrador del presentador a 'Claude Design', el nombre real y verificado del producto (fuente: anuncio oficial de Anthropic, abril 2026).
+  tags: [add-slide, accuracy, sources]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-30
+  location: Slide 3.2 "El primer conector: busqueda web"
+  feedback: "Agregar un slide con 4 casos  Claude In Chrome es util."
+  resolution: Slide nueva 3.5 "Cuando sirve Claude in Chrome" con cuatro casos elegidos para perfil de gestion (cargar datos en un CRM/ERP web, comparar proveedores entre pestanas, coordinar agenda y correo, relevar un portal que no exporta), mas el cuidado de seguridad que pidio el presentador: prompt injection, con las recomendaciones oficiales (sitios confiables, perfil de navegador separado, revision humana antes de aprobar). Citado support 12902428 "Use Claude in Chrome safely", que documenta el riesgo como abierto ("the chances of an attack are still non-zero"). Los cuatro casos se atribuyen como adaptacion del presentador, no como casos publicados por Anthropic.
+  tags: [add-slide, slide-content, audience, sources, accuracy]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-30
+  location: "deck-wide (Tiempo objetivo, todas las slides)"
+  feedback: "[Composer audit, blocker 3 - time budget] El dispatch del orquestador daba como baseline actual ~155 min con Seccion 3 en 42, Seccion 1 en 11.5 y la slide 2.1 en 6 min; re-sumar el draft.md actual antes de cortar."
+  resolution: "Re-sumado el draft.md ACTUAL (no el baseline recibido): total real previo a esta ronda = 129.5 min (Seccion 1 = 6, Seccion 2 = 6 [2.1 = 4], Seccion 3 = 25, Seccion 4 = 8, Seccion 5 = 2, Seccion 6 = 23, Seccion 7 = 12, Seccion 8 = 17, Seccion 9 = 13.5, Seccion 10 = 7, Seccion 11 = 2, Conclusions = 8). Las Secciones 1 y 3 y la slide 2.1 ya estaban en o por debajo del target del audit (6<7, 25<26, 4=4) — no se tocaron, para no recortar contenido que no lo necesitaba. Se aplicaron los recortes reales a Seccion 6 (23 a 18), Seccion 8 (17 a 11), Seccion 10 (7 a 4) y slide 9.2 (6 a 5). Nuevo total real: 114.5 min, dentro de la clase de 120 min. Discrepancia entre el baseline del dispatch y el draft.md real reportada al orquestador para reconciliar con el historial de forks paralelos en memory.md."
+  tags: [time-budget, accuracy]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-31
+  location: Sección 6 "Claude Cowork" (numeración de slides)
+  origin: presenter-chat
+  feedback: "La sección 6 tiene dos slides numeradas ## 2 ('La nueva habilidad base' y 'De chatear a delegar'); debe leerse 1, 2, 3, 4, 5."
+  resolution: Renumeradas las tres slides posteriores al duplicado, sin tocar contenido: "De chatear a delegar" 2 → 3, "El mapa: piezas que se apilan" 3 → 4, "Demo: la interfaz de Cowork" 4 → 5. Barrido de referencias cruzadas en Open questions: tres menciones a "slide 6.4" (Demo/screenshot-cowork-tab, stub pendiente, banner DEMO TIME) reapuntadas a 6.5, y la referencia al mapa de la charla "(6.3)" a 6.4. La numeración de slides ahora es contigua dentro de las 11 secciones y de Conclusions.
+  tags: [accuracy, restructure]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-31
+  location: Slide 10.1 "Subagentes: varios trabajando a la vez" (Sección 10)
+  origin: composer-audit
+  feedback: "[blocker 1] El bullet 'Se agrega como una Skill … se le pide a Claude y se gestiona en Customize' afirma como hecho la creación de subagentes por el usuario en Cowork. El propio registro citado dice lo contrario (corpus/agentic-ai-deck.zip.md: 'Cowork subagents are coordinated under the hood — no manual /agents config exposed in the GUI', repetido en la matriz 4.10 con Cowork ⚠️). La otra fuente, code.claude.com/docs/en/sub-agents, es documentación de Claude Code, no de Cowork. Las Open questions del propio deck registraban que la creación a pedido en Cowork 'no está verificada de primera mano'."
+  resolution: "Un intento de verificación por L002 antes de reescribir (búsqueda restringida a support.claude.com, claude.com y anthropic.com): no apareció ninguna fuente oficial que documente creación o configuración de subagentes en Cowork; todo lo hallado es de Claude Code, el Agent SDK o la plataforma. Se aplicó la versión que sostiene el corpus. El bullet del 'cómo se agrega' se reemplazó por dos: 'No se configuran a mano: los coordina Claude solo, según la tarea. No hay panel de subagentes en Cowork' y uno accionable, 'pedir el trabajo en partes separables, que es lo que habilita el paralelo'. Se conservó el valor de la slide (qué es un subagente, contexto aislado, resumen, el fan-out de las 8 propuestas) y el bloque ASCII, intactos. El Goal de la Sección 10 pasó de 'cómo se agrega' a 'cómo aparece en Cowork'. Sources: la cita del corpus ahora nombra explícitamente la frase 'under the hood' como evidencia sobre Cowork, y la doc de Claude Code quedó etiquetada como documentación de Claude Code usada solo para el concepto general, con la aclaración de que /agents y .claude/agents/ no están expuestos en Cowork y no se citan como evidencia sobre Cowork. Speaker notes reescritas para que el presentador no enseñe el claim retirado y tenga respuesta si le preguntan por configurarlos. La entrada de Open questions se reescribió: el deck ya no hace la afirmación, y queda como watch item qué habría que verificar de primera mano si el presentador quiere demostrar el bonus M6."
+  tags: [accuracy, sources, slide-content]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-31
+  location: Slide 11.1 "La misión, parte 2: Faro en Cowork" (Sección 11)
+  origin: composer-audit
+  feedback: "[blocker 2] La misión promete un entregable que la clase nunca enseña: el Milestone 5 de missions/CoWork/mission.md pide generar el tablero del jefe, pero el deck cortó las slides de Artifacts y Live Artifacts (Cut material, 2026-07-30) y ya no menciona ningún tablero; el loop de Conclusions termina en el borrador de Gmail. Opción (a) sugerida: nombrar el entregable en 11.1 y apuntarlo al mecanismo que el deck ya enseña."
+  resolution: "Aplicada la opción (a), solo del lado del deck (mission.md no se tocó: el presentador lo va a reescribir aparte, y el deck debe quedar consistente sea cual sea el resultado). Se agregó un bullet a 11.1, FUERA del bloque ASCII para no romper el gemeleo con 5.1: 'El entregable final es el tablero para el jefe: se arma en .md y se exporta al formato de entrega, con el flujo de la sección 7'. Es un puntero a lo que la slide 7.3 ya enseña (se edita en .md, se entrega en el formato que pida el jefe, 'generame el entregable'), no una pieza nueva: 11.1 sigue siendo una placa divisoria, sin ASCII nuevo y sin cambios de geometría. Speaker notes de 11.1 ampliadas para que el presentador nombre el entregable y diga de dónde sale. Verificado que las dos placas de misión siguen siendo gemelas byte a byte salvo las cuatro cadenas intencionales."
+  tags: [accuracy, slide-content, roadmap]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-31
+  location: Slide Conclusions.2 "Antes de cerrar: cuidados"
+  origin: composer-audit
+  feedback: "[major] Seis bullets densos sin visual, en el slide que carga la carga ética de la charla — exactamente donde la audiencia debería estar leyendo menos y escuchando más. Aparte, \"Cowork no tiene audit trail\" se afirma como hecho de producto pero se apoya solo en `corpus/agentic-ai-deck.zip.md` (un deck interno de junio de 2026), sin fuente oficial de Anthropic, y es el tipo de claim que una audiencia de escuela de negocios puede repetir en el trabajo. Sugerido: partir en dos slides, o cortar a tres bullets y el resto a notes; y o bien sourcear el claim del audit trail contra doc oficial, o reencuadrarlo como \"esta charla lo trata como no auditable\" con la atribución al deck interno visible."
+  resolution: "Elegida la opción de CORTAR A TRES (no el split): el deck ya está ajustado de tiempo y este es el cierre, que gana si se habla en vez de leerse. 6 bullets → 3. Quedan: toda salida es un borrador, la prohibición de datos (clientes / financieros / PII / NDA) con su razón, y las capas de guardarraíles. Bajaron a notes la reproducibilidad (prompt + entradas + salidas juntos) y el \"en el trabajo real, sin aprobación del área correspondiente\", ambos con su texto completo. Tiempo 3 → 2 min. VERIFICACIÓN DEL CLAIM DE AUDIT TRAIL (un intento por L002, restringido a support.claude.com / claude.com / anthropic.com): SÍ apareció fuente oficial, y CONTRADICE la afirmación plana del deck interno. Dos artículos, ambos verificados 2026-07-31: support 13364135 (Use Claude Cowork safely) dice \"Cowork activity is not captured in the Compliance API at this time. Team and Enterprise owners can stream Cowork events to your SIEM and observability tools through OpenTelemetry\"; support 14477985 (Monitor Claude Cowork activity with OpenTelemetry) documenta el registro completo (prompts, tool/MCP calls con parámetros, acceso a archivos, skills y plugins, decisiones de aprobación humana, requests y errores, todo ligado por un `prompt.id`), disponible solo en planes Team y Enterprise, con Claude Desktop 1.1.4173+, y con la salvedad de que \"Events are only exported when an admin configures an OTLP endpoint. No data flows by default.\" Así que el claim se reescribió con el matiz real en vez de reencuadrarse como opinión de la charla: la lámina ahora dice que la actividad de Cowork no queda en el registro de auditoría estándar, que solo hay rastro si la organización lo configura aparte (Team/Enterprise) y que por defecto no se registra nada — la advertencia sobrevive entera y además es más útil para esta audiencia, porque en una cuenta personal el rastro directamente no existe. Sources: agregadas las dos fuentes oficiales con su cita verbatim y su fecha de verificación; la cita del deck interno se conserva pero etiquetada como corregida contra ellas, sin borrar el rastro. Notes reescritas para que el presentador diga bien el matiz (Compliance API vs. OpenTelemetry, planes, opt-in del administrador) y no repita el claim viejo, y se les puso al frente que en esta lámina la audiencia tiene que escuchar y no leer. Nueva entrada en Open questions con la corrección, la evidencia y el watch item (\"at this time\" sugiere que puede cambiar; re-verificar antes de la clase). Título \"Antes de cerrar: cuidados\" (25c) intacto."
+  tags: [compact, cut, too-dense, accuracy, sources, slide-content, time-budget]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-desktop-chat
+  date: 2026-07-31
+  location: Slide "3. Out of the box y externos"
+  feedback: "Agregar que los out of the box estan curados por Anthropic"
+  resolution: La curacion de Anthropic entro como bullet propio en el Content, como linea nueva en el ASCII (CURADOS por Anthropic / SIN curacion), en las Speaker notes y en la cita de Sources por contraste con 'not been verified by Anthropic'.
+  tags: [slide-content, accuracy, trust]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-31
+  location: Slide "1. Como se escribe un .md"
+  feedback: "Agregar https://www.mindstudio.ai/blog/andrej-karpathy-llm-wiki-knowledge-base-claude-code como link para mas detalles."
+  resolution: El link entro como primera fuente de la lamina nueva 2.1, con la atribucion desagregada: el post es del equipo de MindStudio (6 de abril de 2026) y RECOGE la propuesta del LLM wiki de Andrej Karpathy, no es un texto de el. En lamina la idea se nombra ("La idea del LLM wiki que propone Andrej Karpathy") sin comillas de cita textual. Verificado 2026-07-31.
+  tags: [sources, accuracy]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11
+
+- talk: claude-cowork
+  date: 2026-07-31
+  location: Slide "1. Que es un Project"
+  feedback: "Agregar aca la nota que cowork hace uso efficiente para no cargar todos los archivos en memoria."
+  resolution: Entro como nota al pie al final del Content de 3.1, no como un bullet mas, para no competir con los cuatro bullets de definicion: "Cowork trabaja la carpeta concedida con herramientas de archivo: abre, busca y escribe los archivos que la tarea necesita, en lugar de traer el contenido entero a la conversacion." Verificado contra Claude docs "Desktop and filesystem access" (https://claude.com/docs/cowork/3p/local-access, verificado 2026-07-31), que sostiene el modelo de acceso por herramientas ("the agent can then read, create, and modify files anywhere inside those folders"; "The agent can read, write, and search files ... with its file tools") y quedo agregada como segunda fuente de la lamina. PRECAUCION DE EXACTITUD: la doc no dice nada sobre memoria ni sobre consumo de contexto, asi que la nota NO afirma un mecanismo interno ni cifras; se queda en el modelo de acceso. Para que no pise a la lamina vecina 3.3 "¿Los lee todos?", que trata el par leer-todo / buscar-fragmentos de la BASE DE CONOCIMIENTO del Project, las Speaker notes de 3.1 ganaron un parrafo que separa los dos caminos y remite a la lamina de aca a dos. Tiempo sin cambios, ~3 min.
+  tags: [slide-content, sources, accuracy]
+  promoted_to: toda-cifra-de-terceros-se-verifica-contra-la-fuente-primaria
+  promoted_at: 2026-08-11

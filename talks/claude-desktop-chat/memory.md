@@ -1,7 +1,6 @@
 # memory.md — claude-desktop-chat
 
-**Current step:** 7 — Render complete (html-strict, re-corrido con el plugin 0.74.1) awaiting_presenter
-**Awaiting:** 2026-08-01 — deck repulido y re-rendido con el plugin **0.74.1**, sin tocar contenido. `output/html/index.html`: 33 laminas, **2,66 MB** (bajo de 3,3 MB porque los 12 diagramas ahora van como SVG vector inline). Awaiting: la duracion, que sigue en **65 min contra un bloque de 60** (en la parte 2 el presentador decidio que el tiempo no era restriccion; aca no lo dijo), y el paso 8 (Learnings).
+**Current step:** 8 — Learnings complete
 **Mode:** C (Presenter Outline) — heredado del Talk combinado del que salió esta mitad.
 **Topic:** Claude Desktop, la superficie de chat: el chat que la audiencia ya usa a diario, su límite de memoria de entrenamiento, los conectores que lo abren al mundo real del usuario, Schedule para que trabaje solo, y la parte 1 de la misión de Faro resuelta enteramente dentro del chat.
 **Folder:** talks/claude-desktop-chat/
@@ -227,3 +226,13 @@ Parte 1 de un par de clases para el Master in Management (MiM) del IAE Business 
   - Los cinco directorios MCP de la lamina 4.8, sin verificar online.
   - El bug de `strip_feedback.py` de arriba, para llevar al plugin.
   - Step 8 (Learnings) sin correr.
+
+## 2026-08-11 — Step 8 (Learnings)
+- Status: complete
+- Asks log:
+  - 2026-08-11 — "¿Qué promuevo a learnings.md?" → "Verificar cifras contra la fuente primaria" + "Ampliar la regla del visual"
+  - 2026-08-11 — "¿Promuevo los Talks a la biblioteca compartida?" → "Sí, todos"
+- What was decided: cierre del workflow. Promoción cross-Talk a `knowledge-library/`: 13 temas nuevos y 4 extendidos, sobre los 9 que ya existían, con 57 imágenes curadas. En `config/learnings.md` se promovieron dos reglas: «Toda cifra de terceros se verifica contra la fuente primaria antes de ir a lámina» (nueva) y la ampliación de «Lo que ya muestra el visual no se repite en Content» al caso inverso, el SVG que hornea la prosa de la lámina.
+- Key inputs: `research/corpus/**`, `final.md`, `images/`, los 9 índices previos de `knowledge-library/`
+- Files created/modified: `knowledge-library/**` (17 index.md tocados), `config/learnings.md`, `config/feedback-backlog.md` → `config/feedback-processed.md` (22 filas con tag accuracy movidas)
+- Pending open questions: none

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- talksmith-ascii-sha256: 53dbed925d07f7be99c60822acae73f3623e9fe01db80b4b0f1e1ef4a03a8b4b -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 873 456" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#3B3535">
+<title>Precisión y recall</title>
+<desc>Precision responde: de todas las veces que el agente actuó, cuántas debía actuar; recall responde: de todas las veces que debía actuar, cuántas actuó. La fila EJECUTÓ define precision, la columna CORRESPONDÍA define recall, y las dos se cruzan en TP.</desc>
+<rect x="0" y="0" width="873" height="456" fill="#ffffff"/>
+
+<rect x="160" y="60" width="240" height="130" fill="#F7BBC1"/>
+<rect x="400" y="60" width="240" height="130" fill="#F9D2D6"/>
+<rect x="160" y="190" width="240" height="130" fill="#F9D2D6"/>
+<rect x="400" y="190" width="240" height="130" fill="#ffffff"/>
+
+<g stroke="#D8D4D4" stroke-width="2" fill="none">
+<rect x="160" y="60" width="480" height="260"/>
+<path d="M160 190 L640 190"/>
+<path d="M400 60 L400 320"/>
+</g>
+
+<g stroke="#DA1B2E" stroke-width="3" fill="none">
+<rect x="160" y="60" width="480" height="130"/>
+<rect x="160" y="60" width="240" height="260"/>
+</g>
+
+<g stroke="#DA1B2E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M650 66 L662 66 L662 184 L650 184"/>
+<path d="M662 125 L692 125"/>
+<path d="M166 330 L166 342 L394 342 L394 330"/>
+<path d="M280 342 L280 372"/>
+</g>
+
+<g font-weight="bold" fill="#1F1E1E" text-anchor="middle">
+<text x="280" y="42">CORRESPONDÍA</text>
+<text x="520" y="42">NO CORRESPONDÍA</text>
+</g>
+
+<g font-weight="bold" fill="#1F1E1E" text-anchor="end">
+<text x="142" y="131">EJECUTÓ</text>
+<text x="142" y="261">SE ABSTUVO</text>
+</g>
+
+<g font-size="34" font-weight="bold" text-anchor="middle">
+<text x="280" y="137" fill="#DA1B2E">TP</text>
+<text x="520" y="137">FP</text>
+<text x="280" y="267">FN</text>
+<text x="520" y="267">TN</text>
+</g>
+
+<text x="702" y="119" font-size="20" font-weight="bold" fill="#1F1E1E">PRECISIÓN</text>
+<text x="702" y="145" font-family="'DejaVu Sans Mono', monospace" xml:space="preserve">TP / (TP + FP)</text>
+
+<text x="280" y="396" font-size="20" font-weight="bold" fill="#1F1E1E" text-anchor="middle">RECALL</text>
+<text x="280" y="422" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle" xml:space="preserve">TP / (TP + FN)</text>
+</svg>

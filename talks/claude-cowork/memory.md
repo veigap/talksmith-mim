@@ -1,7 +1,6 @@
 # memory.md — claude-cowork
 
-**Current step:** complete — Talk cerrado el 2026-08-01; regenerado con plugin 0.75.0 el 2026-08-01
-**Awaiting:** nada. El Talk sigue **completo** al 2026-08-01: 24 laminas de contenido, `final.md` y el deck `html-strict` (31 laminas) al dia contra el `draft.md` actual, ahora con el plugin en **0.75.0**. El paso 8 (Learnings) **no se corrio** — se cerro directo por pedido del presentador. Lo que quedo sin decidir vive en las Pending open questions de la ultima entrada del log; nada de eso bloquea dictar la clase.
+**Current step:** 8 — Learnings complete
 
 **Topic:** Claude Cowork — capacidades funcionales y de uso para el trabajo diario (enfoque de alto nivel).
 **Folder:** talks/claude-cowork/
@@ -436,3 +435,13 @@ El registro paso a paso completo (Steps 1-8, todas las rondas de Review, Polish,
 - **Polish + Render re-corridos:** 0 diagramas re-renderizados (los 9 reusados por digest), 31 laminas, build sin warnings, `degenerate_enum` / `field_coverage` / `image_coverage` en ok, sin aviso de densidad.
 - **Verificado sobre el HTML:** la 1.2 ya no tiene `class="highlights"`; conserva `data-kind="value-columns"`, la grilla `--cc:3` de 3 columnas x 4 filas, `cmpgrid imgleft` con el SVG inline y el `<p class="lead">`. La cadena de la cita solo aparece ya dentro del `<aside class="notes">`.
 - Files created/modified: `draft.md`, `final.md`, `output/slide-model.json`, `output/html/index.html`, `memory.md`.
+
+## 2026-08-11 — Step 8 (Learnings)
+- Status: complete
+- Asks log:
+  - 2026-08-11 — "¿Qué promuevo a learnings.md?" → "Verificar cifras contra la fuente primaria" + "Ampliar la regla del visual"
+  - 2026-08-11 — "¿Promuevo los Talks a la biblioteca compartida?" → "Sí, todos"
+- What was decided: cierre del workflow. Promoción cross-Talk a `knowledge-library/`: 13 temas nuevos y 4 extendidos, sobre los 9 que ya existían, con 57 imágenes curadas. En `config/learnings.md` se promovieron dos reglas: «Toda cifra de terceros se verifica contra la fuente primaria antes de ir a lámina» (nueva) y la ampliación de «Lo que ya muestra el visual no se repite en Content» al caso inverso, el SVG que hornea la prosa de la lámina.
+- Key inputs: `research/corpus/**`, `final.md`, `images/`, los 9 índices previos de `knowledge-library/`
+- Files created/modified: `knowledge-library/**` (17 index.md tocados), `config/learnings.md`, `config/feedback-backlog.md` → `config/feedback-processed.md` (22 filas con tag accuracy movidas)
+- Pending open questions: none

@@ -1,0 +1,16 @@
+                        CORRESPONDIA        NO CORRESPONDIA
+                 +--------------------+--------------------+
+       EJECUTO   |  TP                |  FP                |
+                 |  acierto           |  SOBRE-EJECUCION   |
+                 |  ejecutando        |  hizo algo de mas  |
+                 +--------------------+--------------------+
+     SE ABSTUVO  |  FN                |  TN                |
+                 |  OMISION           |  acierto           |
+                 |  falto hacerlo     |  absteniendose     |
+                 +--------------------+--------------------+
+
+<!-- ascii-note:
+intent: las cuatro casillas de la decision ejecutar-o-abstenerse, con las dos de error destacadas
+emphasize: FP (sobre-ejecucion) y FN (omision) en color de alerta; TP y TN en neutro
+labels: CORRESPONDIA, NO CORRESPONDIA, EJECUTO, SE ABSTUVO, TP, FP, FN, TN
+-->

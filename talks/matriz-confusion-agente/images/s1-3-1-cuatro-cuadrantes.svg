@@ -1,0 +1,35 @@
+<!-- talksmith-ascii-sha256: b0e97db9c516d7579659aeccc5f226ddac745bdf1cb824316aa23aa368825309 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 12 674 343" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#3B3535">
+<title>Los cuatro cuadrantes</title>
+<desc>Sobre-ejecucion es hacer algo que no correspondia; omision es no hacer algo que si correspondia.</desc>
+<rect x="39" y="12" width="674" height="343" fill="#ffffff"/>
+
+<text x="307" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#1F1E1E">CORRESPONDÍA</text>
+<text x="561" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#1F1E1E">NO CORRESPONDÍA</text>
+
+<text x="166" y="141" text-anchor="end" font-size="16" font-weight="bold" fill="#1F1E1E">EJECUTÓ</text>
+<text x="166" y="271" text-anchor="end" font-size="16" font-weight="bold" fill="#1F1E1E">SE ABSTUVO</text>
+
+<rect x="180" y="70" width="254" height="130" rx="5" fill="#F2EEEE" stroke="#D8D4D4" stroke-width="1.5"/>
+<rect x="434" y="70" width="254" height="130" rx="5" fill="#F7BBC1" stroke="#DA1B2E" stroke-width="2"/>
+<rect x="180" y="200" width="254" height="130" rx="5" fill="#F7BBC1" stroke="#DA1B2E" stroke-width="2"/>
+<rect x="434" y="200" width="254" height="130" rx="5" fill="#F2EEEE" stroke="#D8D4D4" stroke-width="1.5"/>
+
+<g text-anchor="middle">
+<text x="307" y="105" font-weight="bold" fill="#4A5058">TP</text>
+<text x="307" y="139" font-size="19" font-weight="bold">acierto</text>
+<text x="307" y="167" font-size="14.5" fill="#4A5058">ejecutando</text>
+
+<text x="561" y="105" font-weight="bold" fill="#DA1B2E">FP</text>
+<text x="561" y="139" font-size="19" font-weight="bold" fill="#DA1B2E">SOBRE-EJECUCIÓN</text>
+<text x="561" y="167" font-size="14.5">hizo algo de más</text>
+
+<text x="307" y="235" font-weight="bold" fill="#DA1B2E">FN</text>
+<text x="307" y="269" font-size="19" font-weight="bold" fill="#DA1B2E">OMISIÓN</text>
+<text x="307" y="297" font-size="14.5">faltó hacerlo</text>
+
+<text x="561" y="235" font-weight="bold" fill="#4A5058">TN</text>
+<text x="561" y="269" font-size="19" font-weight="bold">acierto</text>
+<text x="561" y="297" font-size="14.5" fill="#4A5058">absteniéndose</text>
+</g>
+</svg>

@@ -5,7 +5,10 @@ sources:
   - talk: seguridad-governance-ai
     date: 2026-07-06
     contributed: Cifras IBM 2025 y LayerX verificadas contra fuentes primarias (con la corrección del 83%→63%), tipología de daños, modos de falla, la respuesta gerencial al shadow AI y respuesta a incidentes.
-last_updated: 2026-07-06
+  - talk: agent-fundamentals
+    date: 2026-08-11
+    contributed: La "economía del shadow AI" medida por el MIT NANDA (40 % de empresas con suscripción oficial contra más del 90 % de empresas cuyos empleados usan herramientas personales), con el matiz de que ese uso individual funciona donde la adopción institucional falla.
+last_updated: 2026-08-11
 ---
 
 # Shadow AI e impacto de filtraciones
@@ -28,6 +31,21 @@ Verificadas contra fuentes primarias en el benchmark del Talk de origen — reut
 ⚠️ **Cifra corregida — no reutilizar**: "83% sin controles básicos" (síntesis de Kiteworks) **no pudo verificarse** contra el informe primario de IBM 2025; se reemplazó por el 63% verificado. Otras cifras de la agenda original sin verificación primaria: "20% de organizaciones con filtración vinculada a shadow AI", "65% más PII / 40% más IP comprometida" — verificar antes de fijar en lámina.
 
 Regla editorial que dejó el Talk: **cada estadística en lámina lleva su fuente visible en forma corta.**
+
+## La economía del shadow AI (MIT NANDA, julio 2025)
+
+Segunda fuente primaria sobre el mismo fenómeno, y la que mejor muestra su escala:
+
+- Solo el **40 %** de las empresas dice haber comprado una suscripción oficial a un LLM, mientras que trabajadores de **más del 90 %** de las empresas encuestadas reportan uso regular de herramientas personales de IA para tareas de trabajo. Cita textual: *«In fact, almost every single person used an LLM in some form for their work.»*
+- El informe lo llama **shadow AI economy** y lo define como empleados usando suscripciones personales para automatizar partes de su trabajo, «a menudo sin conocimiento ni aprobación de IT». Es la misma definición de esta página, con datos.
+- Detalle que agrega textura: muchos usuarios de shadow AI reportan usar el modelo varias veces por día, todos los días, mientras las iniciativas oficiales de sus empresas siguen estancadas en piloto.
+- Dato del mismo informe que se lee igual desde el otro lado: más del **40 %** de los trabajadores del conocimiento usa herramientas de IA por su cuenta.
+
+**Metodología y límites:** 52 entrevistas estructuradas a organizaciones, 153 líderes encuestados en cuatro conferencias de industria y más de 300 iniciativas públicas analizadas, período enero a junio de 2025. La propia fuente advierte que sus cifras son «direccionalmente correctas, basadas en entrevistas individuales y no en reportes oficiales de las empresas», y que la muestra puede no representar a todos los segmentos ni regiones. Además el informe lo produjo Project NANDA, que construye infraestructura de agentes, así que su recomendación apunta a su propio proyecto.
+
+**El giro que aporta esta fuente y que la lectura de seguridad no debería perder:** el uso individual funciona donde la adopción institucional fracasa. Las mismas personas que esquivan la herramienta autorizada obtienen valor de la que eligieron. El informe registra el argumento de un abogado sobre una herramienta especializada de USD 50.000 contra un chat genérico: *«Our purchased AI tool provided rigid summaries with limited customization options. With ChatGPT, I can guide the conversation and iterate until I get exactly what I need.»*
+
+Eso refuerza la jugada del manager que ya está más abajo en esta página, y le agrega una condición: **proveer una herramienta autorizada no alcanza si es peor que la que la gente ya usa.** El camino seguro tiene que ser también el bueno. Detalle del panorama completo de adopción y retorno en [`../adopcion-retorno-y-fracaso-de-la-ia/index.md`](../adopcion-retorno-y-fracaso-de-la-ia/index.md).
 
 ## Los 4 tipos de daño de una filtración
 
@@ -77,9 +95,14 @@ Paso siguiente natural: una **Política de Uso Aceptable de IA (AUP)** de una p�
 - **La velocidad es el control más barato**: da opciones (cortar acceso, pedir borrado, notificar a tiempo). El plazo existe: GDPR exige notificar brechas en **72 horas** — no podés notificar lo que nadie reportó.
 - El manager marca el tono: **quien reporta un error propio no se castiga.** Si reportar da miedo, los incidentes se entierran y se descubren tarde y mal.
 
+## Imágenes
+
+- `talks/agent-fundamentals/research/corpus/mit-nanda-genai-divide-2025.pdf/images/exhibit-p08-shadow-ai-economy.png`. Las dos barras del informe: empresas con suscripción comprada (40 %) contra empleados que usan LLMs con regularidad (90 %).
+
 ## References
 
 - [`../../talks/seguridad-governance-ai/research/corpus/benchmark-programas-similares-2026-07-06.md.md`](../../talks/seguridad-governance-ai/research/corpus/benchmark-programas-similares-2026-07-06.md.md) — verificación de cifras contra fuentes primarias (incl. corrección 83%→63%).
 - [`../../talks/seguridad-governance-ai/research/corpus/security-ai-managers-agenda.md.md`](../../talks/seguridad-governance-ai/research/corpus/security-ai-managers-agenda.md.md) — tipología de daños, modos de falla, rendición de cuentas, jugada del manager, guion del bloque de impacto.
+- [`../../talks/agent-fundamentals/research/corpus/mit-nanda-genai-divide-2025.pdf.md`](../../talks/agent-fundamentals/research/corpus/mit-nanda-genai-divide-2025.pdf.md). §3.3 «Shadow AI economy» verbatim, el exhibit de la pg. 8 (40 % contra 90 %) y las limitaciones declaradas del estudio.
 - IBM — Cost of a Data Breach Report 2025: https://www.ibm.com/reports/data-breach
 - eSecurityPlanet — dato LayerX sobre pegado de datos en GenAI: https://www.esecurityplanet.com/news/shadow-ai-chatgpt-dlp/

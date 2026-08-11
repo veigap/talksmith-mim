@@ -5,7 +5,10 @@ sources:
   - talk: hiperparametros-ai
     date: 2026-07-07
     contributed: Las perillas de inferencia tocables traducidas a impacto de negocio (consistencia, costo, calidad), la tabla de bolsillo de tres perillas, la selección de modelo como perilla-cero siempre expuesta, la disponibilidad de top-p por proveedor, y el encuadre "gestión, no ingeniería".
-last_updated: 2026-07-07
+  - talk: mision-kickoff-parte1
+    date: 2026-08-11
+    contributed: Un caso aplicado de las dos perillas expuestas en producto (modelo y nivel de razonamiento) elegidas por presupuesto de tokens en una cuenta compartida.
+last_updated: 2026-08-11
 ---
 
 # Parámetros de inferencia de LLMs para managers
@@ -98,6 +101,20 @@ Perilla nueva y muy actual, hoy expuesta de frente al usuario como **modos con n
 2. **Tres perillas de inferencia** que se tocan al usar (vía API/herramientas): temperatura, top-p, razonamiento.
 3. **Dos parámetros que se compran horneados** al elegir el modelo: su tamaño y su learning rate (no se tunean; se pagan — ver [`../parametros-de-entrenamiento/index.md`](../parametros-de-entrenamiento/index.md)).
 
+## Caso aplicado: elegir modelo y razonamiento por presupuesto de tokens
+
+Instancia concreta de la regla de gestión, tomada de una consigna de aula (misión Faro, kickoff de la parte 1). El enunciado fija dos perillas y explica por qué:
+
+> **Sonnet, pensamiento medio.** Plan básico, tokens limitados y compartidos. Así no se agotan.
+
+Tres cosas que ilustra bien y que sirven para cualquier equipo con presupuesto acotado:
+
+- **Las dos perillas que el producto expone son las mismas dos que ordenan la decisión:** modelo (la perilla cero) y nivel de razonamiento. Ni temperatura ni top-p aparecen.
+- **El criterio de elección no es la calidad máxima, es el consumo compartido.** Con una cuenta por grupo, subir de escalón le cuesta tokens a todo el equipo, no solo a quien lo sube.
+- **El nivel intermedio como default** es la traducción operativa de «emparejá el modo con la dificultad»: la tarea es multipaso pero no exige análisis profundo, así que pensar de más gasta presupuesto sin mejorar el resultado.
+
+Vale como ejemplo para una audiencia de negocios porque la restricción es la que van a encontrar en la vida real: no se elige la mejor configuración posible, se elige la que rinde dentro de un presupuesto que otros también consumen.
+
 ## Otros parámetros de inferencia (referencia rápida, no cubiertos en la charla)
 
 El corpus documenta muchas más perillas de API que no llegaron al deck de negocio pero son útiles como referencia: `max_tokens` / `max_output_tokens` (techo de la respuesta, clave para costo), `stop` / `stop_sequences`, `seed` (reproducibilidad "best effort", no determinismo garantizado), penalizaciones de repetición (`frequency_penalty`, `presence_penalty`, `repetition_penalty`), `response_format` / structured outputs (JSON Schema, fundamental para agentes), `tools` / `tool_choice`, `logit_bias`, `logprobs` / `top_logprobs` (confidence scoring, detección de alucinaciones), `n` (best-of-n), `top_k` y `min_p` (recortes alternativos a top-p), y `cache_control` (no cambia la salida, sí costo/latencia). Ver el registro completo con la tabla de exposición por proveedor en el corpus.
@@ -106,4 +123,5 @@ El corpus documenta muchas más perillas de API que no llegaron al deck de negoc
 
 - `../../talks/hiperparametros-ai/research/corpus/parametros-llm.md.md` — record único del tema (transcripción Q&A con un LLM, 2025+). Contiene: Key claims, la fórmula del softmax, las tablas de exposición por proveedor (Tablas 1–4), la tabla de trade-offs de effort, y las tablas comparativas Thinking vs Effort / extended thinking vs agente. Fuente de casi todo lo curado aquí.
 - `../../talks/hiperparametros-ai/final.md` — deck de 2 h "Parámetros críticos en AI: las perillas que cambian la respuesta" (MiM, IAE). Fuente del encuadre de negocio, las tres preguntas rectoras y la tabla de bolsillo.
+- [`../../talks/mision-kickoff-parte1/final.md`](../../talks/mision-kickoff-parte1/final.md). Sección 2, la consigna de cuenta compartida con modelo y nivel de razonamiento fijados por presupuesto de tokens.
 - Los nombres/defaults de versión por modelo (GPT-5.x, Claude 4.7/4.8, niveles UI) del corpus están marcados como **no verificados** — contrastar contra doc oficial antes de citar como hecho.

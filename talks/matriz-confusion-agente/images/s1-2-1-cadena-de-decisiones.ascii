@@ -1,0 +1,23 @@
+  UNA CORRIDA DEL AGENTE
+
+  +----------------+   +----------------+   +----------------+
+  | Entiende el    |-->| Elige la       |-->| Recupera       |--+
+  | pedido         |   | herramienta    |   | contexto       |  |
+  | de que se      |   | cual invoco?   |   | este dato      |  |
+  | trata?         |   |                |   | sirve?         |  |
+  +----------------+   +----------------+   +----------------+  |
+                                                                |
+        +-------------------------------------------------------+
+        |
+        v
+  +----------------+   +----------------+
+  | Chequea        |-->| Decide si      |
+  | permisos       |   | termino        |
+  | puedo hacerlo? |   | ya esta?       |
+  +----------------+   +----------------+
+
+<!-- ascii-note:
+intent: mostrar que una sola corrida encadena cinco decisiones binarias, cada una medible por separado
+emphasize: la cadena completa de cinco cajas conectadas por flechas, todas del mismo peso visual
+labels: Entiende el pedido, Elige la herramienta, Recupera contexto, Chequea permisos, Decide si termino
+-->

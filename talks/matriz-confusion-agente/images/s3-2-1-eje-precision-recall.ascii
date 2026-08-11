@@ -1,0 +1,15 @@
+  mas cauto                                          mas activo
+  omite mas                                          se pasa mas
+  <--------------------------------------------------------->
+   PRECISION alta                                RECALL alto
+   FN suben                                      FP suben
+
+        RETRIEVAL        ROUTING         PARADA        GUARDRAILS
+        (RAG)            (segun          (tope duro    (recall,
+                          lea o escriba)  de pasos)     sin discusion)
+
+<!-- ascii-note:
+intent: eje de tension precision-recall con los cuatro modulos ubicados segun hacia donde se calibra cada uno
+emphasize: el eje horizontal con sus dos extremos; GUARDRAILS pegado al extremo de recall; PARADA marcado como el que no se resuelve sobre el eje
+labels: mas cauto omite mas, mas activo se pasa mas, PRECISION alta, RECALL alto, RETRIEVAL (RAG), ROUTING, PARADA, GUARDRAILS
+-->

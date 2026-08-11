@@ -1,6 +1,6 @@
 # memory.md — intro-curso-mim
 
-**Current step:** 7 — Render complete (html-strict)
+**Current step:** 8 — Learnings complete
 **Topic:** Presentación de la materia — ground rules, criterio de aprobación, calendario
 **Folder:** talks/intro-curso-mim/
 **Started:** 2026-07-15
@@ -58,3 +58,13 @@ Abrir `output/html/index.html` dentro de un panel de preview con iframe `srcdoc`
 Sesión en la nube: el repo vive en la máquina del presentador y se llega por el puente de dispositivo. Polish y Render corrieron sobre una copia de trabajo en el contenedor (`draft.md`, `images/`, `config/`, `output/slide-model.json`) y los resultados se escribieron de vuelta a disco. `research/` (838 MB) no se copia — Steps 6 y 7 no lo necesitan.
 
 **Trampa observada:** `device_stage_files` sirvió bytes cacheados de una copia anterior de `draft.md` (misma ruta, mismo `mtime` reportado, contenido viejo). Verificar siempre el tamaño en bytes del archivo staged contra `stat` en el dispositivo antes de trabajar sobre él.
+
+## 2026-08-11 — Step 8 (Learnings)
+- Status: complete
+- Asks log:
+  - 2026-08-11 — "¿Qué promuevo a learnings.md?" → "Verificar cifras contra la fuente primaria" + "Ampliar la regla del visual"
+  - 2026-08-11 — "¿Promuevo los Talks a la biblioteca compartida?" → "Sí, todos"
+- What was decided: cierre del workflow. Promoción cross-Talk a `knowledge-library/`: 13 temas nuevos y 4 extendidos, sobre los 9 que ya existían, con 57 imágenes curadas. En `config/learnings.md` se promovieron dos reglas: «Toda cifra de terceros se verifica contra la fuente primaria antes de ir a lámina» (nueva) y la ampliación de «Lo que ya muestra el visual no se repite en Content» al caso inverso, el SVG que hornea la prosa de la lámina.
+- Key inputs: `research/corpus/**`, `final.md`, `images/`, los 9 índices previos de `knowledge-library/`
+- Files created/modified: `knowledge-library/**` (17 index.md tocados), `config/learnings.md`, `config/feedback-backlog.md` → `config/feedback-processed.md` (22 filas con tag accuracy movidas)
+- Pending open questions: none

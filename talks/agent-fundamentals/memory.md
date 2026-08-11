@@ -1,6 +1,6 @@
 # memory.md — agent-fundamentals
 
-**Current step:** 8 — Learnings in_progress
+**Current step:** 8 — Learnings complete
 **Topic:** Agent Fundamentals: adopción, historia y métricas (Clase 4 del MiM)
 **Folder:** talks/agent-fundamentals/
 **Started:** 2026-08-11
@@ -105,3 +105,13 @@ Decisiones de encuadre tomadas en el chat:
 - Hints de template no honrados y por qué: `stat` en 1.2 «El 95 %» → `big-number` (el piso determinista rechaza un `stat` de un ítem); `stat` en 3.5 «Agent washing» → `process`, porque la lámina lleva el ~130 más las tres preguntas y filtrarla como `stat` habría descartado las preguntas; `quote` en 4.9 y 4.10 → `statement`, porque ambas llevan una segunda línea que `quote` no renderiza. Los otros tres `quote` (2.6, 3.8, 5.9) se honraron.
 - Nota de render: `build_html.py` detecta los `.svg` al lado de los `.png` y los inlinea como vector, así que los diagramas quedan nítidos. No borrar los `.svg`.
 - Pending open questions: una advertencia cosmética de ícono (`help_outline` fuera del catálogo, se dibujó `info`).
+
+## 2026-08-11 — Step 8 (Learnings)
+- Status: complete
+- Asks log:
+  - 2026-08-11 — "¿Qué promuevo a learnings.md?" → "Verificar cifras contra la fuente primaria" + "Ampliar la regla del visual"
+  - 2026-08-11 — "¿Promuevo los Talks a la biblioteca compartida?" → "Sí, todos"
+- What was decided: cierre del workflow. Promoción cross-Talk a `knowledge-library/`: 13 temas nuevos y 4 extendidos, sobre los 9 que ya existían, con 57 imágenes curadas. En `config/learnings.md` se promovieron dos reglas: «Toda cifra de terceros se verifica contra la fuente primaria antes de ir a lámina» (nueva) y la ampliación de «Lo que ya muestra el visual no se repite en Content» al caso inverso, el SVG que hornea la prosa de la lámina.
+- Key inputs: `research/corpus/**`, `final.md`, `images/`, los 9 índices previos de `knowledge-library/`
+- Files created/modified: `knowledge-library/**` (17 index.md tocados), `config/learnings.md`, `config/feedback-backlog.md` → `config/feedback-processed.md` (22 filas con tag accuracy movidas)
+- Pending open questions: none

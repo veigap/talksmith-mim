@@ -1,0 +1,18 @@
+                        CORRESPONDIA        NO CORRESPONDIA
+                 +--------------------+--------------------+
+       EJECUTO   |         TP         |         FP         |  --> PRECISION
+                 |                    |                    |      TP / (TP + FP)
+                 +--------------------+--------------------+
+     SE ABSTUVO  |         FN         |         TN         |
+                 |                    |                    |
+                 +--------------------+--------------------+
+                            |
+                            v
+                        RECALL
+                        TP / (TP + FN)
+
+<!-- ascii-note:
+intent: mostrar que precision divide la fila EJECUTO y recall divide la columna CORRESPONDIA, sobre la misma matriz
+emphasize: la fila de precision resaltada en horizontal y la columna de recall en vertical, cruzandose en TP
+labels: PRECISION TP/(TP+FP), RECALL TP/(TP+FN), EJECUTO, SE ABSTUVO, CORRESPONDIA, NO CORRESPONDIA
+-->

@@ -1,6 +1,6 @@
 # memory.md — hiperparametros-ai
 
-**Current step:** 6 — Polish complete
+**Current step:** 8 — Learnings complete
 **Topic:** Hiperparámetros / parámetros críticos en AI para una audiencia de negocios (MiM)
 **Folder:** talks/hiperparametros-ai/
 **Started:** 2026-07-07
@@ -73,3 +73,13 @@ Audiencia: mixta / negocio (según elección del presenter al inicio). Formato d
 - Key inputs: talks/hiperparametros-ai/draft.md (fuente autoritativa); talks/hiperparametros-ai/images/.critique/plan.annotated.json (plan anotado del illustrator, 11 bloques: 10 render-driving + sc-2-1 render:null); talks/hiperparametros-ai/images/*.svg + *.png (10 diagramas rendidos por el illustrator con compañeros PNG); skills polish-ascii (cleanup) y feedback-cycle (rescue-open).
 - Files created/modified: talks/hiperparametros-ai/final.md (deliverable terminado: 10 fences → refs .png con ascii-source/ascii-note, working-meta removida, separadores normalizados); memory.md. draft.md NO tocado (read-only desde Step 6).
 - Pending open questions: ninguna nueva. Las Open questions de Review (objetivo de aprendizaje medible; demo en vivo vs capturas Slide 1.1; nivel de generalidad de valores numéricos ilustrativos; profundidad/sourcing de learning rate Sección 6; sourcing de Sección 5) NO se propagan a final.md por diseño (Step 6 (d) las elimina del deliverable) — quedan en draft.md como audit trail durable.
+
+## 2026-08-11 — Step 8 (Learnings)
+- Status: complete
+- Asks log:
+  - 2026-08-11 — "¿Qué promuevo a learnings.md?" → "Verificar cifras contra la fuente primaria" + "Ampliar la regla del visual"
+  - 2026-08-11 — "¿Promuevo los Talks a la biblioteca compartida?" → "Sí, todos"
+- What was decided: cierre del workflow. Promoción cross-Talk a `knowledge-library/`: 13 temas nuevos y 4 extendidos, sobre los 9 que ya existían, con 57 imágenes curadas. En `config/learnings.md` se promovieron dos reglas: «Toda cifra de terceros se verifica contra la fuente primaria antes de ir a lámina» (nueva) y la ampliación de «Lo que ya muestra el visual no se repite en Content» al caso inverso, el SVG que hornea la prosa de la lámina.
+- Key inputs: `research/corpus/**`, `final.md`, `images/`, los 9 índices previos de `knowledge-library/`
+- Files created/modified: `knowledge-library/**` (17 index.md tocados), `config/learnings.md`, `config/feedback-backlog.md` → `config/feedback-processed.md` (22 filas con tag accuracy movidas)
+- Pending open questions: none

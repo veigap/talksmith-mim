@@ -1,6 +1,6 @@
 # memory.md — cowork-part2
 
-**Current step:** 8 — Learnings complete (pendiente: decisión de knowledge-library)
+**Current step:** 8 — Learnings complete
 **Topic:** Profundización de Cowork e introducción a Claude Code.
 **Folder:** talks/cowork-part2/
 **Started:** 2026-08-03
@@ -126,3 +126,9 @@ El objetico es profundizar cowork y una introduccion a Clade Code. Los 3 pilares
 - Fix: `output/postrender-fixes.py` (nuevo, idempotente) inyecta un `<style>` acotado por `:has(.quiz-body)` que baja ese tope a 38cqw. No se tocó el theme del plugin (se perdería en el próximo `/plugin update`) ni se hand-rolleó el renderer. **Hay que correrlo después de cada `build_html.py`, igual que `postrender-media.py`.**
 - Nota: los "solapes" que quedan en el sweep (láminas 9, 11, 12, 13, 20, 40, 51) son los diseños `column-left`/`column-right` — la franja de imagen va a sangre por diseño y pasa al lado del encabezado. Verificado visualmente: correctos.
 - Secuencia de render completa a partir de ahora: `build_html.py` -> `postrender-media.py` -> `postrender-fixes.py`.
+
+## 2026-08-11 — Step 8 (Learnings) · decisión pendiente resuelta
+- Status: complete
+- What was decided: la promoción a `knowledge-library/` que había quedado sin responder se ejecutó en la pasada cross-Talk del 2026-08-11. Este Talk contribuyó a `claude-cowork`, `artifacts-en-claude`, `plugins-y-extensiones-de-claude`, `claude-code-y-construccion-de-software`, `diseno-del-curso-agentes-inteligentes` y `amenazas-era-agentes`.
+- Files created/modified: `knowledge-library/**`. También se corrigió «Riguetti» → «Righetti» en `draft.md`, `final.md`, los dos modelos y el `index.html` renderizado, con el stamp de frescura re-sellado.
+- Pending open questions: none

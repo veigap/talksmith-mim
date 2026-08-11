@@ -26,6 +26,8 @@
 
 **Where it applies:** Campo Content de toda lámina con visual (ASCII, imagen o tabla). Lo desplazado va a Speaker notes, no a Cut material: la información no se pierde, cambia de canal.
 
+**Ampliación (2026-08-11) — la simetría vale al revés: el dibujo tampoco hornea la prosa de la lámina.** El SVG lleva solo lo que es dibujo: ejes, rótulos, valores, leyenda y las etiquetas de sus propias cajas. La bajada, el remate y la línea de fuente las pone la lámina. Un caption horneado adentro del SVG produce el mismo defecto que el bullet que transcribe el ASCII — la audiencia lee dos veces — y además rompe el layout, porque el render dimensiona la imagen sin saber que trae texto de más. En agent-fundamentals apareció en 4 de 8 diagramas; en dos de ellos la banda de contenido de la lámina terminó montada sobre la imagen y cortando su propio texto. Al limpiar el SVG hay que recortar también el viewBox, o queda un margen inferior muerto donde estaba el caption.
+
 **Evidence:** 14 filas de backlog en 3 Talks — claude-cowork:2026-07-09 (Content fields, documento completo), claude-cowork:2026-07-15 ×7 (una fila por sección), claude-cowork:2026-07-31 (láminas "3. El mapa: piezas que se apilan", 6.4 "El mapa: piezas que se apilan", 7.3 "Trabajar en .md, exportar al final"), intro-curso-mim:2026-07-30 ("1. Cómo se construye la nota"), claude-desktop-chat:2026-07-31 ("4. Las cuatro herramientas de Claude", "1. La misión, parte 1: Faro en el chat")
 
 **Added:** 2026-08-04
@@ -77,3 +79,15 @@
 **Evidence:** 9 filas de backlog en 2 Talks — claude-desktop-chat:2026-07-31 ×5 (chat-home.png, websearch.png, custom-connector.png, schedule.png, directorio de Connectors), claude-cowork:2026-07-31 ×3 (cowork.png, instructions.png, "4. Donde se empieza en Cowork") y claude-cowork:2026-07-21 (panel Configuración > Habilidades). Dispersión menor que la de los otros cuatro patrones: se concentra en 2 Talks, ambos de la familia Claude Desktop / Cowork, así que conviene revalidarla la primera vez que se aplique a un Talk de otro dominio.
 
 **Added:** 2026-08-04
+
+### Toda cifra de terceros se verifica contra la fuente primaria antes de ir a lámina
+
+**Rule:** Ninguna cifra de terceros llega a una lámina citada solo por nombre. Se ingesta la fuente con `/talksmith:ingest` (o se baja el PDF a `research/articles/`), el Librarian la vuelve registro de corpus, y recién entonces la cifra se escribe con su unidad, su fecha, su muestra y su atribución exactas. Lo que la fuente no sostiene, se corrige o se saca.
+
+**Why:** Al migrar la Clase 4 se heredaron nueve cifras del deck original citadas por nombre. Al ingestar las siete fuentes, **seis estaban mal**: la metodología del MIT (el deck decía 150 entrevistas y 350 empleados; el reporte dice 52 organizaciones y 153 líderes), la atribución (MIT Media Lab en vez de Project NANDA) y la fecha (agosto en vez de julio), la unidad del titular (95 % «de los pilotos» cuando el reporte dice «de las organizaciones»), una muestra colgada del pronóstico equivocado (los 3.412 casos de Gartner miden postura de inversión, no cancelaciones, y el 40 % se publica sin muestra), la cronología de MCP (97 M de descargas y +10.000 servidores son de dic 2025, no mar 2026, y el deck decía 5.800) y los pares del Anthropic Economic Index (50/50 y 12/77, no 52/45 y 24/75). Ninguna se habría detectado leyendo el deck: todas sonaban plausibles y todas tenían nombre de fuente al pie.
+
+**Where it applies:** Toda lámina con cifras de terceros, en Step 2 (Collect) y Step 3 (Corpus). Complementa la regla de fuente visible en lámina: esa exige que la referencia se vea; esta exige que además sea cierta. Cuando el fetcher directo rebota por protección anti-bot, la captura por otra vía es válida pero se anota en el registro, porque queda sin `original.html` verificable byte a byte.
+
+**Evidence:** 24 filas de backlog con tag accuracy en 3 Talks — claude-cowork ×22, intro-curso-mim, claude-desktop-chat — más agent-fundamentals:2026-08-11, donde la verificación contra las siete fuentes primarias corrigió seis cifras y dejó una sin verificar (el 31 % atribuido a S&P Global, que no aparece en ninguna fuente capturada).
+
+**Added:** 2026-08-11

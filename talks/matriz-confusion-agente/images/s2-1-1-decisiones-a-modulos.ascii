@@ -1,0 +1,15 @@
+  Entiende      Elige la      Recupera      Chequea       Decide si
+  el pedido     herramienta   contexto      permisos      termino
+      |             |             |             |             |
+      v             v             v             v             v
+  +---------+  +----------+  +-----------+  +-----------+  +---------+
+  |   sin   |  | ROUTING  |  | RETRIEVAL |  | GUARDRAILS|  | PARADA  |
+  | modulo  |  |          |  |   (RAG)   |  |           |  |         |
+  | propio  |  | modulo 1 |  | modulo 2  |  | modulo 3  |  | modulo 4|
+  +---------+  +----------+  +-----------+  +-----------+  +---------+
+
+<!-- ascii-note:
+intent: mapear las cinco decisiones de la cadena a los cuatro modulos que se instrumentan, y mostrar cual queda sin modulo propio
+emphasize: los cuatro modulos numerados en el mismo peso; la caja "sin modulo propio" en gris apagado
+labels: Entiende el pedido, Elige la herramienta, Recupera contexto, Chequea permisos, Decide si termino, ROUTING, RETRIEVAL (RAG), GUARDRAILS, PARADA
+-->
