@@ -21,7 +21,7 @@ date: 2026-08-11
 
 # Agenda
 
-**Narrative arc:** La clase abre con una cifra que descoloca (el 95 % de los pilotos sin impacto medible) y con la pregunta operativa que la ordena: el jefe de Atlas pregunta si Faro se escala al resto del equipo. Contestar eso requiere cinco piezas. Fundamentos define qué es un agente, para que la discusión tenga objeto. Adopción muestra qué le pasó a quienes ya lo intentaron y aísla la causa real del fracaso. Historia explica por qué esta vez las condiciones son distintas, y también qué sigue roto: la aritmética de las cadenas largas. Métricas convierte todo eso en cuatro números medibles y un procedimiento de una tarde. Decidir cierra con la Ficha de Decisión, el entregable que traduce la clase a una tarea real de cada alumno.
+**Narrative arc:** La clase abre con una cifra que descoloca (el 95 % de las organizaciones sin retorno medible) y con la pregunta operativa que la ordena: el jefe de Atlas pregunta si Faro se escala al resto del equipo. Contestar eso requiere cinco piezas. Fundamentos define qué es un agente, para que la discusión tenga objeto. Adopción muestra qué le pasó a quienes ya lo intentaron y aísla la causa real del fracaso. Historia explica por qué esta vez las condiciones son distintas, y también qué sigue roto: la aritmética de las cadenas largas. Métricas convierte todo eso en cuatro números medibles y un procedimiento de una tarde. Decidir cierra con la Ficha de Decisión, el entregable que traduce la clase a una tarea real de cada alumno.
 
 **Sections (in delivery order):**
 
@@ -47,18 +47,18 @@ date: 2026-08-11
 
 ---
 
-## 1. Votación: los pilotos de IA
+## 1. Votación: el retorno de la IA
 
 ### Content
 
-**Sobre unos USD 30–40 mil millones invertidos por empresas en IA generativa, ¿qué porcentaje de los pilotos mostró impacto medible en el P&L?**
+**Sobre unos USD 30–40 mil millones invertidos por empresas en IA generativa, ¿qué porcentaje de las organizaciones obtuvo retorno medible en el P&L?**
 
 - **A** 60 %
 - **B** 35 %
 - **C** 15 %
 - **D** 5 %
 
-**Respuesta: D — 5 %.** El otro 95 % no mostró impacto medible en el P&L.
+**Respuesta: D — 5 %.** El otro 95 % de las organizaciones no obtuvo retorno medible.
 
 ### Sources
 
@@ -84,11 +84,11 @@ Antes de arrancar: compartir pantalla diez minutos antes, cronómetro visible.
 
 **95 %**
 
-de los pilotos empresariales de IA generativa no produjo impacto medible en el P&L.
+de las organizaciones que invirtieron en IA generativa no obtuvo retorno medible.
 
-La mayoría lo implementó sin haber definido qué iba a medir.
+La mayoría invirtió sin haber definido qué iba a medir.
 
-MIT Media Lab · Project NANDA, [The GenAI Divide: State of AI in Business 2025](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf) (agosto 2025)
+MIT · Project NANDA, [The GenAI Divide: State of AI in Business 2025](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf) (julio 2025)
 
 <!-- generate-image: right | la escala del gasto contra el vacío del resultado -->
 
@@ -100,7 +100,7 @@ MIT Media Lab · Project NANDA, [The GenAI Divide: State of AI in Business 2025]
 
 3 minutos (05–08). Dejá que el número respire antes de hablar. Mostrá la distribución de la votación y la distancia con la respuesta correcta.
 
-La metodología importa para que no suene a titular: 150 entrevistas a ejecutivos, 350 empleados encuestados, 300 despliegues públicos analizados.
+La metodología importa para que no suene a titular: 52 entrevistas estructuradas a organizaciones, 153 líderes senior encuestados y más de 300 iniciativas públicas analizadas. El propio reporte aclara que sus cifras son «direccionalmente correctas», basadas en entrevistas y no en reportes oficiales de las empresas.
 
 Aclará lo que el número no dice: que la IA no sirve. La lectura que te interesa instalar es la de la segunda línea, y de ahí sale el bloque de Métricas entero.
 
@@ -435,9 +435,9 @@ La regla del cierre es lo único que se llevan de acá, y sirve para cualquier i
 
 ### Content
 
-- **95 %** de los pilotos, sin impacto medible en el P&L — MIT · [Project NANDA](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf), ago 2025
+- **95 %** de las organizaciones, sin retorno medible — MIT · [Project NANDA](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf), jul 2025
 - **39 %** reporta algún impacto en EBIT atribuible a IA, y la mayoría de ese grupo lo ubica por debajo del 5 % — [McKinsey, State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
-- **+40 %** de los proyectos de IA agéntica se cancelará antes de fines de 2027 — [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), jun 2025, 3.400 organizaciones
+- **+40 %** de los proyectos de IA agéntica se cancelará antes de fines de 2027 — [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), jun 2025
 
 Gartner cita tres causas para las cancelaciones: costos crecientes, valor de negocio poco claro y controles de riesgo insuficientes.
 
@@ -454,6 +454,8 @@ Ninguna de las explicaciones que dan los estudios es «el modelo no daba».
 El 39 % de McKinsey es el más interesante para esta audiencia porque el titular suena bien hasta que se lee la letra chica: la mayoría de los que reportan impacto lo ubican por debajo del 5 %.
 
 El dato de Gartner es el que más incomoda a quien está por pedir presupuesto. Dejalo caer sin dramatizar. Vuelve dos veces en el bloque de Métricas, así que conviene que quede fijado acá.
+
+Si alguien pide la muestra del 40 %: el comunicado no da ninguna. Los 3.412 casos que sí figuran son asistentes a un webinar y miden postura de inversión, no cancelaciones. No los atribuyas al pronóstico.
 
 ### Presenter feedback
 
@@ -777,20 +779,21 @@ El callback a Faro es lo que hace concreto el concepto: ya usaron MCP sin saber 
 Un modelo que planifica pero no puede tocar nada es un consultor sin teléfono. Esta es la pieza «acciones» de la anatomía de Fundamentos.
 
 ```ascii
-  2023          NOV 2024       2025            DIC 2025        MAR 2026
-  Tool use      Nace MCP       Lo adopta la    Deja de ser     ~97 M de
-  el modelo     el estandar    industria       de un           descargas
-  puede llamar  de conexion    OpenAI (mar)    proveedor       mensuales
-  a un sistema  entre modelos  Google (abr)    donado a la     vs ~100 mil
-  externo       y herramientas Microsoft       Agentic AI      en nov 2024
-                                               Foundation      +5.800
-                                               (Linux Fdn)     servidores
-  --o-------------o--------------o---------------o---------------o-->
+  2023          NOV 2024       MAR-MAY 2025    DIC 2025
+  Tool use      Nace MCP       Lo adopta la    Deja de ser de un proveedor
+  el modelo     el estandar    industria       Anthropic lo dona a la
+  puede llamar  de conexion    ChatGPT,        Agentic AI Foundation
+  a un sistema  entre modelos  Gemini y        (Linux Foundation),
+  externo       y herramientas Microsoft       co-fundada con Block
+                               Copilot         y OpenAI
+                               integran MCP    ~97 M descargas al mes
+                                               +10.000 servidores publicos
+  --o-------------o--------------o---------------o-->
 ```
 <!-- ascii-note:
 intent: línea de tiempo de MCP desde tool use hasta estándar neutral, para sostener el argumento de lock-in
-emphasize: DIC 2025 (deja de ser de un proveedor) y el salto de escala en MAR 2026
-labels: 2023 Tool use, NOV 2024 Nace MCP, 2025 Lo adopta la industria, DIC 2025 Agentic AI Foundation, MAR 2026 97 M descargas
+emphasize: DIC 2025, cuando deja de pertenecer a un proveedor y la fundacion queda co-fundada por tres competidores
+labels: 2023 Tool use, NOV 2024 Nace MCP, MAR-MAY 2025 lo adopta la industria, DIC 2025 Agentic AI Foundation
 -->
 
 **Por qué es una decisión de compra:** cuando el protocolo de conexión es neutral, el costo de cambiar de proveedor baja. Es el mismo argumento de cualquier negociación de contrato de software.
@@ -805,7 +808,7 @@ labels: 2023 Tool use, NOV 2024 Nace MCP, 2025 Lo adopta la industria, DIC 2025 
 
 2 minutos (60–62). La línea de tiempo importa por un solo hito: diciembre de 2025, cuando MCP deja de pertenecer a un proveedor. Ese es el argumento de compra. Lo demás es contexto.
 
-Las cifras de marzo de 2026 son de orden de magnitud y no tienen fuente firme en el material; presentalas como escala, no como dato duro.
+El dato que más pesa no es el volumen de descargas: es que la fundación quedó co-fundada por Anthropic, Block y OpenAI. Tres competidores sosteniendo el mismo protocolo es lo que hace creíble que el costo de cambiar de proveedor baje.
 
 La bajada práctica es una pregunta para llevarse: si el proveedor no habla MCP, lo que se compra es lock-in.
 
@@ -931,30 +934,30 @@ Esta lámina justifica el bloque siguiente entero. Si la cadena larga se rompe, 
 ```ascii
         AUMENTACION [   ]          AUTOMATIZACION [###]
 
-   80 |                                          +---+ 75%
+   80 |                                          +---+ 77%
       |                                          |###|
       |                                          |###|
    60 |                                          |###|
-      |   +---+ 52%                              |###|
-      |   |   |   +---+ 45%                      |###|
-   40 |   |   |   |###|                          |###|
-      |   |   |   |###|             +---+ 24%    |###|
-      |   |   |   |###|             |   |        |###|
-   20 |   |   |   |###|             |   |        |###|
-      |   |   |   |###|             |   |        |###|
-    0 +---+---+---+---+-------------+---+--------+---+---
+      |                                          |###|
+   40 |   +---+ 50%                              |###|
+      |   |   |   +---+ 50%                      |###|
+      |   |   |   |###|                          |###|
+   20 |   |   |   |###|                          |###|
+      |   |   |   |###|   +---+ 12%              |###|
+      |   |   |   |###|   |   |                  |###|
+    0 +---+---+---+---+---+---+------------------+---+---
           Uso personal (claude.ai)    Uso empresarial (API)
 ```
 <!-- ascii-note:
 intent: grafico de barras agrupadas — el uso personal se reparte parejo, el empresarial se vuelca a automatizacion
 emphasize: la inversion entre los dos grupos; la barra de 75% de automatizacion empresarial contra el 24% de aumentacion
-labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 52 45 24 75
+labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 50 50 12 77
 no-caption: el dibujo lleva solo ejes, barras, valores y leyenda. La bajada y la fuente las pone la lamina, no el SVG.
 -->
 
 La organización automatiza lo acotado y verificable. La persona se aumenta en lo ambiguo.
 
-[Anthropic Economic Index](https://www.anthropic.com/economic-index). Las cifras no suman 100: el resto es uso no clasificable.
+[Anthropic Economic Index](https://www.anthropic.com/economic-index) V3, septiembre 2025 (datos de agosto 2025). En el uso empresarial el 11 % restante queda sin clasificar.
 
 ### Sources
 
@@ -1435,10 +1438,13 @@ Dejá el resto del tiempo para preguntas abiertas. Lo que no llegue a contestars
 
 # Open questions
 
+- Verificación contra fuentes primarias (2026-08-11) — se ingestaron las siete fuentes citadas y se corrigieron seis cifras: unidad del 95 % (organizaciones, no pilotos), metodología del MIT (52 entrevistas / 153 líderes / 300+ iniciativas), atribución y fecha del reporte (MIT · Project NANDA, julio 2025), la muestra que el deck original colgaba del 40 % de Gartner (el comunicado no da ninguna), la cronología de MCP (97 M de descargas y +10.000 servidores son de dic 2025, no mar 2026) y los pares del Anthropic Economic Index (50/50 personal y 12/77 empresarial, edición V3 de septiembre 2025).
+- El **31 % atribuido a S&P Global / McKinsey** en la tabla de adopción de 3.1 no se pudo verificar. La edición de McKinsey capturada reporta 88 % de uso en al menos una función y cerca de un tercio en fase de escalado; ninguno da 31 %. Hay que confirmar de qué informe salió o reemplazar la fila.
+- Tres capturas web (Gartner, McKinsey, GitHub) no tienen `original.html`: el fetcher directo fue rechazado y se capturaron por otra vía. Las citas son de alta confianza pero no verificables byte a byte desde el repo.
+
 - Registro — el deck original tutea a la audiencia («Hoy no aprendés a construir»); este draft usa registro impersonal en láminas y títulos, según la regla del repo, y conserva el voseo en Speaker notes. Revertir a voseo en láminas es una pasada de grep si se prefiere el registro original.
 - Estructura — la apertura (slides 1.1–1.4) quedó como sección propia, así que el render va a generarle una lámina divisora que el deck original no tiene. Confirmar si se acepta o si esas láminas pasan a otro lado.
 - Numeración — las láminas de cierre se rotulan por nombre de bloque («Cierre: Fundamentos») en vez de por número, porque las secciones de Talksmith son seis y los bloques del deck original son cinco. Si se prefiere el rótulo numérico, hay que decidir qué número lleva Apertura.
-- La cifra de MCP (~97 M de descargas mensuales, +5.800 servidores, mar 2026) no tiene fuente citada en el deck original, a diferencia del resto de las cifras. Falta atribuirla o marcarla como estimación; por ahora las Speaker notes de 4.5 piden presentarla como orden de magnitud.
 - El umbral del «80 % más barato» circula sin estudio detrás. Bajó a Speaker notes de 5.4 como respuesta preparada; si aparece una fuente firme, puede volver a lámina.
 
 # Cut material

@@ -1,22 +1,22 @@
         AUMENTACION [   ]          AUTOMATIZACION [###]
 
-   80 |                                          +---+ 75%
+   80 |                                          +---+ 77%
       |                                          |###|
       |                                          |###|
    60 |                                          |###|
-      |   +---+ 52%                              |###|
-      |   |   |   +---+ 45%                      |###|
-   40 |   |   |   |###|                          |###|
-      |   |   |   |###|             +---+ 24%    |###|
-      |   |   |   |###|             |   |        |###|
-   20 |   |   |   |###|             |   |        |###|
-      |   |   |   |###|             |   |        |###|
-    0 +---+---+---+---+-------------+---+--------+---+---
+      |                                          |###|
+   40 |   +---+ 50%                              |###|
+      |   |   |   +---+ 50%                      |###|
+      |   |   |   |###|                          |###|
+   20 |   |   |   |###|                          |###|
+      |   |   |   |###|   +---+ 12%              |###|
+      |   |   |   |###|   |   |                  |###|
+    0 +---+---+---+---+---+---+------------------+---+---
           Uso personal (claude.ai)    Uso empresarial (API)
 
 <!-- ascii-note:
 intent: grafico de barras agrupadas — el uso personal se reparte parejo, el empresarial se vuelca a automatizacion
 emphasize: la inversion entre los dos grupos; la barra de 75% de automatizacion empresarial contra el 24% de aumentacion
-labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 52 45 24 75
+labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 50 50 12 77
 no-caption: el dibujo lleva solo ejes, barras, valores y leyenda. La bajada y la fuente las pone la lamina, no el SVG.
 -->

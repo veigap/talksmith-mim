@@ -1,15 +1,16 @@
-  2023          NOV 2024       2025            DIC 2025        MAR 2026
-  Tool use      Nace MCP       Lo adopta la    Deja de ser     ~97 M de
-  el modelo     el estandar    industria       de un           descargas
-  puede llamar  de conexion    OpenAI (mar)    proveedor       mensuales
-  a un sistema  entre modelos  Google (abr)    donado a la     vs ~100 mil
-  externo       y herramientas Microsoft       Agentic AI      en nov 2024
-                                               Foundation      +5.800
-                                               (Linux Fdn)     servidores
-  --o-------------o--------------o---------------o---------------o-->
+  2023          NOV 2024       MAR-MAY 2025    DIC 2025
+  Tool use      Nace MCP       Lo adopta la    Deja de ser de un proveedor
+  el modelo     el estandar    industria       Anthropic lo dona a la
+  puede llamar  de conexion    ChatGPT,        Agentic AI Foundation
+  a un sistema  entre modelos  Gemini y        (Linux Foundation),
+  externo       y herramientas Microsoft       co-fundada con Block
+                               Copilot         y OpenAI
+                               integran MCP    ~97 M descargas al mes
+                                               +10.000 servidores publicos
+  --o-------------o--------------o---------------o-->
 
 <!-- ascii-note:
 intent: línea de tiempo de MCP desde tool use hasta estándar neutral, para sostener el argumento de lock-in
-emphasize: DIC 2025 (deja de ser de un proveedor) y el salto de escala en MAR 2026
-labels: 2023 Tool use, NOV 2024 Nace MCP, 2025 Lo adopta la industria, DIC 2025 Agentic AI Foundation, MAR 2026 97 M descargas
+emphasize: DIC 2025, cuando deja de pertenecer a un proveedor y la fundacion queda co-fundada por tres competidores
+labels: 2023 Tool use, NOV 2024 Nace MCP, MAR-MAY 2025 lo adopta la industria, DIC 2025 Agentic AI Foundation
 -->

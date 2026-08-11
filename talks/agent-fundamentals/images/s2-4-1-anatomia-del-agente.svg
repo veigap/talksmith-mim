@@ -1,5 +1,5 @@
 <!-- talksmith-ascii-sha256: ca7a16307f8d492c4d31ee1ebb33e8161eb3aefaf7ba91a73c56747170b4bd1f -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 396" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 368" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
 <title>La anatomía formal</title>
 <desc>El agente percibe su entorno, actúa sobre él y persigue una medida de desempeño.</desc>
 <defs>
@@ -26,5 +26,5 @@
 <text x="244" y="304" text-anchor="middle" font-size="19" font-weight="bold" fill="#DA1B2E" letter-spacing="0.8">MEDIDA DE DESEMPEÑO</text>
 <text x="244" y="326" text-anchor="middle" font-size="14" fill="#6B6363">contra qué se juzga si lo hizo bien</text>
 
-<text x="244" y="368" text-anchor="middle" font-size="15" font-style="italic" fill="#DA1B2E">Sin medida de desempeño no hay agente. Hay una demo.</text>
+
 </svg>

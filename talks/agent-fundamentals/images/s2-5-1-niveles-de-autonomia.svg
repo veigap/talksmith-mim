@@ -1,5 +1,5 @@
 <!-- talksmith-ascii-sha256: 25e9ee46a6d7a3c3b38663a5996b05208069a7dc10bb4cb221dad35e608e7680 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 344" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 314" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
 <title>Tres niveles de autonomía</title>
 <desc>La autonomía se gradúa, y quien la gradúa es el que gestiona, no el que programa.</desc>
 <defs>
@@ -44,5 +44,5 @@
 <path d="M118 286 L572 286" fill="none" stroke="#3B3535" stroke-width="1.8" marker-start="url(#as)" marker-end="url(#ae)"/>
 <text x="676" y="291" text-anchor="end" font-weight="bold" letter-spacing="0.5">más velocidad</text>
 
-<text x="350" y="318" text-anchor="middle" font-style="italic" fill="#6B6363">El nivel se elige por cuánto cuesta el error y si se puede deshacer.</text>
+
 </svg>
