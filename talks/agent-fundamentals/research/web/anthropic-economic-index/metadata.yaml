@@ -1,0 +1,8 @@
+url: "https://www.anthropic.com/economic-index"
+fetched_at: "2026-08-11T21:19:56Z"
+title: "The Anthropic Economic Index \\ Anthropic"
+http_status: 200
+byte_size: 289581
+assets:
+  - { src: "https://www-cdn.anthropic.com/images/4zrzovbb/website/1576ae23eaf481f33bd36ab468171cc69d12361a-1000x1000.svg", absolute: "https://www-cdn.anthropic.com/images/4zrzovbb/website/1576ae23eaf481f33bd36ab468171cc69d12361a-1000x1000.svg", saved_as: "1576ae23eaf481f33bd36ab468171cc69d12361a-1000x1000.svg", alt: "Hand with connecting network nodes and lines on abstract background" }
+  - { src: "https://www-cdn.anthropic.com/images/4zrzovbb/website/1576ae23eaf481f33bd36ab468171cc69d12361a-1000x1000.svg", absolute: "https://www-cdn.anthropic.com/images/4zrzovbb/website/1576ae23eaf481f33bd36ab468171cc69d12361a-1000x1000.svg", saved_as: "1576ae23eaf481f33bd36ab468171cc69d12361a-1000x1000.svg", alt: "Hand with connecting network nodes and lines on abstract background", deduped: True }
