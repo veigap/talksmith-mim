@@ -1,0 +1,21 @@
+        AUMENTACION [   ]          AUTOMATIZACION [###]
+
+   80 |                                          +---+ 75%
+      |                                          |###|
+      |                                          |###|
+   60 |                                          |###|
+      |   +---+ 52%                              |###|
+      |   |   |   +---+ 45%                      |###|
+   40 |   |   |   |###|                          |###|
+      |   |   |   |###|             +---+ 24%    |###|
+      |   |   |   |###|             |   |        |###|
+   20 |   |   |   |###|             |   |        |###|
+      |   |   |   |###|             |   |        |###|
+    0 +---+---+---+---+-------------+---+--------+---+---
+          Uso personal (claude.ai)    Uso empresarial (API)
+
+<!-- ascii-note:
+intent: grafico de barras agrupadas — el uso personal se reparte parejo, el empresarial se vuelca a automatizacion
+emphasize: la inversion entre los dos grupos; la barra de 75% de automatizacion empresarial contra el 24% de aumentacion
+labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 52 45 24 75
+-->

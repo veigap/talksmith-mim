@@ -1,21 +1,23 @@
-  Tasa de exito de la tarea completa, con 95% de acierto por paso
+   Probabilidad de que la tarea completa salga bien
+   con 95% de acierto en cada paso individual
 
-  100% |
-       | *
-   90% |    *
-       |       *
-   80% |          *
-       |             *
-   70% |                *
-       |                    *
-   60% |                        *  <-- 10 pasos: 60%
-       |
-   50% +----+----+----+----+----+----+
-       1    2    4    6    8    10   12
-                  pasos encadenados
+   100 |
+       |   95%
+       |  +---+     86%
+    80 |  |###|    +---+      77%
+       |  |###|    |###|     +---+
+       |  |###|    |###|     |###|      60%
+    60 |  |###|    |###|     |###|     +---+
+       |  |###|    |###|     |###|     |###|
+    40 |  |###|    |###|     |###|     |###|
+       |  |###|    |###|     |###|     |###|
+    20 |  |###|    |###|     |###|     |###|
+       |  |###|    |###|     |###|     |###|
+     0 +--+---+----+---+-----+---+-----+---+---
+         1 paso    3 pasos   5 pasos  10 pasos
 
 <!-- ascii-note:
-intent: mostrar cuánto se aleja el éxito de la tarea completa del acierto por paso a medida que crece la cadena
-emphasize: la brecha entre 95% por paso y 60% por tarea a los 10 pasos; el punto marcado en 10 pasos
-labels: eje Y tasa de exito de la tarea completa, eje X pasos encadenados
+intent: grafico de barras — cuanto se aleja el exito de la tarea completa del acierto por paso a medida que crece la cadena
+emphasize: la barra de 10 pasos (60%) contra la de 1 paso (95%); esa brecha es el punto de la lamina
+labels: eje Y probabilidad de que la tarea completa salga bien (0-100), eje X 1 paso / 3 pasos / 5 pasos / 10 pasos, valores 95 86 77 60
 -->

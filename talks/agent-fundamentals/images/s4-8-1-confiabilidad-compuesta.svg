@@ -1,97 +1,71 @@
-<!-- talksmith-ascii-sha256: f0be2bcffbe71b9756765c63d910534685820b362339c2eec0c11aeaaefabf3e -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 418" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="12">
+<!-- talksmith-ascii-sha256: 198920a26f1b792fbbdf3b3d57af23d5b7962959632785e897ef59eec4c5f276 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 380" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="12">
 <title>La confiabilidad se compone</title>
-<desc>Un agente que acierta 19 de cada 20 pasos falla cuatro de cada diez tareas de diez pasos.</desc>
-<rect x="0" y="0" width="650" height="418" fill="#ffffff"/>
+<desc>Un agente que acierta 19 de cada 20 pasos falla cuatro de cada diez tareas de diez pasos, porque los errores se multiplican.</desc>
+<rect x="0" y="0" width="678" height="380" fill="#ffffff"/>
 
-<text x="34" y="40" font-size="15" font-weight="bold">Tasa de éxito de la tarea completa</text>
+<text x="20" y="31" font-weight="bold" letter-spacing="1.2" fill="#877E7E">ACIERTO DEL 95% EN CADA PASO INDIVIDUAL</text>
 
-<g stroke="#E3DEDE" stroke-width="1">
-<line x1="112" y1="76" x2="612" y2="76"/>
-<line x1="112" y1="130" x2="612" y2="130"/>
-<line x1="112" y1="184" x2="612" y2="184"/>
-<line x1="112" y1="238" x2="612" y2="238"/>
-<line x1="112" y1="292" x2="612" y2="292"/>
+<g stroke="#E8E4E4" stroke-width="1">
+<line x1="80" y1="128" x2="560" y2="128"/>
+<line x1="80" y1="180" x2="560" y2="180"/>
+<line x1="80" y1="232" x2="560" y2="232"/>
+<line x1="80" y1="284" x2="560" y2="284"/>
 </g>
 
-<g text-anchor="end" font-size="11" fill="#6E6666">
-<text x="102" y="80">100%</text>
-<text x="102" y="134">90%</text>
-<text x="102" y="188">80%</text>
-<text x="102" y="242">70%</text>
-<text x="102" y="296">60%</text>
-<text x="102" y="350">50%</text>
+<g fill="#DED8D8" stroke="#C2BABA" stroke-width="1">
+<rect x="102" y="89" width="76" height="247"/>
+<rect x="222" y="112" width="76" height="224"/>
+<rect x="342" y="136" width="76" height="200"/>
+</g>
+<rect x="462" y="180" width="76" height="156" fill="#DA1B2E"/>
+
+<g stroke="#3B3535" stroke-width="1.5">
+<line x1="80" y1="76" x2="80" y2="336"/>
+<line x1="80" y1="336" x2="568" y2="336"/>
+</g>
+<g stroke="#3B3535" stroke-width="1">
+<line x1="75" y1="76" x2="80" y2="76"/>
+<line x1="75" y1="128" x2="80" y2="128"/>
+<line x1="75" y1="180" x2="80" y2="180"/>
+<line x1="75" y1="232" x2="80" y2="232"/>
+<line x1="75" y1="284" x2="80" y2="284"/>
+<line x1="75" y1="336" x2="80" y2="336"/>
 </g>
 
-<g stroke="#9A9090" stroke-width="1.2" stroke-dasharray="6 4">
-<line x1="112" y1="103" x2="612" y2="103"/>
+<line x1="178" y1="89" x2="586" y2="89" stroke="#DA1B2E" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+<g stroke="#DA1B2E" stroke-width="1.5">
+<line x1="586" y1="89" x2="586" y2="180"/>
+<line x1="580" y1="89" x2="592" y2="89"/>
+<line x1="580" y1="180" x2="592" y2="180"/>
 </g>
-<text x="612" y="94" text-anchor="end" font-size="11" fill="#6E6666">95% de acierto por paso</text>
-
-<g stroke="#3B3535" stroke-width="1.4">
-<line x1="112" y1="76" x2="112" y2="346"/>
-<line x1="112" y1="346" x2="612" y2="346"/>
-</g>
-
-<g stroke="#3B3535" stroke-width="1.2">
-<line x1="132.0" y1="346" x2="132.0" y2="351"/>
-<line x1="175.6" y1="346" x2="175.6" y2="351"/>
-<line x1="219.3" y1="346" x2="219.3" y2="351"/>
-<line x1="262.9" y1="346" x2="262.9" y2="351"/>
-<line x1="306.5" y1="346" x2="306.5" y2="351"/>
-<line x1="350.2" y1="346" x2="350.2" y2="351"/>
-<line x1="393.8" y1="346" x2="393.8" y2="351"/>
-<line x1="437.5" y1="346" x2="437.5" y2="351"/>
-<line x1="481.1" y1="346" x2="481.1" y2="351"/>
-<line x1="524.7" y1="346" x2="524.7" y2="351"/>
-<line x1="568.4" y1="346" x2="568.4" y2="351"/>
-<line x1="612.0" y1="346" x2="612.0" y2="351"/>
+<g fill="#DA1B2E" font-size="11.5" font-weight="bold">
+<text x="598" y="130">35 puntos</text>
+<text x="598" y="146">de caída</text>
 </g>
 
-<g text-anchor="middle" font-size="11" fill="#6E6666">
-<text x="132.0" y="364">1</text>
-<text x="175.6" y="364">2</text>
-<text x="219.3" y="364">3</text>
-<text x="262.9" y="364">4</text>
-<text x="306.5" y="364">5</text>
-<text x="350.2" y="364">6</text>
-<text x="393.8" y="364">7</text>
-<text x="437.5" y="364">8</text>
-<text x="481.1" y="364">9</text>
-<text x="524.7" y="364" fill="#DA1B2E" font-weight="bold">10</text>
-<text x="568.4" y="364">11</text>
-<text x="612.0" y="364">12</text>
+<g text-anchor="end" fill="#877E7E">
+<text x="70" y="80">100</text>
+<text x="70" y="132">80</text>
+<text x="70" y="184">60</text>
+<text x="70" y="236">40</text>
+<text x="70" y="288">20</text>
+<text x="70" y="340">0</text>
 </g>
 
-<text x="362" y="384" text-anchor="middle" font-size="12" fill="#3B3535">pasos encadenados</text>
+<text transform="rotate(-90 32 206)" x="32" y="206" text-anchor="middle" font-size="11.5" fill="#877E7E">Probabilidad de que la tarea completa salga bien (%)</text>
 
-<polyline fill="none" stroke="#3B3535" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="132.0,103.0 175.6,128.7 219.3,153.0 262.9,176.2 306.5,198.2 350.2,219.0 393.8,238.9 437.5,257.8 481.1,275.7 524.7,292.7 568.4,308.8 612.0,324.2"/>
-
-<g fill="#ffffff" stroke="#3B3535" stroke-width="1.6">
-<circle cx="132.0" cy="103.0" r="3.2"/>
-<circle cx="175.6" cy="128.7" r="3.2"/>
-<circle cx="219.3" cy="153.0" r="3.2"/>
-<circle cx="262.9" cy="176.2" r="3.2"/>
-<circle cx="306.5" cy="198.2" r="3.2"/>
-<circle cx="350.2" cy="219.0" r="3.2"/>
-<circle cx="393.8" cy="238.9" r="3.2"/>
-<circle cx="437.5" cy="257.8" r="3.2"/>
-<circle cx="481.1" cy="275.7" r="3.2"/>
-<circle cx="568.4" cy="308.8" r="3.2"/>
-<circle cx="612.0" cy="324.2" r="3.2"/>
+<g text-anchor="middle" font-size="14" font-weight="bold">
+<text x="140" y="81">95%</text>
+<text x="260" y="104">86%</text>
+<text x="380" y="128">77%</text>
+<text x="500" y="172" fill="#DA1B2E">60%</text>
 </g>
 
-<line x1="524.7" y1="110" x2="524.7" y2="281" stroke="#DA1B2E" stroke-width="1.6"/>
-<path d="M 524.7,102 L 520.2,111 L 529.2,111 Z" fill="#DA1B2E"/>
-<path d="M 524.7,287.2 L 520.2,278.2 L 529.2,278.2 Z" fill="#DA1B2E"/>
-
-<g text-anchor="end" fill="#DA1B2E" font-weight="bold">
-<text x="514" y="186" font-size="12.5">la brecha</text>
-<text x="514" y="202" font-size="12.5">35 puntos</text>
-<text x="514" y="313" font-size="13">10 pasos: 60%</text>
+<g text-anchor="middle" font-size="13">
+<text x="140" y="356">1 paso</text>
+<text x="260" y="356">3 pasos</text>
+<text x="380" y="356">5 pasos</text>
+<text x="500" y="356" font-weight="bold" fill="#DA1B2E">10 pasos</text>
 </g>
-
-<circle cx="524.7" cy="292.7" r="5.8" fill="#DA1B2E"/>
-
-<text x="612" y="337" text-anchor="end" font-size="10.5" fill="#8A8080">la caída se aplana, pero nunca se revierte</text>
 </svg>

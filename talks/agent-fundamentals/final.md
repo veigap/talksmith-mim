@@ -49,8 +49,6 @@ date: 2026-08-11
 - **C** 15 %
 - **D** 5 %
 
-`app.sli.do` · 60 segundos.
-
 ### Sources
 
 - `corpus/clase-4-agent-fundamentals-v3.pptx.md`
@@ -67,9 +65,7 @@ Antes de arrancar: compartir pantalla diez minutos antes, cronómetro visible.
 
 ---
 
-## 2. El 95 %
-
-<!-- template: stat -->
+## 2. La respuesta
 
 ### Content
 
@@ -79,7 +75,7 @@ de los pilotos empresariales de IA generativa no produjo impacto medible en el P
 
 La mayoría lo implementó sin haber definido qué iba a medir.
 
-MIT Media Lab · Project NANDA, «The GenAI Divide» (agosto 2025)
+MIT Media Lab · Project NANDA, [The GenAI Divide: State of AI in Business 2025](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf) (agosto 2025)
 
 <!-- generate-image: right | la escala del gasto contra el vacío del resultado -->
 
@@ -380,7 +376,7 @@ Cuatro estudios dicen responder la misma pregunta.
 
 Regla de criterio: la pregunta útil no es de dónde salió el número. Es qué contaron exactamente.
 
-Gartner Q1 2026 · McKinsey State of AI (2025–2026) · S&P Global · Google Cloud (2026)
+Gartner Q1 2026 · [McKinsey State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) (2025–2026) · S&P Global · Google Cloud (2026)
 
 ### Sources
 
@@ -404,9 +400,9 @@ La regla del cierre es lo único que se llevan de acá, y sirve para cualquier i
 
 ### Content
 
-- **95 %** de los pilotos, sin impacto medible en el P&L — MIT · Project NANDA, ago 2025
-- **39 %** reporta algún impacto en EBIT atribuible a IA, y la mayoría de ese grupo lo ubica por debajo del 5 % — McKinsey, State of AI
-- **+40 %** de los proyectos de IA agéntica se cancelará antes de fines de 2027 — Gartner, jun 2025, 3.400 organizaciones
+- **95 %** de los pilotos, sin impacto medible en el P&L — MIT · [Project NANDA](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf), ago 2025
+- **39 %** reporta algún impacto en EBIT atribuible a IA, y la mayoría de ese grupo lo ubica por debajo del 5 % — [McKinsey, State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
+- **+40 %** de los proyectos de IA agéntica se cancelará antes de fines de 2027 — [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), jun 2025, 3.400 organizaciones
 
 Gartner cita tres causas para las cancelaciones: costos crecientes, valor de negocio poco claro y controles de riesgo insuficientes.
 
@@ -438,7 +434,7 @@ Cinco causas que reportan los estudios. La primera es anterior al proyecto.
 - **4 · El flujo de trabajo quedó igual** Se puso IA encima del proceso viejo en lugar de rediseñar el proceso.
 - **5 · Fragilidad ante la excepción** Anda en el caso típico y se rompe en el borde, que es donde vive el trabajo real.
 
-MIT Project NANDA (2025) · Gartner (2025) · McKinsey State of AI (2026)
+[MIT Project NANDA](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf) (2025) · [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) (2025) · [McKinsey State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) (2026)
 
 ### Sources
 
@@ -464,8 +460,6 @@ La 5 es la que se conecta con el bloque de historia: las tres olas anteriores mu
 - **B** Unos 600
 - **C** Unos 130
 - **D** Unos 40
-
-`app.sli.do` · 60 segundos. La respuesta, en la lámina siguiente.
 
 ### Sources
 
@@ -495,7 +489,7 @@ proveedores agénticos reales, de los miles que se anuncian como tales. El resto
 - **2** ¿Qué pasa cuando el caso no está en el guion?
 - **3** ¿Cuál es la tasa de intervención humana de un cliente real?
 
-Gartner, comunicado de prensa (junio 2025)
+[Gartner, comunicado de prensa](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) (junio 2025)
 
 ### Sources
 
@@ -519,7 +513,7 @@ La tercera es la que más incomoda del otro lado del escritorio, porque obliga a
 - **2 · Empiezan por el back-office aburrido** Los mejores retornos documentados están en soporte, revisión documental y procesos internos, lejos de las demos que se muestran al directorio.
 - **3 · Eligen por la forma de la tarea** Alto volumen · criterio de éxito claro · entra y sale texto · error reversible. La industria importa menos que esas cuatro características.
 
-McKinsey State of AI · MIT Project NANDA
+[McKinsey State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) · [MIT Project NANDA](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf)
 
 ### Sources
 
@@ -659,7 +653,7 @@ Las tres murieron por lo mismo: frágiles ante la excepción. Y la excepción es
 
 ### Speaker notes
 
-3 minutos (54–57). Recorré las tres columnas rápido: la audiencia vivió al menos dos de las tres y no necesita que se las expliques.
+2 minutos (54–56). Recorré las tres columnas rápido: la audiencia vivió al menos dos de las tres y no necesita que se las expliques.
 
 RPA es la que más resonancia tiene en este grupo porque muchos la tienen instalada hoy. La segunda frase de su columna es la importante: automatizaba el proceso malo tal cual estaba, que es la causa 4 de la lámina de fracasos vista desde 2010.
 
@@ -673,7 +667,7 @@ El remate es la línea de abajo, y es la vara para juzgar si esta vez es distint
 
 Entre 2022 y 2023 el modelo pasó de completar texto a descomponer un objetivo en pasos y decidir el siguiente según el resultado del anterior.
 
-**AutoGPT · marzo 2023** El primer intento ruidoso: autonomía total, sin supervisión. Se volvió viral y fracasó. Se quedaba en loops, gastaba dinero y no terminaba nada.
+**[AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) · marzo 2023** El primer intento ruidoso: autonomía total, sin supervisión. Se volvió viral y fracasó. Se quedaba en loops, gastaba dinero y no terminaba nada.
 
 **La lección de management, que sigue vigente:** la autonomía sin verificación no es un producto. Es una demo.
 
@@ -683,7 +677,7 @@ Entre 2022 y 2023 el modelo pasó de completar texto a descomponer un objetivo e
 
 ### Speaker notes
 
-2 minutos (57–59). No expliques cómo razona un modelo: la lección de esta lámina es de gestión.
+2 minutos (56–58). No expliques cómo razona un modelo: la lección de esta lámina es de gestión.
 
 AutoGPT funciona bien como anécdota porque el fracaso fue público y rápido. Quien lo vivió lo recuerda; quien no, entiende el arco igual.
 
@@ -695,7 +689,7 @@ La frase de cierre es la misma que ya dijiste en Fundamentos con otras palabras.
 
 ### Content
 
-**MCP · Model Context Protocol**
+**MCP · [Model Context Protocol](https://modelcontextprotocol.io)**
 
 Un estándar único para que un modelo se conecte a herramientas y a datos: mails, archivos, bases, sistemas internos.
 
@@ -709,7 +703,7 @@ Los conectores que autorizaron en el Milestone 1 de Faro son esto: cada uno es u
 
 ### Speaker notes
 
-2 minutos (59–61). Es la lámina de vocabulario del bloque. La sigla se despliega y se define antes de usarla en el argumento, porque la lámina siguiente se apoya entera en ella.
+2 minutos (58–60). Es la lámina de vocabulario del bloque. La sigla se despliega y se define antes de usarla en el argumento, porque la lámina siguiente se apoya entera en ella.
 
 La comparación útil para esta audiencia es con un estándar de conector físico: mientras cada fabricante tenía el suyo, cambiar de proveedor costaba rehacer todo el cableado.
 
@@ -743,13 +737,15 @@ labels: 2023 Tool use, NOV 2024 Nace MCP, 2025 Lo adopta la industria, DIC 2025 
 
 **Por qué es una decisión de compra:** cuando el protocolo de conexión es neutral, el costo de cambiar de proveedor baja. Es el mismo argumento de cualquier negociación de contrato de software.
 
+[Anthropic dona MCP a la Agentic AI Foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation) (dic 2025)
+
 ### Sources
 
 - `corpus/clase-4-agent-fundamentals-v3.pptx.md`
 
 ### Speaker notes
 
-2 minutos (61–63). La línea de tiempo importa por un solo hito: diciembre de 2025, cuando MCP deja de pertenecer a un proveedor. Ese es el argumento de compra. Lo demás es contexto.
+2 minutos (60–62). La línea de tiempo importa por un solo hito: diciembre de 2025, cuando MCP deja de pertenecer a un proveedor. Ese es el argumento de compra. Lo demás es contexto.
 
 Las cifras de marzo de 2026 son de orden de magnitud y no tienen fuente firme en el material; presentalas como escala, no como dato duro.
 
@@ -776,7 +772,7 @@ El `CLAUDE.md` del Milestone 3 de Faro es este cerrojo en la práctica: es lo qu
 
 ### Speaker notes
 
-2 minutos (63–65). Las cuatro piezas ya las vieron el martes pasado, así que esto es un repaso con etiqueta nueva: lo que hicieron a mano tiene un nombre y resuelve un problema histórico.
+2 minutos (62–64). Las cuatro piezas ya las vieron el martes pasado, así que esto es un repaso con etiqueta nueva: lo que hicieron a mano tiene un nombre y resuelve un problema histórico.
 
 Los nombres van en inglés porque así los rotula la herramienta. Si alguien pregunta por qué no están traducidos, esa es la respuesta.
 
@@ -795,15 +791,13 @@ El callback a Faro es lo que cierra la lámina. No lo saltees: es la única prue
 - **C** 74 %
 - **D** 60 %
 
-`app.sli.do` · 60 segundos. Es la única aritmética de la clase.
-
 ### Sources
 
 - `corpus/clase-4-agent-fundamentals-v3.pptx.md`
 
 ### Speaker notes
 
-1 minuto (65–66). Votación 3 de 4. Sesenta segundos.
+1 minuto (64–65). Votación 3 de 4. Sesenta segundos.
 
 La correcta es D, 60 %. Al revelar decilo en voz alta: 0,95 elevado a 10 da 0,60.
 
@@ -815,28 +809,30 @@ La mayoría vota A o B. Esa distancia entre la intuición y la aritmética es el
 
 ### Content
 
-![Caída del éxito de la tarea completa al crecer la cadena de pasos](images/s4-8-1-confiabilidad-compuesta.png)
+![Probabilidad de que la tarea completa salga bien: 95% a 1 paso, 60% a 10 pasos](images/s4-8-1-confiabilidad-compuesta.png)
 <!-- ascii-source:
-  Tasa de exito de la tarea completa, con 95% de acierto por paso
+   Probabilidad de que la tarea completa salga bien
+   con 95% de acierto en cada paso individual
 
-  100% |
-       | *
-   90% |    *
-       |       *
-   80% |          *
-       |             *
-   70% |                *
-       |                    *
-   60% |                        *  <-- 10 pasos: 60%
-       |
-   50% +----+----+----+----+----+----+
-       1    2    4    6    8    10   12
-                  pasos encadenados
+   100 |
+       |   95%
+       |  +---+     86%
+    80 |  |###|    +---+      77%
+       |  |###|    |###|     +---+
+       |  |###|    |###|     |###|      60%
+    60 |  |###|    |###|     |###|     +---+
+       |  |###|    |###|     |###|     |###|
+    40 |  |###|    |###|     |###|     |###|
+       |  |###|    |###|     |###|     |###|
+    20 |  |###|    |###|     |###|     |###|
+       |  |###|    |###|     |###|     |###|
+     0 +--+---+----+---+-----+---+-----+---+---
+         1 paso    3 pasos   5 pasos  10 pasos
 -->
 <!-- ascii-note:
-intent: mostrar cuánto se aleja el éxito de la tarea completa del acierto por paso a medida que crece la cadena
-emphasize: la brecha entre 95% por paso y 60% por tarea a los 10 pasos; el punto marcado en 10 pasos
-labels: eje Y tasa de exito de la tarea completa, eje X pasos encadenados
+intent: grafico de barras — cuanto se aleja el exito de la tarea completa del acierto por paso a medida que crece la cadena
+emphasize: la barra de 10 pasos (60%) contra la de 1 paso (95%); esa brecha es el punto de la lamina
+labels: eje Y probabilidad de que la tarea completa salga bien (0-100), eje X 1 paso / 3 pasos / 5 pasos / 10 pasos, valores 95 86 77 60
 -->
 
 **Tres consecuencias de gestión**
@@ -851,7 +847,7 @@ labels: eje Y tasa de exito de la tarea completa, eje X pasos encadenados
 
 ### Speaker notes
 
-3 minutos (66–69). Es la lámina más importante del bloque.
+3 minutos (65–68). Es la lámina más importante del bloque.
 
 Decí la cuenta en voz alta otra vez: un agente que acierta 19 de cada 20 pasos falla cuatro de cada diez tareas de diez pasos. No porque el modelo sea malo, sino porque los errores se multiplican.
 
@@ -861,7 +857,53 @@ Esta lámina justifica el bloque siguiente entero. Si la cadena larga se rompe, 
 
 ---
 
-## 9. Cierre: Historia
+## 9. Automatizar o aumentar
+
+### Content
+
+Cómo se reparte hoy el uso real: la organización automatiza lo acotado y verificable, la persona se aumenta en lo ambiguo.
+
+![Aumentación y automatización en uso personal y uso empresarial](images/s4-9-1-automatizar-o-aumentar.png)
+<!-- ascii-source:
+        AUMENTACION [   ]          AUTOMATIZACION [###]
+
+   80 |                                          +---+ 75%
+      |                                          |###|
+      |                                          |###|
+   60 |                                          |###|
+      |   +---+ 52%                              |###|
+      |   |   |   +---+ 45%                      |###|
+   40 |   |   |   |###|                          |###|
+      |   |   |   |###|             +---+ 24%    |###|
+      |   |   |   |###|             |   |        |###|
+   20 |   |   |   |###|             |   |        |###|
+      |   |   |   |###|             |   |        |###|
+    0 +---+---+---+---+-------------+---+--------+---+---
+          Uso personal (claude.ai)    Uso empresarial (API)
+-->
+<!-- ascii-note:
+intent: grafico de barras agrupadas — el uso personal se reparte parejo, el empresarial se vuelca a automatizacion
+emphasize: la inversion entre los dos grupos; la barra de 75% de automatizacion empresarial contra el 24% de aumentacion
+labels: series AUMENTACION y AUTOMATIZACION, categorias Uso personal (claude.ai) y Uso empresarial (API), valores 52 45 24 75
+-->
+
+[Anthropic Economic Index](https://www.anthropic.com/economic-index). Las cifras no suman 100: el resto es uso no clasificable.
+
+### Sources
+
+- `corpus/clase-4-agent-fundamentals-v3.pptx.md`
+
+### Speaker notes
+
+1 minuto (68–69). Es una lámina de ubicación. El contraste entre los dos grupos es lo único que se llevan.
+
+Donde el criterio de éxito es verificable, la organización delega entera la tarea. Donde es ambiguo, la persona se apoya en el modelo y sigue decidiendo. Es la misma distinción de los tres niveles de autonomía de Fundamentos, medida sobre uso real.
+
+Si aparece la pregunta por el empleo, contestá corto y anotala: no es el tema de hoy.
+
+---
+
+## 10. Cierre: Historia
 
 <!-- template: quote -->
 
@@ -883,7 +925,7 @@ La segunda línea es el puente: la cuarta pieza de la anatomía es lo único que
 
 ---
 
-## 10. Break
+## 11. Break
 
 <!-- template: quote -->
 
@@ -925,7 +967,7 @@ Anunciá qué viene después antes de cortar. Da una razón para volver a horari
 
 Ninguna de las tres es una métrica. «Funciona bien» es una opinión, y las opiniones producen ese 40 % de proyectos cancelados.
 
-Gartner 2025
+[Gartner 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)
 
 ### Sources
 
@@ -1071,7 +1113,7 @@ La regla de oro es la que más veces se viola. Decila última y en voz alta.
 - **C** Los dos cuestan parecido
 - **D** No está medido
 
-`app.sli.do` · 60 segundos. Acá no hay respuesta correcta.
+Acá no hay respuesta correcta.
 
 ### Sources
 
@@ -1162,7 +1204,7 @@ Las tres van a la Ficha de Decisión, así que pedí que las anoten.
 
 **Sin nombrar la métrica y el umbral antes de construir, no hay delegación. Hay un experimento. Y los experimentos sin métrica son ese 40 % que se cancela.**
 
-Gartner 2025
+[Gartner 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)
 
 ### Sources
 
