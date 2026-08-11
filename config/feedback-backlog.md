@@ -9,6 +9,12 @@ Reuse existing tags before inventing new ones. In use: slop-pattern, accuracy, s
 ## Entries
 
 <!-- Editor appends entries below this line. -->
+- talk: agent-fundamentals
+  date: 2026-08-11
+  location: Section "1. Apertura" / Slide "1. Lo que quedó abierto"
+  feedback: "Borrar antes «lo que quedo abierto»"
+  resolution: Lámina eliminada completa y archivada verbatim en Cut material. Barrido de referencias: sección renumerada de 5 a 4 láminas, los 3 minutos reasignados para cubrir 00-15 contiguo, goal de la sección reescrito, ítem de Open questions eliminado y callback de Conclusions 2 corregido.
+  tags: [cut, restructure, time-budget]
 - talk: claude-cowork-part2
   date: 2026-08-03
   location: Agenda

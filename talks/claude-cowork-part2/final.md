@@ -3,7 +3,7 @@ presentation: "Agentes Inteligentes - Master in Management (MiM), IAE Business S
 class: "Cowork: Artifacts, conocimiento y extensiones"
 research: research/corpus/
 description: Slides are grouped into Sections. Each Section contains one or more Slides.
-presenter: "Paulo Veiga, Marco Sorondo, Claudio Riguetti"
+presenter: "Paulo Veiga, Marco Sorondo, Claudio Righetti"
 audience: "Profesionales y estudiantes de negocios con fundamentos de programación - Master in Management (MiM). Buscan aplicar AI a problemas de gestión y comprender cómo se construyen, revisan y gobiernan herramientas de software."
 duration: "2 horas"
 date: 2026-08-04
