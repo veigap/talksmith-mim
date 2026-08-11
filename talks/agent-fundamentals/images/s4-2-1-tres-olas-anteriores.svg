@@ -1,0 +1,62 @@
+<!-- talksmith-ascii-sha256: bd8de2a1ba4538fc16fe2e387dc076f582a404f54f1ac1c1975565aebff1149c -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 372" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+<title>Tres olas, la misma promesa</title>
+<desc>Tres olas de automatización — sistemas expertos, RPA y chatbots — que prometieron lo mismo y no escalaron por la misma causa.</desc>
+<rect x="0" y="0" width="724" height="372" fill="#ffffff"/>
+
+<text x="24" y="33" font-size="12" font-weight="bold" letter-spacing="1.2" fill="#877E7E">AÑOS 80</text>
+<text x="256" y="33" font-size="12" font-weight="bold" letter-spacing="1.2" fill="#877E7E">AÑOS 2010</text>
+<text x="488" y="33" font-size="12" font-weight="bold" letter-spacing="1.2" fill="#877E7E">2016-2020</text>
+
+<text x="24" y="58" font-size="20" font-weight="bold">Sistemas expertos</text>
+<text x="256" y="58" font-size="20" font-weight="bold">RPA</text>
+<text x="488" y="58" font-size="20" font-weight="bold">Chatbots</text>
+
+<g stroke="#3B3535" stroke-width="1.5">
+<line x1="24" y1="70" x2="236" y2="70"/>
+<line x1="256" y1="70" x2="468" y2="70"/>
+<line x1="488" y1="70" x2="700" y2="70"/>
+</g>
+
+<g fill="#F4F2F2" stroke="#D9D3D3" stroke-width="1">
+<rect x="24" y="84" width="212" height="84" rx="4"/>
+<rect x="256" y="84" width="212" height="84" rx="4"/>
+<rect x="488" y="84" width="212" height="84" rx="4"/>
+</g>
+<g font-size="12.5" font-weight="bold" letter-spacing="1" fill="#877E7E">
+<text x="38" y="106">PROMETÍA</text>
+<text x="270" y="106">PROMETÍA</text>
+<text x="502" y="106">PROMETÍA</text>
+</g>
+<g font-size="13">
+<text x="38" y="130">codificar el criterio</text>
+<text x="38" y="148">del experto en reglas</text>
+<text x="270" y="130">automatizar el clic</text>
+<text x="270" y="148">en la pantalla</text>
+<text x="502" y="130">atender al cliente</text>
+<text x="502" y="148">sin gente</text>
+</g>
+
+<g fill="#FCEEF0" stroke="#DA1B2E" stroke-width="1.2">
+<rect x="24" y="184" width="212" height="84" rx="4"/>
+<rect x="256" y="184" width="212" height="84" rx="4"/>
+<rect x="488" y="184" width="212" height="84" rx="4"/>
+</g>
+<g font-size="12.5" font-weight="bold" letter-spacing="1" fill="#DA1B2E">
+<text x="38" y="206">NO ESCALÓ</text>
+<text x="270" y="206">NO ESCALÓ</text>
+<text x="502" y="206">NO ESCALÓ</text>
+</g>
+<g font-size="13">
+<text x="38" y="230">cada excepción pedía</text>
+<text x="38" y="248">una regla nueva</text>
+<text x="270" y="230">se rompía al cambiar</text>
+<text x="270" y="248">la pantalla</text>
+<text x="502" y="230">árbol de decisión</text>
+<text x="502" y="248">disfrazado de conversación</text>
+</g>
+
+<rect x="24" y="290" width="3" height="58" fill="#DA1B2E"/>
+<text x="42" y="314" font-size="15.5" font-weight="bold">Las tres murieron por lo mismo: frágiles ante la excepción.</text>
+<text x="42" y="336" font-size="15.5">Y la excepción es donde vive el trabajo real.</text>
+</svg>

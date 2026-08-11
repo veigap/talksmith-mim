@@ -17,3 +17,63 @@
 **Evidence:** seguridad-governance-ai:2026-07-06 (backlog: grupo Samsung/números — Slide "3. Qué hicieron: tres usos cotidianos", tags [slide-content, missing-evidence, add-source, split]; la auditoría deck-wide quedó registrada en la resolution de esa fila, movida a feedback-processed.md)
 
 **Added:** 2026-07-06
+
+### Lo que ya muestra el visual no se repite en Content
+
+**Rule:** Si una línea de Content ya está dibujada en el bloque ASCII o en la imagen de la lámina, o nombrada en el `emphasize` de su `ascii-note`, no se escribe como bullet: baja a Speaker notes.
+
+**Why:** Es el pedido que más veces volvió y el único que el presenter marcó como tal: "Slides has too much text. Mix de compactar sin perder el objetivo de la slide y partir en 2 slides. Uno de los feedbacks mas importantes del draft." El mismo diagnóstico llegó con otras palabras en cada ronda ("Mucho texto, raro que quedo tan verborragico.") y, ya sobre una lámina con diagrama, en su forma más directa: "Pongamos solo la imagen y una nota arriba con sun summary chico." En las auditorías del Composer el patrón aparece siempre igual: los bullets transcriben el ASCII línea por línea, la audiencia lee dos veces lo mismo y el tiempo objetivo de la lámina se dispara.
+
+**Where it applies:** Campo Content de toda lámina con visual (ASCII, imagen o tabla). Lo desplazado va a Speaker notes, no a Cut material: la información no se pierde, cambia de canal.
+
+**Evidence:** 14 filas de backlog en 3 Talks — claude-cowork:2026-07-09 (Content fields, documento completo), claude-cowork:2026-07-15 ×7 (una fila por sección), claude-cowork:2026-07-31 (láminas "3. El mapa: piezas que se apilan", 6.4 "El mapa: piezas que se apilan", 7.3 "Trabajar en .md, exportar al final"), intro-curso-mim:2026-07-30 ("1. Cómo se construye la nota"), claude-desktop-chat:2026-07-31 ("4. Las cuatro herramientas de Claude", "1. La misión, parte 1: Faro en el chat")
+
+**Added:** 2026-08-04
+
+### Borrar es borrar entero: archivo verbatim y barrido de referencias
+
+**Rule:** Cuando el presenter pide borrar, la lámina o la sección se elimina completa (Content, Sources, Speaker notes, bloques ASCII y referencias a imágenes), se archiva verbatim en `Cut material` y se corre un barrido de referencias colgantes, numeración y callbacks antes de cerrar la ronda.
+
+**Why:** El pedido llega siempre en tres palabras ("Borrar este slide. No lo voy a usar.", "Borrar este slide. Ya voy a hablar del mismo.", "Borrar este slide y seccion.") y el trabajo real está en todo lo que queda apuntando a lo borrado: el bullet de la Agenda, el goal de la sección, el arco narrativo, la caja del diagrama del mapa, la numeración de las láminas siguientes y el callback de una lámina posterior. Las rondas donde solo se sacó la lámina dejaron referencias rotas que volvieron como feedback nuevo en la ronda siguiente.
+
+**Where it applies:** Estructura y contenido de lámina, más las referencias cruzadas: Agenda, arco narrativo, goals de sección, ASCII de mapas, Open questions y numeración.
+
+**Evidence:** 13 filas de backlog en 4 Talks — seguridad-governance-ai:2026-07-07 ×4, intro-curso-mim:2026-07-30 ×5 e intro-curso-mim:2026-07-16 (Section "3. Cronograma"), claude-desktop-chat:2026-07-31 (Section "5. Claude in Chrome"), claude-cowork:2026-07-30 (documento completo) y claude-cowork:2026-07-31 (Conclusions "1. El loop completo de Faro")
+
+**Added:** 2026-08-04
+
+### Todo término técnico estrena su propia lámina antes del primer uso
+
+**Rule:** Ningún término técnico se usa antes de estar definido: lleva su propia lámina «Qué es X» inmediatamente antes (o inmediatamente después) de la lámina que lo aplica, con la sigla desplegada y la definición en lenguaje de manager, no de ingeniería.
+
+**Why:** "Agregar un slide que introdusca cual y define que es prompt injection." / "Falta un slide que introdusca que es un MD." / "Expanding que significa GRPR.," Es el reclamo más parejo entre Talks: la audiencia es de management y cada sigla sin desplegar (MCP, GDPR, PII, in-context learning, .md, Skill, Artifact) corta la atención justo cuando arranca el argumento que la usa. El pedido nunca fue "explicá un poco más en la misma lámina" sino una lámina propia, y en varias rondas vino acompañado de un pedido de ejemplo concreto en la lámina siguiente. La inserción arrastra renumeración, goal de sección y arco narrativo, así que se resuelve en la misma pasada.
+
+**Where it applies:** Estructura y orden (inserción de la lámina y renumeración) más contenido de lámina; arrastra actualización del goal de la sección y del arco narrativo.
+
+**Evidence:** 12 filas de backlog en 4 Talks — seguridad-governance-ai:2026-07-06/07 ×6 (MCP, GDPR ×2, inyección de prompts ×2, PII vs. Personal Data), claude-cowork:2026-07-31 ×4 (.md ×2, uso de una Skill, "¿Los lee todos?"), claude-cowork-part2:2026-08-03 ("4. Dos tipos de Artifact"), claude-desktop-chat:2026-07-31 (in-context learning)
+
+**Added:** 2026-08-04
+
+### El nombre del producto manda, y el rename se aplica en todo el deck
+
+**Rule:** Los conceptos de producto se nombran con la etiqueta en inglés tal como la rotula la herramienta (Connectors, Schedule, Thinking / Deep Thinking, PII / Personal Data), con la prosa en español; todo rename se aplica deck-wide por grep (H1, Agenda, arco narrativo, goals, títulos, Content, labels de ASCII, `ascii-note`, Sources y Speaker notes), distinguiendo el nombre de la categoría de los homónimos que no se tocan.
+
+**Why:** "Usemos Connectors en vez de Conectores en toda la presentacion." / "Automatización deberia ser Schedule. Usemos schedule en toda la presentation." / "Si es asi, dejar todo en ingles por ahora." Traducir el nombre inventa una etiqueta que la audiencia no va a encontrar en la pantalla del producto. Y el pedido nunca es local: cada vez que se aplicó solo en la lámina señalada, el término viejo sobrevivió en la Agenda, en los labels del ASCII o en las Speaker notes y volvió como feedback.
+
+**Where it applies:** Terminología y naming, transversal a todo el deck.
+
+**Evidence:** 9 filas de backlog en 5 Talks — claude-desktop-chat:2026-07-31 ×2 (Connectors, Context augmentation), claude-cowork:2026-07-30 ×4 (Claude Chat (Desktop), Schedule ×2, external connectors), intro-curso-mim:2026-07-16, seguridad-governance-ai:2026-07-06 (PII / Personal Data), hiperparametros-ai:2026-07-07 (Thinking / Deep Thinking)
+
+**Added:** 2026-08-04
+
+### Lámina de captura: la imagen sola, el recorrido hablado
+
+**Rule:** Cuando una lámina muestra una pantalla del producto va la captura propia como contenido principal y el texto que la describe baja a Speaker notes; si quedan bullets, se usa el patrón de casa: un bullet de entrada antes de la captura y los que nombran lo circulado después. Nunca se describe en prosa una UI de la que existe captura, ni se promete demo en vivo donde alcanza un screenshot.
+
+**Why:** "Agregar un slide que muestre webseaerch.png solamente que es un screenshot." / "Esot no va a ser demo en vivo sino un screenshot es cowork.png. Mira como hacemos lo mismo en la presentacion con otros screenshots" / "solo deja la imagen, no pongas el texto." La captura ya muestra dónde está el botón; el bullet que lo repite compite con la imagen y obliga a elegir qué mirar. La demo en vivo, además, agrega riesgo de sala sin agregar información que el screenshot no dé.
+
+**Where it applies:** Visuales y contenido de lámina, en láminas de producto o de UI.
+
+**Evidence:** 9 filas de backlog en 2 Talks — claude-desktop-chat:2026-07-31 ×5 (chat-home.png, websearch.png, custom-connector.png, schedule.png, directorio de Connectors), claude-cowork:2026-07-31 ×3 (cowork.png, instructions.png, "4. Donde se empieza en Cowork") y claude-cowork:2026-07-21 (panel Configuración > Habilidades). Dispersión menor que la de los otros cuatro patrones: se concentra en 2 Talks, ambos de la familia Claude Desktop / Cowork, así que conviene revalidarla la primera vez que se aplique a un Talk de otro dominio.
+
+**Added:** 2026-08-04

@@ -1,0 +1,18 @@
+  AÑOS 80              AÑOS 2010            2016-2020
+  Sistemas expertos    RPA                  Chatbots
+  ---------------      ---------------      ---------------
+  PROMETIA             PROMETIA             PROMETIA
+  codificar el         automatizar el       atender al
+  criterio del         clic en la           cliente sin
+  experto en reglas    pantalla             gente
+
+  NO ESCALO            NO ESCALO            NO ESCALO
+  cada excepcion       se rompia al         arbol de decision
+  pedia una regla      cambiar la           disfrazado de
+  nueva                pantalla             conversacion
+
+<!-- ascii-note:
+intent: mostrar tres olas en paralelo y que las tres fallaron por la misma causa
+emphasize: el paralelismo de las filas PROMETIA / NO ESCALO; que las tres columnas terminan en el mismo tipo de falla
+labels: AÑOS 80 Sistemas expertos, AÑOS 2010 RPA, 2016-2020 Chatbots, PROMETIA, NO ESCALO
+-->

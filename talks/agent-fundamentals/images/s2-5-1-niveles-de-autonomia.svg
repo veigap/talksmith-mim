@@ -1,0 +1,48 @@
+<!-- talksmith-ascii-sha256: 25e9ee46a6d7a3c3b38663a5996b05208069a7dc10bb4cb221dad35e608e7680 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 344" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
+<title>Tres niveles de autonomía</title>
+<desc>La autonomía se gradúa, y quien la gradúa es el que gestiona, no el que programa.</desc>
+<defs>
+<marker id="ae" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0 L11 4.5 L0 9 Z" fill="#3B3535"/></marker>
+<marker id="as" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="1" refY="4.5" orient="auto"><path d="M11 0 L0 4.5 L11 9 Z" fill="#3B3535"/></marker>
+</defs>
+<rect x="0" y="0" width="700" height="344" fill="#ffffff"/>
+
+<rect x="24" y="24" width="200" height="220" rx="3" fill="#F4F2F2" stroke="#9C9494" stroke-width="1.5"/>
+<text x="124" y="52" text-anchor="middle" font-size="14" font-weight="bold" letter-spacing="1" fill="#6B6363">NIVEL 1</text>
+<text x="124" y="90" text-anchor="middle" font-size="19" font-weight="bold">Sugiere</text>
+<text x="124" y="136" text-anchor="middle" fill="#6B6363">Propone y otro</text>
+<text x="124" y="155" text-anchor="middle" fill="#6B6363">ejecuta</text>
+<path d="M42 172 L206 172" stroke="#C9C2C2" stroke-width="1"/>
+<text x="124" y="194" text-anchor="middle" font-size="11.5" font-weight="bold" letter-spacing="0.8" fill="#9C9494">CUÁNDO USARLO</text>
+<text x="124" y="215" text-anchor="middle">Error caro</text>
+<text x="124" y="233" text-anchor="middle">o irreversible</text>
+
+<rect x="250" y="24" width="200" height="220" rx="3" fill="#FBEEEF" stroke="#DA1B2E" stroke-width="2.5"/>
+<text x="350" y="52" text-anchor="middle" font-size="14" font-weight="bold" letter-spacing="1" fill="#DA1B2E">NIVEL 2</text>
+<text x="350" y="80" text-anchor="middle" font-size="19" font-weight="bold">Ejecuta con</text>
+<text x="350" y="101" text-anchor="middle" font-size="19" font-weight="bold">aprobación</text>
+<text x="350" y="136" text-anchor="middle" fill="#6B6363">Hace la tarea y frena</text>
+<text x="350" y="155" text-anchor="middle" fill="#6B6363">antes del paso sensible</text>
+<path d="M268 172 L432 172" stroke="#E8B8BE" stroke-width="1"/>
+<text x="350" y="194" text-anchor="middle" font-size="11.5" font-weight="bold" letter-spacing="0.8" fill="#C98F97">CUÁNDO USARLO</text>
+<text x="350" y="215" text-anchor="middle" font-weight="bold" fill="#DA1B2E">El default</text>
+<text x="350" y="233" text-anchor="middle">para casi todo</text>
+
+<rect x="476" y="24" width="200" height="220" rx="3" fill="#F4F2F2" stroke="#9C9494" stroke-width="1.5"/>
+<text x="576" y="52" text-anchor="middle" font-size="14" font-weight="bold" letter-spacing="1" fill="#6B6363">NIVEL 3</text>
+<text x="576" y="80" text-anchor="middle" font-size="19" font-weight="bold">Ejecuta</text>
+<text x="576" y="101" text-anchor="middle" font-size="19" font-weight="bold">y avisa</text>
+<text x="576" y="136" text-anchor="middle" fill="#6B6363">Completa y reporta</text>
+<text x="576" y="155" text-anchor="middle" fill="#6B6363">después</text>
+<path d="M494 172 L658 172" stroke="#C9C2C2" stroke-width="1"/>
+<text x="576" y="194" text-anchor="middle" font-size="11.5" font-weight="bold" letter-spacing="0.8" fill="#9C9494">CUÁNDO USARLO</text>
+<text x="576" y="215" text-anchor="middle">Error reversible</text>
+<text x="576" y="233" text-anchor="middle">y métricas en verde</text>
+
+<text x="24" y="291" font-weight="bold" letter-spacing="0.5">más control</text>
+<path d="M118 286 L572 286" fill="none" stroke="#3B3535" stroke-width="1.8" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="676" y="291" text-anchor="end" font-weight="bold" letter-spacing="0.5">más velocidad</text>
+
+<text x="350" y="318" text-anchor="middle" font-style="italic" fill="#6B6363">El nivel se elige por cuánto cuesta el error y si se puede deshacer.</text>
+</svg>

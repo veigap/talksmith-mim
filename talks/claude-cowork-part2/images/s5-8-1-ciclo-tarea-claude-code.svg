@@ -1,0 +1,56 @@
+<!-- talksmith-ascii-sha256: 331acc1f2bdaaa3ac42a528d49d521f4b6e7a8b3192d21ebe5213daf2d011d8a -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 298" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="12.5">
+<title>Qué hace Claude Code</title>
+<desc>El ciclo básico de una tarea en Claude Code: leer, entender, planear, editar y probar.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 Z" fill="#3B3535"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1090" height="298" fill="#ffffff"/>
+
+<rect x="40" y="40" width="170" height="52" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="125" y="73" font-size="17" font-weight="bold" fill="#1F1E1E" text-anchor="middle">LEER</text>
+<rect x="250" y="40" width="170" height="52" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="335" y="73" font-size="17" font-weight="bold" fill="#1F1E1E" text-anchor="middle">ENTENDER</text>
+<rect x="460" y="40" width="170" height="52" rx="5" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="1.6"/>
+<text x="545" y="73" font-size="17" font-weight="bold" fill="#1F1E1E" text-anchor="middle">PLANEAR</text>
+<rect x="670" y="40" width="170" height="52" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="755" y="73" font-size="17" font-weight="bold" fill="#1F1E1E" text-anchor="middle">EDITAR</text>
+<rect x="880" y="40" width="170" height="52" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="965" y="73" font-size="17" font-weight="bold" fill="#1F1E1E" text-anchor="middle">PROBAR</text>
+
+<line x1="210" y1="66" x2="250" y2="66" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="420" y1="66" x2="460" y2="66" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="630" y1="66" x2="670" y2="66" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="840" y1="66" x2="880" y2="66" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<line x1="125" y1="92" x2="125" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="335" y1="92" x2="335" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="545" y1="92" x2="545" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="755" y1="92" x2="755" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="965" y1="92" x2="965" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+
+<rect x="40" y="112" width="170" height="70" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="125" y="142" text-anchor="middle">el repositorio</text>
+<text x="125" y="162" text-anchor="middle">y los archivos</text>
+
+<rect x="250" y="112" width="170" height="70" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="335" y="142" text-anchor="middle">qué hace</text>
+<text x="335" y="162" text-anchor="middle">el código hoy</text>
+
+<rect x="460" y="112" width="170" height="70" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="545" y="142" text-anchor="middle">qué cambios</text>
+<text x="545" y="162" text-anchor="middle">y en qué orden</text>
+
+<rect x="670" y="112" width="170" height="70" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="755" y="142" text-anchor="middle">aplica los</text>
+<text x="755" y="162" text-anchor="middle">cambios</text>
+
+<rect x="880" y="112" width="170" height="70" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="965" y="142" text-anchor="middle">verifica que</text>
+<text x="965" y="162" text-anchor="middle">sigue funcionando</text>
+
+<rect x="40" y="214" width="1010" height="44" rx="5" fill="#F7BBC1"/>
+<text x="545" y="242" font-size="14" text-anchor="middle">El plan viene antes de editar; la prueba cierra el ciclo.</text>
+</svg>

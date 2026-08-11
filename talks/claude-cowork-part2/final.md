@@ -24,11 +24,6 @@ Style decisions (persisted in draft):
 
 **Why it matters:** Los alumnos salen con cuatro criterios de decisión aplicables a su trabajo: dónde guardar cada pieza de contexto, qué tipo de Artifact crear, cuándo instalar un plugin y qué construcción encargar a Claude Code.
 
-**Presenter feedback:**
-
-- [closed] 2026-08-03 — "Los slides realmente estan bastante pobres en contenido y visuales. Esforzate mas."
-  Resolution: Pasada de enriquecimiento deck-wide: ejemplos concretos y tablas comparativas en 2.1/2.4/2.5/2.6/2.7/2.8/3.1/3.2/3.3/3.6/4.3/4.4/4.5/4.6/5.2/5.5, ASCII nuevo de autenticación en 3.7, asides generate-image nuevos en 5.1 y Conclusiones 2, cifras con fuente corta visible (11 plugins - Anthropic 2026; +100 - claude.com/plugins 2026) y notas de orador ampliadas con preguntas a la sala y transiciones.
-
 ---
 
 # Agenda
@@ -43,18 +38,11 @@ Style decisions (persisted in draft):
 - 4. Plugins
 - 5. Claude Code
 
-**Presenter feedback:**
-
-- [closed] 2026-08-03 — "En cada una de las secciones agrega un slide demo."
-  Resolution: Se agregaron demos al cierre de Quiz, Conocimiento Persistente, Artifacts y Plugins. Claude Code ya incluía la demo del tracker mínimo.
-
 ---
 
 # 1. Quiz
 
 **Goal of this section:** Recuperar cinco distinciones de las clases anteriores y detectar cuáles necesitan repaso antes de avanzar.
-
-**Presenter feedback:**
 
 ---
 
@@ -62,7 +50,7 @@ Style decisions (persisted in draft):
 
 ### Content
 
-**Abrí `app.sli.do/event/taHrp3rLrjicjt9PVdr6Nh` y votá qué bloque querés aplicar primero en tu trabajo.**
+**Abrí app.sli.do/event/taHrp3rLrjicjt9PVdr6Nh y votá qué bloque querés aplicar primero en tu trabajo.**
 
 - Conocimiento Persistente
 - Artifacts
@@ -76,8 +64,6 @@ Style decisions (persisted in draft):
 ### Speaker notes
 
 Mostrar el enlace de Slido y pedir que cada persona vote un único bloque: Conocimiento Persistente, Artifacts, Plugins o Claude Code. El Slido hoy tiene Q&A abierto; antes de la clase, configurar esta encuesta de opción múltiple en el evento.
-
-### Presenter feedback
 
 ---
 
@@ -93,7 +79,7 @@ Mostrar el enlace de Slido y pedir que cada persona vote un único bloque: Conoc
 - **B.** La persona define el resultado; el agente organiza y ejecuta el trabajo bajo revisión.
 - **C.** El agente define el objetivo y los criterios de éxito después de leer los archivos.
 
-![Pregunta 1](images/quiz-pregunta-1.svg)
+![Pregunta 1](images/quiz-pregunta-1.png)
 
 ### Sources
 
@@ -102,8 +88,6 @@ Mostrar el enlace de Slido y pedir que cada persona vote un único bloque: Conoc
 ### Speaker notes
 
 Respuesta correcta: B. La persona define el resultado y conserva el criterio. El agente organiza pasos, usa herramientas y ejecuta el trabajo. La opción A mantiene a la persona en la ejecución paso por paso. La opción C entrega al agente una decisión que corresponde a quien delega: fijar el objetivo y el criterio de éxito.
-
-### Presenter feedback
 
 ---
 
@@ -119,7 +103,7 @@ Respuesta correcta: B. La persona define el resultado y conserva el criterio. El
 - **B.** Cowork los actualiza después de cada tarea para conservar lo aprendido.
 - **C.** Guardan texto estructurado que personas y agentes pueden revisar y reutilizar.
 
-![Pregunta 2](images/quiz-pregunta-2.svg)
+![Pregunta 2](images/quiz-pregunta-2.png)
 
 ### Sources
 
@@ -128,8 +112,6 @@ Respuesta correcta: B. La persona define el resultado y conserva el criterio. El
 ### Speaker notes
 
 Respuesta correcta: C. Markdown conserva texto, títulos, listas y tablas en un formato portable. Cowork puede leerlo dentro de la carpeta del trabajo. Una persona también puede editarlo y versionarlo. El formato no recibe prioridad automática sobre otras fuentes y Cowork no lo actualiza sin una instrucción.
-
-### Presenter feedback
 
 ---
 
@@ -145,7 +127,7 @@ Respuesta correcta: C. Markdown conserva texto, títulos, listas y tablas en un 
 - **B.** Ambos consultan fuentes públicas; el Connector sólo conserva una copia dentro del Project.
 - **C.** Un Connector sólo puede leer; la búsqueda web puede ejecutar acciones después de iniciar sesión.
 
-![Pregunta 3](images/quiz-pregunta-3.svg)
+![Pregunta 3](images/quiz-pregunta-3.png)
 
 ### Sources
 
@@ -154,8 +136,6 @@ Respuesta correcta: C. Markdown conserva texto, títulos, listas y tablas en un 
 ### Speaker notes
 
 Respuesta correcta: A. La búsqueda web trae páginas públicas y fuentes actuales. Un Connector vincula Claude con un sistema concreto, por ejemplo Drive, Slack o un calendario. Según el permiso concedido, puede leer datos o ejecutar acciones. La posibilidad de actuar depende del Connector y de sus permisos.
-
-### Presenter feedback
 
 ---
 
@@ -171,7 +151,7 @@ Respuesta correcta: A. La búsqueda web trae páginas públicas y fuentes actual
 - **B.** Sobre los recursos disponibles para la organización, aunque la tarea no los incluya.
 - **C.** Sobre el contexto del Project y los recursos que la persona incorpora o autoriza.
 
-![Pregunta 4](images/quiz-pregunta-4.svg)
+![Pregunta 4](images/quiz-pregunta-4.png)
 
 ### Sources
 
@@ -180,8 +160,6 @@ Respuesta correcta: A. La búsqueda web trae páginas públicas y fuentes actual
 ### Speaker notes
 
 Respuesta correcta: C. Cowork usa el contexto del Project y los accesos que la persona autoriza. Los archivos, las Instructions y los Connectors delimitan el trabajo. Cowork no incorpora cada chat de la cuenta ni todos los recursos de la organización en forma automática.
-
-### Presenter feedback
 
 ---
 
@@ -197,7 +175,7 @@ Respuesta correcta: C. Cowork usa el contexto del Project y los accesos que la p
 - **B.** Cuando una tarea se repite y requiere el mismo proceso, criterio y formato.
 - **C.** Cuando una regla debe aplicarse a cada tarea dentro de un Project.
 
-![Pregunta 5](images/quiz-pregunta-5.svg)
+![Pregunta 5](images/quiz-pregunta-5.png)
 
 ### Sources
 
@@ -207,20 +185,11 @@ Respuesta correcta: C. Cowork usa el contexto del Project y los accesos que la p
 
 Respuesta correcta: B. Una Skill conserva instrucciones reutilizables para un trabajo definido. El acceso a un servicio corresponde a un Connector. Una regla que debe regir cada tarea del Project corresponde a las Instructions. La Skill resulta útil cuando el equipo quiere repetir un proceso reconocible. Cerrar la sección con la transición: si una tarea se repite, la pregunta siguiente es dónde guardar todo lo que Claude necesita saber para hacerla bien.
 
-### Presenter feedback
-
 ---
 
 # 2. Conocimiento Persistente
 
 **Goal of this section:** Distinguir Memoria vs Instructions vs Files: mostrar que archivos, Instructions, Memory y Project cumplen funciones distintas y que el equipo decide dónde vive cada pieza de contexto.
-
-**Presenter feedback:**
-
-- [closed] 2026-08-03 — "Borrar"
-  Resolution: Lámina 'El Project delimita' movida a Cut material; el alcance del Project queda cubierto en 2.2 y 2.7.
-- [closed] 2026-08-03 — "La presentacion no tiene que hablar en absoluto del caso Faro."
-  Resolution: Caso Faro eliminado por completo: lámina propia a Cut material y menciones reescritas en genérico (notas de 2.2 y brief de Claude Code 5.3).
 
 ---
 
@@ -234,7 +203,7 @@ Respuesta correcta: B. Una Skill conserva instrucciones reutilizables para un tr
 - **Inconsistencia** - cada entrega sale con un formato distinto.
 - **Búsqueda** - revolver el historial para encontrar la regla original.
 
-<!-- aside: right ![Fragmentos de conocimiento que vuelven a conectarse](images/s2-1-1-aside.png) -->
+<!-- aside: right ![Fragmentos de conocimiento dispersos que un hilo rojo vuelve a reunir](images/s2-1-1-aside.png) -->
 <!-- generate-source: conocimiento disperso en fragmentos que cuesta volver a reunir -->
 
 ### Sources
@@ -245,15 +214,13 @@ Respuesta correcta: B. Una Skill conserva instrucciones reutilizables para un tr
 
 Abrir con un caso concreto. El equipo acordó hace dos semanas que cada informe debe incluir fuentes y fecha. Nadie trasladó la regla a las Instructions. La próxima tarea produce un informe distinto y alguien debe buscar la conversación anterior. El costo aparece como repetición, inconsistencia y tiempo de revisión. Una regla puede estar en un mail, una decisión en una reunión y una plantilla en la carpeta de alguien. El contexto útil necesita una ubicación que corresponda a su función.
 
-### Presenter feedback
-
 ---
 
 ## 2. La arquitectura del contexto
 
 ### Content
 
-![Project con archivos, Instructions y Memory](images/s2-2-1-arquitectura-contexto.svg)
+![El Project como límite del contexto, con tres ramas al mismo nivel — archivos, Instructions y Memory — y la pregunta práctica que responde cada una](images/s2-2-1-project-tres-componentes.png)
 <!-- ascii-source:
                           PROJECT
                  ¿dónde vale este contexto?
@@ -278,8 +245,6 @@ labels: Project, archivos, Instructions, Memory, una pregunta por rama
 
 Esta es la lámina ancla de la sección. El Project delimita un espacio de trabajo: es el contenedor que define dónde vale el contexto, y conviene desarmar el error frecuente de tratarlo como un tercer tipo de memoria. Recorrer cada rama con su pregunta y un ejemplo: archivos, `competidores.md` con precios, fuentes y fechas; Instructions, "escribir en español y citar fuente y fecha"; Memory, "el equipo prefiere tablas ejecutivas". Ejemplo del límite: el contexto del análisis comercial queda separado del de Finanzas. El error habitual consiste en usar Memory como reemplazo de las demás piezas. Los datos que alguien debe poder auditar van a un archivo. Las reglas que no se negocian van a Instructions. La memoria sirve para continuidad y preferencias.
 
-### Presenter feedback
-
 ---
 
 ## 3. Archivos: la fuente de verdad
@@ -299,11 +264,6 @@ Esta es la lámina ancla de la sección. El Project delimita un espacio de traba
 ### Speaker notes
 
 Conectar con el caso de apertura: la regla de "fuentes y fecha en cada informe" deja de depender del historial cuando alguien la escribe en un archivo del Project. Retomar lo visto en la clase anterior y en el quiz: Markdown guarda texto estructurado que personas y agentes leen por igual, con títulos, listas y tablas; cualquier editor lo abre y se puede versionar. Recorrer la estructura sugerida como plantilla de partida: fuentes aprobadas primero, datos siempre con fecha y origen, decisiones vigentes separadas de pendientes. Un archivo así permite ver fuente, fecha y autor de cada decisión. Otros formatos siguen valiendo cuando el contenido lo exige, por ejemplo una planilla para datos tabulares. Si una omisión genera riesgo, conflicto o trabajo repetido, ese contenido pertenece a un archivo.
-
-### Presenter feedback
-
-- [closed] 2026-08-03 — "connectando con la introduccion. Volver sobre achivos MD y sugerencia de estrucrura."
-  Resolution: Lámina 2.3 conectada al caso de apertura (la regla de fuentes y fecha pasa al archivo), con retorno a los .md de la clase anterior y una estructura sugerida de ejemplo en la lámina.
 
 ---
 
@@ -327,8 +287,6 @@ Conectar con el caso de apertura: la regla de "fuentes y fecha en cada informe" 
 
 Las Instructions definen cómo trabaja Claude dentro del Project; los tres bloques de la lámina salen de reglas típicas de un equipo comercial. Una regla estable debe quedar escrita allí para que cada tarea la reciba. Recorrer el flujo mental: primero el formato que se espera, después el criterio que permite verificarlo y, por último, los límites que no se deben cruzar. Una regla como "toda cifra lleva fuente y fecha" permite revisar el resultado; "hacer un análisis excelente" no define nada verificable. Ejercicio de un minuto: pedir a la sala una regla de su propio equipo y ubicarla en uno de los tres bloques. Cierre: las Instructions no guardan la evidencia; fijan las reglas sobre cómo usarla.
 
-### Presenter feedback
-
 ---
 
 ## 5. Memoria: continuidad entre tareas
@@ -351,11 +309,6 @@ Las Instructions definen cómo trabaja Claude dentro del Project; los tres bloqu
 
 Introducir el concepto antes de usarlo. Memory permite que una tarea nueva arranque con lo aprendido en trabajos anteriores del mismo Project, sin repetir explicaciones. Distinguirla del historial: el historial conserva la conversación completa; Memory condensa y recupera el contexto útil. Distinguirla también del archivo: lo recordado no tiene fuente, fecha ni autor visibles, así que no sirve como evidencia. La documentación vigente indica que esa memoria queda acotada a su Project.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Agregar un par de slides sobre que es la memoria, como se usa, como se admistra. Nunca se introduce."
-  Resolution: Memory ampliada a tres láminas: 2.5 'Qué es Memory' (introduce el concepto), 2.6 'Cómo se usa' y 2.7 'Cómo se administra'.
-
 ---
 
 ## 6. Cómo se usa Memory
@@ -373,8 +326,6 @@ Introducir el concepto antes de usarlo. Memory permite que una tarea nueva arran
 ### Speaker notes
 
 Mostrar el uso con ejemplos chicos: el equipo prefiere tablas ejecutivas; la revisión de julio quedó inconclusa por falta de datos; los informes van en dólares. En la tarea siguiente, esas piezas reaparecen sin pedirlas. Marcar el límite en el mismo movimiento: una política comercial, una cifra aprobada o una regla obligatoria necesitan un archivo o una Instruction. El equipo debe poder revisar esas piezas sin depender de lo que Claude recuerde. Demo corta posible: pedir una tarea, corregir una preferencia, abrir una tarea nueva del mismo Project y comprobar qué contexto reaparece.
-
-### Presenter feedback
 
 ---
 
@@ -399,11 +350,6 @@ Mostrar el uso con ejemplos chicos: el equipo prefiere tablas ejecutivas; la rev
 
 Memory no depende sólo de que alguien escriba "recordá". En un Project de Cowork, Claude puede aprender contexto de las tareas realizadas y usarlo en tareas posteriores del mismo Project. El prompt sirve para incorporar o corregir una preferencia de forma deliberada. Mostrar el ejemplo de la lámina y remarcar que la interfaz puede variar según plan y versión: la documentación de Claude ofrece Settings > Memory para ver, editar y borrar entradas, además de pausar o reiniciar la función. El control es la parte importante: revisar lo recordado, quitar lo que ya no aplica y mover una regla permanente a Instructions o a un archivo. Memory no guarda contraseñas, información financiera ni datos de salud; tampoco debe usarse como repositorio de información sensible. La próxima lámina ordena el destino de una regla o un dato.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Cómo se administra Memory mas descripcion si es algo que le digo en el prompt, lo si lo hace automatico, etc."
-  Resolution: Lámina 2.7 reescrita como proceso de cuatro pasos: aprendizaje dentro del Project, corrección por prompt, revisión y limpieza, y promoción de reglas estables a Instructions o archivos. Se añadieron dos fuentes oficiales sobre Memory y Projects de Cowork.
-
 ---
 
 ## 8. Memoria en la interfaz
@@ -418,7 +364,7 @@ Memory no depende sólo de que alguien escriba "recordá". En un Project de Cowo
 
 ### Content
 
-![Criterio para ubicar datos, procedimientos y continuidad](images/s2-9-1-datos-procedimiento.svg)
+![Criterio para ubicar conocimiento: los datos van a un archivo, el procedimiento a una Instruction o Skill, y la continuidad a Memory dentro del Project](images/s2-9-1-criterio-ubicar-contexto.png)
 <!-- ascii-source:
                  ¿QUÉ TIPO DE CONTEXTO ES?
                               |
@@ -452,11 +398,6 @@ labels: datos, procedimiento, continuidad, archivo, Instruction, Skill, Memory
 
 La primera pregunta ante una pieza de contexto es qué función cumple. Un dato que debe poder citarse, comprobarse o auditarse va a un archivo. Un procedimiento estable tiene dos destinos: Instruction si debe regir cada tarea sin invocación, o Skill si es un proceso reutilizable que se llama a demanda. Memory cumple una tercera función: continuidad. Usarla cuando una preferencia o contexto aprendido ayuda a retomar una tarea futura dentro del mismo Project, por ejemplo el formato habitual de un informe o una revisión que quedó pendiente. No usarla como fuente de verdad, para cifras aprobadas ni para reglas obligatorias; esas piezas deben quedar explícitas en archivos o Instructions. Tampoco es lugar para información sensible.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "En el diagrama de Datos o procedimiento falta la memoria listada. Y definir cuándo se usa."
-  Resolution: La lámina incorpora Memory como tercera rama (continuidad) y define su uso: preferencias y contexto aprendido para retomar tareas dentro del mismo Project, nunca como evidencia ni regla obligatoria.
-
 ---
 
 ## 10. Comparar: archivos, Instructions, Skills y Memory
@@ -479,11 +420,6 @@ La primera pregunta ante una pieza de contexto es qué función cumple. Un dato 
 
 Usar esta tabla como regla rápida de decisión. Archivos son la fuente de verdad: sirven para evidencia, datos y material que alguien debe poder citar o auditar. Instructions fijan reglas estables que Claude debe recibir en cada tarea. Skills encapsulan procedimientos con pasos reutilizables que el equipo invoca cuando los necesita. Memory aporta continuidad: preferencias y contexto aprendido que ayudan a empezar la próxima tarea del mismo Project. La distinción importante es que Memory no sustituye a ninguno de los otros tres; si una pieza debe ser verificable o obligatoria, debe vivir explícitamente en un archivo o una Instruction.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Al final crea una tabla comparativa de los cuatro conceptos: Skills, archivos, Memory e Instructions."
-  Resolution: Nueva lámina de síntesis con propósito, momento de uso y límites de Archivos, Instructions, Skills y Memory.
-
 ---
 
 ---
@@ -491,13 +427,6 @@ Usar esta tabla como regla rápida de decisión. Archivos son la fuente de verda
 # 3. Artifacts
 
 **Goal of this section:** Distinguir un Chat Artifact de un Cowork Artifact y evaluar datos, persistencia, compartición y permisos antes de crear uno.
-
-**Presenter feedback:**
-
-- [closed] 2026-08-03 — "borrar este slide."
-  Resolution: Lámina 'Tracker de competidores' (tabla Atlas/Boreal/Cima) movida a Cut material.
-- [closed] 2026-08-03 — "Borrar, voy a mostrar ralmente un ejemplo."
-  Resolution: Lámina 'Demo de Cowork Artifact' movida a Cut material; el cierre de 3.1 anuncia el ejemplo real en vivo y Open questions registra su preparación (reemplaza la duda 'en vivo o preparado').
 
 ---
 
@@ -520,8 +449,6 @@ Usar esta tabla como regla rápida de decisión. Archivos son la fuente de verda
 
 Empezar por la definición: un Artifact no es una respuesta más, sino una pieza de trabajo separada que se vuelve a abrir. Puede ser contenido, una herramienta o una vista. Luego nombrar los dos tipos que ordenan el resto de la sección, sin desarrollar todavía sus reglas: el Chat Artifact nace en una conversación; el Cowork Artifact vive en Cowork y puede volver a consultar las fuentes autorizadas al abrirse. Las dos láminas siguientes explican cada tipo. Recién después volver al caso de cinco competidores: una respuesta puntual sirve para una consulta, pero un tracker que el equipo vuelve a abrir necesita un Artifact.
 
-### Presenter feedback
-
 ---
 
 ## 2. Chat Artifact
@@ -539,8 +466,6 @@ Empezar por la definición: un Artifact no es una respuesta más, sino una pieza
 ### Speaker notes
 
 Claude muestra un Chat Artifact fuera del hilo principal para trabajar mejor con el resultado. Los casos típicos incluyen una calculadora, un canvas, un documento o una mini aplicación. El contexto proviene de la conversación y de las funciones usadas allí. Según el plan y la organización, el usuario puede reutilizarlo, compartirlo o publicarlo bajo las reglas disponibles.
-
-### Presenter feedback
 
 ---
 
@@ -561,8 +486,6 @@ Claude muestra un Chat Artifact fuera del hilo principal para trabajar mejor con
 ### Speaker notes
 
 Cowork guarda un Cowork Artifact en su vista de Artifacts con una etiqueta propia. Al abrirlo, vuelve a consultar las aplicaciones conectadas y los archivos locales autorizados, y muestra una vista actualizada; un caché corto acelera la carga. Los ejemplos oficiales incluyen dashboards, trackers, comparadores y briefings. Existe sólo en Claude Desktop, en planes pagos; no aparece en la vista de Artifacts de web ni del teléfono, y queda en esa computadora: cambiar de dispositivo no lo lleva consigo.
-
-### Presenter feedback
 
 ---
 
@@ -588,11 +511,6 @@ Cowork guarda un Cowork Artifact en su vista de Artifacts con una etiqueta propi
 
 Esta es la comparación que permite elegir el tipo de Artifact. Un canvas, una calculadora o un documento interactivo encajan como Chat Artifact. Un tablero que consulta el estado actual de proyectos o competidores encaja como Cowork Artifact. La diferencia aparece en la fuente de los datos y en el comportamiento al volver a abrirlo. La lámina siguiente muestra qué pasa después de crearlo.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "No veo nigun slide sbore"
-  Resolution: Nueva lámina 3.5 «El ciclo de vida de un Artifact»: creación, iteración/versionado, publicación o compartición, apertura y retiro de acceso. Las láminas 3.6–3.8 desarrollan las restricciones, los permisos de refresco y las credenciales de un Cowork Artifact.
-
 ---
 
 ## 5. Create an Artifact
@@ -611,7 +529,7 @@ Mostrar el flujo de creación de un Artifact en la interfaz. Pausar si hace falt
 
 ### Content
 
-![Ciclo de vida de un Artifact](images/s3-6-1-ciclo-vida-artifact.svg)
+![Ciclo de vida de un Artifact: crear, iterar, poner a disposición, abrir y retirar acceso, con lo que cambia entre Chat y Cowork en cada paso](images/s3-6-1-ciclo-vida-artifact.png)
 <!-- ascii-source:
  [CREAR] ──> [ITERAR] ──> [PONER A DISPOSICIÓN] ──> [ABRIR] ──> [RETIRAR ACCESO]
      |             |                  |                    |                 |
@@ -635,8 +553,6 @@ labels: crear, iterar, poner a disposición, abrir, retirar acceso
 
 Recorrer el flujo de izquierda a derecha. Un Chat Artifact se edita dentro de la conversación. Un Cowork Artifact guarda una versión cada vez que se itera con Claude y permite restaurar una anterior. Antes de publicar o compartir, conviene verificar la versión elegida. Los Chat Artifacts se publican con enlace en Free, Pro y Max, o se comparten dentro de Team y Enterprise. Los Cowork Artifacts se comparten sólo dentro de Team y Enterprise; se abren en Claude Desktop y consultan los Connectors de quien los abre. Al retirar un Chat Artifact publicado, ese mismo Artifact no puede publicarse de nuevo; hace falta crear otro. Las tres láminas siguientes separan distribución, permisos y credenciales para que cada decisión quede visible.
 
-### Presenter feedback
-
 ---
 
 ## 7. Compartir: quién y hasta dónde
@@ -659,11 +575,6 @@ Recorrer el flujo de izquierda a derecha. Un Chat Artifact se edita dentro de la
 
 Las restricciones cambian por tipo de Artifact y por plan (doc oficial de Claude, 2026). Un Chat Artifact se publica con enlace público en los planes individuales; cualquiera con el enlace lo ve, y sólo necesita cuenta para las funciones con IA. En Team y Enterprise no existe la publicación pública: el Artifact se comparte dentro de la organización, con sesión iniciada, y si nació en un Project el visitante también necesita acceso a ese Project. El Cowork Artifact tiene la regla más estricta: sin enlace público en ningún plan, compartible sólo en Team y Enterprise dentro de la organización; en Pro y Max no se comparte. Dos detalles operativos para cerrar: despublicar es de ida (ese mismo Artifact no se puede volver a publicar) y el Cowork Artifact reside en la computadora donde se creó.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Falta todo un slide y research sobre compartir Artifacts, limitaciones, en este caso entre Artifacts y Live has muchas restricciones."
-  Resolution: Nueva lámina 3.6 'Compartir: quién y hasta dónde' con la matriz plan por acción para Chat Artifact vs Cowork Artifact, más despublicación de ida y residencia local en notas (fuentes: publish-share-artifacts.web.md, live-artifacts-cowork.web.md).
-
 ---
 
 ## 8. Permisos al refrescar
@@ -684,8 +595,6 @@ Las restricciones cambian por tipo de Artifact y por plan (doc oficial de Claude
 
 La documentación oficial lo dice sin vueltas: los Cowork Artifacts usan los Connectors sin preguntar, aunque el modo de la sesión normalmente pediría aprobación. Sólo pueden usar los Connectors aprobados durante la creación o una actualización, y por eso conviene construir el primero con fuentes de lectura y privilegios mínimos. Quien crea el Artifact debe revisar qué Connectors usa y qué permisos tienen antes de dejarlo en el sidebar.
 
-### Presenter feedback
-
 ---
 
 ## 9. Con qué credenciales se conecta
@@ -696,7 +605,7 @@ La documentación oficial lo dice sin vueltas: los Cowork Artifacts usan los Con
 - **El Artifact hereda** - usa esos Connectors ya autenticados; la autenticación no viaja dentro del Artifact.
 - **Compartido** - consulta con las credenciales de quien lo abre, con su propio acceso a los datos.
 
-![Credenciales de quien abre un Cowork Artifact](images/s3-9-1-credenciales-persona.svg)
+![Creador y visitante autentican cada uno sus propios Connectors: el Cowork Artifact consulta con las credenciales de quien lo abre](images/s3-9-1-credenciales-persona.png)
 <!-- ascii-source:
    CREADOR                        VISITANTE (misma org)
       |                                   |
@@ -722,11 +631,6 @@ labels: creador, visitante, Cowork Artifact
 
 Explicar la cadena de autenticación sin jerga. Un Connector es un servidor MCP, el protocolo con el que Claude se conecta a servicios externos; al activarlo, el usuario inicia sesión en ese servicio una vez, con su cuenta. El Cowork Artifact no guarda contraseñas ni tokens propios: hereda los Connectors ya autenticados de quien lo usa. La consecuencia aparece al compartir en Team o Enterprise: el Artifact consulta con las credenciales del que lo abre. Cada persona ve lo que sus propios accesos permiten, y los datos del creador no viajan con el Artifact. Para la clase, la pregunta de control es simple: ¿con la cuenta de quién se está consultando esta fuente en este momento?
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Live y MCP: Explicacion sobre autenticacion de lo que va a estar usando para connectarse."
-  Resolution: Nueva lámina 3.8 'Con qué credenciales se conecta': Connector como servidor MCP, autenticación única del usuario, herencia de Connectors en el Artifact y credenciales del que lo abre al compartir (fuentes: live-artifacts-cowork.web.md, cowork-plugins-guide.web.md).
-
 ---
 
 ## 10. Demo
@@ -737,18 +641,13 @@ Explicar la cadena de autenticación sin jerga. Un Connector es un servidor MCP,
 
 **Goal of this section:** Explicar qué componentes agrupa un plugin y cómo evaluar utilidad, origen y permisos antes de instalarlo.
 
-**Presenter feedback:**
-
-- [closed] 2026-08-03 — "Borrar esto, no dice mucho. Poner primero artifacts antes que Plugins."
-  Resolution: Lámina 'Caso: informe comercial' movida a Cut material; sección Artifacts reordenada antes que Plugins, con Agenda, tesis, numeración y referencias actualizadas.
-
 ---
 
 ## 1. Un paquete de capacidades
 
 ### Content
 
-![Componentes de un plugin](images/s4-1-1-paquete-capacidades.svg)
+![Un plugin como paquete que agrupa cuatro componentes al mismo nivel: Skills, Connectors (MCP), Agents y Hooks](images/s4-1-1-plugin-cuatro-componentes.png)
 <!-- ascii-source:
                           PLUGIN
                              |
@@ -773,8 +672,6 @@ labels: Skills, Connectors (MCP), Agents, Hooks
 
 Un plugin agrupa capacidades que antes se configuraban por separado. La documentación de Cowork enumera cuatro componentes: Skills (instrucciones reutilizables que enseñan un flujo), Connectors (servidores MCP que dan acceso a un servicio externo), agentes (subagentes especializados en los que Claude delega) y hooks (scripts que corren en momentos definidos de la sesión). La composición cambia entre plugins; conviene abrir el detalle antes de instalar. Precisión de alcance: los plugins funcionan en Cowork y en Claude Code; en el chat no se usan.
 
-### Presenter feedback
-
 ---
 
 ## 2. Cada componente responde algo
@@ -797,8 +694,6 @@ Un plugin agrupa capacidades que antes se configuraban por separado. La document
 
 Presentar los componentes desde la tarea y no desde el producto. La Skill contiene instrucciones reutilizables. El Connector da acceso a una fuente o a una acción. El agente ejecuta un tramo delimitado. El hook automatiza un control en un momento fijo de la sesión. Esta lectura evita que "plugin" funcione como una etiqueta opaca: al abrir un plugin instalado se ven sus Skills, Connectors, agentes y hooks, y cada componente se puede habilitar o deshabilitar por separado.
 
-### Presenter feedback
-
 ---
 
 ## 3. Elegir por trabajo concreto
@@ -816,8 +711,6 @@ Presentar los componentes desde la tarea y no desde el producto. La Skill contie
 ### Speaker notes
 
 Empezar por una tarea concreta, por ejemplo preparar una reunión comercial con datos de CRM y notas de Slack. Luego revisar si el plugin incluye las Skills y Connectors que ese trabajo requiere. La popularidad del plugin no demuestra que encaje en el proceso. Un plugin útil reduce configuración repetida y mantiene un estándar compartido entre los miembros del equipo.
-
-### Presenter feedback
 
 ---
 
@@ -859,8 +752,6 @@ Mostrar el flujo de uso de un plugin en la interfaz. Conectar lo que se ve con l
 
 Revisar el origen y los permisos antes de instalar. Un Connector puede requerir autenticación al instalarse. La documentación oficial advierte que un plugin puede incluir servidores MCP locales que corren en la computadora con los mismos permisos que cualquier otro programa; de ahí la regla de instalar sólo de fuentes confiables. En Team y Enterprise, los administradores gestionan el catálogo con cuatro políticas por plugin: instalado por defecto, disponible, oculto u obligatorio (se instala solo y el miembro no puede removerlo). La evaluación combina utilidad y riesgo: qué trabajo resuelve, qué información toca y quién lo controla. Ejercicio corto posible: auditar un plugin del catálogo e identificar qué instala y qué permisos pide.
 
-### Presenter feedback
-
 ---
 
 ## 6. Los plugins de Anthropic para Cowork
@@ -891,11 +782,6 @@ Once plugins open source oficiales, uno por rol (Anthropic, 2026).
 
 Anthropic publica once plugins open source para Cowork, uno por rol de trabajo (blog oficial de Anthropic, 2026). Recorrer la tabla marcando que la lógica es de especialización: cada plugin trae las Skills y Connectors del rol, listos desde la primera conversación. Se instalan desde Cowork (Customize → Plugins), se pueden explorar en el sitio de Anthropic o subir como archivo propio. Están disponibles como research preview para todos los planes pagos.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Mencionar en un slide los plugins existentes de Antropics."
-  Resolution: Nueva lámina 4.6 'Los plugins de Anthropic para Cowork' con los 11 plugins open source oficiales y su instalación (fuente: cowork-plugins-blog.web.md).
-
 ---
 
 ## 7. Por dónde empezar
@@ -919,21 +805,11 @@ El directorio completo suma más de cien plugins (claude.com/plugins, 2026).
 
 Para este perfil de management, los cinco plugins con retorno más directo son los de la lámina: cubren el trabajo comercial, financiero, de marketing y legal que los alumnos ya hacen, más la productividad personal. El directorio completo en claude.com/plugins suma más de cien plugins, con mayoría orientada a desarrollo de software (integración con GitHub, Slack, Figma, Atlassian, revisión de código). Criterio de confianza para elegir ahí: la insignia "Anthropic Verified" marca revisión adicional de calidad y seguridad; los plugins de comunidad pueden instalar software de terceros no verificado. Conectar con la lámina de revisión previa: la evaluación de origen, accesos y componentes aplica igual acá.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Si existe una lista, algunos de los plugins mas utiles."
-  Resolution: Nueva lámina 4.7 'Por dónde empezar' con los cinco plugins de mayor retorno para el perfil MiM, el directorio claude.com/plugins y el criterio Anthropic Verified (fuentes: cowork-plugins-blog.web.md, plugins-directory.web.md).
-
 ---
 
 # 5. Bonus: Claude Code
 
 **Goal of this section:** Dar una introducción a Claude Code como el mismo patrón de delegación aplicado a software: brief, plan, cambios revisables.
-
-**Presenter feedback:**
-
-- [closed] 2026-08-03 — "Falta una lamina de Claude Code que responda: para quien es y cual es el resultado final."
-  Resolution: Nueva lámina 5.1 'Para quién y qué produce' abriendo la sección: tabla quién/qué obtiene (desarrollador, manager que encarga, equipo sin ingeniería) y statement del resultado final como software funcionando; resto de la sección renumerado.
 
 ---
 
@@ -954,8 +830,6 @@ Para este perfil de management, los cinco plugins con retorno más directo son l
 ### Speaker notes
 
 Abrir el bloque ubicando cada superficie. Chat sirve para pensar y redactar dentro de una conversación. Cowork trabaja con archivos, aplicaciones conectadas y tareas de conocimiento. Claude Code modifica proyectos de software y ejecuta pruebas. La frontera puede moverse según el caso; la naturaleza del entregable ofrece un criterio práctico. Frase de transición: con Cowork delegamos trabajo de conocimiento y con Claude Code podemos delegar parte de la construcción de las herramientas que ese trabajo necesita.
-
-### Presenter feedback
 
 ---
 
@@ -979,8 +853,6 @@ Abrir el bloque ubicando cada superficie. Chat sirve para pensar y redactar dent
 ### Speaker notes
 
 Definir Claude Code antes de describir a quién le sirve. No es un chat que entrega texto: trabaja sobre una carpeta de software, puede leer los archivos relacionados, proponer un plan, modificar código y ejecutar pruebas. El resultado no es una promesa sino cambios visibles y revisables. La persona sigue decidiendo qué encargar, cuándo aprobar el plan y si el comportamiento final responde al pedido. Transición: con la definición clara, la siguiente lámina ubica a la persona objetivo y el trabajo que quiere resolver.
-
-### Presenter feedback
 
 ---
 
@@ -1007,15 +879,13 @@ Definir Claude Code antes de describir a quién le sirve. No es un chat que entr
 
 La persona objetivo de esta clase tiene fundamentos de programación, aunque no necesariamente trabaje como desarrolladora: conoce un problema, puede describir un resultado útil y puede evaluar si funciona. Hacer explícito el output: Claude Code escribe o modifica código; ese código implementa una aplicación, un prototipo o una automatización que se puede abrir y probar. Presentar el job to be done con tres situaciones: convertir trabajo manual en una herramienta, mejorar un sistema existente o validar una idea con una primera versión. Claude Code también acelera a desarrolladores, pero aquí el foco está en quien encarga y revisa. El resultado queda en una carpeta como software que funciona, con los cambios a la vista para revisarlos. Transición: para poder encargar alcanza un vocabulario mínimo; la próxima lámina lo da.
 
-### Presenter feedback
-
 ---
 
 ## 4. ¿Qué es un software?
 
 ### Content
 
-![Software como conjunto de archivos](images/s5-4-1-software-archivos.svg)
+![Una aplicación entendida como un conjunto de archivos con funciones distintas: pantallas, reglas, datos y pruebas](images/s5-4-1-software-son-archivos.png)
 <!-- ascii-source:
 APLICACION
    |
@@ -1047,11 +917,6 @@ Vocabulario mínimo para seguir la conversación:
 
 Abrir con el puente desde lo ya visto: la lógica de delegar sigue igual y cambia el material de trabajo, que ahora son los archivos de una aplicación. Explicar codebase como la carpeta que contiene esas piezas. Algunos archivos definen las pantallas; otros contienen reglas, datos de configuración y pruebas. Una aplicación no es una caja negra: cada comportamiento sale de un archivo que alguien puede leer y modificar. Recorrer el vocabulario un término por vez: el lenguaje es el idioma de las instrucciones; el código fuente, el texto escrito en ese idioma; las dependencias, piezas de otros que se reutilizan en lugar de reescribirse (un proveedor dentro del producto); el repositorio, la carpeta con historia, que permite ver quién cambió qué y volver atrás. Nadie va a programar en esta clase: el vocabulario sirve para leer el plan y los cambios que Claude Code propone.
 
-### Presenter feedback
-
-- [closed] 2026-08-03 — "Agregar conceptos basicos: que es un lenguaje de programacion, etc."
-  Resolution: Lámina 5.2 ampliada con tabla de vocabulario mínimo (lenguaje, código fuente, dependencias, repositorio) y notas que explican cada término para audiencia no técnica; nota de la demo 5.7 ajustada en consecuencia.
-
 ---
 
 ## 5. Panorama: tipos de software
@@ -1075,8 +940,6 @@ Abrir con el puente desde lo ya visto: la lógica de delegar sigue igual y cambi
 
 Presentar la taxonomía como una vista de elección, no como una lista de tecnologías. Un script sirve cuando el resultado es automatizar un paso; una app móvil cuando la interacción ocurre en el teléfono; una web app cuando varias personas necesitan entrar por una URL y recibir actualizaciones; una extensión cuando la tarea vive dentro de otra herramienta. La misma lógica de producto se aplica a cada una: usuario, problema, comportamiento y criterio de aceptación. Claude Code puede ayudar a construir cualquiera de estas formas; el brief debe indicar cuál se necesita y dónde se va a usar.
 
-### Presenter feedback
-
 ---
 
 ## 6. Claude Code genera código sin que lo sepas
@@ -1098,8 +961,6 @@ Presentar la taxonomía como una vista de elección, no como una lista de tecnol
 ### Speaker notes
 
 Enfatizar que la persona no necesita escribir el Python línea por línea para aprovechar una automatización, pero sí debe poder describir la tarea, revisar los cambios y verificar el resultado. Usar un caso sencillo: juntar planillas de ventas, normalizar nombres de columnas y producir un reporte semanal. Claude Code puede generar el script, ejecutarlo sobre los archivos y volver a correrlo la semana siguiente. No presentarlo como una ejecución autónoma sin control: la persona conserva el código y decide cuándo usarlo, qué datos entran y si el resultado es correcto. Transición: cuando ese código crece o lo usan otras personas, importa cómo se ejecuta y se despliega.
-
-### Presenter feedback
 
 ---
 
@@ -1123,15 +984,13 @@ Enfatizar que la persona no necesita escribir el Python línea por línea para a
 
 Conectar la carpeta de archivos con el resultado que usa una persona. El lenguaje es la forma de escribir las instrucciones; la ejecución ocurre cuando el runtime y las dependencias corren ese código; el deployment lo pone en un entorno accesible, por ejemplo una URL interna. Distinguir los tres porque un cambio de código que no ejecuta o no se despliega todavía no resuelve el trabajo. No hace falta enseñar infraestructura: alcanza con que la audiencia pueda preguntar dónde corre y dónde se usa la aplicación. Transición: ahora que el recorrido del software está claro, la siguiente lámina muestra cómo Claude Code interviene en el ciclo de trabajo.
 
-### Presenter feedback
-
 ---
 
 ## 8. Qué hace Claude Code
 
 ### Content
 
-![Ciclo de trabajo de Claude Code](images/s5-8-1-ciclo-claude-code.svg)
+![Ciclo básico de una tarea en Claude Code: leer, entender, planear, editar y probar](images/s5-8-1-ciclo-tarea-claude-code.png)
 <!-- ascii-source:
 LEER  --&gt;  ENTENDER  --&gt;  PLANEAR  --&gt;  EDITAR  --&gt;  PROBAR
 -->
@@ -1149,8 +1008,6 @@ labels: leer, entender, planear, editar, probar
 ### Speaker notes
 
 Claude Code abre una carpeta de proyecto, busca los archivos relacionados con el pedido y propone una forma de resolverlo. Luego puede editar archivos, ejecutar comandos y probar el resultado según los permisos de la sesión. El pedido no requiere lenguaje de programación: se describe un resultado, por ejemplo "agregá una pantalla para comparar competidores", y Claude ubica dónde tocar. En Claude Desktop, la pestaña Code organiza el trabajo en paneles configurables: chat, plan, diferencias, archivos, terminal y navegador con vista previa.
-
-### Presenter feedback
 
 ---
 
@@ -1172,8 +1029,6 @@ Claude Code abre una carpeta de proyecto, busca los archivos relacionados con el
 ### Speaker notes
 
 Cada cambio deja una diferencia visible. La vista de diferencias de Claude Desktop muestra las modificaciones archivo por archivo, permite comentar líneas concretas y Claude aplica esos comentarios como un nuevo cambio revisable. El manager revisa el comportamiento en la vista previa: qué pantalla aparece, qué flujo cambia. Un desarrollador examina el detalle técnico y las pruebas. Ambos revisan el mismo cambio desde responsabilidades distintas. Publicar o fusionar código sigue el proceso de aprobación del equipo; la decisión de producto y de lanzamiento permanece humana.
-
-### Presenter feedback
 
 ---
 
@@ -1200,8 +1055,6 @@ Cada cambio deja una diferencia visible. La vista de diferencias de Claude Deskt
 
 Recorrer las cuatro decisiones de la clase en el orden en que se vieron. Primero, clasificar cada pieza de contexto: dato o procedimiento, y su lugar. Segundo, elegir el tipo de Artifact según qué datos consulta, quién puede verlo y con qué credenciales. Tercero, instalar un plugin cuando resuelve un trabajo concreto y sus permisos resultan aceptables. Cuarto, encargar una construcción a Claude Code con brief, plan aprobado y cambios revisados. Conectar Skills con Artifacts al pasar: una Skill puede producir el informe y un Cowork Artifact permite consumirlo sin volver al chat.
 
-### Presenter feedback
-
 ---
 
 ## 2. Aplicación inmediata
@@ -1215,7 +1068,7 @@ Recorrer las cuatro decisiones de la clase en el orden en que se vieron. Primero
 3. Qué capacidad conviene extender con un plugin.
 4. Qué revisión mantiene el equipo antes de usar el resultado.
 
-<!-- aside: right ![Una tarea que encuentra su lugar](images/sc-2-1-aside.png) -->
+<!-- aside: right ![Un elemento suelto que encuentra su posición dentro de una estructura ordenada](images/sc-2-1-aside.png) -->
 <!-- generate-source: una tarea cotidiana que encuentra su lugar en un sistema de trabajo -->
 
 ### Sources
@@ -1225,8 +1078,6 @@ Recorrer las cuatro decisiones de la clase en el orden en que se vieron. Primero
 ### Speaker notes
 
 Cerrar con una consigna concreta. Cada alumno elige una tarea de su trabajo y responde las cuatro preguntas. Puede proponer un Project, un plugin, un Artifact o una construcción pequeña con Claude Code. Pedir que indique la fuente de verdad y el punto de aprobación humana. Reservar cinco minutos para compartir dos casos con el grupo.
-
-### Presenter feedback
 
 ---
 
@@ -1243,8 +1094,6 @@ Cerrar con una consigna concreta. Cada alumno elige una tarea de su trabajo y re
 ### Speaker notes
 
 Abrir la conversación final. Pedir preguntas sobre los cinco bloques y, si no aparecen, invitar a que alguien comparta una tarea concreta de su trabajo para ubicarla en Chat, Cowork o Claude Code.
-
-### Presenter feedback
 
 ---
 

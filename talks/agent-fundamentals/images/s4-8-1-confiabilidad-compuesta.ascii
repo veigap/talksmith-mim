@@ -1,0 +1,21 @@
+  Tasa de exito de la tarea completa, con 95% de acierto por paso
+
+  100% |
+       | *
+   90% |    *
+       |       *
+   80% |          *
+       |             *
+   70% |                *
+       |                    *
+   60% |                        *  <-- 10 pasos: 60%
+       |
+   50% +----+----+----+----+----+----+
+       1    2    4    6    8    10   12
+                  pasos encadenados
+
+<!-- ascii-note:
+intent: mostrar cuánto se aleja el éxito de la tarea completa del acierto por paso a medida que crece la cadena
+emphasize: la brecha entre 95% por paso y 60% por tarea a los 10 pasos; el punto marcado en 10 pasos
+labels: eje Y tasa de exito de la tarea completa, eje X pasos encadenados
+-->

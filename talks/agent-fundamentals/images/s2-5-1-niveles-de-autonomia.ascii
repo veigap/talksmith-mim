@@ -1,0 +1,19 @@
+   NIVEL 1            NIVEL 2                 NIVEL 3
+   Sugiere            Ejecuta con             Ejecuta
+                      aprobacion              y avisa
+     |                    |                       |
+     v                    v                       v
+   propone            hace la tarea y         completa y
+   y otro             frena antes del         reporta
+   ejecuta            paso sensible           despues
+     |                    |                       |
+   error caro         el default para        error reversible
+   o irreversible     casi todo              y metricas en verde
+
+   <---------------- mas control | mas velocidad ---------------->
+
+<!-- ascii-note:
+intent: presentar la autonomía como escala de tres posiciones y anclar el criterio de elección en el costo del error
+emphasize: NIVEL 2 como default; el eje control-velocidad al pie
+labels: NIVEL 1 Sugiere, NIVEL 2 Ejecuta con aprobacion, NIVEL 3 Ejecuta y avisa
+-->

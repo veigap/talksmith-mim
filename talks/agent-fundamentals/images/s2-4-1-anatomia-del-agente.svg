@@ -1,0 +1,30 @@
+<!-- talksmith-ascii-sha256: ca7a16307f8d492c4d31ee1ebb33e8161eb3aefaf7ba91a73c56747170b4bd1f -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 396" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
+<title>La anatomía formal</title>
+<desc>El agente percibe su entorno, actúa sobre él y persigue una medida de desempeño.</desc>
+<defs>
+<marker id="ad" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0 L11 4.5 L0 9 Z" fill="#3B3535"/></marker>
+<marker id="ar" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0 L11 4.5 L0 9 Z" fill="#DA1B2E"/></marker>
+</defs>
+<rect x="0" y="0" width="488" height="396" fill="#ffffff"/>
+
+<rect x="24" y="24" width="440" height="70" rx="3" fill="#F4F2F2" stroke="#9C9494" stroke-width="1.5"/>
+<text x="244" y="55" text-anchor="middle" font-size="19" font-weight="bold" letter-spacing="0.8">ENTORNO</text>
+<text x="244" y="77" text-anchor="middle" font-size="14" fill="#6B6363">sistemas, archivos, mails, la web</text>
+
+<path d="M140 176 L140 94" fill="none" stroke="#3B3535" stroke-width="1.8" marker-end="url(#ad)"/>
+<path d="M348 94 L348 176" fill="none" stroke="#3B3535" stroke-width="1.8" marker-end="url(#ad)"/>
+<text x="153" y="140" font-size="14" font-weight="bold" letter-spacing="0.6">ACTÚA</text>
+<text x="335" y="140" text-anchor="end" font-size="14" font-weight="bold" letter-spacing="0.6">PERCIBE</text>
+
+<rect x="24" y="176" width="440" height="54" rx="3" fill="#F4F2F2" stroke="#9C9494" stroke-width="1.5"/>
+<text x="244" y="209" text-anchor="middle" font-size="19" font-weight="bold" letter-spacing="0.8">AGENTE</text>
+
+<path d="M244 230 L244 272" fill="none" stroke="#DA1B2E" stroke-width="1.8" marker-end="url(#ar)"/>
+
+<rect x="24" y="272" width="440" height="72" rx="3" fill="#FBEEEF" stroke="#DA1B2E" stroke-width="2.5"/>
+<text x="244" y="304" text-anchor="middle" font-size="19" font-weight="bold" fill="#DA1B2E" letter-spacing="0.8">MEDIDA DE DESEMPEÑO</text>
+<text x="244" y="326" text-anchor="middle" font-size="14" fill="#6B6363">contra qué se juzga si lo hizo bien</text>
+
+<text x="244" y="368" text-anchor="middle" font-size="15" font-style="italic" fill="#DA1B2E">Sin medida de desempeño no hay agente. Hay una demo.</text>
+</svg>

@@ -1,0 +1,38 @@
+<!-- talksmith-ascii-sha256: 75c6f886037dc2bc0bca2ebc816eeae024548f5763473b81264dbf14c7b46971 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 354" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3B3535">
+<title>No todos los errores cuestan igual</title>
+<desc>Las dos casillas de error son las dos maneras de equivocarse, y cual duele mas es lo que define el umbral.</desc>
+<rect x="0" y="0" width="678" height="354" fill="#ffffff"/>
+
+<text x="279" y="36" text-anchor="middle" font-size="15" font-weight="bold" letter-spacing="0.6">ERA SÍ</text>
+<text x="529" y="36" text-anchor="middle" font-size="15" font-weight="bold" letter-spacing="0.6">ERA NO</text>
+
+<text x="142" y="121" text-anchor="end" font-size="15" font-weight="bold" letter-spacing="0.6">DIJO SÍ</text>
+<text x="142" y="241" text-anchor="end" font-size="15" font-weight="bold" letter-spacing="0.6">DIJO NO</text>
+
+<rect x="154" y="56" width="250" height="120" fill="#F4F2F2" stroke="#CFC8C8" stroke-width="1.5"/>
+<rect x="404" y="176" width="250" height="120" fill="#F4F2F2" stroke="#CFC8C8" stroke-width="1.5"/>
+
+<rect x="404" y="56" width="250" height="120" fill="#FBE8EA" stroke="#DA1B2E" stroke-width="2.5"/>
+<rect x="154" y="176" width="250" height="120" fill="#FBE8EA" stroke="#DA1B2E" stroke-width="2.5"/>
+
+<text x="279" y="108" text-anchor="middle" font-size="19" font-weight="bold" fill="#6E6666">ACERTÓ</text>
+<text x="279" y="134" text-anchor="middle" fill="#8A8080">verdadero positivo</text>
+
+<text x="529" y="108" text-anchor="middle" font-size="19" font-weight="bold" fill="#DA1B2E">FALSA ALARMA</text>
+<text x="529" y="134" text-anchor="middle" fill="#8C4650">lo marcó y no era</text>
+
+<text x="279" y="228" text-anchor="middle" font-size="19" font-weight="bold" fill="#DA1B2E">SE LE ESCAPÓ</text>
+<text x="279" y="254" text-anchor="middle" fill="#8C4650">era y no lo marcó</text>
+
+<text x="529" y="228" text-anchor="middle" font-size="19" font-weight="bold" fill="#6E6666">ACERTÓ</text>
+<text x="529" y="254" text-anchor="middle" fill="#8A8080">verdadero negativo</text>
+
+<rect x="24" y="316" width="12" height="12" fill="#DA1B2E"/>
+<text x="44" y="326" font-weight="bold" fill="#DA1B2E">FALSA ALARMA</text>
+<text x="156" y="326" fill="#6E6666">· cinco minutos de revisión</text>
+
+<rect x="354" y="316" width="12" height="12" fill="#DA1B2E"/>
+<text x="374" y="326" font-weight="bold" fill="#DA1B2E">SE LE ESCAPÓ</text>
+<text x="476" y="326" fill="#6E6666">· un reporte mal enviado</text>
+</svg>

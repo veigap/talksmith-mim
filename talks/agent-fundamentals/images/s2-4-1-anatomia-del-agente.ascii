@@ -1,0 +1,22 @@
+        +---------------------------------------+
+        |               ENTORNO                 |
+        |   sistemas, archivos, mails, la web   |
+        +---------------------------------------+
+             ^                          |
+             |  ACTUA                   |  PERCIBE
+             |                          v
+        +---------------------------------------+
+        |                AGENTE                 |
+        +---------------------------------------+
+                          |
+                          v
+        +---------------------------------------+
+        |        MEDIDA DE DESEMPENO            |
+        |   contra que se juzga si lo hizo bien |
+        +---------------------------------------+
+
+<!-- ascii-note:
+intent: mostrar el bucle cerrado percibir-actuar y que la medida de desempeño es la cuarta pieza, no un agregado
+emphasize: el ciclo entre ENTORNO y AGENTE, y el bloque MEDIDA DE DESEMPENO abajo como pieza estructural
+labels: ENTORNO, AGENTE, ACTUA, PERCIBE, MEDIDA DE DESEMPENO
+-->

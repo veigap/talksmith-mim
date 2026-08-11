@@ -1,0 +1,16 @@
+                        ERA SI            ERA NO
+                 +-----------------+-----------------+
+        DIJO SI  |   ACERTO        |  FALSA ALARMA   |
+                 |   verdadero     |  lo marco y     |
+                 |   positivo      |  no era         |
+                 +-----------------+-----------------+
+        DIJO NO  |  SE LE ESCAPO   |   ACERTO        |
+                 |  era y no lo    |   verdadero     |
+                 |  marco          |   negativo      |
+                 +-----------------+-----------------+
+
+<!-- ascii-note:
+intent: mostrar las cuatro casillas y destacar que las dos de error son cualitativamente distintas
+emphasize: FALSA ALARMA y SE LE ESCAPO como las dos casillas que importan, en color de alerta; las dos ACERTO en neutro
+labels: ERA SI, ERA NO, DIJO SI, DIJO NO, ACERTO, FALSA ALARMA, SE LE ESCAPO
+-->

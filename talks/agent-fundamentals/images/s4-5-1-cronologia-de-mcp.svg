@@ -1,0 +1,66 @@
+<!-- talksmith-ascii-sha256: 84287a70031b0fc191ddce949380fa8ef99499381c635d50c9523884a3449731 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 320" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#3B3535" text-anchor="middle">
+<title>Cerrojo 2: las manos</title>
+<desc>La línea de tiempo importa por un solo hito: diciembre de 2025, cuando MCP deja de pertenecer a un proveedor.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+<path d="M0 0 L12 5 L0 10 Z" fill="#3B3535"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1220" height="320" fill="#ffffff"/>
+
+<rect x="24" y="24" width="220" height="188" rx="6" fill="#F5F3F3" stroke="#DDD7D7"/>
+<text x="134" y="52" font-size="15" font-weight="bold" fill="#7A7070" letter-spacing="1">2023</text>
+<line x1="38" y1="62" x2="230" y2="62" stroke="#DDD7D7"/>
+<text x="134" y="90" font-size="17" font-weight="bold">Tool use</text>
+<text x="134" y="136">El modelo puede llamar</text>
+<text x="134" y="156">a un sistema externo</text>
+
+<rect x="262" y="24" width="220" height="188" rx="6" fill="#F5F3F3" stroke="#DDD7D7"/>
+<text x="372" y="52" font-size="15" font-weight="bold" fill="#7A7070" letter-spacing="1">NOV 2024</text>
+<line x1="276" y1="62" x2="468" y2="62" stroke="#DDD7D7"/>
+<text x="372" y="90" font-size="17" font-weight="bold">Nace MCP</text>
+<text x="372" y="136">El estándar de conexión</text>
+<text x="372" y="156">entre modelos y</text>
+<text x="372" y="176">herramientas</text>
+
+<rect x="500" y="24" width="220" height="188" rx="6" fill="#F5F3F3" stroke="#DDD7D7"/>
+<text x="610" y="52" font-size="15" font-weight="bold" fill="#7A7070" letter-spacing="1">2025</text>
+<line x1="514" y1="62" x2="706" y2="62" stroke="#DDD7D7"/>
+<text x="610" y="90" font-size="17" font-weight="bold">Lo adopta</text>
+<text x="610" y="110" font-size="17" font-weight="bold">la industria</text>
+<text x="610" y="136">OpenAI (marzo)</text>
+<text x="610" y="156">Google (abril)</text>
+<text x="610" y="176">Microsoft</text>
+
+<rect x="738" y="24" width="220" height="188" rx="6" fill="#ffffff" stroke="#DA1B2E" stroke-width="2"/>
+<text x="848" y="52" font-size="15" font-weight="bold" fill="#DA1B2E" letter-spacing="1">DIC 2025</text>
+<line x1="752" y1="62" x2="944" y2="62" stroke="#F0C2C7"/>
+<text x="848" y="90" font-size="17" font-weight="bold">Deja de ser</text>
+<text x="848" y="110" font-size="17" font-weight="bold">de un proveedor</text>
+<text x="848" y="136">Donado a la Agentic AI</text>
+<text x="848" y="156">Foundation (Linux Fdn)</text>
+
+<rect x="976" y="24" width="220" height="188" rx="6" fill="#F5F3F3" stroke="#DDD7D7"/>
+<text x="1086" y="52" font-size="15" font-weight="bold" fill="#7A7070" letter-spacing="1">MAR 2026</text>
+<line x1="990" y1="62" x2="1182" y2="62" stroke="#DDD7D7"/>
+<text x="1086" y="90" font-size="26" font-weight="bold">~97 M</text>
+<text x="1086" y="110" font-size="15">descargas al mes</text>
+<text x="1086" y="136">vs ~100 mil en nov 2024</text>
+<text x="1086" y="156">+5.800 servidores</text>
+
+<line x1="134" y1="212" x2="134" y2="243" stroke="#DDD7D7"/>
+<line x1="372" y1="212" x2="372" y2="243" stroke="#DDD7D7"/>
+<line x1="610" y1="212" x2="610" y2="243" stroke="#DDD7D7"/>
+<line x1="848" y1="212" x2="848" y2="243" stroke="#F0C2C7"/>
+<line x1="1086" y1="212" x2="1086" y2="243" stroke="#DDD7D7"/>
+
+<line x1="24" y1="250" x2="1196" y2="250" stroke="#3B3535" stroke-width="2" marker-end="url(#ah)"/>
+<circle cx="134" cy="250" r="6" fill="#ffffff" stroke="#3B3535" stroke-width="2"/>
+<circle cx="372" cy="250" r="6" fill="#ffffff" stroke="#3B3535" stroke-width="2"/>
+<circle cx="610" cy="250" r="6" fill="#ffffff" stroke="#3B3535" stroke-width="2"/>
+<circle cx="848" cy="250" r="6" fill="#DA1B2E" stroke="#DA1B2E" stroke-width="2"/>
+<circle cx="1086" cy="250" r="6" fill="#ffffff" stroke="#3B3535" stroke-width="2"/>
+
+<text x="610" y="292" font-size="15" fill="#3B3535">Con un protocolo neutral, baja el costo de cambiar de proveedor</text>
+</svg>

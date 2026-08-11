@@ -1,0 +1,20 @@
+  +----------------------------------+-------------------------------+
+  | PREGUNTA                         | SI LA RESPUESTA ES NO...      |
+  +----------------------------------+-------------------------------+
+  | Es de alto volumen?              | no justifica el costo         |
+  | El criterio de exito es claro    | no se va a poder medir        |
+  |   y verificable?                 |   y sin metrica se cancela    |
+  | Entra y sale texto?              | suma integracion              |
+  | El error es reversible y barato? | aprobacion humana obligatoria |
+  +----------------------------------+-------------------------------+
+                     |
+        +------------+------------+------------------+
+        v                         v                  v
+  DELEGABLE YA          DELEGABLE SI SE      NO DELEGABLE
+                        REDISENA EL PROCESO     TODAVIA
+
+<!-- ascii-note:
+intent: presentar las cuatro preguntas como filtro con tres desenlaces, no como checklist de aprobación
+emphasize: los tres desenlaces al pie; la segunda pregunta (criterio de éxito) como la que decide
+labels: PREGUNTA, SI LA RESPUESTA ES NO, DELEGABLE YA, DELEGABLE SI SE REDISENA EL PROCESO, NO DELEGABLE TODAVIA
+-->

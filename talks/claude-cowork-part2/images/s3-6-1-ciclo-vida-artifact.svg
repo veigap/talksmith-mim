@@ -1,38 +1,61 @@
 <!-- talksmith-ascii-sha256: 632fa04c37958b834c9b061c9a95ecaa66af339e06f1b8c935b8a5b0a9ef0ef9 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
-  <title>El ciclo de vida de un Artifact</title>
-  <desc>Un Artifact pasa de crearse e iterarse a ponerse a disposición, abrirse y retirar su acceso.</desc>
-  <rect width="1400" height="600" fill="#ffffff"/>
-  <defs>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#8B8585"/></marker>
-  </defs>
-  <text x="70" y="70" font-size="27" font-weight="700">Del resultado a quien puede usarlo</text>
-  <text x="70" y="105" font-size="18" fill="#6C6666">El recorrido cambia según sea un Chat Artifact o un Cowork Artifact.</text>
-  <g fill="none" stroke="#8B8585" stroke-width="4" marker-end="url(#arrow)">
-    <path d="M292 226 H338"/><path d="M554 226 H600"/><path d="M816 226 H862"/><path d="M1078 226 H1124"/>
-  </g>
-  <g>
-    <rect x="70" y="158" width="222" height="136" rx="14" fill="#F4F1F0" stroke="#B8B1AF" stroke-width="2"/>
-    <rect x="338" y="158" width="216" height="136" rx="14" fill="#F4F1F0" stroke="#B8B1AF" stroke-width="2"/>
-    <rect x="600" y="158" width="216" height="136" rx="14" fill="#FCE7E9" stroke="#DA1B2E" stroke-width="3"/>
-    <rect x="862" y="158" width="216" height="136" rx="14" fill="#F4F1F0" stroke="#B8B1AF" stroke-width="2"/>
-    <rect x="1124" y="158" width="206" height="136" rx="14" fill="#F4F1F0" stroke="#B8B1AF" stroke-width="2"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="181" y="210" font-size="22" font-weight="700">Crear</text><text x="181" y="242" font-size="17">Chat o Cowork</text>
-    <text x="446" y="210" font-size="22" font-weight="700">Iterar</text><text x="446" y="242" font-size="17">mejorar el resultado</text>
-    <text x="708" y="203" font-size="21" font-weight="700">Poner a disposición</text><text x="708" y="238" font-size="17">publicar o compartir</text>
-    <text x="970" y="210" font-size="22" font-weight="700">Abrir</text><text x="970" y="242" font-size="17">usar el Artifact</text>
-    <text x="1227" y="210" font-size="22" font-weight="700">Retirar acceso</text><text x="1227" y="242" font-size="17">dejar de compartir</text>
-  </g>
-  <line x1="70" y1="345" x2="1330" y2="345" stroke="#D8D1CF" stroke-width="2"/>
-  <text x="70" y="390" font-size="19" font-weight="700">Chat Artifact</text>
-  <path d="M284 384 H322" stroke="#DA1B2E" stroke-width="4" marker-end="url(#arrow)" fill="none"/>
-  <text x="340" y="390" font-size="18">Se edita en la conversación. Puede publicarse con enlace o compartirse en Team y Enterprise.</text>
-  <text x="70" y="458" font-size="19" font-weight="700">Cowork Artifact</text>
-  <path d="M284 452 H322" stroke="#DA1B2E" stroke-width="4" marker-end="url(#arrow)" fill="none"/>
-  <text x="340" y="458" font-size="18">Guarda versiones restaurables. Se comparte dentro de Team y Enterprise y se abre en Claude Desktop.</text>
-  <rect x="70" y="505" width="1260" height="48" rx="10" fill="#FCE7E9"/>
-  <text x="94" y="536" font-size="17" font-weight="700" fill="#9E1322">Antes de publicar o compartir:</text>
-  <text x="365" y="536" font-size="17">revisá la versión elegida y quién podrá acceder a ella.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1298 332" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="11.5">
+<title>El ciclo de vida de un Artifact</title>
+<desc>Las decisiones que atraviesa un Artifact después de crearlo, y lo que cambia entre Chat y Cowork en cada paso.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 Z" fill="#3B3535"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1298" height="332" fill="#ffffff"/>
+
+<rect x="40" y="40" width="210" height="46" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="145" y="69" font-size="13" font-weight="bold" fill="#1F1E1E" text-anchor="middle">CREAR</text>
+<rect x="292" y="40" width="210" height="46" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="397" y="69" font-size="13" font-weight="bold" fill="#1F1E1E" text-anchor="middle">ITERAR</text>
+<rect x="544" y="40" width="210" height="46" rx="5" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="1.6"/>
+<text x="649" y="69" font-size="13" font-weight="bold" fill="#1F1E1E" text-anchor="middle">PONER A DISPOSICIÓN</text>
+<rect x="796" y="40" width="210" height="46" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="901" y="69" font-size="13" font-weight="bold" fill="#1F1E1E" text-anchor="middle">ABRIR</text>
+<rect x="1048" y="40" width="210" height="46" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="1153" y="69" font-size="13" font-weight="bold" fill="#1F1E1E" text-anchor="middle">RETIRAR ACCESO</text>
+
+<line x1="250" y1="63" x2="292" y2="63" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="502" y1="63" x2="544" y2="63" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="754" y1="63" x2="796" y2="63" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="1006" y1="63" x2="1048" y2="63" stroke="#3B3535" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<line x1="145" y1="86" x2="145" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="397" y1="86" x2="397" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="649" y1="86" x2="649" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="901" y1="86" x2="901" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+<line x1="1153" y1="86" x2="1153" y2="112" stroke="#D8D4D4" stroke-width="1.2"/>
+
+<rect x="40" y="112" width="210" height="104" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="54" y="169">Chat o Cowork</text>
+
+<rect x="292" y="112" width="210" height="104" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="306" y="150">Chat: editar</text>
+<text x="306" y="169">Cowork: guardar</text>
+<text x="306" y="188">versiones</text>
+
+<rect x="544" y="112" width="210" height="104" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="558" y="140">Chat: publicar</text>
+<text x="558" y="159">o compartir</text>
+<text x="558" y="178">Cowork: compartir en</text>
+<text x="558" y="197">Team/Enterprise</text>
+
+<rect x="796" y="112" width="210" height="104" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="810" y="140">Chat: enlace</text>
+<text x="810" y="159">u organización</text>
+<text x="810" y="178">Cowork: Desktop</text>
+<text x="810" y="197">con accesos propios</text>
+
+<rect x="1048" y="112" width="210" height="104" rx="5" fill="#ffffff" stroke="#D8D4D4" stroke-width="1.3"/>
+<text x="1062" y="150">Chat: despublicar</text>
+<text x="1062" y="169">Cowork: dejar</text>
+<text x="1062" y="188">de compartir</text>
+
+<rect x="40" y="248" width="1218" height="44" rx="5" fill="#F7BBC1"/>
+<text x="649" y="276" font-size="14" text-anchor="middle">La publicación y la compartición cambian según el tipo de Artifact y el plan.</text>
 </svg>

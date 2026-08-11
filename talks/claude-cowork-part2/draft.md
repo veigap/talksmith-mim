@@ -62,7 +62,7 @@ Style decisions (persisted in draft):
 
 ### Content
 
-**Abrí `app.sli.do/event/taHrp3rLrjicjt9PVdr6Nh` y votá qué bloque querés aplicar primero en tu trabajo.**
+**Abrí app.sli.do/event/taHrp3rLrjicjt9PVdr6Nh y votá qué bloque querés aplicar primero en tu trabajo.**
 
 - Conocimiento Persistente
 - Artifacts
