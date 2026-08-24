@@ -1,0 +1,66 @@
+url: "https://paperclip.ing/"
+fetched_at: "2026-08-24T15:56:38Z"
+title: "Paperclip – The app people use to manage AI agents for work"
+http_status: 200
+byte_size: 487666
+assets:
+  - { src: "/testimonials/nummanali.jpg", absolute: "https://paperclip.ing/testimonials/nummanali.jpg", saved_as: "nummanali.jpg", alt: "Numman Ali" }
+  - { src: "/testimonials/JohnHolloway.jpg", absolute: "https://paperclip.ing/testimonials/JohnHolloway.jpg", saved_as: "JohnHolloway.jpg", alt: "John Holloway" }
+  - { src: "/testimonials/DiogoTheReal.jpg", absolute: "https://paperclip.ing/testimonials/DiogoTheReal.jpg", saved_as: "DiogoTheReal.jpg", alt: "Diogo D" }
+  - { src: "/testimonials/logansaether.jpg", absolute: "https://paperclip.ing/testimonials/logansaether.jpg", saved_as: "logansaether.jpg", alt: "Logan" }
+  - { src: "/testimonials/dnalor_x.jpg", absolute: "https://paperclip.ing/testimonials/dnalor_x.jpg", saved_as: "dnalor_x.jpg", alt: "neo" }
+  - { src: "/testimonials/resolvervicky.jpg", absolute: "https://paperclip.ing/testimonials/resolvervicky.jpg", saved_as: "resolvervicky.jpg", alt: "Resolver Vicky" }
+  - { src: "/testimonials/JoelGG.jpg", absolute: "https://paperclip.ing/testimonials/JoelGG.jpg", saved_as: "JoelGG.jpg", alt: "JoelGG" }
+  - { src: "/testimonials/Wi_F_I.jpg", absolute: "https://paperclip.ing/testimonials/Wi_F_I.jpg", saved_as: "Wi_F_I.jpg", alt: "Wi_F_I" }
+  - { src: "/testimonials/4tt4r.jpg", absolute: "https://paperclip.ing/testimonials/4tt4r.jpg", saved_as: "4tt4r.jpg", alt: "alexander" }
+  - { src: "/testimonials/yashns1.jpg", absolute: "https://paperclip.ing/testimonials/yashns1.jpg", saved_as: "yashns1.jpg", alt: "yash" }
+  - { src: "/testimonials/iamevandrake.jpg", absolute: "https://paperclip.ing/testimonials/iamevandrake.jpg", saved_as: "iamevandrake.jpg", alt: "Evan Drake" }
+  - { src: "/testimonials/nummanali.jpg", absolute: "https://paperclip.ing/testimonials/nummanali.jpg", saved_as: "nummanali.jpg", alt: "Numman Ali", deduped: True }
+  - { src: "/testimonials/JohnHolloway.jpg", absolute: "https://paperclip.ing/testimonials/JohnHolloway.jpg", saved_as: "JohnHolloway.jpg", alt: "John Holloway", deduped: True }
+  - { src: "/testimonials/DiogoTheReal.jpg", absolute: "https://paperclip.ing/testimonials/DiogoTheReal.jpg", saved_as: "DiogoTheReal.jpg", alt: "Diogo D", deduped: True }
+  - { src: "/testimonials/logansaether.jpg", absolute: "https://paperclip.ing/testimonials/logansaether.jpg", saved_as: "logansaether.jpg", alt: "Logan", deduped: True }
+  - { src: "/testimonials/dnalor_x.jpg", absolute: "https://paperclip.ing/testimonials/dnalor_x.jpg", saved_as: "dnalor_x.jpg", alt: "neo", deduped: True }
+  - { src: "/testimonials/resolvervicky.jpg", absolute: "https://paperclip.ing/testimonials/resolvervicky.jpg", saved_as: "resolvervicky.jpg", alt: "Resolver Vicky", deduped: True }
+  - { src: "/testimonials/JoelGG.jpg", absolute: "https://paperclip.ing/testimonials/JoelGG.jpg", saved_as: "JoelGG.jpg", alt: "JoelGG", deduped: True }
+  - { src: "/testimonials/Wi_F_I.jpg", absolute: "https://paperclip.ing/testimonials/Wi_F_I.jpg", saved_as: "Wi_F_I.jpg", alt: "Wi_F_I", deduped: True }
+  - { src: "/testimonials/4tt4r.jpg", absolute: "https://paperclip.ing/testimonials/4tt4r.jpg", saved_as: "4tt4r.jpg", alt: "alexander", deduped: True }
+  - { src: "/testimonials/yashns1.jpg", absolute: "https://paperclip.ing/testimonials/yashns1.jpg", saved_as: "yashns1.jpg", alt: "yash", deduped: True }
+  - { src: "/testimonials/iamevandrake.jpg", absolute: "https://paperclip.ing/testimonials/iamevandrake.jpg", saved_as: "iamevandrake.jpg", alt: "Evan Drake", deduped: True }
+  - { src: "/testimonials/iamevandrake.jpg", absolute: "https://paperclip.ing/testimonials/iamevandrake.jpg", saved_as: "iamevandrake.jpg", alt: "Evan Drake", deduped: True }
+  - { src: "/testimonials/yashns1.jpg", absolute: "https://paperclip.ing/testimonials/yashns1.jpg", saved_as: "yashns1.jpg", alt: "yash", deduped: True }
+  - { src: "/testimonials/4tt4r.jpg", absolute: "https://paperclip.ing/testimonials/4tt4r.jpg", saved_as: "4tt4r.jpg", alt: "alexander", deduped: True }
+  - { src: "/testimonials/Wi_F_I.jpg", absolute: "https://paperclip.ing/testimonials/Wi_F_I.jpg", saved_as: "Wi_F_I.jpg", alt: "Wi_F_I", deduped: True }
+  - { src: "/testimonials/JoelGG.jpg", absolute: "https://paperclip.ing/testimonials/JoelGG.jpg", saved_as: "JoelGG.jpg", alt: "JoelGG", deduped: True }
+  - { src: "/testimonials/resolvervicky.jpg", absolute: "https://paperclip.ing/testimonials/resolvervicky.jpg", saved_as: "resolvervicky.jpg", alt: "Resolver Vicky", deduped: True }
+  - { src: "/testimonials/dnalor_x.jpg", absolute: "https://paperclip.ing/testimonials/dnalor_x.jpg", saved_as: "dnalor_x.jpg", alt: "neo", deduped: True }
+  - { src: "/testimonials/logansaether.jpg", absolute: "https://paperclip.ing/testimonials/logansaether.jpg", saved_as: "logansaether.jpg", alt: "Logan", deduped: True }
+  - { src: "/testimonials/DiogoTheReal.jpg", absolute: "https://paperclip.ing/testimonials/DiogoTheReal.jpg", saved_as: "DiogoTheReal.jpg", alt: "Diogo D", deduped: True }
+  - { src: "/testimonials/JohnHolloway.jpg", absolute: "https://paperclip.ing/testimonials/JohnHolloway.jpg", saved_as: "JohnHolloway.jpg", alt: "John Holloway", deduped: True }
+  - { src: "/testimonials/nummanali.jpg", absolute: "https://paperclip.ing/testimonials/nummanali.jpg", saved_as: "nummanali.jpg", alt: "Numman Ali", deduped: True }
+  - { src: "/testimonials/iamevandrake.jpg", absolute: "https://paperclip.ing/testimonials/iamevandrake.jpg", saved_as: "iamevandrake.jpg", alt: "Evan Drake", deduped: True }
+  - { src: "/testimonials/yashns1.jpg", absolute: "https://paperclip.ing/testimonials/yashns1.jpg", saved_as: "yashns1.jpg", alt: "yash", deduped: True }
+  - { src: "/testimonials/4tt4r.jpg", absolute: "https://paperclip.ing/testimonials/4tt4r.jpg", saved_as: "4tt4r.jpg", alt: "alexander", deduped: True }
+  - { src: "/testimonials/Wi_F_I.jpg", absolute: "https://paperclip.ing/testimonials/Wi_F_I.jpg", saved_as: "Wi_F_I.jpg", alt: "Wi_F_I", deduped: True }
+  - { src: "/testimonials/JoelGG.jpg", absolute: "https://paperclip.ing/testimonials/JoelGG.jpg", saved_as: "JoelGG.jpg", alt: "JoelGG", deduped: True }
+  - { src: "/testimonials/resolvervicky.jpg", absolute: "https://paperclip.ing/testimonials/resolvervicky.jpg", saved_as: "resolvervicky.jpg", alt: "Resolver Vicky", deduped: True }
+  - { src: "/testimonials/dnalor_x.jpg", absolute: "https://paperclip.ing/testimonials/dnalor_x.jpg", saved_as: "dnalor_x.jpg", alt: "neo", deduped: True }
+  - { src: "/testimonials/logansaether.jpg", absolute: "https://paperclip.ing/testimonials/logansaether.jpg", saved_as: "logansaether.jpg", alt: "Logan", deduped: True }
+  - { src: "/testimonials/DiogoTheReal.jpg", absolute: "https://paperclip.ing/testimonials/DiogoTheReal.jpg", saved_as: "DiogoTheReal.jpg", alt: "Diogo D", deduped: True }
+  - { src: "/testimonials/JohnHolloway.jpg", absolute: "https://paperclip.ing/testimonials/JohnHolloway.jpg", saved_as: "JohnHolloway.jpg", alt: "John Holloway", deduped: True }
+  - { src: "/testimonials/nummanali.jpg", absolute: "https://paperclip.ing/testimonials/nummanali.jpg", saved_as: "nummanali.jpg", alt: "Numman Ali", deduped: True }
+  - { src: "/testimonials/nummanali.jpg", absolute: "https://paperclip.ing/testimonials/nummanali.jpg", saved_as: "nummanali.jpg", alt: "Numman Ali", deduped: True }
+  - { src: "/testimonials/JohnHolloway.jpg", absolute: "https://paperclip.ing/testimonials/JohnHolloway.jpg", saved_as: "JohnHolloway.jpg", alt: "John Holloway", deduped: True }
+  - { src: "/testimonials/DiogoTheReal.jpg", absolute: "https://paperclip.ing/testimonials/DiogoTheReal.jpg", saved_as: "DiogoTheReal.jpg", alt: "Diogo D", deduped: True }
+  - { src: "/testimonials/logansaether.jpg", absolute: "https://paperclip.ing/testimonials/logansaether.jpg", saved_as: "logansaether.jpg", alt: "Logan", deduped: True }
+  - { src: "/testimonials/dnalor_x.jpg", absolute: "https://paperclip.ing/testimonials/dnalor_x.jpg", saved_as: "dnalor_x.jpg", alt: "neo", deduped: True }
+  - { src: "/testimonials/resolvervicky.jpg", absolute: "https://paperclip.ing/testimonials/resolvervicky.jpg", saved_as: "resolvervicky.jpg", alt: "Resolver Vicky", deduped: True }
+  - { src: "/testimonials/JoelGG.jpg", absolute: "https://paperclip.ing/testimonials/JoelGG.jpg", saved_as: "JoelGG.jpg", alt: "JoelGG", deduped: True }
+  - { src: "/testimonials/Wi_F_I.jpg", absolute: "https://paperclip.ing/testimonials/Wi_F_I.jpg", saved_as: "Wi_F_I.jpg", alt: "Wi_F_I", deduped: True }
+  - { src: "/testimonials/4tt4r.jpg", absolute: "https://paperclip.ing/testimonials/4tt4r.jpg", saved_as: "4tt4r.jpg", alt: "alexander", deduped: True }
+  - { src: "/testimonials/yashns1.jpg", absolute: "https://paperclip.ing/testimonials/yashns1.jpg", saved_as: "yashns1.jpg", alt: "yash", deduped: True }
+  - { src: "/testimonials/iamevandrake.jpg", absolute: "https://paperclip.ing/testimonials/iamevandrake.jpg", saved_as: "iamevandrake.jpg", alt: "Evan Drake", deduped: True }
+  - { src: "/OpenAI-black-monoblossom.svg", absolute: "https://paperclip.ing/OpenAI-black-monoblossom.svg", saved_as: "OpenAI-black-monoblossom.svg", alt: "OpenAI" }
+  - { src: "/OpenAI-white-monoblossom.svg", absolute: "https://paperclip.ing/OpenAI-white-monoblossom.svg", saved_as: "OpenAI-white-monoblossom.svg", alt: "OpenAI" }
+  - { src: "/google-gemini.svg", absolute: "https://paperclip.ing/google-gemini.svg", saved_as: "google-gemini.svg", alt: "Gemini" }
+  - { src: "/opencode-logo-light.svg", absolute: "https://paperclip.ing/opencode-logo-light.svg", saved_as: "opencode-logo-light.svg", alt: "OpenCode" }
+  - { src: "/opencode-logo-dark.svg", absolute: "https://paperclip.ing/opencode-logo-dark.svg", saved_as: "opencode-logo-dark.svg", alt: "OpenCode" }

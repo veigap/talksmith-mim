@@ -1,0 +1,9 @@
+url: "https://paperclip.ing/product/bring-your-own-agent/"
+fetched_at: "2026-08-24T15:56:32Z"
+title: "Bring Your Own Agent — Adapters for Claude, Codex & Hermes | Paperclip"
+http_status: 200
+byte_size: 115805
+assets:
+  - { src: "/OpenAI-white-monoblossom.svg", absolute: "https://paperclip.ing/OpenAI-white-monoblossom.svg", saved_as: "OpenAI-white-monoblossom.svg", alt: "OpenAI" }
+  - { src: "/google-gemini.svg", absolute: "https://paperclip.ing/google-gemini.svg", saved_as: "google-gemini.svg", alt: "Gemini" }
+  - { src: "/opencode-logo-dark.svg", absolute: "https://paperclip.ing/opencode-logo-dark.svg", saved_as: "opencode-logo-dark.svg", alt: "OpenCode" }

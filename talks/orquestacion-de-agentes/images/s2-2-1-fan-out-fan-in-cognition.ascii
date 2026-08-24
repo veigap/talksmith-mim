@@ -1,0 +1,29 @@
+                        Task
+                         |
+                         v
+             +--------------------------+
+             | Agent                    |
+             | breaks down task         |
+             +--------------------------+
+                |                    |
+          Subtask 1              Subtask 2
+                v                    v
+        +--------------+      +--------------+
+        |  Subagent 1  |      |  Subagent 2  |
+        +--------------+      +--------------+
+                |                    |
+          Result 1               Result 2
+                v                    v
+             +--------------------------+
+             | Agent                    |
+             | combines the results     |
+             +--------------------------+
+                         |
+                         v
+                       Result
+
+<!-- ascii-note:
+intent: la arquitectura fan-out / fan-in que Cognition rechaza; se compara lamina a lamina con la de Anthropic, asi que las dos deben compartir gramatica visual.
+emphasize: el rombo completo (una caja arriba, dos en paralelo al medio, una que combina abajo); la ausencia total de conexion horizontal entre Subagent 1 y Subagent 2.
+labels: Task, Subtask 1, Subtask 2, Result 1, Result 2, Result.
+-->

@@ -1,0 +1,42 @@
+<!-- talksmith-ascii-sha256: df2afcf6cc751778b9d04936d9f33644699acba98da3b3c7d89ed0fcfccd6c0b -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 514" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
+<title>Anthropic: +90,2% con la misma forma</title>
+<desc>El sistema de Research de Anthropic dibujado en la misma gramática que el de Cognition: la misma figura, con el veredicto opuesto.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#3B3535"/></marker>
+<marker id="ahr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="1" refY="4.5" orient="auto"><path d="M11,0 L0,4.5 L11,9 Z" fill="#3B3535"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="514" fill="#ffffff"/>
+<text x="40" y="53" font-size="18" font-weight="bold" fill="#DA1B2E">+90,2% sobre un agente único</text>
+<text x="340" y="100" text-anchor="middle">Consulta</text>
+<line x1="340" y1="110" x2="340" y2="136" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="215" y="136" width="250" height="54" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<text x="340" y="158" font-weight="bold" text-anchor="middle">Lead agent</text>
+<text x="340" y="176" font-size="12" text-anchor="middle">(orquestador)</text>
+<rect x="520" y="140" width="120" height="46" rx="4" fill="#F2EEEE" stroke="#3B3535" stroke-width="1.6"/>
+<text x="580" y="159" font-size="13" font-weight="bold" text-anchor="middle">Memoria</text>
+<text x="580" y="176" font-size="12" text-anchor="middle">(plan)</text>
+<line x1="465" y1="163" x2="520" y2="163" stroke="#3B3535" stroke-width="1.6" marker-start="url(#ahr)" marker-end="url(#ah)"/>
+<rect x="40" y="140" width="130" height="46" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<text x="105" y="159" font-size="13" font-weight="bold" text-anchor="middle">Subagente</text>
+<text x="105" y="176" font-size="12" text-anchor="middle">de citas</text>
+<line x1="215" y1="163" x2="170" y2="163" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="232" y1="190" x2="232" y2="268" stroke="#3B3535" stroke-width="1.6" marker-start="url(#ahr)" marker-end="url(#ah)"/>
+<line x1="340" y1="190" x2="340" y2="268" stroke="#3B3535" stroke-width="1.6" marker-start="url(#ahr)" marker-end="url(#ah)"/>
+<line x1="448" y1="190" x2="448" y2="268" stroke="#3B3535" stroke-width="1.6" marker-start="url(#ahr)" marker-end="url(#ah)"/>
+<rect x="184" y="268" width="96" height="62" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<rect x="292" y="268" width="96" height="62" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<rect x="400" y="268" width="96" height="62" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<text x="232" y="294" font-size="12" text-anchor="middle">Subagente</text>
+<text x="340" y="294" font-size="12" text-anchor="middle">Subagente</text>
+<text x="448" y="294" font-size="12" text-anchor="middle">Subagente</text>
+<text x="232" y="310" font-size="12" text-anchor="middle">de búsqueda 1</text>
+<text x="340" y="310" font-size="12" text-anchor="middle">de búsqueda 2</text>
+<text x="448" y="310" font-size="12" text-anchor="middle">de búsqueda 3</text>
+<path d="M218,330 C202,366 262,366 246,332" fill="none" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M326,330 C310,366 370,366 354,332" fill="none" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M434,330 C418,366 478,366 462,332" fill="none" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="340" y="392" font-size="13" text-anchor="middle">cada subagente itera adentro y devuelve un hallazgo, no su historial</text>
+<line x1="105" y1="186" x2="105" y2="452" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="105" y="470" text-anchor="middle">Informe final</text>
+</svg>

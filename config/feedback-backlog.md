@@ -720,3 +720,57 @@ Reuse existing tags before inventing new ones. In use: slop-pattern, accuracy, s
   feedback: "Metodo 3: Grabar una Skill -> Metodo 3: Crear grabando una skill una Skill."
   tags: [titles]
   resolution: Aplicado como "Metodo 3: Crear grabando una Skill", normalizando la repeticion de tipeo del pedido original. PENDIENTE DE CONFIRMAR con el presentador.
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Slide "3. Qué es un token"
+  feedback: "Borrar slide 5"
+  resolution: Lámina "1.3 Qué es un token" eliminada completa (Content, Sources, Speaker notes) y archivada verbatim en Cut material. Barrido: goal de la sección 1 reescrito, láminas 1.4-1.7 renumeradas a 1.3-1.6, y las cuatro referencias cruzadas actualizadas (2.8, 3.6, C.2 y Open questions). Mitigación del blocker del Composer: la definición de token baja a una línea de lámina en 2.8, la primera que gasta el número, sin reintroducir lámina de definición; la nota de 3.6 que desambiguaba los dos sentidos de "token" se reescribió para valerse sola.
+  tags: [cut, restructure, slide-content, terminology]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Agenda
+  feedback: "pasar los quotes a español"
+  resolution: 17 citas traducidas al español rioplatense en 16 láminas (1.1, 1.2, 1.3, 1.5, 2.6, 2.8, 3.5, 4.5 con dos citas, 5.3, 6.1, 6.3, 7.2, 7.3, 7.4, 7.5 y C.4); cada original en inglés bajó a Speaker notes rotulado **Original:** con su fuente y fecha, y cada lámina conservó su atribución corta visible. Los nombres de producto quedaron en inglés por la regla de casa. Los dos veredictos de figura ("Almost Surely Unreliable" y "Still Unreliable") siguen en inglés en lámina porque están renderizados dentro de los SVG de 2.2 y 2.5 y son el gancho del par enfrentado; donde la prosa los repite (2.4 y 2.5) se les agregó glosa en español.
+  tags: [rewrite, terminology, audience, slide-content]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Slide "7. La concesión de Anthropic"
+  feedback: "El ASCII de esta lámina en draft.md sigue siendo el diagrama de secuencia viejo mientras el render es un grafo de comunicación. Reconciliar antes de que Polish regenere la figura descartada."
+  resolution: Bloque ASCII de 2.7 reemplazado por el grafo de comunicación que se renderizó: cuatro nodos (Lead agent (orquestador), Subagente de citas, Subagente 1, Subagente 2), tres aristas (dos bidireccionales "asigna y recibe" y una "pide las citas") y ninguna arista entre los dos subagentes, con el epígrafe al pie. El ascii-note se reescribió con la instrucción de NO volver a dibujarlo como diagrama de secuencia y por qué. Content, Sources y Speaker notes de 2.7 quedaron alineados con final.md; el orden de mensajes, el save plan, el loop de reentrada y las citas como pasada terminal viven ahora como narración hablada marcada como lo que describe el paper.
+  tags: [visual, accuracy, rewrite]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Section "5. La capa de abajo"
+  feedback: "Borrar "Qué es MCP", ya lo explicamos"
+  resolution: Lámina "5.2 Qué es MCP" eliminada completa y archivada verbatim en Cut material. Antes de cortar se verificó que "Skills, Plugins y MCP" no llevaba la definición: se amplió ahí el bullet de MCP para desplegar la sigla (Model Context Protocol), definir el estándar y nombrar los permisos por agente, y la analogía del enchufe y el hueco del modelo de permisos bajaron a sus notas. Sección renumerada a 4 láminas y referencias barridas.
+  tags: [cut, merge-incorporation, terminology]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Section "3. El ticket"
+  feedback: "Borrar el slide "Radio de daño, en concreto""
+  resolution: Lámina "3.7 Radio de daño, en concreto" eliminada completa y archivada verbatim en Cut material. Para que "Qué es blast radius" siguiera aterrizando, su tercer bullet ahora nombra los tres destinos permitidos y el deny por defecto, con etiqueta · mock-up; la advertencia sobre proveedores de sandbox y el gancho hacia la Brecha 3 pasaron a sus notas. Sección renumerada a 8 láminas; las dos referencias cruzadas a la tabla de egress (5.4 y 6.5) reapuntadas a 3.6.
+  tags: [cut, merge-incorporation, slide-content]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Slide "3. Compartir el contexto no alcanza"
+  feedback: ""Compartir el contexto no alcanza" es un slide critico, no mencionar Cognition pero dejarlo"
+  resolution: Lámina conservada por pedido explícito y reescrita para sostenerse sin narrador: el Content pasa de "Cognition anticipa la corrección obvia" a enunciar la regla directa (dar todo el contexto del lead no alcanza; cada subagente sigue sin ver al hermano y el choque aparece al combinar). Las notas dejan de citar los dos principios como material de Cognition y los dan como regla, con el ejemplo de Flappy Bird como ilustración de sala. La atribución `Cognition, jun-2025` y la cita de corpus quedan en la lámina. El ASCII de las pilas de contexto no cambió de contenido.
+  tags: [rewrite, slide-content, positioning]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Section "2. Repartir el trabajo"
+  feedback: "dejar solo "Anthropic: +90,2% con la misma forma" y no Cognition. Ni lo mencionemos"
+  resolution: Cognition sale de la narración: cortadas las láminas 2.2 (Cognition: "Almost Surely Unreliable") y 2.4 (La misma figura, dos veredictos), archivadas verbatim. La lámina de Anthropic se retitula "La forma que funciona" y queda parada sola como la arquitectura de referencia, sin el par enfrentado. Las atribuciones de fuente a Cognition se conservan en las láminas que usan su material (2.3) y en Sources, por la regla de casa de fuente visible.
+  tags: [cut, positioning, rewrite, sources]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Agenda
+  feedback: "Toda la seccion 2 y 3 hace una sola mucho mas sintetica. El contenido en general esta muy bien pero me enfocaria mas en dar la receta de lo que sirve que explicar el por que"
+  resolution: Secciones 2 (¿Conviene paralelizar?) y 3 (Formas de coordinar) fusionadas en una sola sección "2. Repartir el trabajo" de 11 láminas, contra 16 previas, re-derivada con encuadre de receta. Cortadas y archivadas verbatim seis láminas cuyo objeto era montar o resolver el desacuerdo (2.2, 2.4, 2.6, 2.7, 2.9, 2.10) más 3.4, fusionada en la tabla. Nuevas: "Cuándo repartir, y cuándo no", que convierte la regla del dominio en receta, y "La receta, en cinco líneas" como cierre. Secciones 4-7 renumeradas a 3-6; Agenda, arco narrativo, goals de sección y 48 referencias cruzadas barridos. Deck de 59 a 52 láminas.
+  tags: [restructure, split-talk, compact, cut, bad-order]
+- talk: orquestacion-de-agentes
+  date: 2026-08-24
+  location: Agenda
+  feedback: "Borrar la seccion 7"
+  resolution: Sección "Promesa y evidencia" (la 7 del deck que vio el presenter, la 6 tras la fusión de esta misma ronda) eliminada completa: 9 láminas más su Goal, archivadas verbatim en Cut material. Deck de 52 a 43 láminas y de 6 secciones a 5. Barrido: tesis, arco narrativo, Agenda, goals de las secciones 4 y 5, y las trece referencias que apuntaban adentro. Las salvedades que la sección sostenía y que siguen siendo ciertas se enunciaron en línea en las notas de la lámina que hace cada afirmación (3.6, 3.8, 4.2, 4.9, 4.10, 5.4) en vez de diferirse a una sección que ya no existe; el límite del self-hosting y el alcance del runtime pasaron además al cuerpo de sus láminas. Conclusions 1 suma una quinta idea para que la mitad de Paperclip aterrice en el cierre. Se pierden sin reemplazo el método de lectura crítica de una página de producto y todo el material de madurez del proyecto.
+  tags: [cut, restructure, positioning, time-budget]

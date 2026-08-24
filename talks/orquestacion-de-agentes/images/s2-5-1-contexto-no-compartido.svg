@@ -1,0 +1,61 @@
+<!-- talksmith-ascii-sha256: 4a496e95d3e1222be422870f0c67f6a2146c239048abc30b398e5ebaf6cc09a3 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 602" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
+<title>Compartir el contexto no alcanza</title>
+<desc>Cada subagente hereda el contexto del lead pero no ve el trabajo del hermano; la pila de fichas junto a cada caja es lo que ese agente puede ver.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#3B3535"/></marker>
+</defs>
+<rect x="0" y="0" width="760" height="602" fill="#ffffff"/>
+<text x="40" y="53" font-size="18" font-weight="bold" fill="#DA1B2E">Still Unreliable</text>
+<text x="380" y="100" text-anchor="middle">Tarea</text>
+<line x1="380" y1="110" x2="380" y2="136" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="260" y="136" width="240" height="54" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<text x="380" y="158" font-weight="bold" text-anchor="middle">Agente</text>
+<text x="380" y="177" font-size="13" text-anchor="middle">descompone la tarea</text>
+<rect x="212" y="153" width="34" height="20" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.3"/>
+<text x="229" y="167" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">G</text>
+<path d="M380,190 L380,214 M186,214 L574,214" fill="none" stroke="#3B3535" stroke-width="1.6"/>
+<line x1="186" y1="214" x2="186" y2="268" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="574" y1="214" x2="574" y2="268" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="194" y="245" font-size="13">Subtarea 1</text>
+<text x="566" y="245" font-size="13" text-anchor="end">Subtarea 2</text>
+<rect x="96" y="268" width="180" height="48" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<rect x="484" y="268" width="180" height="48" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<text x="186" y="297" text-anchor="middle">Subagente 1</text>
+<text x="574" y="297" text-anchor="middle">Subagente 2</text>
+<rect x="40" y="270" width="34" height="20" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.3"/>
+<rect x="40" y="294" width="34" height="20" rx="3" fill="#E9E4E4" stroke="#3B3535" stroke-width="1.3"/>
+<text x="57" y="284" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">G</text>
+<text x="57" y="308" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">B1</text>
+<rect x="686" y="270" width="34" height="20" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.3"/>
+<rect x="686" y="294" width="34" height="20" rx="3" fill="#CFC8C8" stroke="#3B3535" stroke-width="1.3"/>
+<text x="703" y="284" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">G</text>
+<text x="703" y="308" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">B2</text>
+<path d="M186,316 L186,370 M574,316 L574,370 M186,370 L574,370" fill="none" stroke="#3B3535" stroke-width="1.6"/>
+<line x1="380" y1="370" x2="380" y2="394" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="260" y="394" width="240" height="54" rx="4" fill="#ffffff" stroke="#3B3535" stroke-width="1.6"/>
+<text x="380" y="416" font-weight="bold" text-anchor="middle">Agente</text>
+<text x="380" y="435" font-size="13" text-anchor="middle">combina los resultados</text>
+<rect x="516" y="411" width="34" height="20" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.3"/>
+<rect x="554" y="411" width="34" height="20" rx="3" fill="#E9E4E4" stroke="#3B3535" stroke-width="1.3"/>
+<rect x="592" y="411" width="34" height="20" rx="3" fill="#CFC8C8" stroke="#3B3535" stroke-width="1.3"/>
+<rect x="630" y="411" width="34" height="20" rx="3" fill="#DA1B2E" stroke="#DA1B2E" stroke-width="1.3"/>
+<text x="533" y="425" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">G</text>
+<text x="571" y="425" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">B1</text>
+<text x="609" y="425" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">B2</text>
+<text x="647" y="425" font-size="11" font-family="'DejaVu Sans Mono', monospace" fill="#ffffff" text-anchor="middle">P</text>
+<line x1="380" y1="448" x2="380" y2="474" stroke="#3B3535" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="380" y="492" text-anchor="middle">Resultado</text>
+<rect x="176" y="516" width="34" height="20" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.3"/>
+<text x="193" y="530" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">G</text>
+<text x="218" y="530" font-size="12">contexto del lead</text>
+<rect x="416" y="516" width="34" height="20" rx="3" fill="#E9E4E4" stroke="#3B3535" stroke-width="1.3"/>
+<text x="433" y="530" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">B1</text>
+<text x="458" y="530" font-size="12">trabajo de la subtarea 1</text>
+<rect x="176" y="542" width="34" height="20" rx="3" fill="#CFC8C8" stroke="#3B3535" stroke-width="1.3"/>
+<text x="193" y="556" font-size="11" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">B2</text>
+<text x="218" y="556" font-size="12">trabajo de la subtarea 2</text>
+<rect x="416" y="542" width="34" height="20" rx="3" fill="#DA1B2E" stroke="#DA1B2E" stroke-width="1.3"/>
+<text x="433" y="556" font-size="11" font-family="'DejaVu Sans Mono', monospace" fill="#ffffff" text-anchor="middle">P</text>
+<text x="458" y="556" font-size="12">trabajo de combinación</text>
+</svg>

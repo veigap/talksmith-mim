@@ -1,0 +1,24 @@
+                        Consulta
+                            |
+                            v
+   +------------+   +----------------------+   +----------+
+   | Citations  |<--| Lead agent           |<->|  Memory  |
+   | subagent   |   | (orchestrator)       |   |  (plan)  |
+   +------------+   +----------------------+   +----------+
+         |            ^        ^        ^
+         |            |        |        |
+         |            v        v        v
+         |      +---------+---------+---------+
+         |      | Search  | Search  | Search  |
+         |      | subag.1 | subag.2 | subag.3 |
+         |      +---------+---------+---------+
+         |         ^  |     ^  |     ^  |
+         |         +--+     +--+     +--+
+         v
+    Informe final
+
+<!-- ascii-note:
+intent: la arquitectura orchestrator-worker que produjo la mejora medida; es la forma de referencia del resto de la seccion.
+emphasize: el rombo (lead arriba, tres subagentes en paralelo abajo); los self-loops de cada subagente, que son la iteracion interna que permite devolver hallazgos destilados; Memory afuera del lead.
+labels: Consulta, Lead agent (orchestrator), Memory (plan), Search subagent 1-3, Citations subagent, Informe final.
+-->

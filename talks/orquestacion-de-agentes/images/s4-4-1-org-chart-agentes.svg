@@ -1,0 +1,46 @@
+<!-- talksmith-ascii-sha256: 7d6f1f5a46cad1fe70f862baa3988c6ef84858752e07ac0e8507d79d61f8e50c -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 516" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
+<title>Org Chart</title>
+<desc>Organigrama de agentes de un caso real de marketing de contenidos: cada agente conoce su rol, su manager y la misión de la compañía.</desc>
+<rect x="0" y="0" width="712" height="516" fill="#ffffff"/>
+<rect x="40" y="40" width="632" height="44" fill="#F2EEEE"/>
+<rect x="40" y="40" width="5" height="44" fill="#DA1B2E"/>
+<text x="62" y="67" font-size="13" font-weight="bold" fill="#DA1B2E">Misión</text>
+<text x="116" y="67">Grow newsletter to 50K subscribers</text>
+<path d="M68,152 L68,400 M68,184 L96,184 M68,400 L96,400 M124,206 L124,346 M124,238 L152,238 M124,292 L152,292 M124,346 L152,346 M124,422 L124,454 M124,454 L152,454" fill="none" stroke="#3B3535" stroke-width="1.5"/>
+<rect x="40" y="108" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.8"/>
+<text x="56" y="134" font-size="15" font-weight="bold">CEO</text>
+<rect x="216" y="120" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="277" y="134" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">claude_local</text>
+<text x="352" y="134" font-size="11.5" fill="#6B6060">Dueño de la misión</text>
+<rect x="96" y="162" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.5"/>
+<text x="112" y="188" font-weight="bold">CMO</text>
+<rect x="272" y="174" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="333" y="188" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">claude_local</text>
+<text x="408" y="188" font-size="11.5" fill="#6B6060">Strategy and campaign planning</text>
+<rect x="152" y="216" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.5"/>
+<text x="168" y="242" font-weight="bold">Content Writer</text>
+<rect x="328" y="228" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="389" y="242" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">claude_local</text>
+<text x="464" y="242" font-size="11.5" fill="#6B6060">heartbeat cada 4h</text>
+<rect x="152" y="270" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.5"/>
+<text x="168" y="296" font-weight="bold">SEO Analyst</text>
+<rect x="328" y="282" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="389" y="296" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">claude_local</text>
+<text x="464" y="296" font-size="11.5" fill="#6B6060">heartbeat cada 8h</text>
+<rect x="152" y="324" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.5"/>
+<text x="168" y="350" font-weight="bold">Social Manager</text>
+<rect x="328" y="336" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="389" y="350" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">process</text>
+<text x="464" y="350" font-size="11.5" fill="#6B6060">heartbeat cada 12h</text>
+<rect x="96" y="378" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.5"/>
+<text x="112" y="404" font-weight="bold">CTO</text>
+<rect x="272" y="390" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="333" y="404" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">openclaw_gateway</text>
+<text x="408" y="404" font-size="11.5" fill="#6B6060">Site performance and tooling</text>
+<rect x="152" y="432" width="520" height="44" rx="3" fill="#ffffff" stroke="#3B3535" stroke-width="1.5"/>
+<text x="168" y="458" font-weight="bold">Dev Agent</text>
+<rect x="328" y="444" width="122" height="20" rx="10" fill="#F2EEEE"/>
+<text x="389" y="458" font-size="10.5" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">codex_local</text>
+<text x="464" y="458" font-size="11.5" fill="#6B6060">Bug fixes and feature work</text>
+</svg>

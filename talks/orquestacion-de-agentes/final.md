@@ -1,0 +1,2080 @@
+---
+presentation: Agentes Inteligentes — Master in Management (MiM), IAE Business School, Universidad Austral
+class: Orquestación de Agentes — coordinación, tickets y gobernanza
+research: research/corpus/
+description: Slides are grouped into Sections. Each Section contains one or more Slides.
+presenter: Paulo Veiga, Marco Sorondo y Claudio Righetti
+audience: Profesionales y estudiantes de negocios con fundamentos de programación (MiM). Buscan aplicar AI a problemas de gestión y comprender cómo se construyen, revisan y gobiernan herramientas de software.
+duration: 2 horas
+date: TBD
+---
+
+# Thesis
+
+**Claim:** Un equipo de agentes se vuelve gobernable cuando cada unidad de trabajo es un ticket con dueño, estado y rastro; ese mismo ticket sostiene la coordinación, la decisión y la auditoría.
+
+**Why it matters:** Un manager que despliega agentes hoy hereda dos preguntas que su directorio le va a hacer: cuánto costó y quién autorizó. Sin ticket no hay respuesta a ninguna de las dos, y la discusión técnica sobre arquitecturas (un hilo o muchos) queda subordinada a esa decisión de gestión. La clase usa Paperclip como instrumento para ver la abstracción funcionando en un producto real, con sus mecanismos y con el alcance exacto de cada uno.
+
+---
+
+# Agenda
+
+**Narrative arc:** La clase avanza en dos movimientos. El primero es abstracto y va derecho a la receta: arranca en el problema concreto de tener agentes capaces sin coordinación, da la forma de reparto que funciona con su límite y su precio, los patrones para coordinarla y un caso trabajado, y aterriza en el ticket como forma que toman la gobernanza y la auditoría. El segundo movimiento es particular: aplica todo eso a Paperclip, primero los controles del organigrama y después la plataforma que corre por debajo, y cierra en la plataforma que corre por debajo, con el alcance real de cada pieza.
+
+**Sections (in delivery order):**
+
+- 1. Agentes descoordinados
+- 2. Repartir el trabajo
+- 3. El ticket
+- 4. Controles de Paperclip
+- 5. La capa de abajo
+
+---
+
+# 1. Agentes descoordinados
+
+**Goal of this section:** Instalar el problema que la clase resuelve, con vocabulario de management y no de ingeniería: un agente suelto funciona, diez agentes sueltos son un problema de organización. La sección deja definidos agente y orquestación antes de que aparezcan en cualquier argumento posterior.
+
+---
+
+## 1. Diez agentes, ninguna organización
+
+<!-- template: quote -->
+<!-- generate-image: right | dispersión sin centro: piezas capaces que trabajan cada una por su lado, sin nada que las una -->
+
+### Content
+
+> «Agentes capaces. Coordinación cero. Ninguna misión compartida. Ninguna forma de ver de un vistazo qué me estaba costando cada cosa.»
+
+Mark R. Hinkle describe su propio setup antes de buscar una capa de gestión: una instancia de OpenClaw por acá, una sesión de Claude Code por allá, un par de scripts en cron a medio olvidar.
+
+`The AI Enterprise, abr-2026`
+
+### Sources
+
+- `corpus/aienterprise-run-company-agents.web.md` — confesión de apertura del autor, verbatim; inventario del setup previo (OpenClaw, Claude Code, scripts en cron).
+
+### Speaker notes
+
+**Original:** "Capable agents. Zero coordination. No shared mission. No way to see what anything was costing me at a glance." — Mark R. Hinkle, The AI Enterprise, abril 2026.
+
+Abrir la clase acá, no con una definición. Es la lámina del problema sentido y funciona como gancho.
+
+Leer la cita despacio y dejar que caiga la última frase, que es la que duele: ninguna forma de ver de un vistazo qué estaba costando cada cosa.
+
+Preguntar a la sala cuántos tienen hoy más de una herramienta de AI corriendo sin saber qué gasta cada una. Suele levantar bastantes manos y ancla la clase en su realidad.
+
+Hinkle es publisher de un newsletter de AI, no un analista independiente, y está a mitad de camino de armar el setup que describe. Como fuente sirve para el problema, no para la evaluación del producto.
+
+---
+
+## 2. Qué es un agente
+
+### Content
+
+Un agente es un modelo de lenguaje que usa herramientas en un loop: decide, ejecuta una acción, mira el resultado y vuelve a decidir. Anthropic define así a un agente: *«modelos de lenguaje que usan herramientas de forma autónoma, en loop»*.
+
+- **Lo que lo separa de un chat** El chat responde y termina. El agente ejecuta acciones que cambian algo afuera: escribe un archivo, abre un PR, manda un mail.
+- **Lo que lo separa de un script** El script sigue un camino fijo. El agente elige el próximo paso según lo que encontró en el anterior.
+- **El costo de esa libertad** Un agente consume alrededor de 4× los tokens de una interacción de chat. `Anthropic, jun-2025`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — definición "multiple agents (LLMs autonomously using tools in a loop) working together"; multiplicador de tokens 4× agente vs. chat.
+
+### Speaker notes
+
+**Original:** "LLMs autonomously using tools in a loop" — Anthropic, junio 2025.
+
+La audiencia del MiM llega con la idea de "IA = chat", y todo el resto de la clase depende de que quede clara la diferencia entre responder y actuar.
+
+La frase citada define agentes en general dentro del artículo de Anthropic, no el sistema de Research en particular. Usarla con ese alcance.
+
+Si alguien pregunta por qué "autonomously": porque nadie aprueba cada paso intermedio. Ese hueco es el que la sección 3 llena con gates.
+
+El 4× lleva directo a la lámina siguiente, que define la unidad en la que se paga.
+
+---
+
+## 3. Qué es orquestar
+
+### Content
+
+Orquestar es decidir quién hace qué, en qué orden, con qué información y bajo qué límite de gasto. La definición de Kore.ai apunta al mismo lugar: el patrón de orquestación *«define cómo interactúan los agentes, cómo comparten contexto y cómo colaboran para completar tareas complejas»*.
+
+- **No es prompt engineering** Escribir mejor la instrucción mejora una tarea. Orquestar mejora un equipo.
+- **La decisión se mudó** Kore.ai lo formula así: el desafío pasó de construir agentes a coordinarlos.
+- **Cuatro dimensiones que la elección mueve** costo en tokens, latencia, velocidad de desarrollo contra control, y escalabilidad con su mantenimiento.
+
+`Kore.ai, oct-2025 (act. jul-2026)`
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — definición de patrón de orquestación; "the challenge shifts from building AI agents to coordinating them effectively"; las cuatro dimensiones afectadas.
+
+### Speaker notes
+
+**Original:** "defines how agents interact, share context, and collaborate to complete complex tasks" — Kore.ai, oct-2025.
+
+Kore.ai vende la plataforma que implementa los tres patrones que vamos a ver en la sección 2, así que la definición sirve y la lista de proveedores conviene tomarla como marketing.
+
+El punto de management: las cuatro dimensiones que nombra son las cuatro variables que un manager ya sabe manejar en cualquier proceso. Costo, tiempo, control y mantenimiento. La novedad es el sustantivo al que se aplican.
+
+---
+
+## 4. Tres niveles de gestión de agentes
+
+<!-- template: timeline -->
+
+### Content
+
+1. **Nivel 1. Agentes de tarea única.** Un agente, un trabajo. Se le pide algo, se revisa la salida y se sigue. No tiene memoria del negocio, ni conexión con los objetivos, ni rendición de cuentas. Cada sesión arranca de cero.
+2. **Nivel 2. Agentes especializados en paralelo.** Varios agentes, cada uno dueño de una función, corriendo en una agenda. Comparten jerarquía de objetivos y no colaboran entre sí. La coordinación sigue siendo manual.
+3. **Nivel 3. Orquestación jerárquica.** Un agente CEO interpreta la misión de la compañía, la descompone en proyectos, asigna hacia abajo por un organigrama y escala los bloqueos hacia arriba, al directorio humano. Cada tarea de cada nivel remite a la misión.
+
+`The AI Enterprise, abr-2026`
+
+### Sources
+
+- `corpus/aienterprise-run-company-agents.web.md` — "The Three Levels of Agent Management", verbatim; la observación de que la mayoría de los profesionales de negocios está en el Nivel 1.
+
+### Speaker notes
+
+La escalera de Hinkle es el mejor recurso didáctico del corpus para esta audiencia porque está escrita en vocabulario de negocio y no de arquitectura.
+
+Preguntar en qué nivel se ubica cada uno. La respuesta honesta de casi toda la sala es Nivel 1, y eso vuelve concreta la distancia que la clase recorre.
+
+El Nivel 3 es el objetivo de diseño de Paperclip, y conviene decirlo recién en la sección 4. Acá alcanza con dejar la escalera parada.
+
+---
+
+## 5. El cambio de modelo mental
+
+<!-- template: quote -->
+
+### Content
+
+> «Uno deja de pensar "le estoy dando instrucciones a una IA" y empieza a pensar "estoy dirigiendo un equipo". Ese cambio de encuadre cambia cómo se diseñan los flujos de trabajo, cómo se asignan responsabilidades y cómo se evalúa el resultado.»
+
+`The AI Enterprise, abr-2026`
+
+### Sources
+
+- `corpus/aienterprise-run-company-agents.web.md` — el cambio de modelo mental, verbatim.
+- `corpus/paperclip-home.web.md` — testimonio de yash (@yashns1) con la misma formulación: "The shift from 'I am prompting an AI' to 'I am managing a team'".
+
+### Speaker notes
+
+**Original:** "You stop thinking 'I'm prompting an AI' and start thinking 'I'm managing a team.' That reframe changes how you design workflows, assign responsibilities, and evaluate output." — Mark R. Hinkle, The AI Enterprise, abril 2026.
+
+Esta lámina es la bisagra de la primera sección y conviene darle aire. El resto de la clase se apoya en que la audiencia acepte esta reformulación: si dirigir agentes se parece a dirigir un equipo, entonces las herramientas de dirección de equipos (organigrama, presupuesto, tickets, aprobaciones, auditoría) son el material correcto.
+
+Dos fuentes distintas del corpus repiten la frase casi igual, una del newsletter y otra de un testimonio en el sitio de Paperclip. Se puede mencionar como señal de que la formulación circula, no como evidencia de nada.
+
+---
+
+## 6. La pregunta que sigue
+
+### Content
+
+Si dirigir agentes se parece a dirigir un equipo, la primera decisión de diseño es la misma que en cualquier organización: **cuánto trabajo corre en paralelo**.
+
+- **La respuesta ingenua** Más agentes en paralelo, más rápido.
+- **La respuesta documentada** Depende del dominio, y las dos posiciones tienen evidencia.
+
+### Sources
+
+- `corpus/cognition-dont-build-multi-agents.web.md`
+- `corpus/anthropic-multi-agent-research.web.md`
+
+### Speaker notes
+
+Lámina de transición corta. Sirve para avisar que lo que viene es un desacuerdo real entre dos equipos serios y no una encuesta de opciones.
+
+Tiene su lámina simétrica en la apertura de la sección 3, que hace el mismo trabajo de bisagra hacia la tesis del ticket.
+
+---
+
+# 2. Repartir el trabajo
+
+**Goal of this section:** Dar la receta de reparto de trabajo entre agentes: qué forma funciona, qué límite tiene, cuándo conviene repartir, cuánto cuesta, y con qué patrón coordinarlo. Al salir de la sección la audiencia puede decidir para un caso propio si reparte, con qué patrón y qué está pagando.
+
+---
+
+## 1. Qué es un subagente
+
+### Content
+
+Un subagente es un agente que otro agente crea para una parte del trabajo, con su propia ventana de contexto. En el sistema de Anthropic, crear uno es una llamada a herramienta del agente principal: `run_subagent`.
+
+- **Ventana de contexto** El texto que el modelo puede tener a la vista en una sola corrida. La de Anthropic trunca a partir de los 200.000 tokens, y por eso el plan se guarda afuera.
+- **Fan-out / fan-in** El agente principal reparte subtareas y después junta los resultados.
+- **Lo que devuelve un subagente** Hallazgos destilados, no su historial completo.
+
+`Anthropic, jun-2025`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — `run_subagent` como herramienta del lead agent (fig1); truncado del contexto a 200.000 tokens (caption verbatim de fig2); "The essence of search is compression".
+
+### Speaker notes
+
+Definir esto antes del diagrama de la lámina siguiente, que lo usa entero.
+
+El detalle de los 200.000 tokens explica por qué en el diagrama de Anthropic la caja `Memory` está afuera del agente principal: el plan se escribe ahí antes de que exista ningún subagente, porque la ventana del lead no va a sobrevivir el loop.
+
+---
+
+## 2. La forma que funciona
+
+### Content
+
+La arquitectura que hoy tiene la mejor medición publicada es orchestrator-worker: un agente principal planifica y despacha subagentes especializados que trabajan en paralelo, cada uno con su propia ventana de contexto.
+
+![La arquitectura orchestrator-worker: lead agent con Memory al costado, tres search subagents en paralelo con iteración interna, y un citations subagent al final](images/s2-2-1-orchestrator-worker.png)
+<!-- ascii-source:
+                        Consulta
+                            |
+                            v
+   +------------+   +----------------------+   +----------+
+   | Citations  |<--| Lead agent           |<->|  Memory  |
+   | subagent   |   | (orchestrator)       |   |  (plan)  |
+   +------------+   +----------------------+   +----------+
+         |            ^        ^        ^
+         |            |        |        |
+         |            v        v        v
+         |      +---------+---------+---------+
+         |      | Search  | Search  | Search  |
+         |      | subag.1 | subag.2 | subag.3 |
+         |      +---------+---------+---------+
+         |         ^  |     ^  |     ^  |
+         |         +--+     +--+     +--+
+         v
+    Informe final
+-->
+<!-- ascii-note:
+intent: la arquitectura orchestrator-worker que produjo la mejora medida; es la forma de referencia del resto de la seccion.
+emphasize: el rombo (lead arriba, tres subagentes en paralelo abajo); los self-loops de cada subagente, que son la iteracion interna que permite devolver hallazgos destilados; Memory afuera del lead.
+labels: Consulta, Lead agent (orchestrator), Memory (plan), Search subagent 1-3, Citations subagent, Informe final.
+-->
+
+**+90,2%** sobre un agente único, en la eval interna de Anthropic (prueba propia, sin rúbrica ni conjunto de prueba públicos). `Anthropic, jun-2025`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — fig1 `fig1-architecture-overview.png`, transcripción completa; "a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval"; el registro marca que la eval es interna y no publica rúbrica ni conjunto de prueba.
+
+### Speaker notes
+
+Sobre "eval": es la prueba con la que un equipo mide a su propio sistema. Que sea interna significa que nadie de afuera puede repetirla, y por eso el 90,2% se cita como el número que Anthropic reporta sobre sí misma. La configuración que lo produce es Opus 4 de lead con Sonnet 4 de subagentes.
+
+El caso concreto que Anthropic da: pedir todos los miembros de directorio de las empresas de IT del S&P 500. El sistema multi-agente lo resolvió descomponiendo; el agente único no encontró la respuesta con búsquedas secuenciales lentas.
+
+Los self-loops de cada subagente importan: cada uno itera adentro antes de devolver, y por eso devuelve un hallazgo y no su historial.
+
+---
+
+## 3. Compartir el contexto no alcanza
+
+### Content
+
+Darle a cada subagente todo el contexto del que planificó no alcanza. Cada uno sigue sin ver el trabajo del hermano, así que los dos toman decisiones que el otro no conoce y el choque aparece recién al final, cuando alguien tiene que combinar.
+
+![Cada subagente hereda el contexto del lead pero no ve el trabajo de su hermano: las pilas de fichas junto a cada caja muestran qué puede ver cada agente](images/s2-3-1-contexto-no-compartido.png)
+<!-- ascii-source:
+                              Task
+                               |
+                               v
+                   +------------------------+
+       [G] <-------| Agent                  |
+                   | breaks down task       |
+                   +------------------------+
+                      |                  |
+                      v                  v
+   [G]         +--------------+   +--------------+         [G]
+   [B1] <------|  Subagent 1  |   |  Subagent 2  |------&gt; [B2]
+               +--------------+   +--------------+
+                      |                  |
+                      v                  v
+                   +------------------------+       [G] [B1]
+                   | Agent                  |-----&gt; [B2] [P]
+                   | combines the results   |
+                   +------------------------+
+                               |
+                               v
+                             Result
+
+   [G]  contexto del lead        [B1] trabajo de la subtarea 1
+   [B2] trabajo de la subtarea 2 [P]  trabajo de combinacion
+-->
+<!-- ascii-note:
+intent: mostrar que cada subagente hereda el contexto del lead pero no ve el del hermano; la pila de fichas junto a cada caja es lo que ese agente puede ver.
+emphasize: que la pila de Subagent 1 tiene [G][B1] y NO [B2], y la de Subagent 2 tiene [G][B2] y NO [B1]; la pila completa de cuatro fichas recien aparece en la caja que combina.
+labels: leyenda [G] [B1] [B2] [P] al pie del diagrama.
+-->
+
+`Cognition, jun-2025`
+
+### Sources
+
+- `corpus/cognition-dont-build-multi-agents.web.md` — fig2 `fig2-subagents-with-shared-context.png`, transcripción completa de las cuatro pilas de fichas; veredicto de esquina "Still Unreliable"; Principio 1 y Principio 2.
+
+### Speaker notes
+
+La regla en una línea: **toda acción lleva adentro una decisión que nadie enunció**, y dos decisiones en paralelo que se contradicen dan un resultado malo.
+
+Leer las pilas de fichas en voz alta, que es donde está el argumento: el subagente 1 tiene el contexto del lead y su propio trabajo, y nada del hermano; el subagente 2, al revés. La pila completa aparece recién en la caja que combina, que es donde se descubre el problema.
+
+El ejemplo del artículo, por si sirve en sala: la tarea es clonar Flappy Bird, una subtarea hace el fondo y la otra el pájaro. Con todo el contexto compartido, igual salen en estilos visuales distintos, porque ninguno de los dos vio lo que decidía el otro.
+
+El mismo hueco se ve en el sistema de Anthropic: entre sus dos subagentes de búsqueda no hay ningún mensaje en todo el diagrama de proceso. Ahí no molesta, porque cada uno devuelve un hallazgo destilado y no toca nada. La lámina siguiente convierte eso en regla.
+
+La analogía para management: dos equipos que reciben el mismo brief y no se hablan durante el trabajo. El brief compartido no evita el choque de criterios.
+
+---
+
+## 4. Cuándo repartir, y cuándo no
+
+### Content
+
+- **Si el trabajo lee** Investigación, búsqueda, lectura de fuentes. Dos subagentes que leen cosas distintas no se pisan, y devuelven un hallazgo en vez de su historial. Repartir paga.
+- **Si el trabajo escribe sobre algo compartido** Código, un mismo documento, una misma base. Cada acción cambia el terreno del otro: un solo hilo, o límites explícitos entre quienes escriben.
+- **La frontera, en palabras de Anthropic** *«la mayoría de las tareas de código tienen menos partes realmente paralelizables que las de investigación, y los agentes todavía no son buenos coordinando ni delegando entre ellos en tiempo real»*
+
+`Anthropic, jun-2025`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — el límite del dominio, verbatim; criterios de encaje positivo ("valuable tasks that involve heavy parallelization, information that exceeds single context windows, and interfacing with numerous complex tools"); "The essence of search is compression"; el registro señala que en el diagrama de proceso no existe mensaje alguno entre `Subagent1` y `Subagent2`.
+- `corpus/cognition-dont-build-multi-agents.web.md` — el dominio donde las acciones mutan estado compartido; "Actions carry implicit decisions, and conflicting decisions carry bad results".
+
+### Speaker notes
+
+**Original:** "most coding tasks involve fewer truly parallelizable tasks than research, and LLM agents are not yet great at coordinating and delegating to other agents in real time." — Anthropic, junio 2025.
+
+Es la lámina que convierte la lámina anterior en criterio aplicable, y la pregunta que la audiencia se lleva para sus propios casos es de una sola línea: el trabajo que quiero repartir, ¿lee o escribe?
+
+Leer tolera hermanos que no se hablan. Escribir sobre algo compartido, no. Y el que marca ese límite es el equipo que más ganó paralelizando, lo cual le da peso.
+
+Si alguien pregunta por el caso intermedio (repartir escritura sobre archivos distintos), la respuesta honesta es que funciona mientras los límites estén escritos antes y nadie los cruce. El apéndice de Anthropic sugiere una variante: que cada subagente escriba su salida a un archivo y devuelva solo una referencia liviana, para no pasar todo por el coordinador.
+
+---
+
+## 5. El precio de paralelizar
+
+<!-- template: stat -->
+
+### Content
+
+El token es la unidad en la que el proveedor del modelo mide y factura el texto, y se publica a tanto el millón: todo lo que un agente lee y escribe pasa por esa caja.
+
+- **~15×** los tokens de un chat, para un sistema multi-agente. `Anthropic, jun-2025`
+- **~4×** los tokens de un chat, para un agente único. `Anthropic, jun-2025`
+- **80%** de la varianza de desempeño en BrowseComp explicada por el uso de tokens solo. `Anthropic, jun-2025`
+
+Anthropic saca de ahí la conclusión de gestión, no de ingeniería: *«los sistemas multi-agente piden tareas cuyo valor alcance para pagar la mejora de desempeño»*
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — multiplicadores 4× y 15× sobre chat; descomposición de varianza en BrowseComp (tres factores explican 95%, el uso de tokens solo explica 80%); condición de viabilidad económica, verbatim.
+- `corpus/koreai-orchestration-patterns.web.md` — "Token consumption and cost efficiency" como primera de las cuatro dimensiones que mueve la elección de patrón; sostiene la línea de definición del token.
+
+### Speaker notes
+
+**Original:** "multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance." — Anthropic, junio 2025.
+
+El 15× es el número que un manager va a anotar, y esta lámina es la primera que lo gasta, así que la definición de token va acá arriba en una línea. Con el precio por millón que publica el proveedor, la cuenta se hace en pesos en el pizarrón: cuánto sale la tarea como chat, ese número por 15, y comparado contra el tope mensual de un agente.
+
+**Traer el precio vigente al dictado.** El material capturado no incluye ninguna lista de precios, así que el precio por millón de tokens del proveedor que se vaya a mencionar hay que buscarlo el día de la clase.
+
+El 80% viene con una lectura incómoda que conviene decir: buena parte de la mejora del multi-agente se explica porque gasta más tokens, no porque sea más inteligente. Anthropic lo dice en su propio texto ("multi-agent systems work mainly because they help spend enough tokens to solve the problem").
+
+Los tres factores que explican el 95% son uso de tokens, cantidad de llamadas a herramientas y elección de modelo. Dato lateral útil: subir de Sonnet 3.7 a Sonnet 4 dio más mejora que duplicar el presupuesto de tokens.
+
+---
+
+## 6. Patrón supervisor
+
+### Content
+
+Un orquestador central recibe el pedido, lo descompone, delega en especialistas, monitorea, valida y sintetiza la respuesta.
+
+![Patrón supervisor de Kore.ai: USER arriba, ORCHESTRATOR al medio con capacidades de razonamiento, planificación, ruteo y reflexión, y tres agentes especialistas abajo](images/koreai-supervisor-pattern.png)
+
+`Kore.ai, oct-2025 (act. jul-2026)`
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — figura `supervisor-pattern.webp`, transcripción completa; el orquestador "receives the user request, decomposes it into subtasks, delegates work to specialized agents, monitors progress, validates outputs, and synthesizes a final unified response".
+
+### Speaker notes
+
+Las cuatro capacidades del orquestador (`Reasoning`, `Planning`, `Routing`, `Reflection`) nombran el trabajo de gestión como distinto del trabajo de ejecución. Es una descripción de puesto, y mapea directo sobre lo que hace un manager. Señalarlas en la imagen.
+
+Los tres agentes de abajo llevan las mismas tres filas (`Scope & Instructions`, `Knowledge`, `Tools`) y ninguna fila de orquestación. Guardar ese detalle: es la única diferencia estructural con la figura siguiente.
+
+Entre `USER` y `ORCHESTRATOR` hay dos canales dibujados por separado, `Input` bajando y `Response` subiendo. Pedido y respuesta viajan por vías distintas.
+
+El flujo de datos de mínimo privilegio es parte del patrón según Kore.ai: el orquestador da a cada agente solo el dato que necesita. Esa idea vuelve en la sección 3.
+
+Es la misma forma de la lámina 2.2, dibujada acá sin marca de producto y en vocabulario de negocio.
+
+---
+
+## 7. Red adaptativa de agentes
+
+### Content
+
+Sin orquestador. Cada agente decide si ejecuta, delega o enriquece la tarea antes de pasarla.
+
+![Patrón de red adaptativa de Kore.ai: seis agentes pares conectados entre sí, cada uno con su propia fila de orquestación, y una caja USER sin ningún conector](images/koreai-adaptive-network-pattern.png)
+
+`Kore.ai, oct-2025 (act. jul-2026)`
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — figura `AA-network-pattern.webp`, transcripción completa; la caja `USER` aparece sin conector alguno; los seis agentes llevan la píldora `Orchestration` que los del patrón supervisor no tienen.
+
+### Speaker notes
+
+La única diferencia estructural entre las dos figuras es una fila: acá cada agente lleva `Orchestration`. La coordinación se replica en cada par en vez de vivir en un nodo. Eso compra latencia baja y menos idas y vueltas, y cuesta que cada agente tenga que saber enrutar y que nadie tenga la foto completa.
+
+Señalar la caja `USER` arriba: está dibujada sin ningún conector. La figura nunca dice cómo entra un pedido a la malla. Los rótulos `Start Agent` y `Current Agent` dicen que "quién manda ahora" es una posición móvil y no un rol, que es la objeción de gobernanza a este patrón.
+
+El grafo es parcial: `AGENT 1` y `AGENT 3` no están unidos, y `AGENT 6` cuelga solo de `AGENT 3`. No hay hub.
+
+Kore.ai desaconseja este patrón cuando la trazabilidad y el debugging son prioritarios. Vale subrayarlo porque es exactamente lo que la sección siguiente pide.
+
+---
+
+## 8. La tabla de decisión
+
+### Content
+
+| Dimensión | Supervisor | Red adaptativa | Custom |
+|---|---|---|---|
+| Estructura de control | Centralizada | Descentralizada | Programable |
+| Latencia | Más alta | Más baja | Variable |
+| Complejidad | Baja | Media | Alta |
+| Uso de tokens | Alto | Optimizado | Depende |
+| Mejor para | Workflows multi-dominio | Tiempo real o conversacional | Sistemas regulados o propietarios |
+| Madurez de equipo | Mínima | Intermedia | Ingeniería AI avanzada |
+| Esfuerzo de mantenimiento | Bajo | Medio | Alto |
+
+Tres filas seguidas de la columna Supervisor: **Complejidad baja**, **Uso de tokens alto**, **Latencia más alta**. El patrón supervisor es el barato de construir y el caro de operar.
+
+`Kore.ai, oct-2025 (act. jul-2026)`
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — figura `implementation-recomendation.webp`, tabla completa transcrita verbatim (traducida al español acá, con los valores intactos); filas adyacentes `Complexity: Low`, `Token usage: High` y `Latency: Higher` en la columna del patrón supervisor. El registro del Librarian marca que el intercambio nunca se enuncia en el texto del artículo.
+
+### Speaker notes
+
+Es el artefacto más directamente reutilizable del corpus para esta audiencia: una tabla de decisión en vocabulario de negocio que responde "cuál elijo" sin una línea de código.
+
+Advertencia de cita: son aserciones de un proveedor sin benchmark, sin unidades y sin fuente. Se presentan como guía de Kore.ai, no como medición. Lo mismo vale para el "más de 200%" de variación de tokens entre patrones que el artículo menciona sin base ni contexto de medición; conviene no llevarlo a lámina.
+
+Leer las tres celdas del intercambio en voz alta y dejar que la sala arme la frase: cada salto pasa por el hub, así que sube la latencia; el orquestador relee contexto en cada ronda, así que sube el gasto de tokens. Es el mismo intercambio que el 15× de la lámina 2.5, ahora como propiedad de un patrón concreto. Para management: el costo de construcción se ve en el proyecto, el de operación aparece después, y la arquitectura se elige mirando el primero.
+
+La columna `Custom` introduce una tercera opción que ninguna de las dos figuras anteriores dibuja. No hay diagrama de ella en el corpus, así que no corresponde dar a entender que se mostró una tercera arquitectura.
+
+---
+
+## 9. Un caso: cómo se descompone
+
+### Content
+
+Pedido: *«Cancelá el crédito del auto con la plata de mi caja de ahorro.»*
+
+1. **El orquestador descompone** cuatro pasos: cotizar el saldo, verificar fondos, ejecutar la transferencia, generar la confirmación.
+2. **Asigna tres especialistas** Loan Agent cotiza saldo, interés y penalidades. Transaction Manager verifica saldo, límites diarios y umbrales de fraude. Payment Processor ejecuta la transferencia.
+3. **Corre dos en paralelo** Loan Agent y Transaction Manager a la vez; el Payment Processor arranca cuando los dos volvieron.
+
+`Kore.ai, oct-2025 (act. jul-2026)`
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — ejemplo "Supervisor — loan payoff in enterprise banking", pasos 1, 2, 3 y 5 verbatim.
+
+### Speaker notes
+
+**Original:** "Pay off my car loan using my savings account." — Kore.ai, oct-2025.
+
+El mejor ejemplo del corpus para una audiencia de negocio: usa un proceso bancario que ya conocen.
+
+Notar que el paralelismo acá es el del patrón supervisor de la lámina 2.6, y encaja con el criterio de la sección 2: cotizar el saldo y verificar los fondos son dos lecturas independientes. Ninguna de las dos escribe. La escritura (la transferencia) queda sola y al final.
+
+La lámina siguiente muestra las dos decisiones de gobierno que este mismo caso trae.
+
+Sigue siendo material de proveedor: no hay implementación mostrada ni cliente citado.
+
+---
+
+## 10. Qué ve cada agente, y qué se valida
+
+### Content
+
+- **Cada agente recibe solo su parte del dato** Loan Agent ve datos de préstamo enmascarados. Transaction Manager ve saldo y umbrales de política, sin datos del préstamo. Payment Processor ve identificadores seudonimizados, sin PII (datos personales identificables).
+- **La validación ocurre antes de ejecutar** Que el saldo coincida con los fondos, que cumpla política y que la cotización siga vigente. Si algo no cierra, el orquestador replanifica.
+- **Todo queda registrado** El rastro de razonamiento y los detalles de la transacción quedan para cumplimiento y auditoría.
+
+`Kore.ai, oct-2025 (act. jul-2026)`
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — ejemplo "Supervisor — loan payoff", pasos 4, 6, 7 y 8 verbatim; "This ensures minimal data exposure while maintaining continuity"; "The reasoning trace and transaction details are logged for compliance and audit purposes".
+
+### Speaker notes
+
+Punto uno: que cada agente vea solo su parte del dato es una decisión de diseño de seguridad, y es lo que la sección 3 llama radio de daño acotado. Es también la respuesta práctica a "¿y si un agente se comporta mal?": limitar lo que puede ver antes de que actúe.
+
+Sobre PII: son los datos con los que se puede identificar a una persona concreta (nombre, documento, número de cuenta). El caso los reemplaza por identificadores seudonimizados, que no valen nada fuera del sistema que los emitió. Aclarar que esto no tiene relación con los tokens que factura el proveedor del modelo, aunque la fuente en inglés use la palabra "tokenized" para las dos cosas. Son dos sentidos distintos: el token de facturación es un fragmento de texto que se cobra; el identificador seudonimizado es un reemplazo de un dato sensible. En el deck el segundo aparece siempre como "seudonimizado".
+
+Punto dos: la validación ocurre antes de ejecutar la transferencia, no después. Es un gate, aunque acá lo pase una máquina y no una persona.
+
+Punto tres es la bisagra hacia la sección 3: el registro no es un agregado, es parte del patrón.
+
+---
+
+## 11. La receta, en cinco líneas
+
+<!-- format: editorial -->
+
+### Content
+
+- **Repartir solo lo que lee** Lo que escribe sobre estado compartido va en un solo hilo, o con límites escritos antes.
+- **Pagar el reparto solo donde vale** Un sistema multi-agente consume alrededor de 15× lo que consume un chat. `Anthropic, jun-2025`
+- **Supervisor cuando importa la trazabilidad** Barato de construir, caro de operar. `Kore.ai, oct-2025`
+- **Red adaptativa cuando importa la latencia** Y nadie tiene la foto completa. `Kore.ai, oct-2025`
+- **A cada agente, solo su parte del dato** Y validar antes de ejecutar, no después. `Kore.ai, oct-2025`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — multiplicador de 15× sobre chat; condición de viabilidad económica; el límite del dominio.
+- `corpus/koreai-orchestration-patterns.web.md` — tabla de selección de patrón; mínimo privilegio y validación previa en el ejemplo del pago del préstamo; "choose the simplest pattern that effectively meets your business requirements".
+- `corpus/cognition-dont-build-multi-agents.web.md` — el costo de repartir trabajo que muta estado compartido.
+
+### Speaker notes
+
+Es la lámina que la sala fotografía. Las cinco líneas son la sección entera y ninguna necesita saber cómo funciona un modelo por dentro.
+
+El orden no es casual: las dos primeras deciden si se reparte, las dos del medio deciden la forma, y la última es la que se olvida y la que más cuesta cuando falla.
+
+La quinta línea es también la bisagra hacia la sección siguiente. Dar a cada agente solo su parte del dato y validar antes de ejecutar son decisiones que hay que poder mostrar después, y eso pide un lugar donde queden escritas.
+
+Kore.ai lo resume en una regla que conviene decir: elegir el patrón más simple que cumpla el requisito del negocio.
+
+---
+
+# 3. El ticket
+
+**Goal of this section:** Instalar la tesis de la clase. El ticket es a la vez unidad de trabajo, registro de decisión y rastro de auditoría, y esa triple función vuelve gobernable a un equipo de agentes. La sección define los términos que la audiencia necesita y da el criterio con el que se juzga cualquier producto de orquestación, incluido el de la sección 4.
+
+---
+
+## 1. De elegir patrón a rendir cuentas
+
+### Content
+
+Las tres secciones anteriores contestaron **cómo se reparte el trabajo**. Ninguna contestó las dos preguntas que un directorio hace primero:
+
+- **¿Quién autorizó esto?** El patrón dice quién ejecuta. No dice quién aprobó.
+- **¿Cuánto costó?** El multiplicador dice cuánto gasta. No dice a qué se le imputa.
+
+Las dos se contestan con la misma pieza, y el resto de la clase se apoya en ella.
+
+### Sources
+
+- `corpus/koreai-orchestration-patterns.web.md` — los tres patrones resuelven coordinación; la trazabilidad aparece como propiedad deseable, sin mecanismo propio.
+- `corpus/paperclip-tasks.web.md` — el ticket como unidad con dueño, estado, hilo y definition of done.
+
+### Speaker notes
+
+Lámina bisagra, simétrica a la 1.7. Sin ella la sala llega al ticket en la lámina 30 sin ver por qué el argumento se mueve de arquitectura a gobierno.
+
+Decirlo con esas palabras: hasta acá elegimos una forma de repartir trabajo. Lo que sigue es cómo se rinde cuenta de ese trabajo.
+
+La respuesta es una sola pieza y conviene no adelantarla; la lámina 3.4 la muestra entera.
+
+---
+
+## 2. Qué es un ticket
+
+### Content
+
+Un ticket es una unidad de trabajo con dueño único, estado, hilo de conversación y definición de terminado.
+
+- **Dueño único** Un solo agente responsable a la vez. Paperclip lo impone para evitar trabajo duplicado.
+- **Estado que significa algo** in progress, blocked, in review, done. Un ticket bloqueado nombra a su dueño y la acción que lo desbloquea.
+- **Hilo** La conversación de la tarea, escrita para el humano que la va a leer después.
+- **Definition of done** Los criterios de aceptación que el trabajo tiene que cumplir antes de cerrar.
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — "The unit of work in Paperclip is a task an agent owns — with a status, blockers, a thread, and a definition of done"; estados; "Blocked tasks name the owner and the unblock action".
+- `corpus/aienterprise-run-company-agents.web.md` — "Only one agent can own a task at a time — enforced automatically to prevent duplicate work".
+
+### Speaker notes
+
+Buena parte de la sala trabaja con Jira o Asana y la palabra les es familiar; lo que hay que hacer explícito es que acá el ticket no es un artefacto de seguimiento, es la interfaz por la que se le habla a un agente.
+
+Nota de inconsistencia del corpus que conviene tener a mano: el ciclo de vida aparece dos veces con listas distintas. El sitio de Paperclip nombra in progress / blocked / in review / done; el newsletter de abril reporta backlog → todo → in_progress → in_review → done. Ninguna es autoritativa.
+
+---
+
+## 3. Qué es un audit trail
+
+### Content
+
+Un audit trail es el registro append-only de lo que pasó: qué leyó cada agente, qué decidió, qué ejecutó, con qué costo y en qué momento.
+
+- **Append-only** Se agrega, no se edita ni se borra.
+- **Por corrida** Comandos, commits, comentarios y costos de cada ejecución.
+- **Para qué sirve** Responder "quién autorizó esto" con un link y no con una excavación.
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-home.web.md` — "Immutable audit log. Append-only history. No edits, no deletions. Full accountability."
+- `corpus/paperclip-governance.web.md` — "Each run records what the agent read, decided, and did — commands, commits, comments, costs"; "the answer is a link, not an archaeology project".
+
+### Speaker notes
+
+Advertencia técnica que vale decir en clase, porque es exactamente el tipo de matiz que un MiM tiene que aprender a detectar: en un deployment self-hosted sobre Postgres, la inmutabilidad es una política, no una propiedad criptográfica. Nada en el material capturado describe evidencia de manipulación. "Append-only" describe cómo se usa la tabla, no una garantía sobre quién puede tocarla.
+
+Para el negocio: un audit trail sirve si alguien lo lee. La pregunta útil es quién en la organización lo revisa y cada cuánto.
+
+---
+
+## 4. El ticket hace tres trabajos a la vez
+
+### Content
+
+![El ticket como una sola pieza que sostiene tres funciones: unidad de trabajo, registro de la decisión y rastro de auditoría](images/s3-4-1-ticket-tres-trabajos.png)
+<!-- ascii-source:
+                     +--------------------------------+
+                     |            TICKET              |
+                     +--------------------------------+
+                     |  dueno unico                   |
+                     |  estado                        |
+                     |  hilo de conversacion          |
+                     |  definition of done            |
+                     +--------------------------------+
+                        |            |            |
+                        v            v            v
+          +----------------+ +--------------+ +------------------+
+          | UNIDAD DE      | | REGISTRO DE  | | RASTRO DE        |
+          | TRABAJO        | | LA DECISION  | | AUDITORIA        |
+          |                | |              | |                  |
+          | quien hace que | | que se pidio | | que leyo, decidio|
+          | y que esta     | | y quien lo   | | y ejecuto, con   |
+          | bloqueado      | | aprobo       | | costo y hora     |
+          +----------------+ +--------------+ +------------------+
+-->
+<!-- ascii-note:
+intent: una sola pieza (el ticket) sostiene tres funciones distintas de la organizacion; es la tesis de la charla dibujada.
+emphasize: que las tres cajas de abajo cuelgan del MISMO objeto de arriba; los cuatro campos del ticket como origen de las tres funciones.
+labels: TICKET, UNIDAD DE TRABAJO, REGISTRO DE LA DECISION, RASTRO DE AUDITORIA.
+-->
+
+Sin esa pieza hay agentes actuando. Con ella hay una organización que se puede inspeccionar y frenar.
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — el ticket como unidad de trabajo con dueño, estado, hilo y definition of done; "a thread that doubles as the record".
+- `corpus/paperclip-home.web.md` — el ticket como canal de comunicación y a la vez registro: "Every instruction, every response, every tool call and decision is recorded with full tracing".
+- `corpus/paperclip-heartbeats.web.md` — "Task threads double as the audit log".
+- `corpus/koreai-orchestration-patterns.web.md` — "The reasoning trace and transaction details are logged for compliance and audit purposes" como propiedad del patrón, no como agregado.
+
+### Speaker notes
+
+Es la lámina central de la clase. Dedicarle tiempo.
+
+El argumento: en una organización humana estas tres funciones viven en artefactos distintos. El trabajo está en el tablero, la decisión en un mail o una reunión, la auditoría en un sistema aparte que alguien completa después. Con agentes las tres colapsan en el mismo objeto, porque el agente escribe su propio hilo mientras trabaja.
+
+La consecuencia práctica para un manager: la calidad del gobierno depende de la calidad del ticket. Un ticket sin dueño no tiene a quién frenar; sin estado no se sabe qué está pasando; sin hilo no hay qué auditar.
+
+Cuatro registros del corpus dicen la misma cosa con palabras distintas, y uno de ellos es de un proveedor que no vende Paperclip (Kore.ai). Esa coincidencia entre fuentes que compiten es lo más cerca que llega el corpus a una validación.
+
+---
+
+## 5. Tickets con dueño, no mensajes con onda
+
+<!-- template: quote -->
+
+### Content
+
+> «Tickets con dueño, no mensajes con onda.»
+
+> «"Terminado" es un veredicto, no algo que el agente se autoproclama. Cada tarea tiene un solo dueño, un estado que significa algo, y un hilo que se lee como el registro que es.»
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — los dos títulos de sección, verbatim.
+
+### Speaker notes
+
+**Original:** "Tickets with owners, not messages with vibes." · "'Done' is a verdict, not a self-report. Every task has one owner, a status that means something, and a thread that reads like the record it is." — paperclip.ing, agosto 2026.
+
+Las dos frases son de la página de producto de Paperclip y sirven como formulación breve de la tesis. Presentarlas como lo que son: copy de marketing bien escrito que da en el clavo conceptual.
+
+"Done is a verdict, not a self-report" tiene un paréntesis crítico que se cobra en la lámina 4.7: en la maqueta del propio sitio, quien verifica el trabajo de un agente a las 02:31 es otro agente (`Vera · QA · claude`). Avisar acá que ese punto vuelve, y dejarlo para allá.
+
+---
+
+## 6. Qué es blast radius
+
+### Content
+
+El blast radius es el conjunto de cosas que un agente puede dañar si se equivoca o si alguien lo manipula.
+
+- **Se acota antes de actuar** No se corrige después.
+- **Tres perillas** qué puede leer, a dónde puede salir a la red, con qué credenciales.
+- **Cómo se ve en concreto** La corrida de un ticket sale a tres destinos y nada más: el repositorio, el proveedor del modelo y el registro de paquetes. Todo lo demás, denegado por defecto.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-security.web.md` — "Autonomy with a blast radius you set"; "Agents move fast; the damage they can do stays bounded"; mock-up "Sandbox — network policy" con `Deny by default` y los tres destinos permitidos para la corrida `PAP-1042`. El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
+- `corpus/koreai-orchestration-patterns.web.md` — mínimo privilegio como parte del patrón supervisor: "The orchestrator provides each agent with only the data necessary to complete its task securely".
+
+### Speaker notes
+
+El término viene de seguridad y la audiencia del MiM probablemente no lo tenga. Explicarlo con la analogía de la puerta cortafuego: no evita el incendio, limita hasta dónde llega.
+
+La formulación de Paperclip es buena y la clase se la puede quedar: la autonomía viene con un radio de daño que alguien define. Quien define ese radio es el manager, y es una decisión que hoy nadie está tomando de forma explícita en la mayoría de las organizaciones.
+
+Los tres destinos salen de la política de red que el sitio muestra para la corrida del ticket `PAP-1042`: `api.github.com`, `api.anthropic.com` y `registry.npmjs.org`, con `* everything else` en `deny`. Es una maqueta, así que la forma es la enseñanza y los destinos son ilustrativos. Escribirlos en el pizarrón si la sala quiere verlos.
+
+Decir en voz alta la fila del proveedor del modelo, porque es la que corrige sola una promesa del propio sitio: la misma política que acota el radio de daño deja pasar `api.anthropic.com`. El sitio afirma en otra página que "100% of your data stays on your infra", y no es literal: Paperclip no recibe los datos, el proveedor del modelo sí. La lámina 5.4 lo dice de frente.
+
+Advertencia de la propia página: la política de red aplica solo en proveedores de sandbox que la soporten, y el aislamiento depende del proveedor y de la imagen que se configure. Paperclip provee la superficie para expresar el límite, no el aislamiento.
+
+Conecta directo con el punto 1 de la lámina 2.10: el reparto de datos del caso del préstamo es esta misma idea aplicada antes de que el agente actúe.
+
+---
+
+## 7. Los tres requisitos
+
+### Content
+
+- **Instrumentación** Trazado de producción de las decisiones y las interacciones, más checkpoints para retomar desde donde falló. Anthropic lo describe como el sustrato con el que depura su propio sistema. `Anthropic, jun-2025`
+- **Radio de daño acotado** Workspace aislado por corrida, egress restringido a los destinos que la tarea necesita, entorno destruido al liberarse. `Paperclip, ago-2026`
+- **Acceso a herramientas con mínimo privilegio** Cada agente recibe solo el dato y la credencial que su tarea requiere; los secretos se resuelven en tiempo de despacho. `Kore.ai, oct-2025` · `Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — trazado completo de producción de patrones de decisión e interacción; retomar desde el punto de falla en vez de reiniciar; checkpoints y lógica de reintento.
+- `corpus/paperclip-security.web.md` — workspaces de ejecución aislados, leases, egress restringido, referencias a secretos resueltas en runtime, valores user-scoped nunca mostrados.
+- `corpus/koreai-orchestration-patterns.web.md` — mínimo privilegio en el patrón supervisor; sandbox gestionado con cifrado, RBAC y mínimo privilegio en el patrón custom.
+
+### Speaker notes
+
+Los tres requisitos no salen de una sola fuente: se arman con tres registros del corpus que llegan al mismo lugar desde intereses distintos. Vale decirlo, porque el método importa tanto como la lista.
+
+Orden de aplicación en la práctica: primero mínimo privilegio (limita lo que se puede hacer), después radio de daño (limita hasta dónde llega lo que igual pasó), y la instrumentación al final porque solo sirve si las dos anteriores dejaron algo que registrar.
+
+Anthropic agrega un matiz que vale mencionar: monitorean patrones de decisión y estructuras de interacción sin mirar el contenido de las conversaciones individuales, por privacidad. Es una decisión de diseño de auditoría que un manager puede copiar.
+
+---
+
+## 8. La prueba de la orquestación
+
+### Content
+
+Un sistema de agentes se puede llamar gobernado si tiene respuesta para las tres preguntas:
+
+1. **¿Cómo se bloquea una acción antes de que ocurra?** Approval gates sobre las acciones que la organización designe.
+2. **¿Cómo queda registrada?** Rastro por corrida, con costo y con la persona que aprobó.
+3. **¿Cómo se detiene lo que ya está corriendo?** Pausa y cancelación en cualquier nivel.
+
+La cuarta pregunta, revertir lo ya ejecutado, no tiene respuesta seria para acciones externas. Un post publicado o un mail enviado no se deshacen.
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-governance.web.md` — approval gates; per-run logs con comandos, commits, comentarios y costos; "Pause, cancel, and rewind controls at every level"; el registro del Librarian marca que *rewind* aparece una sola vez, nunca se define y ningún otro registro lo menciona.
+
+### Speaker notes
+
+Es el criterio con el que la audiencia puede juzgar cualquier producto de orquestación, incluido el que viene en la sección siguiente. Las tres preguntas se aplican en sala a la herramienta que alguien esté evaluando.
+
+El cuarto punto es una corrección deliberada al material fuente. La página de gobernanza de Paperclip lista "Pause, cancel, and rewind controls at every level". La palabra *rewind* aparece una sola vez en todo el corpus, no se define en ningún lado, e implica deshacer efectos ya ejecutados afuera, que para una publicación o un mail no es creíble. Marcarlo acá enseña el hábito que la clase quiere dejar: leer el material de un producto contra sí mismo, y desconfiar de la palabra que aparece una sola vez y nunca se define.
+
+Si alguien pregunta por qué importa la distinción entre bloquear y detener: bloquear ocurre antes de la acción y es barato; detener ocurre durante y deja trabajo a medias que alguien tiene que limpiar.
+
+---
+
+# 4. Controles de Paperclip
+
+**Goal of this section:** Recorrer los mecanismos con los que Paperclip gobierna un equipo de agentes (organigrama, objetivos, heartbeats, tickets, presupuestos, aprobaciones), cada uno amarrado al problema abstracto que responde. La plataforma que corre por debajo queda para la sección 5.
+
+---
+
+## 1. Qué es Paperclip
+
+### Content
+
+Paperclip es una capa de gestión sobre agentes que ya existen. No provee el modelo ni el runtime: administra los que se traigan.
+
+- **Control plane** Administra agentes sin importar cómo fueron construidos.
+- **Framework** Define cómo se construyen los agentes, qué roles toman y cómo se pasan el trabajo. CrewAI es un framework; Paperclip no.
+- **Cómo llega** MIT, self-hosted, `npx paperclipai onboard --yes`. Versión capturada: v2026.817.0, 17 de agosto de 2026.
+
+`The AI Enterprise, abr-2026` · `Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/aienterprise-run-company-agents.web.md` — distinción control plane / framework, verbatim; CrewAI como framework complementario vía adapter HTTP.
+- `corpus/paperclip-bring-your-own-agent.web.md` — "Paperclip is a workforce layer, not a model".
+- `corpus/paperclip-home.web.md` — comando de instalación; release v2026.817.0.
+
+### Speaker notes
+
+La distinción control plane contra framework es la más limpia del corpus y vale que la audiencia se la lleve, porque ordena todo el mercado de herramientas de agentes en dos categorías.
+
+Analogía de management: el framework decide cómo se contrata y se entrena a la gente; el control plane es el organigrama, el presupuesto y el sistema de aprobaciones que existe por encima, con independencia de dónde vino cada persona.
+
+Las dos palabras que quedan sin desplegar acá, runtime y self-hosted, se definen en la lámina siguiente y en la 6.5. Avisar que llegan.
+
+El corpus reporta que CrewAI mueve 1.400 millones de automatizaciones agénticas en organizaciones como PwC, IBM, Capgemini y NVIDIA, atribuido a Insight Partners a través del newsletter. Es una cifra de tercera mano; si se usa, decir la cadena.
+
+---
+
+## 2. Qué es un runtime
+
+### Content
+
+El runtime es el programa que de verdad ejecuta al agente: el que habla con el modelo, corre las herramientas y produce el trabajo.
+
+- **Paperclip no es un runtime** Reparte tareas, mide gasto y guarda el rastro. El trabajo lo hace otro programa.
+- **Runtimes nombrados como soportados** Claude, Codex, Gemini, Cursor, Hermes, OpenClaw, Pi, OpenCode. También scripts de Python, comandos de shell y webhooks HTTP.
+- **Por qué importa para gobierno** Lo que un agente hace adentro de su propio runtime queda fuera del alcance de Paperclip: la plataforma gobierna lo que pasa por la plataforma. `Paperclip, ago-2026`
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-bring-your-own-agent.web.md` — "An adapter is the bridge between Paperclip and the AI system that actually runs an agent"; "Paperclip is a workforce layer, not a model"; strip de ocho runtimes.
+- `corpus/paperclip-home.web.md` — runtimes soportados; "anything that can receive a heartbeat signal".
+- `corpus/aienterprise-run-company-agents.web.md` — "What an individual agent does during a heartbeat is determined by its own system prompt and adapter runtime".
+
+### Speaker notes
+
+Término sin el cual el tercer punto de esta lámina no aterriza. Definirlo acá, temprano, y volver a nombrarlo en cada lámina de la sección.
+
+El tercer punto es el límite más importante de todo el material de Paperclip y conviene decirlo con las palabras del propio FAQ del sitio: "Paperclip has governance and control modules for what your agents can do to modify Paperclip… However, your agents are your own and you secure them however you want to." Un tercero lo resume más corto: governance controla contrataciones, no conducta. El gate protege el organigrama; lo que el agente hace adentro de su runtime durante un heartbeat queda registrado, no frenado.
+
+La imagen que funciona: el runtime es el empleado que hace la tarea; Paperclip es la oficina donde ese empleado tiene escritorio, jefe y presupuesto. La oficina ve entrar y salir a la persona, y no ve lo que piensa mientras trabaja.
+
+El tercer punto es el que hay que dejar sembrado. Anunciarlo sin desarrollarlo; se cobra en 7.4.
+
+---
+
+## 3. OpenClaw y Paperclip
+
+<!-- template: quote -->
+<!-- generate-image: right | la diferencia entre una pieza suelta y una estructura que la contiene y le da lugar -->
+
+### Content
+
+> «OpenClaw es un empleado, Paperclip es la compañía.»
+
+Resolver Vicky (@resolvervicky), en el muro de testimonios del propio sitio.
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-home.web.md` — testimonio de Resolver Vicky (@resolvervicky), verbatim.
+- `corpus/github-paperclip-repo.web.md` — la misma frase reportada como línea central del README; el registro es una reconstrucción a mano (GitHub devolvió 403), así que la atribución al README no está verificada y no va a lámina.
+
+### Speaker notes
+
+**Original:** "OpenClaw is an employee, Paperclip is the company." — Resolver Vicky (@resolvervicky), muro de testimonios de paperclip.ing, agosto 2026.
+
+Es la bisagra entre los dos movimientos de la clase y conviene usarla como tal.
+
+Sobre la fuente: la frase está verificada como testimonio en el sitio de Paperclip, y eso es lo que dice la lámina. Circula además una versión que la atribuye al README del proyecto, pero viene de una reconstrucción a mano, porque el fetcher recibió un 403 de GitHub y no hay captura verbatim. No decirla como cita del README.
+
+El muro de testimonios no es evidencia de nada: son autoseleccionados, sin fecha y sin link, y el marquee los repite cinco veces en el HTML.
+
+---
+
+## 4. Org Chart
+
+### Content
+
+Los agentes tienen rol, título, línea de reporte y descripción de puesto. Las instrucciones del rol persisten en cada tarea que el agente toma.
+
+![Organigrama de agentes: CEO con la misión de la compañía arriba, CMO y CTO debajo, y agentes hoja con su runtime y su cadencia de heartbeat](images/s4-4-1-org-chart-agentes.png)
+<!-- ascii-source:
+  CEO  (claude_local)
+  Mision: Grow newsletter to 50K subscribers
+   |
+   +-- CMO  (claude_local)      Strategy and campaign planning
+   |    |
+   |    +-- Content Writer  (claude_local)   heartbeat cada 4h
+   |    +-- SEO Analyst     (claude_local)   heartbeat cada 8h
+   |    +-- Social Manager  (process)        heartbeat cada 12h
+   |
+   +-- CTO  (openclaw_gateway) Site performance and tooling
+        |
+        +-- Dev Agent  (codex_local)         Bug fixes and feature work
+-->
+<!-- ascii-note:
+intent: organigrama de agentes de un caso real de marketing de contenidos; cada agente conoce su rol, su manager y la mision de la compania.
+emphasize: la mision escrita arriba de todo, de la que cuelga el arbol entero; el runtime entre parentesis en cada caja, distinto por agente; las cadencias de heartbeat en las hojas.
+labels: CEO, CMO, CTO, Content Writer, SEO Analyst, Social Manager, Dev Agent; runtimes claude_local, process, openclaw_gateway, codex_local.
+-->
+
+`The AI Enterprise, abr-2026`
+
+### Sources
+
+- `corpus/aienterprise-run-company-agents.web.md` — organigrama de marketing de contenidos, verbatim, con misión, runtimes y cadencias de heartbeat.
+- `corpus/paperclip-org-chart.web.md` — "An org chart, not a chat window"; el rol carga instrucciones permanentes: "you brief a position once instead of re-prompting a chatbot forever"; roles y modelos desacoplados.
+
+### Speaker notes
+
+La idea de management que hay que hacer explícita: se instruye un puesto una vez, en vez de reinstruir un chatbot cada sesión. Es la diferencia entre una descripción de puesto y una conversación.
+
+Los runtimes entre paréntesis son distintos por agente en el mismo árbol, y es el primer uso concreto del término definido en 5.2. El Social Manager corre con el adapter `process`, que ejecuta comandos de shell, así que ni siquiera es un LLM. El organigrama admite trabajo automatizado clásico como empleado.
+
+Los roles y los modelos están desacoplados: se cambia el modelo detrás de un rol sin reescribir el puesto. Para un manager eso es una perilla de costo, y vuelve en la lámina de Budgets.
+
+Punto que el corpus deja sin resolver: el newsletter reporta un árbol estricto, con cada agente reportando a exactamente un manager salvo el CEO. La página del sitio habla de trabajo que "se enruta al especialista adecuado" y de pedidos entre equipos, que sugiere ruteo cruzando el árbol. Si delegar puede ir de costado, no está establecido.
+
+---
+
+## 5. Missions y linaje de objetivos
+
+### Content
+
+Cada tarea remite a la misión de la compañía por una cadena de cuatro niveles.
+
+![Cadena de objetivos de cuatro niveles: Mission, Project Goal, Agent Goal y Task, cada tarea rastreable hasta la misión de la compañía](images/s4-5-1-linaje-objetivos.png)
+<!-- ascii-source:
+   (@)  MISSION        Make $1mm ARR with the #1 AI note-taking app
+         |
+         v
+   (O)  PROJECT GOAL   Ship collaboration features
+         |
+         v
+   (o)  AGENT GOAL     Implement real-time sync
+         |
+         v
+    .   TASK           Write WebSocket handler for document updates
+-->
+<!-- ascii-note:
+intent: la cadena de objetivos de cuatro niveles; cada tarea puede rastrearse hacia arriba hasta la mision de la compania.
+emphasize: la cadena vertical completa sin saltos; los cuatro rotulos de nivel (MISSION, PROJECT GOAL, AGENT GOAL, TASK) y el tamano decreciente de los marcadores.
+labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
+-->
+
+El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-home.web.md` — cadena de objetivos de demostración verbatim, con los cuatro niveles y sus marcadores; "Every piece of work is given context that traces back to the company mission".
+- `corpus/paperclip-tasks.web.md` — "Orphaned work — effort serving no goal — gets flagged"; los agentes citan el objetivo que sirve una tarea al tomarla.
+
+### Speaker notes
+
+El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.4. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
+
+El detalle operativo interesante: el agente cita el objetivo que sirve la tarea cuando la toma. Eso convierte la alineación en un dato registrado y no en una intención.
+
+"Orphaned work gets flagged" implica un detector automático cuyo mecanismo no aparece descrito en ningún lado del material capturado. Vale decirlo como lo que es, una afirmación sin mecanismo.
+
+Los cuatro renglones del ejemplo son la maqueta del sitio.
+
+---
+
+## 6. Qué es un heartbeat
+
+### Content
+
+Un heartbeat es la señal que despierta a un agente. Los agentes no corren de forma continua: despiertan, revisan su trabajo, actúan y vuelven a dormir.
+
+- **Wakes por evento** tarea asignada, comentario nuevo, bloqueo liberado, revisión pedida.
+- **Wakes agendados** un tick de reloj para rutinas y trabajos permanentes.
+- **El payload trae el delta** el cambio que disparó el wake llega con la señal, así el agente no relee la historia.
+- **La misma perilla mueve dos cosas** Más heartbeats es más progreso sin nadie mirando, y también más gasto. La cadencia es la decisión, y ninguna página del producto la presenta como tal. `Paperclip, ago-2026` · `The AI Enterprise, abr-2026`
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-heartbeats.web.md` — tipos de wake; "Wake payloads carry the delta, so no time is lost re-reading history"; la página vende el heartbeat como progreso 24/7 y nunca menciona costo.
+- `corpus/aienterprise-run-company-agents.web.md` — "This is what keeps costs predictable and prevents runaway loops": el heartbeat descrito como mecanismo de control de costos.
+- `corpus/paperclip-home.web.md` — "If it can receive a heartbeat, it's hired", enunciado dos veces.
+
+### Speaker notes
+
+Término técnico que la audiencia necesita antes de la lámina siguiente. La analogía útil: es el turno de trabajo, no el contrato.
+
+El cuarto punto es el que hay que decir en voz alta y no dejar picando. Dos fuentes describen el heartbeat de maneras distintas: la página lo vende como característica de productividad (progreso 24/7) y el newsletter como el mecanismo que mantiene el costo predecible. Las dos lecturas son compatibles, y la conclusión es que subir la cadencia compra progreso y cuesta plata. Ninguna página del producto lo dice.
+
+Para el manager: la cadencia de heartbeat es una decisión de presupuesto disfrazada de configuración técnica.
+
+Detalle menor y honesto: "agents don't poll and they don't idle" convive con "scheduled heartbeats… or simply because time passed". Un tick agendado sin nada que hacer es un poll. La distinción real es sobre el payload, no sobre el agendamiento.
+
+---
+
+## 7. Una noche sin nadie mirando
+
+<!-- template: timeline -->
+
+### Content
+
+1. **02:10** `issue_assigned` · el agente toma PAP-1041
+2. **02:14** implementa el fix, los tests pasan
+3. **02:19** abre el PR #212 y lo entrega a QA
+4. **02:31** QA verifica, con screenshots adjuntos
+5. **07:00** heartbeat agendado · redacta el brief diario
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-heartbeats.web.md` — widget "Activity — overnight", cinco eventos verbatim con sus horarios. El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
+- `corpus/paperclip-tasks.web.md` — el organigrama de demostración muestra `Vera · QA · claude`, es decir un agente en el rol de QA.
+
+### Speaker notes
+
+Acá se cobra la promesa hecha en la lámina 3.5. Quien verifica a las 02:31 es otro agente, no una persona: en el organigrama del mismo sitio, QA es `Vera · QA · claude`. Verificado por un agente no es verificado por un humano, y el material de producto no distingue las dos cosas en ningún lado. Es la grieta del "Done is a verdict, not a self-report".
+
+Es un mock-up de la página de producto, no la captura de un deployment real. Decirlo.
+
+Si la sala pregunta cómo se arregla: el gate humano de la lámina 4.10 es la respuesta, y hay que configurarlo a propósito.
+
+---
+
+## 8. Estado persistente entre heartbeats
+
+### Content
+
+El ticket sostiene el trabajo cuando el agente se apaga.
+
+- **Cada wake termina en progreso durable** un commit, un comentario, un documento, o un bloqueo marcado con dueño.
+- **El hilo del ticket es el estado** Al abrir el tablero a la mañana se lee lo que pasó, sin reconstruirlo.
+- **Los planes se vuelven árboles** Un plan aprobado se abre en tareas hijas con dependencias explícitas; el progreso sube por el árbol solo.
+- **Watchdog** Si una corrida se cuelga, entra en loop o muere callada, diagnostica el punto de parada y reinicia o escala.
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-heartbeats.web.md` — progreso durable como resultado obligado de cada wake ("a commit, a comment, a document, or a clearly-marked blocker with an owner"); "you read what happened — you don't reconstruct it"; "Task threads double as the audit log"; watchdogs con detección de stalls y loops; "Escalations name the exact stop point, not just 'it failed'".
+- `corpus/paperclip-tasks.web.md` — planes que se abren en árboles de tareas hijas con dependencias de bloqueo; el progreso sube por el árbol.
+
+### Speaker notes
+
+Acá se cierra el arco que arrancó en la sección 2 con el límite de la ventana de contexto. La salida habitual es comprimir el historial con un modelo dedicado, que es difícil de calibrar. Paperclip lo resuelve por otro lado: el estado no vive en la ventana de contexto del agente, vive en el ticket, y el agente lo vuelve a levantar en el próximo wake.
+
+Es la respuesta más elegante del corpus a la regla de la lámina 2.3, y también una respuesta parcial. Dos agentes despertados sobre el mismo árbol siguen sin poder ver el razonamiento en vuelo del otro. El hilo del ticket comparte lo que ya se escribió, no lo que se está pensando.
+
+Existe una formulación más fuerte de esto, "agents resume the same task context across heartbeats instead of restarting from scratch", que viene de la reconstrucción a mano del README (GitHub devolvió 403) y no está verificada. La lámina usa en su lugar la formulación capturada de la página de heartbeats. Si se dice la del README, decirla como reportada.
+
+El watchdog es la afirmación técnicamente más interesante y la menos especificada: cómo se distingue un loop de trabajo legítimo lento no se describe en ningún lado.
+
+---
+
+## 9. Budgets
+
+### Content
+
+Cada agente tiene un presupuesto mensual con tope. Cada tarea queda medida.
+
+| Agente | Función | Usado / Tope | Utilización |
+|---|---|---|---|
+| Atlas | CTO | $186 / $300 | 62% |
+| CodexCoder | Eng | $184 / $250 | 74% |
+| Vera | QA | $57 / $150 | 38% |
+| Scribe | Content | $91 / $100 | **91%** |
+
+Subir un tope es una aprobación, no un cambio de configuración.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-budgets.web.md` — widget "Budgets — July", cuatro filas verbatim con usado y tope; el registro rotula los visuales de la página como "Re-tabulated UI mock-ups" y aclara que las cifras en dólares son ilustrativas; "Top-ups are an approval, not a config edit"; "AI spend should look like payroll, not like a surprise".
+- `corpus/paperclip-home.web.md` — aviso suave al 80% de utilización y auto-pausa al 100%.
+- Derivación de la columna Utilización (no está en la fuente): 186/300 = 62%; 184/250 = 73,6% ≈ 74%; 57/150 = 38%; 91/100 = 91%.
+
+### Speaker notes
+
+Decir que son cifras de maqueta antes de que alguien las anote como referencia de mercado. Lo que enseña la tabla es la forma (tope por agente, medición por tarea), no los montos.
+
+La columna de utilización está calculada acá, no viene en el mock-up del sitio. Los cuatro valores usado/tope sí son verbatim.
+
+Scribe está en 91%, por encima del umbral de aviso suave del 80% que documenta la página principal. Sirve para mostrar en la misma tabla cómo se ve un agente cerca del tope.
+
+La frase que vale para management: el gasto de AI tendría que parecerse a la nómina y no a una sorpresa. Es la traducción exacta del problema que abrió la clase.
+
+"Top-ups are an approval, not a config edit" es la propiedad de gobernanza más interesante de esta página: aumentar el presupuesto es a su vez una decisión gobernada. Aparece solo acá en todo el corpus.
+
+Sobre si el tope realmente frena, la formulación honesta: frena en el borde de la tarea, no adentro de una llamada en curso. El FAQ del propio sitio dice que al 100% el agente se auto-pausa y se bloquean las tareas nuevas, y un tercero fechado en abril de 2026 reporta que la aplicación es mensual y que adentro de un mismo heartbeat un agente todavía puede hacer llamadas caras. El titular de la página de Budgets ("overruns are impossible") es más fuerte que las dos cosas.
+
+---
+
+## 10. Governance y aprobaciones
+
+### Content
+
+![Tarjeta de aprobación: qué se pide, quién lo pide, qué adjunta, a qué objetivo sirve, y los dos botones de decisión](images/s4-10-1-tarjeta-aprobacion.png)
+<!-- ascii-source:
+   +---------------------------------------------+
+   |  Awaiting your approval                     |
+   +---------------------------------------------+
+   |  Publish "Comparing agent runtimes"         |
+   |  to the blog                                |
+   |                                             |
+   |  Requested by : Scribe (Content)            |
+   |  Attached     : final render                |
+   |  Goal served  : Organic growth              |
+   +---------------------------------------------+
+   |    [ Approve ]        [ Request changes ]   |
+   +---------------------------------------------+
+-->
+<!-- ascii-note:
+intent: la tarjeta de aprobacion es el gate de gobernanza hecho interfaz; muestra los cuatro datos que un humano necesita para decidir sin reconstruir contexto.
+emphasize: los tres campos de atribucion (Requested by, Attached, Goal served) alineados; los dos botones de accion al pie.
+labels: Awaiting your approval, Requested by, Attached, Goal served, Approve, Request changes.
+-->
+
+Negar con una nota devuelve el trabajo con dirección. Todo lo aprobado, negado o ejecutado cae además en un feed de actividad de toda la compañía.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-governance.web.md` — widget "Approval request", campos verbatim; categorías de gate (external posts, spend, deploys, "anything you define"); "Deny with a note and the agent adjusts course"; revisión de planes con aprobaciones ligadas a una revisión; feed de actividad de toda la compañía.
+
+### Speaker notes
+
+Mirar la forma de la tarjeta, que es lo que un manager puede copiar aunque no use este producto: el pedido trae qué, quién, el artefacto y el objetivo al que sirve. Cuatro campos, suficientes para decidir sin reconstruir el contexto.
+
+"Deny with a note" convierte el rechazo en instrucción. Es la diferencia entre un semáforo y un revisor.
+
+La revisión de planes es el mecanismo más interesante de la página: los planes son documentos versionados, la aprobación se liga a una revisión concreta, y cambiar el plan resetea la aprobación. Es la defensa contra el corrimiento de alcance silencioso, y no aparece en ninguna otra fuente del corpus.
+
+El feed por compañía es la vista agregada de lo que la lámina 3.4 dibujó como tercera cara del ticket: cada gate y cada corrida quedan en un mismo stream.
+
+El alcance real es más angosto que el titular. La página promete que "toda acción sensible puede parar en un gate humano"; el FAQ del mismo sitio lo acota a lo que los agentes pueden hacerle a Paperclip. La lectura correcta, y la que hay que decir: Paperclip frena las acciones que pasan por Paperclip. Lo que un agente hace adentro de su propio runtime, no. Es el término definido en la lámina 4.2.
+
+---
+
+# 5. La capa de abajo
+
+**Goal of this section:** Dar el glosario de la capa que hace funcionar todo lo anterior (adapter, MCP, Skills, sandbox, self-hosting), con el alcance real de cada pieza. Cada pieza se presenta con el límite que el propio sitio le pone, para que la audiencia sepa qué cubre y qué no.
+
+---
+
+## 1. Qué es un adapter
+
+### Content
+
+Un adapter es el puente entre Paperclip y el runtime que corre el agente. La definición del sitio es la más nítida: *«Sin un adapter, un agente es apenas un registro en una base de datos; con uno, es un miembro que trabaja en el equipo.»*
+
+- **Las claves son propias** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, como variables de entorno bajo control del usuario.
+- **La factura del proveedor es propia** Nada pasa por un medidor de Paperclip.
+- **El adapter HTTP es la salida universal** Cualquier cosa que reciba un request HTTP puede ser empleado.
+
+`Paperclip, ago-2026` · `The AI Enterprise, abr-2026`
+
+### Sources
+
+- `corpus/paperclip-bring-your-own-agent.web.md` — definición de adapter verbatim; variables de entorno nombradas; "Nothing routes through a Paperclip meter".
+- `corpus/aienterprise-run-company-agents.web.md` — "Anything that can receive an HTTP request can become an employee in your Paperclip org"; enumera siete adapters: claude_local, codex_local, gemini_local, cursor, process, http, openclaw_gateway.
+
+### Speaker notes
+
+**Original:** "Without one an agent is just a record in a database; with one it is a working member of your team." — paperclip.ing, agosto 2026.
+
+El adapter vuelve real la promesa de bring your own agent, y es también donde el corpus deja una inconsistencia que conviene no repetir en lámina.
+
+El sitio dice que vienen 7 adapters en la caja y nombra cuatro (claude_local, codex_local, gemini_local, hermes_local) "y más". El newsletter de abril enumera exactamente siete pero otros siete: claude_local, codex_local, gemini_local, cursor, process, http, openclaw_gateway. Sin Hermes y con dos adapters que no son LLM. La tira de logos da una tercera lista de ocho. Ninguna lámina debería enumerar adapters sin elegir una fuente con su fecha y decirlo.
+
+El adapter `process` merece un comentario: ejecuta comandos de shell arbitrarios, así que un script de siempre puede ser empleado del organigrama. Para management es el puente entre la automatización que ya existe en la empresa y esta capa nueva.
+
+---
+
+## 2. Skills, Plugins y MCP
+
+### Content
+
+Paperclip apila tres capas encima del runtime.
+
+- **Skills** El procedimiento de la casa, escrito una vez y versionado como código. Cómo se prepara un PR, cómo se corre un release, cómo se escribe un mail a un cliente. Los agentes citan la skill que siguieron en el log de la corrida.
+- **Plugins** Capacidades nuevas para la plataforma: integraciones, workflows, paneles de interfaz.
+- **MCP** (Model Context Protocol) El estándar por el que un agente descubre y usa herramientas externas: una base de datos, un CRM, un stack de observabilidad. Los permisos son por agente.
+
+*«Las integraciones heredan Governance: los gates también aplican a las herramientas.»*
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-extensions.web.md` — las tres capas; definición de skill ("a procedure an agent can be trusted with"); "Skills version like code and ship like packages"; "Agents cite the skill they followed in the run log"; "Integrations inherit governance: gates apply to tools too".
+
+### Speaker notes
+
+**Original:** "Integrations inherit governance: gates apply to tools too." — paperclip.ing, agosto 2026.
+
+Desplegar la sigla completa: Model Context Protocol. La analogía útil es el enchufe estándar: antes cada herramienta necesitaba su propio cable a medida; con MCP el agente descubre lo que hay enchufado y lo usa. En la maqueta del sitio, `crm-tools` figura como MCP en estado `Connected`.
+
+El modelo de permisos no está descrito en ningún lado del corpus más allá de "per agent, with permissions", y no se ve cómo se relaciona con el modelo de roles y grants de la página de seguridad. Decirlo como hueco.
+
+La idea de management que vale la pena: la Skill es conocimiento institucional sacado de la cabeza de una persona y puesto en un archivo versionado que todos los agentes siguen. Es el mismo movimiento que un manual de procedimientos, con la diferencia de que acá el que lo ejecuta no se olvida.
+
+"Agents cite the skill they followed in the run log" es la afirmación más útil del corpus para una charla de gobernanza, porque hace auditable el cumplimiento del procedimiento en vez de darlo por supuesto. Está afirmada una vez y sin mecanismo. Si esa cita es forzada por el sistema o autorreportada por el agente es exactamente la distinción que importa, y la página no lo dice.
+
+"Gates apply to tools too" es una afirmación de gobernanza fuerte (que una llamada a herramienta MCP pueda frenarse en un gate humano) y la página de gobernanza nunca la menciona; ahí solo lista posts externos, gasto, deploys y "lo que definas". Si las llamadas a herramientas son individualmente gateables queda sin resolver.
+
+El vocabulario del propio sitio no es consistente: en la página principal `SKILL.md` se describe como el archivo con el que los agentes descubren el contexto que necesitan, que es un tercer sentido de la palabra skill.
+
+---
+
+## 3. Qué es un sandbox
+
+### Content
+
+Un sandbox es un entorno de ejecución aislado: la corrida pasa ahí adentro, con permisos y salida a la red acotados, y al terminar el entorno se destruye.
+
+- **Workspace por corrida** aislado, con lease que el proveedor rastrea y limpieza al liberarse.
+- **Secretos con alcance** ligados a agente, proyecto, rutina o entorno; el servidor los resuelve en el momento del despacho.
+- **El límite del producto** El aislamiento y los privilegios dependen del proveedor y de la imagen que se configure. Paperclip da la superficie para expresar el límite.
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-security.web.md` — workspaces de ejecución con leases; referencias a secretos resueltas en runtime y valores user-scoped nunca mostrados; los descargos "depends on the provider and image you configure" y "on providers that support network policy".
+
+### Speaker notes
+
+Es el mecanismo detrás de los tres destinos permitidos que nombra la lámina 3.6. Volver a ella un segundo si hace falta.
+
+El hallazgo del Librarian sobre esta página vale como enseñanza de método: es la única del sitio que se cubre con salvedades a cada paso, y eso se lee como escrita por ingeniería y no por marketing. Cuando una página de producto se pone precisa, conviene creerle más y no menos.
+
+La lectura exacta la da el tercer punto. Una lámina que dijera "Paperclip aísla a los agentes" estaría exagerando.
+
+---
+
+## 4. Qué protege el self-hosting
+
+### Content
+
+Self-hosting es correr el software en infraestructura propia, con claves propias, sin cuenta en el proveedor del producto.
+
+- **Tres modos de despliegue** solo localhost, privado por Tailscale o VPN, o servicio público autenticado.
+- **De qué protege** Las tareas, los hilos y los secretos no pasan por Paperclip.
+- **De qué no protege** Los prompts y el código siguen saliendo hacia el proveedor del modelo. La propia lista de destinos permitidos del sitio muestra `api.anthropic.com` en `allow`. `Paperclip, ago-2026`
+
+`Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/paperclip-security.web.md` — "Paperclip is self-hosted software: you run the instance, on your own machines or cloud, with your own model-provider keys"; tres modos de despliegue; allow-list del sandbox con `api.anthropic.com · model provider · allow`.
+- `corpus/paperclip-open-source.web.md` — MIT, self-hosted, "no Paperclip account required"; "The trust model is: you don't have to trust us."
+
+### Speaker notes
+
+Definir el término acá, aunque haya aparecido antes en la lámina 4.1, porque es el que más se malinterpreta en una audiencia de cumplimiento.
+
+La frase del sitio que vale citar: "the trust model is: you don't have to trust us". Es un argumento honesto y bien construido, y tiene un límite exacto que el propio sitio dibuja: en la política de red de la lámina 3.6, `api.anthropic.com` aparece permitido. La afirmación precisa es que Paperclip no recibe los datos; el proveedor del modelo sí. Para un sector regulado la pregunta correcta no es dónde corre el software, es a qué proveedor de modelo salen los prompts y bajo qué contrato.
+
+Riesgo de composición que ninguna página aborda: traer tu propio agente es heredar la postura de seguridad de ese agente. El único CVE del corpus es de OpenClaw, no de Paperclip: CVE-2026-33579, escalada de privilegios por el mecanismo de pairing, parcheado, reportado en abril de 2026. Y OpenClaw es precisamente uno de los runtimes que el producto invita a contratar.
+
+Para un sector regulado la pregunta correcta no es dónde corre el software, es a qué proveedor de modelo salen los prompts y bajo qué contrato.
+
+---
+
+# Conclusions
+
+## 1. Las cuatro ideas de la clase
+
+<!-- format: editorial -->
+
+### Content
+
+- **Orquestar es una decisión de management** Cuánto paralelizar, con qué presupuesto y bajo qué aprobación. La arquitectura viene después.
+- **El paralelismo depende del dominio** Leer tolera hermanos que no se hablan. Escribir sobre estado compartido, no.
+- **El precio se paga en tokens** Un sistema multi-agente consume alrededor de 15× lo que consume un chat, así que la tarea tiene que valer eso. `Anthropic, jun-2025`
+- **El ticket es la pieza de gobierno** Unidad de trabajo, registro de decisión y rastro de auditoría en el mismo objeto.
+- **El instrumento no toma la decisión** Paperclip pone el organigrama, los tickets, los heartbeats, los budgets y los gates. Qué acciones se aprueban, qué presupuesto se asigna y quién lee el rastro los sigue definiendo un manager. `Paperclip, ago-2026`
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md`
+- `corpus/cognition-dont-build-multi-agents.web.md`
+- `corpus/koreai-orchestration-patterns.web.md`
+- `corpus/paperclip-tasks.web.md`
+- `corpus/paperclip-governance.web.md` · `corpus/paperclip-home.web.md` — organigrama, tickets, heartbeats, budgets y gates como mecanismos; el humano define qué se aprueba y qué se gasta.
+
+### Speaker notes
+
+Las cinco en orden de la clase. Si el tiempo se acortó, esta es la lámina que no se saltea.
+
+La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a demostración de producto: las herramientas cambian, las cuatro decisiones de management no.
+
+---
+
+## 2. El árbol de decisión
+
+### Content
+
+![Árbol de decisión en tres preguntas encadenadas, de un solo hilo hasta una organización gobernable](images/sc-2-1-arbol-decision.png)
+<!-- ascii-source:
+        La tarea vale ~15x los tokens de un chat?
+                        |
+              no -------+------- si
+              |                    |
+              v                    v
+        un solo hilo      Los agentes escriben sobre
+                          estado compartido?
+                                   |
+                          si ------+------ no
+                          |                 |
+                          v                 v
+                   un solo hilo, o     supervisor con
+                   limites explicitos  fan-out
+                   entre escritores          |
+                                             v
+                                   Cada accion queda en un
+                                   ticket con dueno y rastro?
+                                             |
+                                    no ------+------ si
+                                    |                 |
+                                    v                 v
+                             agentes actuando   organizacion
+                             sin gobierno       gobernable
+-->
+<!-- ascii-note:
+intent: arbol de decision que resume la clase entera en tres preguntas encadenadas; es la herramienta que la audiencia se lleva.
+emphasize: las tres preguntas como nodos de decision; las dos hojas finales opuestas (agentes actuando sin gobierno / organizacion gobernable).
+labels: las tres preguntas, las ramas si/no, y las cuatro hojas terminales.
+-->
+
+### Sources
+
+- `corpus/anthropic-multi-agent-research.web.md` — condición de viabilidad económica y multiplicador de tokens.
+- `corpus/cognition-dont-build-multi-agents.web.md` — la objeción sobre estado compartido.
+- `corpus/koreai-orchestration-patterns.web.md` — el patrón supervisor como opción con fan-out.
+- `corpus/paperclip-tasks.web.md` — el ticket con dueño y rastro.
+
+### Speaker notes
+
+Recorrer el árbol con un caso que proponga la sala. Funciona bien pedir un proceso concreto de la empresa de alguien y bajarlo por las tres preguntas en vivo.
+
+La primera pregunta se contesta con el precio por millón de tokens del proveedor, el mismo que se usó en la lámina 2.5. Sin ese número la raíz del árbol queda abstracta.
+
+Las tres preguntas están ordenadas de más barata a más cara de responder: la económica primero, porque descarta la mayoría de los casos sin discutir arquitectura.
+
+---
+
+## 3. Qué hacer el lunes
+
+### Content
+
+1. **Elegir un proceso** repetitivo, con criterio de terminado claro y sin efectos externos irreversibles.
+2. **Escribirlo como ticket** dueño, estado, hilo y definition of done, antes de tocar ninguna herramienta.
+3. **Definir el radio de daño** qué puede leer, a dónde puede salir, con qué credencial.
+4. **Poner un tope de gasto** y decidir quién aprueba subirlo.
+5. **Nombrar a quien lee el rastro** y con qué frecuencia. Un audit trail que nadie abre no gobierna nada.
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — los campos del ticket.
+- `corpus/paperclip-security.web.md` — radio de daño y mínimo privilegio.
+- `corpus/paperclip-budgets.web.md` — topes y aprobación de aumentos.
+- `corpus/paperclip-governance.web.md` — rastro por corrida.
+
+### Speaker notes
+
+Los cinco pasos son de gestión y ninguno requiere instalar nada. Se pueden hacer en una hoja antes de evaluar herramienta alguna, y ese es el punto.
+
+El paso 1 tiene una restricción deliberada: sin efectos externos irreversibles. El primer proceso que se delega a agentes no debería ser uno donde el "rewind" haga falta.
+
+El paso 5 es el que más se saltea en la práctica.
+
+---
+
+## 4. Fuentes y preguntas
+
+<!-- template: quote -->
+<!-- generate-image: right | estructura y limite: la calma de un sistema que se puede inspeccionar entero -->
+
+### Content
+
+> «La autonomía es un privilegio que se otorga, no un valor por defecto.»
+
+`Paperclip, ago-2026`
+
+Las cuatro fuentes que sostienen la clase: [Anthropic, *How we built our multi-agent research system*](https://www.anthropic.com/engineering/multi-agent-research-system) · [Cognition, *Don't Build Multi-Agents*](https://cognition.com/blog/dont-build-multi-agents) · [Kore.ai, *Choosing the right orchestration pattern*](https://www.kore.ai/blog/choosing-the-right-orchestration-pattern-for-multi-agent-systems) · [paperclip.ing](https://paperclip.ing)
+
+### Sources
+
+- `corpus/paperclip-home.web.md` — "Autonomy is a privilege you grant, not a default", verbatim.
+- `corpus/anthropic-multi-agent-research.web.md` · `corpus/cognition-dont-build-multi-agents.web.md` · `corpus/koreai-orchestration-patterns.web.md` · `corpus/paperclip-open-source.web.md` — URLs de origen.
+
+### Speaker notes
+
+**Original:** "Autonomy is a privilege you grant, not a default." — paperclip.ing, agosto 2026.
+
+La frase de cierre es de Paperclip y resume la clase mejor que cualquier resumen propio: la autonomía es un privilegio que alguien otorga.
+
+Dejar la lámina proyectada durante las preguntas.
+
+---
+
+# Open questions
+
+- **Precio por millón de tokens, para la lámina 2.5.** El material capturado no incluye ninguna lista de precios de ningún proveedor. Tras el pedido del presenter de borrar la lámina de definición, el token se define en una línea en 2.8, la primera lámina que gasta el número; el precio vigente hay que traerlo el día del dictado para que los multiplicadores 4× y 15× se conviertan en pesos. Decidir qué proveedor se toma como referencia.
+- **Fecha de dictado sin definir.** El frontmatter queda con `date: TBD`.
+- **El deck ya no dice nada sobre la madurez del proyecto.** Con la sección de auditoría cortada salieron también las señales contradictorias (entidad comercial, conteos de estrellas de GitHub, issues abiertos contra contribuidores), todas archivadas en Cut material. Ninguna afirmación reputacional queda en lámina, así que ya no hay nada que re-verificar antes de dictar; a cambio, la clase presenta Paperclip sin decir cuán nuevo ni cuán respaldado está. Si el presenter quiere una línea sobre eso, el material está archivado y la cifra de estrellas a usar sería "74k+" (paperclip.ing, agosto 2026).
+- **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las láminas 3.7 y 3.8 desarrollan las mismas ideas con material sí capturado. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
+- **Anécdota del fondo de cobertura con 20+ pestañas de Claude Code sin registro en el corpus.** La lámina 1.1 usa en su lugar la confesión equivalente y capturada de Mark R. Hinkle. Si el presenter prefiere la anécdota del fondo, hace falta la fuente.
+- **Duración contra cantidad de láminas.** 43 láminas más Thesis y Agenda para 2 horas dan unos 2,8 minutos por lámina. Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Conviene decidir en el ensayo dónde se usa: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
+- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.2, 5.3 y 5.4 y las notas de 3.6, 3.8, 4.9 y 4.10. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
+- **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. La renumeración cambió además el identificador de todos los diagramas vivos, así que el próximo Polish los re-renderiza con nombre nuevo aunque su ASCII no haya cambiado.
+- **Ciclo de vida de los tickets: dos listas incompatibles en el corpus.** El sitio nombra `in progress / blocked / in review / done`; el newsletter de abril reporta `backlog → todo → in_progress → in_review → done`. La lámina 3.2 usa la del sitio por ser la fuente primaria y más reciente.
+- **Cantidad de adapters: tres listas distintas.** El sitio dice 7 y nombra cuatro; el newsletter enumera otros siete; la tira de logos da ocho nombres. La lámina 5.1 cita dos fuentes con su fecha y no enumera una lista única. Definir si el presenter quiere fijar una.
+- **Redibujo ASCII contra imagen del corpus.** Las figuras de Kore.ai (láminas 2.6 y 2.7) usan las imágenes originales del corpus. Las dos que quedan redibujadas como ASCII son la arquitectura de Anthropic (2.2) y las pilas de contexto (2.3), en ambos casos para tenerlas en la gramática visual del deck y no en la del autor original. Las imágenes originales están en disco si el presenter prefiere usarlas.
+- **Las dos imágenes de Kore.ai son `.webp`.** Step 6 (b) las rasteriza a PNG antes del render, porque Keynote no embebe WebP. Sin acción del presenter.
+- **Líneas de reporte del organigrama de demostración del sitio.** El widget de paperclip.ing lista cinco miembros sin decir quién reporta a quién. La lámina 4.4 usa en su lugar el árbol explícito del newsletter, que sí está dibujado en la fuente.
+- **Imágenes pendientes de fase 2 del Librarian.** De las 66 imágenes del corpus, las 12 que importan están transcriptas. Las restantes conservan marcadores `<!-- pending: process_images -->` y son chrome de sitio, avatares y logos, sin uso previsto en lámina.
+- **Fase 2 corrida sobre `fig3-clio-usage-embedding-plot.webp`, sin uso en lámina.** El registro advierte que no tiene ejes, leyenda ni conteos. Sus porcentajes de uso (10% software, 8% contenido técnico, 8% estrategias de crecimiento, 7% investigación académica, 5% verificación de información) salen de la prosa del artículo. Queda disponible si el presenter quiere una lámina sobre quién usa research multi-agente.
+
+# Cut material
+
+- **Sección entera "6. Promesa y evidencia", 9 láminas (cortada a pedido del presenter, 2026-08-24: "Borrar la seccion 7").** Era la auditoría crítica del producto: las cuatro brechas documentadas entre lo que Paperclip promete y lo que su propia evidencia sostiene, más la lámina de método "Cómo leer una página de producto" y el cierre "Qué queda en pie". Al cortarla, las salvedades que vivían en ella y que siguen siendo ciertas se conservaron en las notas del orador de las láminas que hacen la afirmación (3.6 sobre el destino del proveedor del modelo, 4.2 sobre el alcance de Governance, 4.9 sobre el borde en que actúa el tope, 4.10 sobre el FAQ que acota el titular, 5.4 sobre el límite del self-hosting). Lo que no tiene dónde sobrevivir y se pierde con la sección: el método de lectura crítica de una página de producto, y todo el material de madurez del proyecto (entidad comercial, conteos de estrellas de GitHub, issues abiertos). Archivo verbatim de la sección completa, con su Goal:
+
+  # 6. Promesa y evidencia
+
+  **Goal of this section:** Aplicar a Paperclip el criterio que la sección 3 construyó, con cuatro brechas documentadas entre lo que el producto promete y lo que su propia evidencia sostiene. La sección enseña un método de lectura que sirve para cualquier producto, y cierra mostrando qué queda en pie.
+
+  ---
+
+  ## 1. Por qué auditar el instrumento
+
+  ### Content
+
+  La lección abstracta de la primera mitad se valida cuando se aplica al producto que la encarna.
+
+  - **Todo lo que sigue viene del propio material del proveedor** o de una fuente que se puede fechar y nombrar.
+  - **Ninguna de las cuatro brechas descalifica al producto** Marcan la distancia entre el titular y la letra chica.
+  - **La habilidad que se lleva la clase** no es una opinión sobre Paperclip, es cómo leer la página de producto de cualquier herramienta de agentes.
+
+  ### Sources
+
+  - `corpus/paperclip-home.web.md`
+  - `corpus/paperclip-budgets.web.md`
+  - `corpus/paperclip-governance.web.md`
+  - `corpus/paperclip-open-source.web.md`
+  - `corpus/aienterprise-run-company-agents.web.md`
+
+  ### Speaker notes
+
+  Encuadrar la sección antes de entrar. Es una clase de management, no una demo de producto, y la diferencia se juega acá.
+
+  Avisar que las cuatro brechas se encontraron leyendo el sitio contra sí mismo y contra un tercero fechado. Ninguna requiere acceso privilegiado ni conocimiento técnico profundo.
+
+  ---
+
+  ## 2. Brecha 1: el tope que no frena
+
+  ### Content
+
+  **La promesa:** *«pasarse del presupuesto es imposible, no apenas improbable.»*
+
+  **La letra chica del propio FAQ:** al 100% de utilización el agente se auto-pausa y **se bloquean las tareas nuevas**. Aviso suave al 80%.
+
+  **Un tercero fechado:** la aplicación del tope es mensual, no en tiempo real; adentro de un mismo heartbeat un agente todavía puede hacer llamadas caras. `The AI Enterprise, abr-2026`
+
+  La formulación honesta: el tope frena en el borde de la tarea, no adentro de una llamada en curso.
+
+  `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-budgets.web.md` — "overruns are impossible, not just unlikely", verbatim.
+  - `corpus/paperclip-home.web.md` — FAQ: auto-pausa al 100% y bloqueo de tareas nuevas, aviso al 80%.
+  - `corpus/aienterprise-run-company-agents.web.md` — "Budget enforcement is monthly, not real-time… within a single heartbeat, an agent can still make expensive calls before the cap applies" (abril 2026).
+
+  ### Speaker notes
+
+  **Original:** "overruns are impossible, not just unlikely." — paperclip.ing, página de Budgets, agosto 2026.
+
+  Las tres evidencias son independientes entre sí y llegan al mismo lugar. La primera es el titular de marketing, la segunda es el FAQ del mismo sitio (pausar y bloquear tareas nuevas es una acción en el límite entre unidades de trabajo), la tercera es un tercero de abril de 2026.
+
+  Separan cuatro meses el reporte de abril y la página de agosto, así que la brecha pudo haberse cerrado. Nada en el material lo verifica en ningún sentido.
+
+  Conectar con la lámina 4.6: si el tope actúa entre tareas y la cadencia de heartbeat decide cuántas tareas hay por noche, las dos perillas se multiplican.
+
+  ---
+
+  ## 3. La señal en el código comentado
+
+  ### Content
+
+  El HTML del propio sitio trae una grilla de extensiones **comentada**, con la nota del desarrollador *«comentado hasta que tengamos extensiones de verdad»*.
+
+  Una de las seis extensiones planeadas: **Cost Guardrails — auto-pause agents exceeding budget**.
+
+  La página de Budgets vende esa misma auto-pausa como garantía central ya funcionando.
+
+  `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-home.web.md` — grilla de extensiones comentada, recuperada por pasada a mano sobre `original.html`, con la nota del desarrollador y las seis extensiones planeadas (Slack Alerts, Cost Guardrails, GitHub Sync, Custom Heartbeats, Webhook Bridge, Build Your Own). El registro advierte que un bloque deshabilitado no es una promesa pública y no debe citarse como tal.
+  - `corpus/paperclip-budgets.web.md` — la auto-pausa al tope vendida como propiedad central.
+
+  ### Speaker notes
+
+  **Original:** "commented out until we have real extensions" — comentario en el HTML de paperclip.ing, agosto 2026.
+
+  Es la lección de método más fina de la sección y por eso tiene lámina propia.
+
+  Decir con precisión qué es y qué no es: un bloque comentado en el HTML no es una promesa pública, y no corresponde citarlo como si el producto hubiera prometido algo. Sirve como tercer indicio, independiente de los dos anteriores, de que la aplicación de costos está menos completa que el titular.
+
+  Es también la explicación de por qué la sección "Extensible, adaptable, open source" de la página en vivo no muestra ninguna extensión.
+
+  Si alguien pregunta cómo se encuentra algo así: mirando el código fuente de la página, que en un sitio de marketing es público y suele estar menos cuidado que el texto.
+
+  ---
+
+  ## 4. Brecha 2: el alcance de Governance
+
+  ### Content
+
+  **El FAQ del propio sitio:** *«Paperclip tiene módulos de Governance y control para lo que tus agentes pueden hacerle a Paperclip; por ejemplo, contratar agentes nuevos pasa por aprobación del directorio por defecto. Pero tus agentes son tuyos y los asegurás como quieras.»*
+
+  La lectura correcta: Paperclip puede frenar las acciones que pasan por Paperclip. Lo que un agente hace adentro de su propio runtime durante un heartbeat, no.
+
+  `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-home.web.md` — FAQ, respuesta a "How do I keep agents from doing things I don't want?", verbatim.
+  - `corpus/paperclip-governance.web.md` — pull-quote "Every sensitive action can stop at a human gate", verbatim: el titular que el FAQ acota.
+  - `corpus/aienterprise-run-company-agents.web.md` — "Governance controls hiring, not behavior. Board approval is required to add agents to the org chart. What an individual agent does during a heartbeat is determined by its own system prompt and adapter runtime".
+
+  ### Speaker notes
+
+  **Original:** "Paperclip has governance and control modules for what your agents can do to modify Paperclip — for example, hiring new agents is gated by Board approval by default. However, your agents are your own and you secure them however you want to." — FAQ de paperclip.ing, agosto 2026.
+
+  Es la brecha más importante de todo el material de Paperclip, y la que más consecuencias tiene para un manager que esté evaluando la herramienta.
+
+  El titular que el FAQ acota está en la página de Governance: "Every sensitive action can stop at a human gate". Decirlo de memoria para montar el contraste, sin ponerlo en lámina.
+
+  Un tercero lo dice más corto y sirve de remate: governance controla contrataciones, no conducta.
+
+  La consecuencia práctica se apoya en el término definido en la lámina 4.2: el gate protege el organigrama, no la conducta. Si un agente contratado hace algo indebido adentro de su propio runtime, Paperclip lo registra pero no lo frenó. Diseñar las instrucciones responsables de cada agente sigue siendo trabajo aparte.
+
+  Notar que el FAQ es la fuente más precisa del sitio y la que menos se ve: está al pie de la home, no en la página de Governance. Enseñar a buscar ahí.
+
+  Conectar con la prueba de la lámina 3.8. De las tres preguntas, Paperclip responde bien la de registrar y la de detener. La de bloquear la responde con un alcance más angosto que el que anuncia.
+
+  ---
+
+  ## 5. Brecha 3: "100% de tus datos"
+
+  ### Content
+
+  **La promesa:** *«el 100% de tus datos se queda en tu infraestructura.»*
+
+  **La tabla de la propia página de seguridad:**
+
+  | Regla | Destino | Propósito | Veredicto |
+  |---|---|---|---|
+  | egress | api.anthropic.com | model provider | **allow** |
+
+  El self-hosting protege de Paperclip. No protege del proveedor del modelo, que sigue recibiendo prompts, código y contenido de las tareas.
+
+  `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-open-source.web.md` — stat strip "100% of your data stays on your infra"; el registro del Librarian marca que la afirmación no es literalmente cierta y que el sitio lo sabe.
+  - `corpus/paperclip-security.web.md` — allow-list del sandbox con `egress · api.anthropic.com · model provider · allow`; "you run the instance… with your own model-provider keys".
+
+  ### Speaker notes
+
+  **Original:** "100% of your data stays on your infra." — paperclip.ing, página de Open Source, agosto 2026.
+
+  Es la brecha que conviene subrayar con una audiencia sensible a cumplimiento, y la única de las cuatro que se resuelve leyendo dos páginas del mismo sitio una al lado de la otra.
+
+  La afirmación precisa: Paperclip no recibe los datos. El proveedor del modelo sí. Y la propia página de seguridad lo dibuja en su lista de destinos permitidos, la misma política de red que nombra la lámina 3.6.
+
+  La frase que el sitio usa hace un trabajo cuidadoso y vale leerla despacio: "the honest answer to 'where does our data go' is: nowhere it wasn't already". Es cierta si los datos ya iban a Anthropic antes. Es una respuesta sobre el cambio, no sobre el estado.
+
+  ---
+
+  ## 6. Brecha 4: la entidad comercial
+
+  ### Content
+
+  | Señal | Fuente | Fecha | Estado |
+  |---|---|---|---|
+  | Liderazgo seudónimo, sin financiamiento, sin entidad comercial que dé soporte | analista independiente | ~jun 2026 | **reportado, no verificable**: la captura falló |
+  | "© 2026 Paperclip Labs, Inc." en el pie del sitio, más páginas de Careers y Newsroom | sitio de Paperclip | ago 2026 | evidencia primaria |
+
+  ### Sources
+
+  - `corpus/rywalker-paperclip-research.web.md` — debilidades reportadas: liderazgo seudónimo, sin financiamiento, sin entidad comercial. **Reconstrucción a mano: el fetcher recibió connection reset y no existe `original.html`. La propia fuente pide re-verificar toda cifra.**
+  - `corpus/paperclip-home.web.md` — pie de página "© 2026 Paperclip Labs, Inc." recuperado a mano del `original.html`, con links a Careers y Newsroom. El registro advierte: "Neither claim should go on a slide without a check of the live site".
+
+  ### Speaker notes
+
+  **Re-verificar antes de dictar.** Es la afirmación reputacional más filosa del deck y viene de la única captura que falló. Entrar a rywalker.com/research/paperclip y al pie de paperclip.ing el día de la clase. Si no se puede, la celda ya está redactada en forma condicional y hay que leerla así en voz alta: reportado, no verificable.
+
+  El pie de página con la razón social es evidencia primaria y contradice la forma más fuerte de la crítica. El analista pudo haber escrito antes de la constitución de la sociedad.
+
+  Dato que conviene dejar en notas y no en lámina, por su estado: la misma reconstrucción reporta 4.953 issues abiertos contra 105 contribuidores históricos, una relación de unos 47 a 1. Sería la cifra más filosa del caso negativo y es la que más falta hace verificar.
+
+  La enseñanza es de método: una debilidad atribuida a un tercero que resulta falsa es peor que ninguna debilidad.
+
+  ---
+
+  ## 7. Brecha 4: las estrellas de GitHub
+
+  ### Content
+
+  | Cifra | Fuente | Fecha | Estado |
+  |---|---|---|---|
+  | 44.000 | newsletter de terceros | abr 2026 | fechada, de tercero |
+  | 53.487 | analista independiente | abr 2026 | reconstrucción a mano, sin verificar |
+  | 69.955 | analista independiente | jun 2026 | reconstrucción a mano, sin verificar |
+  | 74k+ | sitio de Paperclip | ago 2026 | primaria, la más reciente |
+
+  Ninguna cifra viaja sin su fecha y su fuente.
+
+  ### Sources
+
+  - `corpus/aienterprise-run-company-agents.web.md` — 44.000 estrellas en menos de tres semanas, abril 2026.
+  - `corpus/rywalker-paperclip-research.web.md` — 53.487 → 69.955 entre abril y junio de 2026; reconstrucción a mano, sin verificar.
+  - `corpus/paperclip-open-source.web.md` — "74k+" estrellas, agosto 2026; el registro reúne las cuatro cifras con sus fechas y recomienda usar la del proveedor o ninguna.
+
+  ### Speaker notes
+
+  La lámina no está para decidir si Paperclip creció. Está para mostrar que cuatro cifras del mismo indicador se contradicen y que dos de ellas no son verificables.
+
+  Las dos de abril son las que peor cierran: 44.000 y 53.487 con nueve mil de diferencia en el mismo mes. Una curva de crecimiento monótona las reconcilia solo si están separadas por varias semanas.
+
+  Si hay que usar una sola, usar 74k+ de paperclip.ing en agosto de 2026 y decir de dónde salió.
+
+  El punto que importa para management: las estrellas de GitHub miden atención, no adopción ni uso en producción. Una audiencia de negocio las escucha como adopción y no lo son.
+
+  ---
+
+  ## 8. Cómo leer una página de producto
+
+  ### Content
+
+  - **Leer el sitio contra sí mismo** El FAQ suele ser más preciso que el titular, y está más abajo.
+  - **Buscar la página que se cubre con salvedades** Cuando una sección se pone cuidadosa, la escribió quien construyó la cosa.
+  - **Preguntar dónde aplica el límite** En el borde de la tarea, adentro de la llamada, al cierre del mes. Cambia todo.
+  - **Fechar cada cifra y nombrar cada fuente** Y separar lo capturado verbatim de lo reconstruido.
+  - **Distinguir capacidad de estado** "100% de las acciones externas *pueden* requerir firma" significa que se pueden configurar, no que estén configuradas.
+
+  ### Sources
+
+  - `corpus/paperclip-home.web.md` — el FAQ como fuente más precisa que el titular.
+  - `corpus/paperclip-security.web.md` — la página más hedgeada del sitio.
+  - `corpus/paperclip-governance.web.md` — "100% of external actions can require sign-off" como afirmación de capacidad presentada con forma de estadística.
+  - `corpus/paperclip-open-source.web.md` — tabla de cifras de estrellas con fecha y procedencia.
+
+  ### Speaker notes
+
+  Es la lámina que justifica la sección entera y probablemente la que más valor tenga a largo plazo para esta audiencia. Los cinco criterios se aplican a cualquier herramienta, no a esta.
+
+  El quinto merece énfasis. "100% of external actions can require sign-off" está escrito con forma de estadística y es una afirmación de capacidad. Ese truco aparece en casi todo sitio de software empresarial.
+
+  Ejercicio posible si sobra tiempo: darle a la sala otra página de producto de agentes y pedir que encuentren la brecha en cinco minutos.
+
+  ---
+
+  ## 9. Qué queda en pie
+
+  ### Content
+
+  - **La abstracción es correcta y es portable** El ticket con dueño, estado y rastro gobierna un equipo de agentes, use el producto que use.
+  - **El instrumento hace bien tres cosas** registrar por corrida, frenar en cualquier nivel, y atribuir cada acción a un objetivo.
+  - **Los límites reales son dos** el gate cubre lo que pasa por la plataforma, y el tope de gasto actúa entre tareas.
+  - **La decisión de un manager no cambia** definir qué acciones se aprueban, qué presupuesto se asigna y quién lee el rastro.
+
+  ### Sources
+
+  - `corpus/paperclip-tasks.web.md`
+  - `corpus/paperclip-governance.web.md`
+  - `corpus/paperclip-home.web.md`
+  - `corpus/aienterprise-run-company-agents.web.md`
+
+  ### Speaker notes
+
+  Cerrar la sección sin dejarla en tono de demolición. Las cuatro brechas hacen más útil al producto para quien lo evalúa, porque le dicen dónde poner su propio control.
+
+  El punto que sostiene la tesis de la clase: la abstracción sobrevive a la auditoría del producto. El ticket sigue siendo la pieza correcta aunque este producto en particular la implemente con límites.
+
+- **Lámina "2.2 Cognition: «Almost Surely Unreliable»" (cortada a pedido del presenter, 2026-08-24: "dejar solo «Anthropic: +90,2% con la misma forma» y no Cognition. Ni lo mencionemos").** Existía para montar el desacuerdo con Anthropic, que la sección ya no plantea. Su figura (`s2-2-1`) queda sin uso. Archivo verbatim:
+
+  ## 2. Cognition: "Almost Surely Unreliable"
+
+  ### Content
+
+  Walden Yan, de Cognition (los que hacen Devin), descarta esta arquitectura por principio y le pone ese veredicto en el margen del diagrama.
+
+  ```ascii
+                          Task
+                           |
+                           v
+               +--------------------------+
+               | Agent                    |
+               | breaks down task         |
+               +--------------------------+
+                  |                    |
+            Subtask 1              Subtask 2
+                  v                    v
+          +--------------+      +--------------+
+          |  Subagent 1  |      |  Subagent 2  |
+          +--------------+      +--------------+
+                  |                    |
+            Result 1               Result 2
+                  v                    v
+               +--------------------------+
+               | Agent                    |
+               | combines the results     |
+               +--------------------------+
+                           |
+                           v
+                         Result
+  ```
+  <!-- ascii-note:
+  intent: la arquitectura fan-out / fan-in que Cognition rechaza; se compara lamina a lamina con la de Anthropic, asi que las dos deben compartir gramatica visual.
+  emphasize: el rombo completo (una caja arriba, dos en paralelo al medio, una que combina abajo); la ausencia total de conexion horizontal entre Subagent 1 y Subagent 2.
+  labels: Task, Subtask 1, Subtask 2, Result 1, Result 2, Result.
+  -->
+
+  `Cognition, jun-2025`
+
+  ### Sources
+
+  - `corpus/cognition-dont-build-multi-agents.web.md` — fig1 `fig1-parallel-subagents.png`, transcripción completa; veredicto de esquina "Almost Surely Unreliable"; nombra `swarm` (OpenAI) y `autogen` (Microsoft) como librerías que empujan el enfoque equivocado.
+
+  ### Speaker notes
+
+  El diagrama original es de Excalidraw, dibujado a mano, con el veredicto escrito en la esquina superior izquierda. Acá se redibuja en la misma gramática que el de Anthropic para que la sala vea que son la misma forma.
+
+  El ejemplo con el que Cognition lo explica es Flappy Bird: subtarea 1 construye un fondo con caños verdes, subtarea 2 construye un pájaro. El subagente 1 entiende mal y hace un fondo tipo Super Mario Bros; el subagente 2 hace un pájaro que ni parece ni se mueve como el de Flappy Bird. El agente final queda con la tarea de combinar dos malentendidos.
+
+  Cognition no publica ningún número. El argumento es de principio y de ejemplo, y conviene decirlo antes de mostrar el 90,2% de Anthropic.
+
+- **Lámina "2.4 La misma figura, dos veredictos" (cortada en la misma ronda).** Era el dispositivo del par enfrentado: sin los dos veredictos no tiene objeto. Archivo verbatim:
+
+  ## 4. La misma figura, dos veredictos
+
+  ### Content
+
+  Dos equipos serios dibujaron el mismo diagrama en el mismo mes y le pusieron etiquetas opuestas.
+
+  | | Cognition | Anthropic |
+  |---|---|---|
+  | Fecha | 12 jun 2025 | 13 jun 2025 |
+  | Veredicto | "Almost Surely Unreliable" (casi con certeza, poco confiable) | +90,2% sobre agente único |
+  | Tipo de evidencia | principio y ejemplo, sin números | eval propia, sin rúbrica publicada |
+  | Producto que venden | Devin (agente de código) | Claude Research |
+
+  `Cognition, jun-2025` · `Anthropic, jun-2025`
+
+  ### Sources
+
+  - `corpus/cognition-dont-build-multi-agents.web.md` — fecha 06.12.25; ausencia de evidencia cuantitativa; el post cierra con pitch de producto y búsqueda de talento.
+  - `corpus/anthropic-multi-agent-research.web.md` — fecha 13 jun 2025; el post describe un producto que Anthropic vende.
+
+  ### Speaker notes
+
+  El punto de método para la audiencia: los dos son vendedores describiendo la arquitectura que les conviene, y aun así el desacuerdo es real y se resuelve con una variable identificable. La lámina 2.6 la nombra.
+
+  Un día de diferencia entre las publicaciones. No hay respuesta de uno al otro; llegaron a conclusiones opuestas en paralelo.
+
+- **Lámina "2.6 La variable que reconcilia: el dominio" (reemplazada en la misma ronda).** La regla del dominio sobrevive entera en la lámina 2.4 "Cuándo repartir, y cuándo no", ahora enunciada como receta y no como reconciliación de un desacuerdo. Archivo verbatim:
+
+  ## 6. La variable que reconcilia: el dominio
+
+  ### Content
+
+  - **Investigación de solo lectura** El subagente lee, destila y devuelve un hallazgo. Dos subagentes que leen fuentes distintas no se pisan.
+  - **Código que muta estado compartido** Cada acción cambia el terreno del otro. Dos subagentes que editan el mismo repositorio sí se pisan.
+
+  Anthropic marca el límite con sus propias palabras: *«la mayoría de las tareas de código tienen menos partes realmente paralelizables que las de investigación, y los agentes todavía no son buenos coordinando ni delegando entre ellos en tiempo real»*
+
+  `Anthropic, jun-2025`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md` — el límite del dominio, verbatim; criterios de encaje positivo ("valuable tasks that involve heavy parallelization, information that exceeds single context windows, and interfacing with numerous complex tools").
+  - `corpus/cognition-dont-build-multi-agents.web.md` — el dominio de Cognition es código, donde las acciones mutan estado compartido.
+
+  ### Speaker notes
+
+  **Original:** "most coding tasks involve fewer truly parallelizable tasks than research, and LLM agents are not yet great at coordinating and delegating to other agents in real time." — Anthropic, junio 2025.
+
+  Es la lámina que convierte una pelea de opiniones en un criterio aplicable. Anthropic concede el punto estructural con nombre y apellido: en código hay menos tareas realmente paralelizables que en research.
+
+  La pregunta que la audiencia se lleva para sus propios casos: ¿el trabajo que quiero repartir lee o escribe? Leer tolera paralelismo. Escribir sobre algo compartido, no.
+
+  El apéndice de Anthropic agrega una tercera vía que se puede mencionar si hay tiempo: hacer que los subagentes escriban su salida a un sistema de archivos y devuelvan solo una referencia liviana, para evitar el teléfono descompuesto.
+
+- **Lámina "2.7 La concesión de Anthropic" (cortada en la misma ronda).** Sin el desacuerdo, su único mensaje restante (los dos subagentes no se mandan mensajes) duplica la lámina 2.3, que muestra la misma regla con más información: qué ve y qué no ve cada hermano. El grafo de comunicación (`s2-7-1`) está renderizado y en disco por si el presenter quiere una segunda vista. Archivo verbatim:
+
+  ## 7. La concesión de Anthropic
+
+  ### Content
+
+  Anthropic concede el punto estructural de Cognition: en su propio sistema, los hermanos no se ven. Su respuesta es que en búsqueda de solo lectura no hace falta que se vean.
+
+  ```ascii
+        +--------------------------+                  +--------------------+
+        |  Lead agent              |    pide las      |  Subagente         |
+        |  (orquestador)           |--------------->  |  de citas          |
+        +--------------------------+      citas       +--------------------+
+               ^                ^
+    asigna y   |                |   asigna y
+    recibe     |                |   recibe
+               v                v
+     +-----------------------+       +-----------------------+
+     |      Subagente 1      |       |      Subagente 2      |
+     +-----------------------+       +-----------------------+
+
+         Subagente 1 y Subagente 2 solo se tocan a traves del Lead agent
+  ```
+  <!-- ascii-note:
+  intent: grafo de comunicacion entre los cuatro agentes del sistema de Research; el hallazgo es la ARISTA QUE NO EXISTE entre Subagente 1 y Subagente 2. NO dibujar esto como diagrama de secuencia: tres rondas de critica ciega mostraron que la forma de secuencia contradice su propio epigrafe, porque cada mensaje cruza el corredor que el epigrafe declara vacio.
+  emphasize: el hueco entre Subagente 1 y Subagente 2, que debe ser la region vacia mas grande del cuadro; los dos subagentes acentuados en rojo para que el ojo caiga ahi; las tres aristas que si existen, todas pasando por el Lead agent.
+  labels: Lead agent (orquestador), Subagente de citas, Subagente 1, Subagente 2; aristas "asigna y recibe" x2 (bidireccionales) y "pide las citas" (una sola direccion); epigrafe al pie.
+  -->
+
+  `Anthropic, jun-2025`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md` — fig2 `fig2-process-diagram-full-workflow.png`, transcripción completa de los mensajes en orden; el registro señala que no existe mensaje alguno entre `Subagent1` y `Subagent2`. El deck redibuja esa relación como grafo de comunicación en vez de como diagrama de secuencia: el hecho citado es el mismo, la forma de mostrarlo cambia.
+
+  ### Speaker notes
+
+  Este es el hallazgo más preciso de la investigación y conviene decirlo con esas palabras: el desacuerdo entre Cognition y Anthropic no está en la forma de la arquitectura, está en si los hermanos necesitan verse. Anthropic dice que en búsqueda de solo lectura no hace falta, y su propio sistema está armado así.
+
+  El dibujo muestra quién le habla a quién y nada más. Todo lo que sigue es lo que describe el paper y no está en la imagen, así que va hablado:
+
+  El orden de los mensajes. El agente principal piensa el plan, lo guarda en `Memory` y recién después crea los subagentes. Esa escritura del plan ocurre antes de que exista ningún subagente, así que el estado del plan se externaliza a propósito: la ventana de contexto del lead no sobrevive el loop.
+
+  La repetición. Toda la fase de subagentes está adentro de un loop con condición de reentrada ("¿hace falta más investigación?"), así que el fan-out del dibujo se repite en rondas en vez de dispararse una sola vez.
+
+  El cierre. La inserción de citas es una pasada terminal, después de que la investigación terminó, y no algo que hagan los subagentes de búsqueda mientras trabajan. En el grafo eso se ve como una arista que sale del Lead agent, sin orden.
+
+  Las tres cosas viven en el diagrama de secuencia original de Anthropic (`fig2` del registro). Si alguien las pide, la referencia está en Sources.
+
+- **Lámina "2.9 Un solo hilo, y su techo" (cortada en la misma ronda).** Existía para motivar la alternativa de un solo hilo que el desacuerdo hacía necesaria. La regla sobrevive como línea en 2.4 y como hoja del árbol de decisión de Conclusions 2; el desborde de contexto queda en las notas de 4.8. Su figura (`s2-9-1`) queda sin uso. Archivo verbatim:
+
+  ## 9. Un solo hilo, y su techo
+
+  ### Content
+
+  El default de Cognition es un solo hilo con contexto continuo. La figura que lo dibuja termina en `Result`; la que muestra su límite, no.
+
+  ```ascii
+       Task
+        |
+        v
+    +--------------------------+     [G]
+    | Agent breaks down task   |
+    +--------------------------+
+    | Agent does subtask 1     |     [G][B1]
+    +--------------------------+
+    | Agent does subtask 2     |     [G][B1][B2]
+    +--------------------------+
+    | Agent does subtask 3     |    ,--[G][B1][B2][P]--,
+    +--------------------------+    |  context overflow |
+        :                           `-------------------'
+        :
+        :
+        :
+  ```
+  <!-- ascii-note:
+  intent: el agente lineal de hilo unico, extendido hasta que la pila de contexto desborda; la figura original NO llega a una caja Result, y esa falta de cierre es deliberada.
+  emphasize: la pila de fichas que crece de a una por caja y nunca pierde ninguna; el recuadro punteado de context overflow; los cuatro puntos verticales del final, que reemplazan al Result de las figuras anteriores.
+  labels: leyenda [G] [B1] [B2] [P] como en la lamina 2.5; context overflow.
+  -->
+
+  `Cognition, jun-2025`
+
+  ### Sources
+
+  - `corpus/cognition-dont-build-multi-agents.web.md` — fig3 `fig3-single-threaded-linear-agent.png` (veredicto "Simple & Reliable"); fig4 `fig4-context-window-overflow.png` (caption de esquina "but struggles with longer tasks…", recuadro rojo de context overflow, elipsis vertical de cuatro puntos sin `Result`).
+
+  ### Speaker notes
+
+  La honestidad de la figura importa y conviene no limpiarla: figs 4 y 5 de Cognition terminan en una elipsis vertical y ninguna llega a una caja `Result`. El diagrama falla en terminar a propósito. Aplanarlo en un flujo prolijo exageraría la posición de Cognition.
+
+  Lo que fig3 muestra: el mismo trabajo que fig1, en los mismos cuatro pasos, con la única diferencia de que nada corre en paralelo. El precio de la confiabilidad se paga en tiempo de reloj.
+
+  Lo que fig4 muestra: la pila de contexto que hacía confiable a fig3 es exactamente lo que la rompe a escala. La restricción es la ventana de contexto y no el organigrama.
+
+  La propuesta de Cognition para eso (fig5) es un modelo dedicado a comprimir la historia, con la salvedad textual "(but hard to get right)". En esa figura la caja `Context Compression LLM` está dibujada sin conectarse a nada, así que el diagrama nunca dice qué dispara la compresión. Si se muestra fig5 en clase, decir esa limitación en voz alta.
+
+- **Lámina "2.10 Lo que la sección deja decidido" (reemplazada en la misma ronda).** Cerraba la sección vieja; la reemplaza "2.11 La receta, en cinco líneas", que cierra la sección fusionada con las cinco decisiones en vez de con las tres conclusiones del desacuerdo. Archivo verbatim:
+
+  ## 10. Lo que la sección deja decidido
+
+  ### Content
+
+  - **Si el trabajo lee** El paralelismo paga, y hay una medición que lo respalda.
+  - **Si el trabajo escribe sobre estado compartido** Un solo hilo, o límites explícitos entre quienes escriben.
+  - **En los dos casos** La decisión de cuánto paralelizar es económica antes que técnica: depende de si la tarea vale ~15× los tokens de un chat.
+
+  `Anthropic, jun-2025` · `Cognition, jun-2025`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md`
+  - `corpus/cognition-dont-build-multi-agents.web.md`
+
+  ### Speaker notes
+
+  Cierre de sección. Recoger las tres líneas y avisar que la sección siguiente muestra las formas concretas que toma esa decisión cuando hay que implementarla.
+
+  Primera candidata de recorte si el ensayo se pasa de tiempo: los tres puntos vuelven casi textuales en la lámina 1 de Conclusions.
+
+- **Lámina "3.4 Lo que la tabla no dice en palabras" (fusionada en la misma ronda).** El intercambio que la tabla esconde (Complejidad baja contra Uso de tokens alto y Latencia más alta) pasó a ser el remate en negrita de la lámina 2.8, debajo de la tabla que lo evidencia. Archivo verbatim:
+
+  ## 4. Lo que la tabla no dice en palabras
+
+  ### Content
+
+  Tres filas consecutivas de la columna Supervisor: **Complejidad baja**, **Uso de tokens alto**, **Latencia más alta**.
+
+  El patrón supervisor es el barato de construir y el caro de operar.
+
+  `Kore.ai, oct-2025 (act. jul-2026)`
+
+  ### Sources
+
+  - `corpus/koreai-orchestration-patterns.web.md` — filas adyacentes `Complexity: Low`, `Token usage: High`, `Latency: Higher` en la columna del patrón supervisor; el registro del Librarian marca que el intercambio nunca se enuncia en el texto del artículo.
+
+  ### Speaker notes
+
+  Vale leer las tres celdas en voz alta y dejar que la sala arme la frase. Cada salto pasa por el hub, así que sube la latencia; el orquestador relee contexto en cada ronda, así que sube el gasto de tokens.
+
+  Es el mismo intercambio que la sección 2 dejó planteado con el 15×, ahora expresado como propiedad de un patrón concreto. Barato de construir, caro de correr, y la factura llega mensual.
+
+  Para management: el costo de construcción es visible en el proyecto, el costo de operación aparece después, y las decisiones de arquitectura se toman con el primero a la vista.
+
+- **Lámina "3.7 Radio de daño, en concreto" (cortada a pedido del presenter, 2026-08-24: "Borrar el slide «Radio de daño, en concreto»").** Los tres destinos permitidos y el `deny by default` pasaron al tercer bullet de la lámina 3.6 "Qué es blast radius", con la etiqueta `· mock-up`; la advertencia sobre proveedores de sandbox y el gancho hacia la Brecha 3 bajaron a las notas de esa misma lámina. Archivo verbatim:
+
+  ## 7. Radio de daño, en concreto
+
+  ### Content
+
+  Política de red para la corrida de un solo ticket, `PAP-1042`, en workspace aislado. Encabezado: **Deny by default**.
+
+  | Regla | Destino | Propósito | Veredicto |
+  |---|---|---|---|
+  | egress | api.github.com | source + PRs | allow |
+  | egress | api.anthropic.com | model provider | allow |
+  | egress | registry.npmjs.org | package install | allow |
+  | egress | * everything else | no egress | **deny** |
+
+  `Paperclip, ago-2026 · mock-up`
+
+  ### Sources
+
+  - `corpus/paperclip-security.web.md` — mock-up "Sandbox — network policy", tabla completa verbatim; contexto "run PAP-1042 · isolated workspace". El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
+
+  ### Speaker notes
+
+  Es el artefacto de seguridad más concreto del corpus y funciona muy bien con audiencia no técnica: el agente que trabaja en el ticket PAP-1042 puede alcanzar exactamente tres lugares de internet.
+
+  Decir que es una maqueta del sitio y no la captura de un deployment real. La forma es la enseñanza; los destinos son ilustrativos.
+
+  Guardar la fila de `api.anthropic.com` para la sección 7. La misma tabla que demuestra el radio de daño acotado es la que contradice el "100% of your data stays on your infra" que el sitio afirma en otra página.
+
+  Advertencia de la propia página: la política de red aplica solo en proveedores de sandbox que la soporten, y el aislamiento depende del proveedor y de la imagen que se configure. Paperclip provee la superficie para expresar el límite, no el aislamiento.
+
+- **Lámina "5.2 Qué es MCP" (cortada a pedido del presenter, 2026-08-24: "Borrar «Qué es MCP», ya lo explicamos").** Antes de cortarla se verificó que "Skills, Plugins y MCP" no llevaba la definición: el bullet de MCP se amplió ahí para desplegar la sigla (Model Context Protocol), definir el estándar y nombrar los permisos por agente. La analogía del enchufe y el hueco del modelo de permisos bajaron a las notas de esa lámina. Archivo verbatim:
+
+  ## 2. Qué es MCP
+
+  ### Content
+
+  MCP (Model Context Protocol) es el estándar por el que un agente descubre y usa herramientas externas: una base de datos, un CRM, un stack de observabilidad.
+
+  - **El agente las usa como cualquier otra herramienta** No hay integración a medida por cada sistema.
+  - **Los permisos son por agente** Cada agente ve el conjunto de herramientas que se le concedió.
+  - **En la maqueta del sitio** `crm-tools` figura como MCP, en estado `Connected`.
+
+  `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-extensions.web.md` — definición de servidor MCP ("your database, your CRM, your observability stack. Agents discover and use them like any other tool"); descubrimiento de herramientas MCP por agente, con permisos; widget "Extensions" con `crm-tools` (MCP, Connected).
+
+  ### Speaker notes
+
+  Sigla que esta audiencia probablemente haya oído sin que nadie se la desplegara. Desplegarla completa: Model Context Protocol.
+
+  La analogía útil: MCP es el enchufe estándar. Antes cada herramienta necesitaba su propio cable a medida; con MCP el agente descubre lo que hay enchufado y lo usa.
+
+  El modelo de permisos no está descrito en ningún lado del corpus más allá de "per agent, with permissions", y no se ve cómo se relaciona con el modelo de roles y grants de la página de seguridad. Decirlo como hueco.
+
+- **Lámina "1.3 Qué es un token" (eliminada a pedido del presenter, 2026-08-24: "Borrar slide 5").** La definición del token bajó a una línea de lámina en 2.8, la primera que gasta el número, y la nota de 3.6 que desambiguaba los dos sentidos de "token" se reescribió para valerse sola. Archivo verbatim de la lámina:
+
+  ## 3. Qué es un token
+
+  ### Content
+
+  El token es la unidad en la que los proveedores de modelos miden y facturan el texto: un fragmento de palabra. Todo lo que un agente lee y escribe se cobra en tokens, de entrada y de salida.
+
+  - **Es la unidad de la factura** El proveedor publica un precio por millón de tokens, y ese precio cambia según el modelo.
+  - **Un agente no gasta como un chat** ~4× un chat. Un sistema multi-agente, ~15×. `Anthropic, jun-2025`
+  - **Por eso el presupuesto se pone por agente** En la maqueta del sitio de Paperclip, los topes mensuales van de $100 a $300 por agente. `Paperclip, ago-2026 · mock-up`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md` — multiplicadores 4× (agente) y 15× (multi-agente) sobre chat; el uso de tokens explica 80% de la varianza de desempeño en BrowseComp.
+  - `corpus/paperclip-budgets.web.md` — widget "Budgets — July": topes por agente de $100 (Scribe), $150 (Vera), $250 (CodexCoder) y $300 (Atlas). Rango $100–$300 leído de esas cuatro filas.
+  - `corpus/koreai-orchestration-patterns.web.md` — "Token consumption and cost efficiency" como primera de las cuatro dimensiones que mueve la elección de patrón.
+
+  ### Speaker notes
+
+  Lámina obligatoria: sin ella la sala asiente al 15× sin poder convertirlo en plata, y el 15× es el número que sostiene toda la decisión económica de la clase.
+
+  **Traer el precio vigente al dictado.** El material capturado no incluye ninguna lista de precios, así que el precio por millón de tokens del proveedor que se vaya a mencionar hay que buscarlo el día de la clase y decirlo en voz alta acá. Con ese número, los multiplicadores se vuelven pesos.
+
+  La cuenta que conviene hacer en el pizarrón con el precio del día: cuánto sale una tarea como chat, ese número por 15, y comparado contra el tope mensual de un agente.
+
+  Advertencia de vocabulario que se cobra en la sección 3: "tokenizar" en seguridad de datos significa reemplazar un dato sensible por un identificador sin valor, y no tiene nada que ver con los tokens de facturación. En esta clase ese segundo sentido aparece como "seudonimizados" para no cruzar los dos significados.
+
+- **Lámina "Audit trail" (era 5.10 del draft anterior).** Eliminada por redundancia: tres de sus cuatro bullets repetían casi palabra por palabra la lámina 3.3 (registro por corrida con comandos, commits, comentarios y costos; "la respuesta es un link") y el punto 3 de la lámina 3.8 (controles en vuelo). El único contenido nuevo, el feed de actividad de toda la compañía, se fusionó en la lámina 4.10 (Governance y aprobaciones). La cita "Agents cite the skill they followed in the run log" se conservó en la lámina 5.2.
+- **Cifra de variación de tokens entre patrones de Kore.ai ("sometimes by more than 200%").** Fuera de lámina: el registro del corpus marca que no tiene fuente, ni línea base, ni contexto de medición. Queda en las notas del orador de la lámina 2.8.
+- **Ratio de issues abiertos sobre contribuidores (4.953 / 105 ≈ 47:1).** Fuera de lámina: viene de la reconstrucción a mano de la página del analista, que el fetcher no pudo capturar y que pide re-verificar toda cifra. Queda en las notas del orador de la lámina 6.6.
+- **Comparación con CrewAI (1.400 millones de automatizaciones agénticas en PwC, IBM, Capgemini, NVIDIA).** Fuera de lámina por ser cifra de tercera mano y por abrir un tema de mercado que la clase no necesita. Queda en las notas del orador de la lámina 4.1.
+- **Imagen hero de The AI Enterprise (`run-company-ai-agents-paperclip.png`).** Fuera del deck: es un render de marketing 3-D, casi con seguridad generado por AI, y el registro del corpus advierte que no es una figura publicada por Paperclip ni una afirmación sobre cómo funciona. Sirve como opción atmosférica si el presenter la quiere, con la advertencia dicha.
+- **Figura 5 de Cognition (`fig5-context-compression-model.png`, compresión de contexto).** Fuera del deck: dependía de la lámina "Un solo hilo, y su techo", cortada en la misma ronda. La compresión de contexto sobrevive como una línea en las notas de la lámina 4.8. Advertencia si vuelve: en esa figura la caja `Context Compression LLM` está dibujada sin conectarse a nada, así que el original nunca dice qué dispara la compresión.
+- **Los ocho principios de prompting de Anthropic.** Fuera del deck: son material de ingeniería y la clase es de management. Dos de ellos sobreviven adentro de otras láminas (escalar el esfuerzo a la complejidad, y delegar con objetivo, formato de salida y límites de tarea explícitos).
+- **Patrón custom de Kore.ai con su ejemplo de revisión regulatoria de riesgo.** Fuera de lámina propia: aparece como columna en la tabla de decisión de la lámina 2.8. El ejemplo trabajado queda disponible si el presenter quiere una lámina extra sobre sectores regulados.
+- **Rainbow deployments y evaluación de agentes (LLM-as-judge, evals de muestra chica, evaluación de estado final).** Fuera del deck por alcance. Es el material con el que se cubriría el área "Agent Employee Training" de Paperclip, que no tiene página capturada en el corpus.
