@@ -69,3 +69,4 @@ talks/*/images/.critique/
 # Artefactos locales no versionados
 .playwright-mcp/
 claude-cowork-materiales.zip
+_to_delete

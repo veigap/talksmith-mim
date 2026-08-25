@@ -22,9 +22,13 @@
 
 - La org de `atlas-org-setup.md` cargada en Paperclip (prefijo de issues **ACMA**), **sin el Director de Relaciones Institucionales**.
 - El **goal de compañía** (posicionamiento de marca) y el **proyecto «Aumentar el reconocimiento de marca»** existen.
-- Vos entrás como **board** (creás agentes y hacés de compuerta humana).
+- **Dos sesiones abiertas, dos cuentas** (los dos usuarios humanos de `atlas-org-setup.md`). El participante alterna entre ellas:
+  - 🔑 **`austral-admin@example.com`** — *Owner / board*. Con esta **se crea el agente** (Paso 2) y todo lo estructural: goals, proyectos, contratación. Es la única que puede hacer el **Board Direct Hire**.
+  - 👤 **`content-reviewer@example.com`** — *Operator*. Con esta se trabajan **los tickets (tasks)** y se hace de **compuerta de sign-off**: aprobar/rechazar cada brief, draft y publicación (Pasos 1 y 3).
+  - Regla: **organigrama → admin; trabajo diario → content reviewer.** Conviene tenerlas en dos ventanas o dos perfiles del navegador para no andar deslogueando.
+- El **blog público de Atlas** se sirve en **`https://<maquina>/blogs/`** (reemplazá `<maquina>` por la dirección de la instancia de Paperclip): es donde aterriza todo blog aprobado, y donde se ve el resultado de los Pasos 1 y 3.
 
-> ✅ **Verificación:** ves el CEO, CMO, contenido y legales; el proyecto de marca abierto; **ningún** Director de Relaciones Institucionales.
+> ✅ **Verificación:** ves el CEO, CMO, contenido y legales; el proyecto de marca abierto; **ningún** Director de Relaciones Institucionales. Abrí también `https://<maquina>/blogs/` para tener a mano el estado inicial del blog público.
 
 ---
 
@@ -32,7 +36,7 @@
 
 **El objetivo:** sentir el límite reaccionando como hoy — le tirás la task directo al CMO.
 
-**Hacé esto:** en **Tasks → Create Task**, dentro del proyecto **«Aumentar el reconocimiento de marca»**:
+**Hacé esto** — 👤 con **`content-reviewer@example.com`** — en **Tasks → Create Task**, dentro del proyecto **«Aumentar el reconocimiento de marca»**:
 
 ```
 Título:      Blog: reforma de integridad en la cadena de suministro (Ley 27.401)
@@ -43,7 +47,7 @@ Goal/Proyecto: «Aumentar el reconocimiento de marca»
 Estado:      todo
 ```
 
-El CMO lo toma en su heartbeat (**checkout** `todo → in_progress`), lo baja a su equipo de contenido, y la task termina en **`in_review`** esperando tu visto bueno.
+El CMO lo toma en su heartbeat (**checkout** `todo → in_progress`), lo baja a su equipo de contenido, y la task termina en **`in_review`** esperando tu visto bueno. Cuando la aprobás, el blog pasa a `done` y **queda publicado en `https://<maquina>/blogs/`**.
 
 **Qué vas a notar:** el CMO **improvisa el encuadre** de un tema sensible, **sin evaluación de riesgo ni chequeo legal previo**. En corrupción/transparencia, así nació el blog que hubo que bajar.
 
@@ -52,6 +56,8 @@ El CMO lo toma en su heartbeat (**checkout** `todo → in_progress`), lo baja a 
 ---
 
 ## Paso 2 — Sumar al Director (goal → proyecto → agente → instrucciones)
+
+> 🔑 **Cambio de cuenta:** todo el Paso 2 se hace con **`austral-admin@example.com`** (Owner / board). `content-reviewer` es *Operator* y **no puede crear agentes** — si intentás el hire desde ahí, no te va a dejar.
 
 ### 2.1 · Crear el goal (nivel *team*, por resultado)
 
@@ -136,13 +142,16 @@ Paperclip **no tiene un "charter"**: el comportamiento del agente vive en su cam
 **El objetivo:** ver el handoff dispararse solo, sin pedido manual.
 
 **Hacé esto:**
-1. Dispará un heartbeat del Director a mano: **Agents → Director → "Run heartbeat now"** (equivale a `POST /api/agents/{id}/heartbeat/invoke`, o CLI `paperclipai heartbeat run --agent-id {id}`).
+1. 🔑 Con **`austral-admin@example.com`** (gestión del agente), dispará un heartbeat del Director a mano: **Agents → Director → "Run heartbeat now"** (equivale a `POST /api/agents/{id}/heartbeat/invoke`, o CLI `paperclipai heartbeat run --agent-id {id}`).
 2. Mirá la **heartbeat run**: crea la **task "nota de riesgo"** en *Radar Regulatorio* y la **task de blog** en el proyecto de marca, **asignada al CMO** (`todo`).
-3. El **CMO**, en su heartbeat, hace **checkout** de esa task (`todo → in_progress`), la trabaja y la deja en **`in_review`** para tu visto bueno.
+3. 👤 Volvé a **`content-reviewer@example.com`**: el **CMO**, en su heartbeat, hace **checkout** de esa task (`todo → in_progress`), la trabaja y la deja en **`in_review`** — y vos la aprobás desde esa cuenta. Al aprobarla, **el blog aparece en `https://<maquina>/blogs/`** — el cierre visible del círculo.
+
+> 🛠️ *Si el blog no aparece en `https://<maquina>/blogs/`:* confirmá que la task esté en `done` (no `in_review`) y refrescá la página.
 
 > 🏁 **Éxito:** una sola corrida del Director produjo (a) una nota de riesgo (task en Radar) y (b) una task de blog asignada al CMO en el proyecto de marca — **sin que pidieras nada**. Lo reactivo del Paso 1 ahora es proactivo y con dueño.
 
 > 🛠️ **Si algo sale mal:**
+> - *No te deja crear el agente / no ves "Create Agent"* → estás logueado como `content-reviewer`. Cambiá a `austral-admin@example.com`.
 > - *El heartbeat no crea nada* → revisá que las `capabilities` incluyan el paso 3; forzá una corrida con el tema de ejemplo; mirá el log de la run.
 > - *La task no le llega al CMO* → confirmá `assigneeAgentId = CMO` y que la task esté ligada al goal/proyecto de marca (si no, Paperclip rechaza la task por falta de goal).
 > - *Sale con tono de denuncia* → reforzá las barreras en las `capabilities` (técnico, sin acusar; pedir CLO).
@@ -153,7 +162,7 @@ Paperclip **no tiene un "charter"**: el comportamiento del agente vive en su cam
 
 ![Cómo se conecta la historia](img/diagrama-conexion.png)
 
-`Heartbeat (intervalSec ~semanal)` → el **Director** detecta un riesgo → **task "nota de riesgo"** (proyecto *Radar Regulatorio*) **+** **task de blog** (`todo`, asignada al **CMO**, proyecto de marca) → el **CMO** hace **checkout** (`in_progress`) → **`in_review`** (compuerta humana: vos/Content Reviewer) → **`done`** → cumple el **goal de compañía**. Escalaste la automatización: ahora la IA también **vigila**, no solo escribe.
+`Heartbeat (intervalSec ~semanal)` → el **Director** detecta un riesgo → **task "nota de riesgo"** (proyecto *Radar Regulatorio*) **+** **task de blog** (`todo`, asignada al **CMO**, proyecto de marca) → el **CMO** hace **checkout** (`in_progress`) → **`in_review`** (compuerta humana: vos/Content Reviewer) → **`done`** → **publicado en `https://<maquina>/blogs/`** → cumple el **goal de compañía**. Escalaste la automatización: ahora la IA también **vigila**, no solo escribe.
 
 ---
 
@@ -166,6 +175,7 @@ Paperclip **no tiene un "charter"**: el comportamiento del agente vive en su cam
 | Paso 2.3 · Board hire | Crear el Director (reportsTo CEO, heartbeat semanal) | "Escalar = sumar un agente, no una persona" |
 | Paso 2.4 · capabilities | Pegar la rutina del heartbeat | "El comportamiento del agente se escribe en texto" |
 | Paso 3 · run | El heartbeat creando la task para el CMO solo | "Handoff automático entre agentes, con estados y compuerta humana" |
+| Cierre · publicación | El blog ya online en `https://<maquina>/blogs/` | "El círculo cierra en algo público, no en un ticket" |
 
 ---
 

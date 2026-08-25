@@ -91,3 +91,15 @@
 **Evidence:** 24 filas de backlog con tag accuracy en 3 Talks — claude-cowork ×22, intro-curso-mim, claude-desktop-chat — más agent-fundamentals:2026-08-11, donde la verificación contra las siete fuentes primarias corrigió seis cifras y dejó una sin verificar (el 31 % atribuido a S&P Global, que no aparece en ninguna fuente capturada).
 
 **Added:** 2026-08-11
+
+### Un daño silencioso solo se detecta con censo y hash de línea base
+
+**Rule:** Antes y después de toda transformación mecánica que barre un archivo entero (el `strip_feedback.py` de Step 6 es el caso testigo), se corre un censo del bloque que la transformación **no** debería tocar y se compara contra un sha1 de línea base guardado. Si el hash no coincide, se para y se avisa; no se repara a mano sin decirlo.
+
+**Why:** El bug de `strip_feedback.py` (`_HR` sin tolerancia de indentación) se comía subsecciones archivadas de `# Cut material` en cada corrida de Polish, y se comió cuatro corridas seguidas antes de quedar arreglado en 0.85.0. Lo que lo hizo detectable no fue leer el archivo — el resultado se veía perfectamente bien, con Cut material entero salvo por los registros que faltaban — sino contar: 20 bullets de nivel 0 que bajaban a 1, 666 líneas que bajaban a 572. El censo convirtió un borrado silencioso en un número que no cerraba, y el sha1 del bloque superviviente convirtió cada reparación manual en algo verificable contra la anterior. Sin ese hash, las cuatro reparaciones habrían sido cuatro reconstrucciones distintas que nadie podía comparar.
+
+**Where it applies:** Step 6 (Polish), acción (d), sobre `# Cut material`. El patrón se generaliza a cualquier paso destructivo del pipeline: `polish_ascii.py cleanup` sobre los fences, `polish_ascii.py gc` sobre `images/`, y el barrido de renumeración sobre las referencias cruzadas. La regla operativa: si un script toca un archivo entero, el operador tiene que poder decir en números qué quedó igual.
+
+**Evidence:** orquestacion-de-agentes, cuatro corridas de Polish (2026-08-24) con reparación manual de Cut material documentada en `memory.md`, y la quinta (2026-08-25) donde el mismo censo confirmó el arreglo sin tocar nada: 20 bullets de nivel 0, 9 `---` indentados, 11 láminas + 1 sección archivadas, 19/19/19 campos Content/Sources/Speaker notes, 0 Presenter feedback, 0 `[closed]`, y sha1 del bloque `5cb912ef100844b552381b5d27c550af3f5da695`, idéntico al que producían las reparaciones a mano. El arreglo del plugin (0.85.0) quedó verificado por ese hash, no por leer el diff.
+
+**Added:** 2026-08-25

@@ -1,0 +1,37 @@
+                (creado)
+                    |
+                    v
+           +-----------------+   se traba    +---------------+
+      +--->|   IN PROGRESS   |-------------->|    BLOCKED    |
+      |    |                 |<--------------|               |
+      |    +-----------------+  se destraba  +---------------+
+      |       |     |     |                  nombra dueno y
+      |       |     |     |                  accion de desbloqueo
+      |       |     |     |  tope de gasto
+      |       |     |     +----------------->[  PARKED  ]
+      |       |     |                        el trabajo queda
+      |       |     |                        estacionado
+      |       |     |  un humano cancela
+      |       |     +----------------------->[ CANCELLED ]
+      |       |                              desde cualquier estado
+      |       |
+      |       | el agente entrega
+      |       v
+      |    +-----------------+
+      |    |    IN REVIEW    |
+      |    +-----------------+
+      |       |           |
+      |       |           | approve
+      |       |           v
+      |       |  +-----------------+
+      |       |  |      DONE       |
+      |       |  +-----------------+
+      |       |
+      +-------+
+       request changes
+
+<!-- ascii-note:
+intent: la maquina de estados de un ticket: las cuatro cajas que nombra el sitio de Paperclip mas dos salidas documentadas cuyo estado resultante la fuente nunca nombra. blocked es un desvio del que se vuelve.
+emphasize: las cuatro cajas canonicas (IN PROGRESS, BLOCKED, IN REVIEW, DONE) dibujadas todas iguales entre si; PARKED y CANCELLED con una convencion visual claramente distinta (contorno punteado y rotulo en gris, igual que (creado)), porque son rotulos de la clase y no nombres del producto; el par de flechas de ida y vuelta entre IN PROGRESS y BLOCKED; la vuelta larga de IN REVIEW a IN PROGRESS por request changes.
+labels: (creado) es el arranque implicito y la fuente no lo nombra. IN PROGRESS, BLOCKED, IN REVIEW y DONE son los cuatro estados del sitio. PARKED y CANCELLED son etiquetas de la clase, dibujarlas distintas de las cuatro cajas canonicas. La flecha a CANCELLED sale de IN PROGRESS por legibilidad y el control aplica desde cualquier estado, que es lo que dice la anotacion "desde cualquier estado". De PARKED no sale flecha de vuelta porque la fuente no documenta el retorno. Aristas: se traba, se destraba, tope de gasto, un humano cancela, el agente entrega, request changes, approve.
+-->

@@ -6,7 +6,7 @@ description: Slides are grouped into Sections. Each Section contains one or more
 presenter: Paulo Veiga, Marco Sorondo y Claudio Righetti
 audience: Profesionales y estudiantes de negocios con fundamentos de programación (MiM). Buscan aplicar AI a problemas de gestión y comprender cómo se construyen, revisan y gobiernan herramientas de software.
 duration: 2 horas
-date: TBD
+date: sábado 28 de noviembre de 2026
 ---
 
 # Thesis
@@ -231,7 +231,7 @@ El detalle de los 200.000 tokens explica por qué en el diagrama de Anthropic la
 
 La arquitectura que hoy tiene la mejor medición publicada es orchestrator-worker: un agente principal planifica y despacha subagentes especializados que trabajan en paralelo, cada uno con su propia ventana de contexto.
 
-![Arquitectura orchestrator-worker: un lead agent coordina tres search subagents en paralelo y un citations subagent](images/s2-2-1-orchestrator-worker.png)
+![Arquitectura orchestrator-worker: un lead que planifica y subagentes que buscan en paralelo](images/s2-2-1-orchestrator-worker.png)
 <!-- ascii-source:
                         Consulta
                             |
@@ -280,7 +280,7 @@ Los self-loops de cada subagente importan: cada uno itera adentro antes de devol
 
 Darle a cada subagente todo el contexto del que planificó no alcanza. Cada uno sigue sin ver el trabajo del hermano, así que los dos toman decisiones que el otro no conoce y el choque aparece recién al final, cuando alguien tiene que combinar.
 
-![Cada subagente hereda el contexto del lead pero no ve el del hermano](images/s2-3-1-contexto-no-compartido.png)
+![Cada subagente hereda el contexto del lead y no ve el de su hermano](images/s2-3-1-contexto-no-compartido.png)
 <!-- ascii-source:
                               Task
                                |
@@ -569,7 +569,7 @@ Kore.ai lo resume en una regla que conviene decir: elegir el patrón más simple
 
 # 3. El ticket
 
-**Goal of this section:** Instalar la tesis de la clase. El ticket es a la vez unidad de trabajo, registro de decisión y rastro de auditoría, y esa triple función vuelve gobernable a un equipo de agentes. La sección define los términos que la audiencia necesita y da el criterio con el que se juzga cualquier producto de orquestación, incluido el de la sección 4.
+**Goal of this section:** Instalar la tesis de la clase. El ticket es a la vez unidad de trabajo, registro de decisión y rastro de auditoría, y esa triple función vuelve gobernable a un equipo de agentes. La sección define los términos que la audiencia necesita, recorre la anatomía del ticket (sus campos, el árbol de subtickets, el ciclo de vida de sus estados y la cadena de objetivos de la que cuelga) y da el criterio con el que se juzga cualquier producto de orquestación, incluido el de la sección 4.
 
 ---
 
@@ -591,11 +591,11 @@ Las dos se contestan con la misma pieza, y el resto de la clase se apoya en ella
 
 ### Speaker notes
 
-Lámina bisagra, simétrica a la 1.7. Sin ella la sala llega al ticket en la lámina 30 sin ver por qué el argumento se mueve de arquitectura a gobierno.
+Lámina bisagra, simétrica a la 1.7. Sin ella la sala llega al ticket a mitad de la clase sin ver por qué el argumento se mueve de arquitectura a gobierno.
 
 Decirlo con esas palabras: hasta acá elegimos una forma de repartir trabajo. Lo que sigue es cómo se rinde cuenta de ese trabajo.
 
-La respuesta es una sola pieza y conviene no adelantarla; la lámina 3.4 la muestra entera.
+La respuesta es una sola pieza y conviene no adelantarla; la lámina 3.8 la muestra entera.
 
 ---
 
@@ -625,7 +625,205 @@ Nota de inconsistencia del corpus que conviene tener a mano: el ciclo de vida ap
 
 ---
 
-## 3. Qué es un audit trail
+## 3. Campos principales de un ticket
+
+<!-- format: editorial -->
+
+### Content
+
+En el tablero, un ticket se ve así: `PAP-1043 · QA pass on new routes · Blocked by 1042`. Cada campo de adentro habilita una decisión distinta.
+
+- **Clave** El identificador con el que una aprobación, un log de corrida o un ticket bloqueado nombran ese trabajo.
+- **Asignado** Un agente responsable por vez. Un humano que quiere pausar o cancelar una corrida apunta a ese nombre.
+- **Estado** La tercera columna del tablero, junto a la clave y el título. Un manager recorre el trabajo por ese campo sin abrir ningún ticket.
+- **Definition of done** Los criterios de aceptación se escriben antes de empezar, y los verifica alguien distinto del que hizo el trabajo. Sin criterios escritos, "terminado" lo declara el propio agente.
+- **Hilo** El agente escribe qué pasó, dónde está el trabajo y qué sigue, con los links. Es el texto que un auditor lee después.
+- **Costo** Cada corrida deja registrados sus comandos, commits, comentarios y costos. Cada tarea termina con un recibo propio.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — "Every task has one accountable agent, a live status, and a thread that doubles as the record"; tablero PAP-1041…1044 con sus tres columnas; "QA handoffs with explicit acceptance criteria" y evidencia adjunta (tests, screenshots, links); "Agents update their tickets the way you wish your teammates did: what happened, where the work is, what's next, with links"; "Threads written for the human reading them later".
+- `corpus/paperclip-governance.web.md` — "Each run records what the agent read, decided, and did — commands, commits, comments, costs"; "Pause or cancel anything mid-flight".
+- `corpus/paperclip-product.web.md` — widget "Issues — website team" con las columnas Key, Title y Status; solución Finance: "every agent operates under a hard budget cap, and every task carries a receipt".
+- `corpus/aienterprise-run-company-agents.web.md` — inventario de campos del issue: "Each issue has a title, description, status, priority, and one assignee"; "Only one agent can own a task at a time — enforced automatically to prevent duplicate work".
+
+### Speaker notes
+
+La lámina 3.2 nombró los cuatro campos que un directorio mira. Esta muestra qué se escribe adentro de cada uno y qué decisión habilita, que es el nivel al que un manager tiene que bajar antes de delegar nada.
+
+El newsletter de abril enumera dos campos que el sitio no nombra: descripción y prioridad. La prioridad figura en la lista de campos y en ningún lado del material capturado se explica cómo la usa el agente cuando elige trabajo en un heartbeat. Decirlo como hueco si alguien pregunta.
+
+Distinción que se presta a confusión: los seis valores active, idle, running, error, paused y terminated son el estado del **agente**. El ticket tiene los cuatro que dibuja la lámina 3.5.
+
+El presupuesto mensual de gasto también es un campo del agente. Lo que el ticket lleva es el costo de sus corridas, y esa es la respuesta a la segunda pregunta de la lámina 3.1: a qué se le imputa.
+
+El campo que más se saltea en la práctica es la definition of done. Sirve preguntar a la sala quién escribe criterios de aceptación antes de delegarle una tarea a una persona; con agentes el hueco se paga más rápido.
+
+La fuente pide además que el trabajo terminado llegue con evidencia adjunta. Para esta clase alcanza con el punto de gestión: el que cierra no es el que hizo el trabajo. Paperclip lo dice en una línea, *«"terminado" es un veredicto, no una autodeclaración»*.
+
+La clave `PAP-1043` sale del tablero de demostración del sitio, que es una maqueta. La forma es lo que enseña; los tickets son ilustrativos.
+
+---
+
+## 4. Subtickets: el trabajo se define partiéndolo
+
+### Content
+
+Aprobado un plan, Paperclip lo abre en tickets hijos con dependencias de bloqueo, y ese árbol pasa a ser la vista del proyecto.
+
+- **Orden explícito** Las ramas independientes corren a la vez. La que depende de otra espera a que su bloqueo cierre.
+- **Bloquea / bloqueado por** `PAP-1042 Build feature pages` está en curso y `PAP-1043 QA pass on new routes` figura como `Blocked by 1042`. Cualquiera que mire el tablero ve qué rama avanza y cuál espera.
+- **El progreso sube por el árbol** Cada rama que cierra actualiza el avance del padre, sin que nadie consolide un reporte.
+- **Cada delegación es un ticket** Un agente manager toma un objetivo, lo parte y asigna cada pedazo. La entrega queda como issue enlazado y auditable.
+
+El árbol deja escrito el reparto que la sección 2 decidió en abstracto. Repartir el trabajo y auditarlo pasan a ser la misma operación.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — "Approve a plan and it fans out into child issues with blocking dependencies — ordered where order matters, parallel where it doesn't. The tree is the project view: you can see exactly which branch is moving and which is waiting on what"; "Progress rolls up the tree automatically"; tablero con `PAP-1043 QA pass on new routes — Blocked by 1042`.
+- `corpus/paperclip-org-chart.web.md` — "A manager agent takes a goal, breaks it into a tree of child issues with blocking dependencies, and assigns each piece to the teammate best suited to it. Parallel tracks run in parallel; ordered work waits on its blockers"; "Every delegation is a linked, auditable issue".
+- `corpus/aienterprise-run-company-agents.web.md` — "Issues nest under parent issues, creating a traceable chain back to the company goal".
+
+### Speaker notes
+
+**Original:** "Approve a plan and it fans out into child issues with blocking dependencies — ordered where order matters, parallel where it doesn't." · "Every delegation is a linked, auditable issue." — paperclip.ing, agosto 2026.
+
+El punto de gestión que hay que hacer explícito: el árbol es el formato en el que se define el trabajo. Un plan en prosa dice qué se quiere. El árbol dice qué tickets existen, quién tiene cada uno y cuál espera a cuál.
+
+Ahí se cierra el arco de la sección 2. Allá la pregunta era si conviene repartir y con qué forma; acá el reparto ya tomó forma de objeto con dueño y rastro, y por eso se puede auditar sin reconstruir nada.
+
+El ejemplo PAP-1042 / PAP-1043 aparece en cuatro registros del corpus (tasks, product, org-chart y governance) siempre igual. Es la maqueta del sitio, así que enseña la forma de la relación y no un caso real.
+
+Lo que el corpus deja sin resolver: si la delegación puede ir de costado. El newsletter reporta un árbol estricto, con cada agente reportando a exactamente un manager salvo el CEO; el sitio habla de trabajo que se enruta al especialista adecuado y de pedidos entre equipos. Vuelve en la lámina 4.4.
+
+Si alguien pregunta qué pasa cuando el plan cambia: la aprobación se resetea y nada se vuelve a asignar hasta que hay una revisión aprobada. Ese mecanismo se ve en la lámina 4.10.
+
+---
+
+## 5. Ciclo de vida de un ticket
+
+### Content
+
+Paperclip nombra cuatro estados. `PARKED` y `CANCELLED` son rótulos de la clase para dos salidas que el producto documenta sin decir dónde cae el trabajo.
+
+![Máquina de estados de un ticket: in progress, blocked, in review y done, más las salidas parked y cancelled](images/s3-5-1-maquina-estados-ticket.png)
+<!-- ascii-source:
+                (creado)
+                    |
+                    v
+           +-----------------+   se traba    +---------------+
+      +---&gt;|   IN PROGRESS   |--------------&gt;|    BLOCKED    |
+      |    |                 |<--------------|               |
+      |    +-----------------+  se destraba  +---------------+
+      |       |     |     |                  nombra dueno y
+      |       |     |     |                  accion de desbloqueo
+      |       |     |     |  tope de gasto
+      |       |     |     +-----------------&gt;[  PARKED  ]
+      |       |     |                        el trabajo queda
+      |       |     |                        estacionado
+      |       |     |  un humano cancela
+      |       |     +-----------------------&gt;[ CANCELLED ]
+      |       |                              desde cualquier estado
+      |       |
+      |       | el agente entrega
+      |       v
+      |    +-----------------+
+      |    |    IN REVIEW    |
+      |    +-----------------+
+      |       |           |
+      |       |           | approve
+      |       |           v
+      |       |  +-----------------+
+      |       |  |      DONE       |
+      |       |  +-----------------+
+      |       |
+      +-------+
+       request changes
+-->
+<!-- ascii-note:
+intent: la maquina de estados de un ticket: las cuatro cajas que nombra el sitio de Paperclip mas dos salidas documentadas cuyo estado resultante la fuente nunca nombra. blocked es un desvio del que se vuelve.
+emphasize: las cuatro cajas canonicas (IN PROGRESS, BLOCKED, IN REVIEW, DONE) dibujadas todas iguales entre si; PARKED y CANCELLED con una convencion visual claramente distinta (contorno punteado y rotulo en gris, igual que (creado)), porque son rotulos de la clase y no nombres del producto; el par de flechas de ida y vuelta entre IN PROGRESS y BLOCKED; la vuelta larga de IN REVIEW a IN PROGRESS por request changes.
+labels: (creado) es el arranque implicito y la fuente no lo nombra. IN PROGRESS, BLOCKED, IN REVIEW y DONE son los cuatro estados del sitio. PARKED y CANCELLED son etiquetas de la clase, dibujarlas distintas de las cuatro cajas canonicas. La flecha a CANCELLED sale de IN PROGRESS por legibilidad y el control aplica desde cualquier estado, que es lo que dice la anotacion "desde cualquier estado". De PARKED no sale flecha de vuelta porque la fuente no documenta el retorno. Aristas: se traba, se destraba, tope de gasto, un humano cancela, el agente entrega, request changes, approve.
+-->
+
+`Paperclip, ago-2026 · PARKED y CANCELLED, rótulos de la clase`
+
+### Sources
+
+- `corpus/paperclip-tasks.web.md` — "Statuses that mean something: in progress, blocked, in review, done"; "Blocked tasks name the owner and the unblock action"; "Agents hand finished work to QA with acceptance criteria; QA verifies with tests, screenshots, or a repro before anything closes"; "'Done' is a verdict, not a self-report".
+- `corpus/paperclip-governance.web.md` — widget "Approval request" con los controles **Approve** y **Request changes**; "Deny with a note and the agent adjusts course"; "Pause, cancel, and rewind controls at every level" y "Pause or cancel anything mid-flight". Ninguna fuente dice en qué estado queda un ticket cancelado.
+- `corpus/paperclip-budgets.web.md` — "When an agent reaches its cap it stops, marks its work with a clear state, and asks for more"; "Hard stops at the cap, with graceful hand-off"; el registro glosa ese hand-off como "the state transition at the cap, so the work is parked rather than abandoned". La fuente admite que hay un estado y nunca lo nombra. "Top-ups are an approval, not a config edit".
+- `corpus/aienterprise-run-company-agents.web.md` — segunda lista de estados, incompatible con la del sitio: `backlog → todo → in_progress → in_review → done`.
+
+### Speaker notes
+
+El estado inicial no está nombrado en ninguna fuente. El sitio empieza a contar en `in progress`, así que `(creado)` marca en el dibujo el arranque del recorrido y no un valor del campo. Decirlo así si alguien pregunta por un backlog.
+
+Los nombres `PARKED` y `CANCELLED` son de la clase, no de Paperclip: el sitio nombra cuatro estados y solo cuatro. Las dos salidas sí están documentadas. La página de gobernanza promete *«pausar, cancelar y revertir en todo nivel»* y la de presupuestos dice que al llegar al tope el agente para y *«marca su trabajo con un estado claro»*. Ninguna de las dos dice cuál es ese estado. Decir el nombre y decir que es nuestro, en la misma frase.
+
+Ahí hay material de gobernanza que conviene no pasar de largo: el producto promete cortar en cualquier nivel y no documenta dónde cae el trabajo cortado. Para un manager esa es la pregunta operativa, porque de ella depende quién retoma el trabajo y con qué presupuesto.
+
+La flecha a `CANCELLED` sale de `IN PROGRESS` para que el dibujo se lea, pero el control aplica desde cualquier estado. La anotación al lado de la caja lo dice.
+
+De `PARKED` no sale ninguna flecha de vuelta porque la fuente no documenta el retorno. Lo que sí dice el sitio es que subir el tope es una aprobación, no una edición de configuración, así que la respuesta honesta a "¿cómo se retoma?" es que alguien aprueba más presupuesto y el corpus no describe qué pasa después.
+
+Inconsistencia del corpus que conviene tener a mano: el sitio de Paperclip nombra in progress / blocked / in review / done, y el newsletter de abril reporta backlog → todo → in_progress → in_review → done. Las dos listas no coinciden y ninguna es autoritativa. El deck usa la del sitio por ser fuente primaria y de agosto, y la lámina 3.2 ya la fijó.
+
+`blocked` no es una etapa del recorrido. Un ticket entra y sale de ahí sin avanzar, y mientras está bloqueado nombra a su dueño y la acción que lo destraba, así que ningún trabajo queda parado sin responsable.
+
+La vuelta de in review a in progress sale de los dos controles que ofrece la tarjeta de aprobación del sitio: Approve y Request changes. Negar con una nota devuelve el trabajo con dirección. La tarjeta entera se ve en la lámina 4.10.
+
+Antes de cerrar, alguien verifica el trabajo contra los criterios escritos; la fuente habla de evidencia adjunta. Quién verifica en la maqueta del sitio es otro agente, `Vera · QA · claude`, y ese punto se cobra en la lámina 4.7.
+
+Pregunta útil para la sala: en su organización, ¿qué transición de este dibujo tendría que requerir una firma humana? La respuesta es una decisión de gobierno y el producto solo la ejecuta.
+
+---
+
+## 6. Qué es una mission y qué es un goal
+
+### Content
+
+Cada tarea de Paperclip cuelga de una cadena de cuatro niveles, y cada nivel nombra una cosa distinta.
+
+- **Mission** El objetivo de la compañía. Lo escribe un humano; el agente CEO lo descompone hacia abajo. `Make $1mm ARR with the #1 AI note-taking app`
+- **Project goal** El resultado en el que esa mission se descompone, y que agrupa trabajo de varios agentes. `Ship collaboration features`
+- **Agent goal** La porción de ese resultado que un agente toma como suya y cita al levantar la tarea. `Implement real-time sync`
+- **Task** El ticket, con su dueño, su estado y su rastro. Es el nivel donde el trabajo se ejecuta. `Write WebSocket handler for document updates`
+
+Con esa cadena escrita, Paperclip promete que *«los agentes saben qué hacer y por qué»*.
+
+`Paperclip, ago-2026 · mock-up`
+
+### Sources
+
+- `corpus/paperclip-home.web.md` — cadena de objetivos de cuatro niveles con sus marcadores, `Mission (◎) → Project Goal (◉) → Agent Goal (○) → Task (•)`, y el ejemplo de la maqueta verbatim; "Every piece of work is given context that traces back to the company mission. Your agents will know *what* to do and *why*"; "Projects are groups of work".
+- `corpus/aienterprise-run-company-agents.web.md` — Company como unidad de más arriba, que contiene la mission: "You define a mission, set a monthly budget, and build an org below it"; "A CEO agent interprets a company mission, decomposes it into projects, assigns work down an org chart, and escalates blockers up to you — the human board. Every task at every level traces back to the mission"; "Issues nest under parent issues, creating a traceable chain back to the company goal".
+- `corpus/paperclip-tasks.web.md` — la misma escalera contada en tres niveles: "Set a company goal — grow installs, cut the support backlog, ship the migration — and managers decompose it into sub-goals for their teams"; "Each agent sees its slice and cites the goal a task serves when it takes it, so effort stays pointed at an outcome instead of drifting into busywork"; widget "Goals — Q3" con `Company goal | Grow weekly active installs 20% | 64%`.
+- `corpus/github-paperclip-repo.web.md` — "Every task traces back to the company mission. Agents know what to do and why", reportada desde el README; el registro la marca como copy de producto genuino porque la misma frase es el texto de la feature Goal Alignment en el sitio.
+
+### Speaker notes
+
+**Original:** "Every piece of work is given context that traces back to the company mission. Your agents will know *what* to do and *why*." — paperclip.ing, agosto 2026.
+
+Company y mission no son lo mismo, y conviene decirlo apenas se nombran. La Company es la entidad de más arriba, con su presupuesto mensual y su organigrama colgando; la mission es el enunciado que esa Company se fija. Un mismo deployment puede correr varias companies con datos aislados entre sí.
+
+Conflicto de fuentes que la clase resuelve por decisión propia: el sitio cuenta cuatro niveles (Mission / Project Goal / Agent Goal / Task) y la página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista. El deck usa la de cuatro porque es la que el sitio dibuja y la que la lámina 4.5 muestra funcionando. Mismo criterio que con las dos listas de estados de la lámina 3.5.
+
+Los goals llevan porcentaje de avance: el widget de la página de tasks muestra un company goal al 64%. Ese widget pertenece a la lista de tres niveles, así que no conviene pegarle ese número a un project goal en lámina.
+
+La frase citada aparece idéntica en el sitio y en la reconstrucción del README del repositorio. Son dos capturas separadas, así que el Librarian la marcó como copy de producto genuino; la reconstrucción del README es de segunda mano y no está verificada byte a byte, y eso conviene decirlo si alguien pregunta de dónde sale.
+
+La decisión de gestión que deja esta lámina: el único nivel que escribe una persona es la mission. Todo lo de abajo lo derivan agentes, así que una mission mal escrita produce una cadena entera de objetivos mal escritos, y el error recién se ve en las tareas.
+
+La 4.5 muestra esta misma cadena funcionando, con el diagrama de la maqueta y el trabajo huérfano. Acá solo se definen los términos.
+
+---
+
+## 7. Qué es un audit trail
 
 ### Content
 
@@ -650,11 +848,11 @@ Para el negocio: un audit trail sirve si alguien lo lee. La pregunta útil es qu
 
 ---
 
-## 4. El ticket hace tres trabajos a la vez
+## 8. El ticket hace tres trabajos a la vez
 
 ### Content
 
-![El ticket sostiene tres funciones: unidad de trabajo, registro de la decisión y rastro de auditoría](images/s3-4-1-ticket-tres-trabajos.png)
+![El ticket sostiene tres funciones: unidad de trabajo, registro de la decisión y rastro de auditoría](images/s3-8-1-ticket-tres-trabajos.png)
 <!-- ascii-source:
                      +--------------------------------+
                      |            TICKET              |
@@ -702,7 +900,7 @@ Cuatro registros del corpus dicen la misma cosa con palabras distintas, y uno de
 
 ---
 
-## 5. Tickets con dueño, no mensajes con onda
+## 9. Tickets con dueño, no mensajes con onda
 
 <!-- template: quote -->
 
@@ -728,7 +926,7 @@ Las dos frases son de la página de producto de Paperclip y sirven como formulac
 
 ---
 
-## 6. Qué es blast radius
+## 10. Qué es blast radius
 
 ### Content
 
@@ -761,7 +959,7 @@ Conecta directo con el punto 1 de la lámina 2.10: el reparto de datos del caso 
 
 ---
 
-## 7. Los tres requisitos
+## 11. Los tres requisitos
 
 ### Content
 
@@ -785,7 +983,7 @@ Anthropic agrega un matiz que vale mencionar: monitorean patrones de decisión y
 
 ---
 
-## 8. La prueba de la orquestación
+## 12. La prueba de la orquestación
 
 ### Content
 
@@ -915,7 +1113,7 @@ El muro de testimonios no es evidencia de nada: son autoseleccionados, sin fecha
 
 Los agentes tienen rol, título, línea de reporte y descripción de puesto. Las instrucciones del rol persisten en cada tarea que el agente toma.
 
-![Organigrama de agentes: misión, CEO, CMO y CTO, con agentes hoja y sus runtimes](images/s4-4-1-org-chart-agentes.png)
+![Organigrama de agentes con su misión, sus runtimes y sus cadencias de heartbeat](images/s4-4-1-org-chart-agentes.png)
 <!-- ascii-source:
   CEO  (claude_local)
   Mision: Grow newsletter to 50K subscribers
@@ -961,7 +1159,7 @@ Punto que el corpus deja sin resolver: el newsletter reporta un árbol estricto,
 
 El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
 
-![Linaje de objetivos en cuatro niveles: mission, project goal, agent goal y task](images/s4-5-1-linaje-objetivos.png)
+![Cadena de objetivos de cuatro niveles: mission, project goal, agent goal y task](images/s4-5-1-linaje-objetivos.png)
 <!-- ascii-source:
    (@)  MISSION        Make $1mm ARR with the #1 AI note-taking app
          |
@@ -1036,22 +1234,26 @@ Detalle menor y honesto: "agents don't poll and they don't idle" convive con "sc
 
 ### Content
 
-1. **02:10** `issue_assigned` · el agente toma PAP-1041
-2. **02:14** implementa el fix, los tests pasan
-3. **02:19** abre el PR #212 y lo entrega a QA
-4. **02:31** QA verifica, con screenshots adjuntos
+1. **02:10** `issue_assigned` · un agente toma el ticket PAP-1041
+2. **02:14** resuelve el ticket
+3. **02:19** lo entrega a revisión
+4. **02:31** otro agente lo aprueba con la evidencia adjunta
 5. **07:00** heartbeat agendado · redacta el brief diario
 
 `Paperclip, ago-2026 · mock-up`
 
 ### Sources
 
-- `corpus/paperclip-heartbeats.web.md` — widget "Activity — overnight", cinco eventos verbatim con sus horarios. El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
+- `corpus/paperclip-heartbeats.web.md` — widget "Activity — overnight", cinco eventos verbatim con sus horarios: `02:10 issue_assigned · picked up PAP-1041`, `02:14 implemented fix, tests passing`, `02:19 opened PR #212, handed to QA`, `02:31 QA verified · screenshots attached`, `07:00 heartbeat · daily brief drafted`. El registro anota además que "the overnight-activity widget shows an agent QA-ing another agent's work". El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
 - `corpus/paperclip-tasks.web.md` — el organigrama de demostración muestra `Vera · QA · claude`, es decir un agente en el rol de QA.
 
 ### Speaker notes
 
-Acá se cobra la promesa hecha en la lámina 3.5. Quien verifica a las 02:31 es otro agente, no una persona: en el organigrama del mismo sitio, QA es `Vera · QA · claude`. Verificado por un agente no es verificado por un humano, y el material de producto no distingue las dos cosas en ningún lado. Es la grieta del "Done is a verdict, not a self-report".
+Acá se cobra la promesa hecha en la lámina 3.9, y conviene decir el remate con todas las letras: entre las 02:10 y las 02:31 no hubo una sola persona despierta. Un agente hizo el trabajo y otro agente lo aprobó.
+
+Quién aprueba a las 02:31 tiene nombre en la maqueta del propio sitio: `Vera · QA · claude`, es decir un agente corriendo sobre claude. Aprobado por un agente no es aprobado por un humano, y el material de producto no distingue las dos cosas en ningún lado. Es la grieta del "Done is a verdict, not a self-report".
+
+La evidencia que el ticket lleva adjunto son capturas de pantalla, según el mismo widget. El detalle no va a lámina porque el punto de la clase no es qué tipo de evidencia se adjunta, sino quién la mira.
 
 Es un mock-up de la página de producto, no la captura de un deployment real. Decirlo.
 
@@ -1132,7 +1334,7 @@ Sobre si el tope realmente frena, la formulación honesta: frena en el borde de 
 
 ### Content
 
-![Tarjeta de aprobación con los cuatro datos que un humano necesita para decidir](images/s4-10-1-tarjeta-aprobacion.png)
+![Tarjeta de aprobación con qué, quién, el artefacto y el objetivo que sirve](images/s4-10-1-tarjeta-aprobacion.png)
 <!-- ascii-source:
    +---------------------------------------------+
    |  Awaiting your approval                     |
@@ -1169,7 +1371,7 @@ Mirar la forma de la tarjeta, que es lo que un manager puede copiar aunque no us
 
 La revisión de planes es el mecanismo más interesante de la página: los planes son documentos versionados, la aprobación se liga a una revisión concreta, y cambiar el plan resetea la aprobación. Es la defensa contra el corrimiento de alcance silencioso, y no aparece en ninguna otra fuente del corpus.
 
-El feed por compañía es la vista agregada de lo que la lámina 3.4 dibujó como tercera cara del ticket: cada gate y cada corrida quedan en un mismo stream.
+El feed por compañía es la vista agregada de lo que la lámina 3.8 dibujó como tercera cara del ticket: cada gate y cada corrida quedan en un mismo stream.
 
 El alcance real es más angosto que el titular. La página promete que "toda acción sensible puede parar en un gate humano"; el FAQ del mismo sitio lo acota a lo que los agentes pueden hacerle a Paperclip. La lectura correcta, y la que hay que decir: Paperclip frena las acciones que pasan por Paperclip. Lo que un agente hace adentro de su propio runtime, no. Es el término definido en la lámina 4.2.
 
@@ -1264,7 +1466,7 @@ Un sandbox es un entorno de ejecución aislado: la corrida pasa ahí adentro, co
 
 ### Speaker notes
 
-Es el mecanismo detrás de los tres destinos permitidos que nombra la lámina 3.6. Volver a ella un segundo si hace falta.
+Es el mecanismo detrás de los tres destinos permitidos que nombra la lámina 3.10. Volver a ella un segundo si hace falta.
 
 El hallazgo del Librarian sobre esta página vale como enseñanza de método: es la única del sitio que se cubre con salvedades a cada paso, y eso se lee como escrita por ingeniería y no por marketing. Cuando una página de producto se pone precisa, conviene creerle más y no menos.
 
@@ -1293,7 +1495,7 @@ Self-hosting es correr el software en infraestructura propia, con claves propias
 
 Definir el término acá, aunque haya aparecido antes en la lámina 4.1, porque es el que más se malinterpreta en una audiencia de cumplimiento.
 
-La frase del sitio que vale citar: "the trust model is: you don't have to trust us". Es un argumento honesto y bien construido, y tiene un límite exacto que el propio sitio dibuja: en la política de red de la lámina 3.6, `api.anthropic.com` aparece permitido. La afirmación precisa es que Paperclip no recibe los datos; el proveedor del modelo sí. Para un sector regulado la pregunta correcta no es dónde corre el software, es a qué proveedor de modelo salen los prompts y bajo qué contrato.
+La frase del sitio que vale citar: "the trust model is: you don't have to trust us". Es un argumento honesto y bien construido, y tiene un límite exacto que el propio sitio dibuja: en la política de red de la lámina 3.10, `api.anthropic.com` aparece permitido. La afirmación precisa es que Paperclip no recibe los datos; el proveedor del modelo sí. Para un sector regulado la pregunta correcta no es dónde corre el software, es a qué proveedor de modelo salen los prompts y bajo qué contrato.
 
 Riesgo de composición que ninguna página aborda: traer tu propio agente es heredar la postura de seguridad de ese agente. El único CVE del corpus es de OpenClaw, no de Paperclip: CVE-2026-33579, escalada de privilegios por el mecanismo de pairing, parcheado, reportado en abril de 2026. Y OpenClaw es precisamente uno de los runtimes que el producto invita a contratar.
 
@@ -1335,7 +1537,7 @@ La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a de
 
 ### Content
 
-![Árbol de decisión con tres preguntas encadenadas y sus hojas terminales](images/sc-2-1-arbol-decision.png)
+![Árbol de decisión de la clase en tres preguntas encadenadas](images/sc-2-1-arbol-decision.png)
 <!-- ascii-source:
         La tarea vale ~15x los tokens de un chat?
                         |
@@ -1442,14 +1644,15 @@ Dejar la lámina proyectada durante las preguntas.
 # Open questions
 
 - **Precio por millón de tokens, para la lámina 2.5.** El material capturado no incluye ninguna lista de precios de ningún proveedor. Tras el pedido del presenter de borrar la lámina de definición, el token se define en una línea en 2.8, la primera lámina que gasta el número; el precio vigente hay que traerlo el día del dictado para que los multiplicadores 4× y 15× se conviertan en pesos. Decidir qué proveedor se toma como referencia.
-- **Fecha de dictado sin definir.** El frontmatter queda con `date: TBD`.
 - **El deck ya no dice nada sobre la madurez del proyecto.** Con la sección de auditoría cortada salieron también las señales contradictorias (entidad comercial, conteos de estrellas de GitHub, issues abiertos contra contribuidores), todas archivadas en Cut material. Ninguna afirmación reputacional queda en lámina, así que ya no hay nada que re-verificar antes de dictar; a cambio, la clase presenta Paperclip sin decir cuán nuevo ni cuán respaldado está. Si el presenter quiere una línea sobre eso, el material está archivado y la cifra de estrellas a usar sería "74k+" (paperclip.ing, agosto 2026).
-- **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las láminas 3.7 y 3.8 desarrollan las mismas ideas con material sí capturado. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
+- **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las láminas 3.11 y 3.12 desarrollan las mismas ideas con material sí capturado. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
 - **Anécdota del fondo de cobertura con 20+ pestañas de Claude Code sin registro en el corpus.** La lámina 1.1 usa en su lugar la confesión equivalente y capturada de Mark R. Hinkle. Si el presenter prefiere la anécdota del fondo, hace falta la fuente.
-- **Duración contra cantidad de láminas.** 43 láminas más Thesis y Agenda para 2 horas dan unos 2,8 minutos por lámina. Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Conviene decidir en el ensayo dónde se usa: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
-- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.2, 5.3 y 5.4 y las notas de 3.6, 3.8, 4.9 y 4.10. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
-- **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. La renumeración cambió además el identificador de todos los diagramas vivos, así que el próximo Polish los re-renderiza con nombre nuevo aunque su ASCII no haya cambiado.
-- **Ciclo de vida de los tickets: dos listas incompatibles en el corpus.** El sitio nombra `in progress / blocked / in review / done`; el newsletter de abril reporta `backlog → todo → in_progress → in_review → done`. La lámina 3.2 usa la del sitio por ser la fuente primaria y más reciente.
+- **Duración contra cantidad de láminas.** 47 láminas más Thesis y Agenda para 2 horas dan unos 2,6 minutos por lámina. Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.3, 3.4, 3.5 y 3.6) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
+- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.2, 5.3 y 5.4 y las notas de 3.10, 3.12, 4.9 y 4.10. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
+- **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. La renumeración cambió además el identificador de todos los diagramas vivos, así que el próximo Polish los re-renderiza con nombre nuevo aunque su ASCII no haya cambiado. Con las tres láminas nuevas de la sección 3 vuelve a pasar: el diagrama de “El ticket hace tres trabajos a la vez” pasa de `s3-4-1` a `s3-8-1`, y el ciclo de vida de 3.5 entra como bloque nuevo (`s3-5-1`), sin render en disco todavía.
+- **Cadena de objetivos: tres niveles contra cuatro.** El sitio dibuja cuatro (`Mission → Project Goal → Agent Goal → Task`) y su propia página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista y ninguna fuente reconcilia las dos. Las láminas 3.6 y 4.5 usan la de cuatro, que es la que el sitio dibuja y la que el diagrama de 4.5 ya fijó; la de tres queda en notas del orador. El porcentaje de avance (un company goal al 64%) sale del widget de la lista de tres, así que no se le pegó a ningún nivel de la de cuatro. Si el presenter quiere hablar de sub-goals por equipo, hay que decidir cuál de las dos listas se adopta en lámina.
+- **El producto promete cortar en cualquier nivel y no dice dónde cae el trabajo cortado.** La página de gobernanza ofrece "Pause, cancel, and rewind controls at every level" y la de presupuestos un hard stop que "marks its work with a clear state"; ninguna de las dos nombra el estado resultante, y `cancelled` no aparece en ninguna fuente del corpus. La lámina 3.5 dibuja esas dos salidas como `PARKED` y `CANCELLED`, con una convención visual distinta de las cuatro cajas del sitio y con la aclaración en el cuerpo, en la atribución visible y en notas de que los dos nombres son de la clase. Tampoco está documentado el retorno desde el tope de gasto: el sitio dice que subir el tope es una aprobación y ahí se corta el rastro, así que el diagrama no dibuja la flecha de vuelta. Es letra chica de la promesa de controles de corte en todo nivel y da buena discusión de gobernanza. Si aparece documentación de Paperclip que nombre esos estados, hay que reemplazar los rótulos y sacar la salvedad.
+- **Ciclo de vida de los tickets: dos listas incompatibles en el corpus.** El sitio nombra `in progress / blocked / in review / done`; el newsletter de abril reporta `backlog → todo → in_progress → in_review → done`. Las láminas 3.2 y 3.5 usan la del sitio por ser la fuente primaria y más reciente, y el diagrama de 3.5 no dibuja ningún estado de la otra lista. El estado inicial del que arranca ese diagrama (`(creado)`) no está nombrado en ninguna fuente y va rotulado como arranque, no como valor del campo. Si el presenter quiere hablar de un backlog en lámina, hace falta decidir cuál de las dos listas se adopta.
 - **Cantidad de adapters: tres listas distintas.** El sitio dice 7 y nombra cuatro; el newsletter enumera otros siete; la tira de logos da ocho nombres. La lámina 5.1 cita dos fuentes con su fecha y no enumera una lista única. Definir si el presenter quiere fijar una.
 - **Redibujo ASCII contra imagen del corpus.** Las figuras de Kore.ai (láminas 2.6 y 2.7) usan las imágenes originales del corpus. Las dos que quedan redibujadas como ASCII son la arquitectura de Anthropic (2.2) y las pilas de contexto (2.3), en ambos casos para tenerlas en la gramática visual del deck y no en la del autor original. Las imágenes originales están en disco si el presenter prefiere usarlas.
 - **Las dos imágenes de Kore.ai son `.webp`.** Step 6 (b) las rasteriza a PNG antes del render, porque Keynote no embebe WebP. Sin acción del presenter.

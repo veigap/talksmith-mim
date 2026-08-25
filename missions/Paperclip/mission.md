@@ -18,6 +18,15 @@ A menos que la escales. Vas a sumar un **Director de Relaciones Institucionales*
 
 El verdadero premio no es el Director: **sos vos, dominando Paperclip** — orquestando agentes que hacen crecer a Atlas sin sumar cabezas.
 
+> 🔑 **Antes de arrancar — tenés dos cuentas.** En Atlas hay dos usuarios humanos, y a lo largo de la misión vas a **alternar entre los dos**. Tené las dos sesiones a mano (dos ventanas, o dos perfiles del navegador):
+>
+> | Cuenta | Rol | Qué hacés con ella |
+> |---|---|---|
+> | **`austral-admin@example.com`** | Owner / board | **Crear el agente** (Paso 2) — y en general todo lo estructural: goals, proyectos, contratación. |
+> | **`content-reviewer@example.com`** | Operator | **Los tickets (tasks)** — crearlos, seguirlos, y hacer de **compuerta final**: aprobar o rechazar cada brief, draft y publicación (Pasos 1 y 3). |
+>
+> Regla simple: **el organigrama se toca con admin; el trabajo del día a día, con content reviewer.** Cada paso te avisa con cuál entrar.
+
 > 🧩 **Estado inicial (facilitador):** la org automatizada es la de `atlas-org-setup.md`, **sin el Director de Relaciones Institucionales** (lo recrea el participante). Dejá abierto el **proyecto** *«Aumentar el reconocimiento de marca»*.
 
 ---
@@ -60,7 +69,7 @@ Tres piezas enganchan todo — una **escalera de goals** y una **costura**:
 2. **El proyecto como casa (el dónde).** El goal vive en un **proyecto propio, «Radar Regulatorio»**: ahí corre el heartbeat y quedan las notas de riesgo. Es donde el Director *piensa y trabaja*.
 3. **La task como costura (el cómo cruza).** Cuando hay riesgo material, el Director **crea una task de blog en el proyecto de marca existente, asignada al CMO**. Ese es el único punto donde los dos dominios se tocan.
 
-**El pago:** el círculo se cierra. Un riesgo entra por el radar del Director → sale como blog publicado en el proyecto de marca → cumple el goal de compañía.
+**El pago:** el círculo se cierra. Un riesgo entra por el radar del Director → sale como blog publicado en el proyecto de marca —visible en `https://<maquina>/blogs/`— → cumple el goal de compañía.
 
 ---
 
@@ -70,9 +79,11 @@ Tres piezas enganchan todo — una **escalera de goals** y una **costura**:
 
 Te enterás del cambio legislativo y hacés lo obvio: le **pedís al agente de marketing (CMO)** que escriba un blog sobre el tema.
 
-**Hacé esto:**
+**Hacé esto** — 👤 con **`content-reviewer@example.com`** (esto es trabajo de tickets):
 1. En el proyecto **«Aumentar el reconocimiento de marca»**, creá una **task** de blog sobre el tema sensible y **asignásela al agente de marketing (CMO)** (ver *Ejemplo de trabajo* abajo).
 2. Dejá que fluya por el pipeline normal: CMO → Blog Content Manager (concept brief → draft) → compuertas del **Content Reviewer** → publicación.
+
+> 🌐 **Dónde se publica.** Una vez aprobado, el blog queda publicado en **`https://<maquina>/blogs/`** — reemplazá `<maquina>` por la dirección de tu instancia de Paperclip. Ahí es donde vas a ver el resultado final del pipeline, y es el mismo lugar donde aparecerá el blog que dispare el Director en el Paso 3.
 
 **Qué tenés que notar:** funciona, pero es *reactivo, frágil y encima riesgoso*. Pasó solo porque **vos** detectaste el cambio y lo pediste. Nadie vigila el horizonte de forma sistemática; el encuadre de un tema sensible quedó **improvisado por Marketing**, que no tiene la expertise regulatoria ni la conciencia del riesgo reputacional; y no hubo evaluación de riesgo ni chequeo legal antes de escribir. En un tema de **corrupción / transparencia**, improvisar así es peligroso — es, palabra por palabra, cómo nació el blog que hubo que bajar el trimestre pasado. **Esa es la limitación que arregla el Paso 2.**
 
@@ -88,10 +99,10 @@ Te enterás del cambio legislativo y hacés lo obvio: le **pedís al agente de m
 
 En lugar de pedir blogs uno por uno, **contratás al agente cuyo trabajo es verlos venir** — y le das un **goal** y un **proyecto** propios para que la historia quede conectada (ver *Cómo se conecta la historia*).
 
-**Hacé esto:**
+**Hacé esto** — 🔑 cambiá a **`austral-admin@example.com`**: crear agentes es facultad del board, y `content-reviewer` no puede hacerlo.
 1. **Creá el goal** del Director: *«Anticipación regulatoria»*, y ladderálo explícitamente al goal de compañía (los riesgos regulatorios son materia prima del contenido de marca).
 2. **Creá el proyecto** *«Radar Regulatorio»*, propiedad del Director: es la casa del heartbeat y de las notas de riesgo.
-3. **Contratá el agente** con la definición de rol existente (abajo). Como sos el **board**, es contratación directa (**Board Direct Hire**): no hace falta approval. Confirmá que reporta al **CEO**, junto al CMO y el CLO.
+3. **Contratá el agente** con la definición de rol existente (abajo). Como entrás como **board** (la cuenta admin), es contratación directa (**Board Direct Hire**): no hace falta approval. Confirmá que reporta al **CEO**, junto al CMO y el CLO.
 4. **Escribí sus `capabilities` / instrucciones** con la rutina del heartbeat y las reglas de delegación (abajo) — el detalle nuevo de "qué tiene que hacer".
 
 #### 2a. Definición de rol base (la existente — pegar tal cual)
@@ -127,9 +138,9 @@ En lugar de pedir blogs uno por uno, **contratás al agente cuyo trabajo es verl
 Disparás una única corrida del heartbeat y seguís la cadena.
 
 **Hacé esto:**
-1. Dispará una corrida del heartbeat del Director a mano (**Run heartbeat now** / on-demand).
+1. 🔑 Con **`austral-admin@example.com`** (es gestión del agente): dispará una corrida del heartbeat del Director a mano (**Run heartbeat now** / on-demand).
 2. Miralo: **investiga → encuentra el riesgo legislativo → crea la task «nota de riesgo» en Radar → crea la task de blog en el proyecto de marca, asignada al CMO.**
-3. Dejá que el CMO la tome y arranque el pipeline normal (concept brief → draft → compuertas del Content Reviewer).
+3. 👤 Volvé a **`content-reviewer@example.com`**: dejá que el CMO tome la task y arranque el pipeline normal (concept brief → draft), y **aprobá las compuertas** desde esa cuenta. Una vez aprobado, **abrí `https://<maquina>/blogs/` para ver el blog publicado**.
 
 > 🏁 **Éxito:** un solo heartbeat produjo (a) una task «nota de riesgo» y (b) una **task de blog en el proyecto de marca, a cargo del CMO**, y el blog entró al pipeline — **sin ningún pedido manual de tu parte.** El flujo reactivo del Paso 1 ahora es proactivo y lo posee el agente correcto.
 
