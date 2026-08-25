@@ -231,7 +231,7 @@ El detalle de los 200.000 tokens explica por qué en el diagrama de Anthropic la
 
 La arquitectura que hoy tiene la mejor medición publicada es orchestrator-worker: un agente principal planifica y despacha subagentes especializados que trabajan en paralelo, cada uno con su propia ventana de contexto.
 
-![La arquitectura orchestrator-worker: lead agent con Memory al costado, tres search subagents en paralelo con iteración interna, y un citations subagent al final](images/s2-2-1-orchestrator-worker.png)
+![Arquitectura orchestrator-worker: un lead agent coordina tres search subagents en paralelo y un citations subagent](images/s2-2-1-orchestrator-worker.png)
 <!-- ascii-source:
                         Consulta
                             |
@@ -280,7 +280,7 @@ Los self-loops de cada subagente importan: cada uno itera adentro antes de devol
 
 Darle a cada subagente todo el contexto del que planificó no alcanza. Cada uno sigue sin ver el trabajo del hermano, así que los dos toman decisiones que el otro no conoce y el choque aparece recién al final, cuando alguien tiene que combinar.
 
-![Cada subagente hereda el contexto del lead pero no ve el trabajo de su hermano: las pilas de fichas junto a cada caja muestran qué puede ver cada agente](images/s2-3-1-contexto-no-compartido.png)
+![Cada subagente hereda el contexto del lead pero no ve el del hermano](images/s2-3-1-contexto-no-compartido.png)
 <!-- ascii-source:
                               Task
                                |
@@ -654,7 +654,7 @@ Para el negocio: un audit trail sirve si alguien lo lee. La pregunta útil es qu
 
 ### Content
 
-![El ticket como una sola pieza que sostiene tres funciones: unidad de trabajo, registro de la decisión y rastro de auditoría](images/s3-4-1-ticket-tres-trabajos.png)
+![El ticket sostiene tres funciones: unidad de trabajo, registro de la decisión y rastro de auditoría](images/s3-4-1-ticket-tres-trabajos.png)
 <!-- ascii-source:
                      +--------------------------------+
                      |            TICKET              |
@@ -915,7 +915,7 @@ El muro de testimonios no es evidencia de nada: son autoseleccionados, sin fecha
 
 Los agentes tienen rol, título, línea de reporte y descripción de puesto. Las instrucciones del rol persisten en cada tarea que el agente toma.
 
-![Organigrama de agentes: CEO con la misión de la compañía arriba, CMO y CTO debajo, y agentes hoja con su runtime y su cadencia de heartbeat](images/s4-4-1-org-chart-agentes.png)
+![Organigrama de agentes: misión, CEO, CMO y CTO, con agentes hoja y sus runtimes](images/s4-4-1-org-chart-agentes.png)
 <!-- ascii-source:
   CEO  (claude_local)
   Mision: Grow newsletter to 50K subscribers
@@ -959,9 +959,9 @@ Punto que el corpus deja sin resolver: el newsletter reporta un árbol estricto,
 
 ### Content
 
-Cada tarea remite a la misión de la compañía por una cadena de cuatro niveles.
+El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
 
-![Cadena de objetivos de cuatro niveles: Mission, Project Goal, Agent Goal y Task, cada tarea rastreable hasta la misión de la compañía](images/s4-5-1-linaje-objetivos.png)
+![Linaje de objetivos en cuatro niveles: mission, project goal, agent goal y task](images/s4-5-1-linaje-objetivos.png)
 <!-- ascii-source:
    (@)  MISSION        Make $1mm ARR with the #1 AI note-taking app
          |
@@ -979,8 +979,6 @@ intent: la cadena de objetivos de cuatro niveles; cada tarea puede rastrearse ha
 emphasize: la cadena vertical completa sin saltos; los cuatro rotulos de nivel (MISSION, PROJECT GOAL, AGENT GOAL, TASK) y el tamano decreciente de los marcadores.
 labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
 -->
-
-El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
 
 `Paperclip, ago-2026 · mock-up`
 
@@ -1134,7 +1132,7 @@ Sobre si el tope realmente frena, la formulación honesta: frena en el borde de 
 
 ### Content
 
-![Tarjeta de aprobación: qué se pide, quién lo pide, qué adjunta, a qué objetivo sirve, y los dos botones de decisión](images/s4-10-1-tarjeta-aprobacion.png)
+![Tarjeta de aprobación con los cuatro datos que un humano necesita para decidir](images/s4-10-1-tarjeta-aprobacion.png)
 <!-- ascii-source:
    +---------------------------------------------+
    |  Awaiting your approval                     |
@@ -1337,7 +1335,7 @@ La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a de
 
 ### Content
 
-![Árbol de decisión en tres preguntas encadenadas, de un solo hilo hasta una organización gobernable](images/sc-2-1-arbol-decision.png)
+![Árbol de decisión con tres preguntas encadenadas y sus hojas terminales](images/sc-2-1-arbol-decision.png)
 <!-- ascii-source:
         La tarea vale ~15x los tokens de un chat?
                         |

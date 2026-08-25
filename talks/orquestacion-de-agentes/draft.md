@@ -1043,7 +1043,7 @@ Punto que el corpus deja sin resolver: el newsletter reporta un árbol estricto,
 
 ### Content
 
-Cada tarea remite a la misión de la compañía por una cadena de cuatro niveles.
+El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
 
 ```ascii
    (@)  MISSION        Make $1mm ARR with the #1 AI note-taking app
@@ -1063,8 +1063,6 @@ emphasize: la cadena vertical completa sin saltos; los cuatro rotulos de nivel (
 labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
 -->
 
-El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
-
 `Paperclip, ago-2026 · mock-up`
 
 ### Sources
@@ -1083,6 +1081,9 @@ El detalle operativo interesante: el agente cita el objetivo que sirve la tarea 
 Los cuatro renglones del ejemplo son la maqueta del sitio.
 
 ### Presenter feedback
+
+- [closed] 2026-08-24 — ""El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado." Parece mas algo para poner como subtitle."
+  Resolution: La línea "El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado." pasa a ser la primera línea de prosa del Content, antes del bloque ASCII, que es el slot que el render toma como subtítulo (lead) de la lámina. La línea que ocupaba ese slot, "Cada tarea remite a la misión de la compañía por una cadena de cuatro niveles.", se elimina por decisión del presenter: es redundante con el diagrama, que ya muestra los cuatro niveles con sus rótulos. No se conserva en notas ni como tarjeta; queda registrada verbatim en esta resolución. El resto de la lámina no se toca (ASCII y su ascii-note, la atribución `Paperclip, ago-2026 · mock-up`, Sources y Speaker notes).
 
 ---
 
