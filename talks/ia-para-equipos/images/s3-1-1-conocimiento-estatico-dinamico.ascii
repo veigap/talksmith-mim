@@ -1,0 +1,15 @@
+              ¿ESTE CONOCIMIENTO CAMBIA?
+
+     casi nunca                    todo el tiempo
+         |                               |
+      ESTATICO                        DINAMICO
+   manuales, plantillas,        borradores, analisis,
+   politicas, protocolos        informes, decisiones
+         |                               |
+   se carga y se consulta       se edita entre varios
+
+<!-- ascii-note:
+intent: dar el criterio de partida de la clase: separar conocimiento por su ritmo de cambio
+emphasize: la pregunta del tope; las dos ramas al mismo nivel
+labels: estático, dinámico, ejemplos por rama, qué se hace con cada uno
+-->

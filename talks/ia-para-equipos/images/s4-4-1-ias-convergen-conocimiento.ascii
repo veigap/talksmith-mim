@@ -1,0 +1,14 @@
+   PERSONA A          PERSONA B          PERSONA C
+   + Claude           + ChatGPT          + otra IA
+      |                  |                  |
+      +------------------+------------------+
+                         |
+              CONOCIMIENTO DEL EQUIPO
+             documentos versionados y
+                firmados, compartidos
+
+<!-- ascii-note:
+intent: mostrar que cada persona trabaja con su IA y todas convergen en el mismo conocimiento
+emphasize: la capa de abajo como punto de encuentro; las IAs distintas arriba
+labels: personas con IAs distintas, conocimiento del equipo
+-->

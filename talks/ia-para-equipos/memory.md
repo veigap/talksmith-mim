@@ -1,6 +1,6 @@
 # memory.md — ia-para-equipos
 
-**Current step:** 4 — Draft in_progress
+**Current step:** 5 — Review (ronda 1) · borrador completo (7 secciones + Conclusions, 22 láminas); vista HTML en vivo disparada en segundo plano
 **Topic:** IA para equipos de trabajo — Día 5 del MiM ("Cowork for the Enterprise"): de la automatización personal a la IA compartida a nivel organización.
 **Folder:** talks/ia-para-equipos/
 **Started:** 2026-08-25
@@ -52,3 +52,15 @@ Sesión presencial de 3.5 h (viernes 28/8 según README del repo), misión inclu
 - Key inputs: las 9 fuentes de Step 2.
 - Files created/modified: research/corpus/ — 9 registros + carpetas companion; bytes de imágenes copiados a claude-projects-docs.web/images/ (1) y chatgpt-projects-docs.web/images/ (11, .bin renombrados a .webp).
 - Pending open questions: hallazgo mayor consolidado en los registros: ChatGPT Projects comparte con niveles edit/chat para TODOS los planes desde oct 2025 (con branching, no co-edición, y archivos como sources sin versionado por documento); Claude Projects con RAG y permisos view/edit en Team/Enterprise. El contraste de la charla debe ser "colaboran, pero sin versionado de work-product, sin firma por acción y dentro de un solo proveedor" — no "no colaboran".
+
+## 2026-08-25 — Step 4 (Draft)
+- Status: complete
+- What was decided: borrador completo escrito de punta a punta — 7 secciones + Conclusions, 22 láminas, siguiendo el arco del briefing. Thesis y agenda redactadas; frontmatter completo (3.5 h, viernes 28/8, presentadores Paulo Veiga, Marco Sorondo y Claudio Righetti).
+- Key inputs: los 9 registros de corpus; los dos hallazgos de contraste Projects (RAG + permisos) a validar en Review.
+- Files created/modified: `draft.md` (617 líneas, 22 láminas, 0 bullets de feedback pendientes).
+- Pending open questions: cerrar el Paso 4 nunca se registró en la sesión previa; el borrador quedó listo pero sin señal de "listo" del presentador. Validar en Review los dos claims de contraste (Claude Projects con RAG/permisos; ChatGPT Projects con edit/chat desde oct 2025).
+
+## 2026-08-25 — Step 5 (Review)
+- Status: in_progress (ronda 1)
+- What was decided: el presentador pidió pasar a Review y luego a Polish. Vista HTML en vivo disparada en segundo plano (render html-strict desde draft.md con /usr/bin/python3, que tiene jinja2; el python3 por defecto de homebrew 3.14 no lo tiene).
+- Pending open questions: esperar feedback del presentador o señal de "listo" para congelar draft.md y correr Polish.

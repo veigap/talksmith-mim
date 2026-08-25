@@ -32,6 +32,36 @@
 
 ---
 
+## Paso 0 — Reconocimiento (5 min, sin crear nada)
+
+**El objetivo:** que el participante entienda la org que ya corre — y que descubra **de qué partes se compone un agente** leyendo dos que ya funcionan, en vez de que se lo expliques vos.
+
+**Hacé esto** — 👤 con **`content-reviewer@example.com`** (solo lectura; si la vista no muestra la configuración interna del agente, entrá con 🔑 `austral-admin@example.com`):
+
+1. **Org chart** (**Agents** / vista de organigrama): ubicar **CEO → CMO → Blog Content Manager** y **CEO → CLO**. Confirmar que **no hay** Director de Relaciones Institucionales.
+2. **Abrir la ficha del CMO y la del CLO** y leer sus campos. Lo que hay que ver:
+
+   | Campo | Qué es | Dónde reaparece |
+   |---|---|---|
+   | `name` / `title` | Cómo se llama y qué cargo tiene | Paso 2.3 |
+   | `role` | La especialidad (`marketing`, `legal`, …) | Paso 2.3 |
+   | `reportsTo` | De quién depende — la línea del organigrama | Paso 2.3 (`CEO`) |
+   | `capabilities` | **El comportamiento, escrito en texto plano** | Paso 2.4 |
+   | `budgetMonthlyCents` | El techo de gasto mensual | Paso 2.3 |
+   | `heartbeatSchedule` | Cada cuánto se despierta a trabajar | Paso 2.3 (`intervalSec`) |
+
+3. **Recorrer el timeline** — la línea de tiempo de la empresa: altas de agentes, arranque de proyectos, hitos. Es el "cómo se construyó Atlas" que el org chart (una foto) no muestra. Útil para señalar que **el Relacionista Institucional fue dado de baja** y reemplazado por el rol de Director — o sea, la org ya se reorganizó una vez.
+4. **Abrir el tab de *Activity*** — el registro de los agentes trabajando: corridas, checkouts de tasks, handoffs, decisiones, con timestamps. Es la evidencia de que la empresa se mueve sola. Hacé que el participante identifique **una entrada que ningún humano pidió**.
+5. **Mirar el output existente:** el proyecto «Aumentar el reconocimiento de marca», sus tasks cerradas, y los blogs ya publicados en `https://<maquina>/blogs/`.
+
+**Qué tiene que caer:** (a) un agente no es un prompt — es **rol + jefe + goal + proyecto + capabilities + presupuesto**, y el CMO y el CLO son la plantilla viva del Paso 2; (b) entre **timeline** y **Activity**, el participante ya vio el ciclo autónomo corriendo — en el Paso 3 lo va a ver arrancar desde *su* agente, y va a volver a estas mismas dos vistas para comprobarlo.
+
+> 🏁 **Éxito:** el participante puede dibujar el organigrama de memoria, señalando la ficha del CMO enumerar qué campos hay que llenar para crear un agente, y en el *Activity* mostrar una corrida que ningún humano disparó.
+
+> 💡 **Para el facilitador:** no adelantes el Paso 2. La pregunta que querés escuchar acá es *"¿y las capabilities se escriben así nomás, en castellano?"* — sí, y es exactamente el punto de la misión.
+
+---
+
 ## Paso 1 — La forma manual (una task para el agente de marketing)
 
 **El objetivo:** sentir el límite reaccionando como hoy — le tirás la task directo al CMO.
@@ -143,7 +173,7 @@ Paperclip **no tiene un "charter"**: el comportamiento del agente vive en su cam
 
 **Hacé esto:**
 1. 🔑 Con **`austral-admin@example.com`** (gestión del agente), dispará un heartbeat del Director a mano: **Agents → Director → "Run heartbeat now"** (equivale a `POST /api/agents/{id}/heartbeat/invoke`, o CLI `paperclipai heartbeat run --agent-id {id}`).
-2. Mirá la **heartbeat run**: crea la **task "nota de riesgo"** en *Radar Regulatorio* y la **task de blog** en el proyecto de marca, **asignada al CMO** (`todo`).
+2. Volvé al **tab de *Activity*** y al **timeline** (los mismos del Paso 0): ahí aparece la corrida recién disparada. Mirá la **heartbeat run**: crea la **task "nota de riesgo"** en *Radar Regulatorio* y la **task de blog** en el proyecto de marca, **asignada al CMO** (`todo`).
 3. 👤 Volvé a **`content-reviewer@example.com`**: el **CMO**, en su heartbeat, hace **checkout** de esa task (`todo → in_progress`), la trabaja y la deja en **`in_review`** — y vos la aprobás desde esa cuenta. Al aprobarla, **el blog aparece en `https://<maquina>/blogs/`** — el cierre visible del círculo.
 
 > 🛠️ *Si el blog no aparece en `https://<maquina>/blogs/`:* confirmá que la task esté en `done` (no `in_review`) y refrescá la página.
@@ -170,6 +200,8 @@ Paperclip **no tiene un "charter"**: el comportamiento del agente vive en su cam
 
 | Momento | Qué mostrar en vivo | Concepto que "cae" |
 |---|---|---|
+| Paso 0 · org chart + ficha del CMO | Recorrer el organigrama y abrir CMO / CLO | "Un agente es rol + jefe + capabilities + presupuesto" |
+| Paso 0 · timeline + Activity | La historia de la org y los agentes trabajando en vivo | "La empresa ya se mueve sola, sin que nadie escriba" |
 | Paso 1 · task al CMO | El blog improvisado llegando a `in_review` | "Reaccionar a mano no escala y es riesgoso" |
 | Paso 2.1–2.2 · goal + proyecto | Crear el goal *team* y el proyecto Radar | "Un agente necesita un para qué (goal) y un dónde (proyecto)" |
 | Paso 2.3 · Board hire | Crear el Director (reportsTo CEO, heartbeat semanal) | "Escalar = sumar un agente, no una persona" |

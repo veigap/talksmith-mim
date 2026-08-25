@@ -1,0 +1,44 @@
+<!-- talksmith-ascii-sha256: c08fd8558f2284d0be8e1127a584f6488eb7685fd7a9f20e145d0ebf59ae30c3 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+  <title>Dos tipos de conocimiento</title>
+  <desc>Un criterio divide el conocimiento por su ritmo de cambio: estático frente a dinámico.</desc>
+
+  <rect x="0" y="0" width="760" height="382" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#8A8080"/>
+    </marker>
+  </defs>
+
+  <!-- Top question, focal element -->
+  <rect x="200" y="30" width="360" height="56" rx="10" fill="#FDECEE" stroke="#DA1B2E" stroke-width="2"/>
+  <text x="380" y="64" text-anchor="middle" font-size="22" font-weight="bold" fill="#DA1B2E">¿ESTE CONOCIMIENTO CAMBIA?</text>
+
+  <!-- Split connectors from question to each branch -->
+  <path d="M330,86 L330,108 L205,108 L205,132" fill="none" stroke="#8A8080" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M430,86 L430,108 L555,108 L555,132" fill="none" stroke="#8A8080" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Branch labels: centered on the horizontal run, above the line, clear of the vertical shaft -->
+  <text x="267" y="102" text-anchor="middle" font-size="15" font-style="italic" fill="#8A8080">casi nunca</text>
+  <text x="493" y="102" text-anchor="middle" font-size="15" font-style="italic" fill="#8A8080">todo el tiempo</text>
+
+  <!-- LEFT panel: ESTATICO -->
+  <rect x="55" y="150" width="300" height="150" rx="10" fill="#F5F3F3" stroke="#C9C1C1" stroke-width="1.5"/>
+  <text x="205" y="186" text-anchor="middle" font-size="21" font-weight="bold" fill="#3B3535">ESTÁTICO</text>
+  <text x="205" y="216" text-anchor="middle" font-size="15" fill="#5A5252">manuales, plantillas,</text>
+  <text x="205" y="237" text-anchor="middle" font-size="15" fill="#5A5252">políticas, protocolos</text>
+  <line x1="95" y1="256" x2="315" y2="256" stroke="#DDD6D6" stroke-width="1"/>
+  <text x="205" y="282" text-anchor="middle" font-size="15" font-weight="bold" fill="#3B3535">se carga y se consulta</text>
+
+  <!-- RIGHT panel: DINAMICO -->
+  <rect x="405" y="150" width="300" height="150" rx="10" fill="#F5F3F3" stroke="#C9C1C1" stroke-width="1.5"/>
+  <text x="555" y="186" text-anchor="middle" font-size="21" font-weight="bold" fill="#3B3535">DINÁMICO</text>
+  <text x="555" y="216" text-anchor="middle" font-size="15" fill="#5A5252">borradores, análisis,</text>
+  <text x="555" y="237" text-anchor="middle" font-size="15" fill="#5A5252">informes, decisiones</text>
+  <line x1="445" y1="256" x2="665" y2="256" stroke="#DDD6D6" stroke-width="1"/>
+  <text x="555" y="282" text-anchor="middle" font-size="15" font-weight="bold" fill="#3B3535">se edita entre varios</text>
+
+  <!-- caption -->
+  <text x="380" y="345" text-anchor="middle" font-size="16" fill="#8A8080">El ritmo de cambio separa el conocimiento en dos ramas al mismo nivel.</text>
+</svg>

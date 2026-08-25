@@ -1,0 +1,38 @@
+<!-- talksmith-ascii-sha256: 50916c1a48ac6b342b1000d25797d883eabffea0c447045e94435fc21f0df40c -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+  <title>El conocimiento se comparte a través de las IAs</title>
+  <desc>Cada persona trabaja con su IA y todas convergen en el mismo conocimiento del equipo.</desc>
+
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrow2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#8A8080"/>
+    </marker>
+  </defs>
+
+  <!-- Three actor panels -->
+  <rect x="45" y="35" width="200" height="78" rx="10" fill="#F5F3F3" stroke="#C9C1C1" stroke-width="1.5"/>
+  <text x="145" y="68" text-anchor="middle" font-size="19" font-weight="bold" fill="#3B3535">PERSONA A</text>
+  <text x="145" y="94" text-anchor="middle" font-size="16" fill="#5A5252">+ Claude</text>
+
+  <rect x="280" y="35" width="200" height="78" rx="10" fill="#F5F3F3" stroke="#C9C1C1" stroke-width="1.5"/>
+  <text x="380" y="68" text-anchor="middle" font-size="19" font-weight="bold" fill="#3B3535">PERSONA B</text>
+  <text x="380" y="94" text-anchor="middle" font-size="16" fill="#5A5252">+ ChatGPT</text>
+
+  <rect x="515" y="35" width="200" height="78" rx="10" fill="#F5F3F3" stroke="#C9C1C1" stroke-width="1.5"/>
+  <text x="615" y="68" text-anchor="middle" font-size="19" font-weight="bold" fill="#3B3535">PERSONA C</text>
+  <text x="615" y="94" text-anchor="middle" font-size="16" fill="#5A5252">+ otra IA</text>
+
+  <!-- Convergence connectors: drop from each panel to a horizontal bus, then one line down into the panel -->
+  <path d="M145,113 L145,155 L380,155" fill="none" stroke="#8A8080" stroke-width="2"/>
+  <path d="M615,113 L615,155 L380,155" fill="none" stroke="#8A8080" stroke-width="2"/>
+  <path d="M380,113 L380,155" fill="none" stroke="#8A8080" stroke-width="2"/>
+  <path d="M380,155 L380,232" fill="none" stroke="#8A8080" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+  <!-- Bottom convergence panel: focal element -->
+  <rect x="180" y="245" width="400" height="120" rx="12" fill="#FDECEE" stroke="#DA1B2E" stroke-width="2.5"/>
+  <text x="380" y="288" text-anchor="middle" font-size="21" font-weight="bold" fill="#DA1B2E">CONOCIMIENTO DEL EQUIPO</text>
+  <text x="380" y="319" text-anchor="middle" font-size="16" fill="#5A5252">documentos versionados y</text>
+  <text x="380" y="342" text-anchor="middle" font-size="16" fill="#5A5252">firmados, compartidos</text>
+</svg>

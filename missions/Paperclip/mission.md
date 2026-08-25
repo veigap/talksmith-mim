@@ -33,7 +33,7 @@ El verdadero premio no es el Director: **sos vos, dominando Paperclip** — orqu
 
 ## 🎯 Lo que vamos a hacer
 
-Escalar esa automatización: que la IA **también vigile el riesgo**, no solo escriba. En tres pasos:
+Escalar esa automatización: que la IA **también vigile el riesgo**, no solo escriba. Primero **mirás lo que ya existe** (Paso 0: el organigrama y las fichas del CMO y el CLO — así aprendés de qué está hecho un agente). Después, tres pasos:
 
 1. **A mano:** le pedís al **agente de marketing (CMO)** que reaccione — y chocás con el límite (es cómo nació el blog que hubo que bajar).
 2. **Automatizado:** sumás un **Director de Relaciones Institucionales** —un agente, con su **goal** y su **proyecto**— y un **heartbeat semanal** que detecta el riesgo y le pasa el trabajo al agente de marketing.
@@ -47,6 +47,8 @@ Todo sin código: creás y conectás piezas de Paperclip (agentes, goals, proyec
 
 | Concepto | Dónde aparece |
 |---|---|
+| **Anatomía de un agente** (rol, `reportsTo`, `capabilities`, presupuesto) | Paso 0: leés las fichas del CMO y el CLO |
+| **Leer un organigrama de agentes** | Paso 0: ubicás quién reporta a quién |
 | **Delegar en un agente existente** | Paso 1: le pedís al agente de marketing un blog |
 | **El pipeline con compuertas humanas** | El blog fluye CMO → Blog Content Manager → gates del Content Reviewer |
 | **Crear un goal y ladderarlo al de compañía** | Paso 2: creás el goal «Anticipación regulatoria» |
@@ -74,6 +76,24 @@ Tres piezas enganchan todo — una **escalera de goals** y una **costura**:
 ---
 
 ## 🪜 La misión, paso a paso
+
+### Paso 0 — Reconocimiento: mirá lo que ya existe
+
+Antes de crear nada, **entendé la empresa que ya está corriendo**. Son cinco minutos y te ahorran todo el Paso 2: la mejor forma de aprender a crear un agente es leer dos que ya funcionan.
+
+**Hacé esto** — 👤 alcanza con **`content-reviewer@example.com`** (acá solo mirás; si no llegás a ver la configuración interna de un agente, entrá con 🔑 admin):
+
+1. **Abrí el organigrama (org chart) de Atlas.** Ubicá al **CEO** arriba y de quién cuelga cada uno: **CMO** (marketing), **CLO** (legales), y el **Blog Content Manager** colgando del CMO. Registrá también que **no existe** ningún Director de Relaciones Institucionales — ese es el hueco que vas a llenar vos.
+2. **Leé la ficha del CMO y la del CLO, completas.** No te importa tanto *qué dicen* como **de qué partes están hechas**. Mirá las casillas: nombre y título, **`reportsTo`** (de quién depende), el rol / expertise, las **`capabilities`** —las instrucciones en texto plano que definen su comportamiento—, presupuesto y heartbeat. **Ese es, casilla por casilla, el mismo formulario que vas a completar en el Paso 2.**
+3. **Mirá el timeline.** Es la historia de la empresa en orden cronológico: cuándo se contrató cada agente, cuándo arrancó cada proyecto, cómo se fue armando Atlas hasta hoy. Te da el "cómo llegamos acá" que el organigrama, que es una foto, no te cuenta.
+4. **Abrí el tab de *Activity*.** Acá ves a los agentes **trabajando**: cada corrida, cada task que alguien tomó, cada handoff, cada decisión, con su marca de tiempo. Es la prueba de que esto no es un chatbot esperando que le escribas — hay una empresa moviéndose sola. Prestale atención al **ritmo**: quién se despierta, cada cuánto, y qué deja hecho.
+5. **Date una vuelta por lo que ya produjo:** el proyecto **«Aumentar el reconocimiento de marca»** y los blogs ya publicados en `https://<maquina>/blogs/`. Eso es el output que la máquina genera hoy, antes de que vos la toques.
+
+**Qué tenés que notar:** dos cosas. Primero, un agente **no es un prompt suelto**: es un rol con **jefe** (`reportsTo`), un **para qué** (goal), un **dónde** (proyecto), un **comportamiento escrito** (`capabilities`) y un **presupuesto** — el CMO y el CLO son tus dos ejemplos de referencia, y cuando crees al Director vas a llenar esas mismas casillas. Segundo, entre el **timeline** y el **Activity** ya viste el ciclo completo funcionando **sin vos**: eso es exactamente lo que en el Paso 3 vas a ver arrancar desde tu propio agente.
+
+> 🏁 **Éxito:** podés dibujar el organigrama de Atlas de memoria, mirando la ficha del CMO podés enumerar qué hay que definir para dar de alta un agente nuevo, y en el *Activity* podés señalar una corrida concreta que ningún humano pidió.
+
+---
 
 ### Paso 1 — La forma manual (la línea de base reactiva)
 
@@ -139,7 +159,7 @@ Disparás una única corrida del heartbeat y seguís la cadena.
 
 **Hacé esto:**
 1. 🔑 Con **`austral-admin@example.com`** (es gestión del agente): dispará una corrida del heartbeat del Director a mano (**Run heartbeat now** / on-demand).
-2. Miralo: **investiga → encuentra el riesgo legislativo → crea la task «nota de riesgo» en Radar → crea la task de blog en el proyecto de marca, asignada al CMO.**
+2. Miralo en el **tab de *Activity*** y en el **timeline** —las mismas vistas del Paso 0, ahora con tu agente adentro—: **investiga → encuentra el riesgo legislativo → crea la task «nota de riesgo» en Radar → crea la task de blog en el proyecto de marca, asignada al CMO.**
 3. 👤 Volvé a **`content-reviewer@example.com`**: dejá que el CMO tome la task y arranque el pipeline normal (concept brief → draft), y **aprobá las compuertas** desde esa cuenta. Una vez aprobado, **abrí `https://<maquina>/blogs/` para ver el blog publicado**.
 
 > 🏁 **Éxito:** un solo heartbeat produjo (a) una task «nota de riesgo» y (b) una **task de blog en el proyecto de marca, a cargo del CMO**, y el blog entró al pipeline — **sin ningún pedido manual de tu parte.** El flujo reactivo del Paso 1 ahora es proactivo y lo posee el agente correcto.
