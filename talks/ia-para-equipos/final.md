@@ -15,8 +15,6 @@ date: "Viernes 28 de agosto de 2026"
 
 **Why it matters:** Los alumnos ya automatizaron su trabajo individual. El salto que les falta es el que las organizaciones pagan caro cuando no lo dan: la persona que armó todo se va, y el conocimiento se va con ella. Salen de la clase sabiendo montar un espacio común donde el trabajo del equipo sobrevive a las personas, a las conversaciones y al proveedor de IA.
 
-**Presenter feedback:**
-
 ---
 
 # Agenda
@@ -33,15 +31,11 @@ date: "Viernes 28 de agosto de 2026"
 - 6. Plugins: el paquete de trabajo
 - 7. La misión: Faro es de Atlas
 
-**Presenter feedback:**
-
 ---
 
 # 1. Recap: lo que ya construyeron
 
 **Goal of this section:** Recuperar en diez minutos las piezas de las clases anteriores desde el estado actual de Faro, sin re-enseñar ninguna.
-
-**Presenter feedback:**
 
 ---
 
@@ -62,8 +56,6 @@ date: "Viernes 28 de agosto de 2026"
 
 Abrir desde el logro y no desde un temario: Faro funciona. Recorrer el estado con nombres propios (el email, el tablero, las tres Skills) para que la sala reconozca su propio trabajo de las clases 1 a 4. Este es el único repaso narrativo; la lámina siguiente repasa las piezas como vocabulario.
 
-### Presenter feedback
-
 ---
 
 ## 2. Las piezas que lo hacen posible
@@ -83,15 +75,11 @@ Abrir desde el logro y no desde un temario: Faro funciona. Recorrer el estado co
 
 Recap de vocabulario, no re-enseñanza: cada pieza ya tuvo su clase. Preguntar a la sala qué pieza usaron desde la clase pasada, dos o tres respuestas al vuelo. Cierre de la sección con la pregunta que abre la clase: todo esto funciona para cada uno de ustedes. ¿Qué pasa cuando lo necesita el equipo?
 
-### Presenter feedback
-
 ---
 
 # 2. El problema del equipo
 
 **Goal of this section:** Instalar el problema del día: el trabajo con IA de una persona no se comparte solo, y las formas caseras de compartirlo fallan.
-
-**Presenter feedback:**
 
 ---
 
@@ -112,8 +100,6 @@ Recap de vocabulario, no re-enseñanza: cada pieza ya tuvo su clase. Preguntar a
 
 Contar la escena con el caso que ya vivieron: en la misión de la clase 1, el pasante se fue y dejó una carpeta de archivos sueltos; hubo que reconstruir el conocimiento desde cero. Ahora el que concentra todo es el alumno que construyó a Faro. El jefe de Atlas lo dice en la misión de hoy: "si te vas de vacaciones, Atlas se queda ciega". El problema tiene nombre en cualquier organización: conocimiento clave en una sola persona.
 
-### Presenter feedback
-
 ---
 
 ## 2. Las soluciones caseras fallan
@@ -133,15 +119,11 @@ Contar la escena con el caso que ya vivieron: en la misión de la clase 1, el pa
 
 Las tres salidas que cualquier equipo intenta primero, con su falla concreta. La segunda les toca de cerca: en las misiones trabajaron con una cuenta compartida por grupo y vivieron el pisarse, el historial mezclado, el no saber quién tocó qué. Dejar planteado que el problema tiene dos capas: dónde viven los documentos y cómo se registra quién los cambia. La sección siguiente separa qué conocimiento necesita qué solución.
 
-### Presenter feedback
-
 ---
 
 # 3. Conocimiento estático y dinámico
 
 **Goal of this section:** Dar el criterio que ordena la clase: el conocimiento estático ya tiene solución en los Projects de los proveedores; el dinámico, donde se plasma el trabajo, sigue abierto.
-
-**Presenter feedback:**
 
 ---
 
@@ -152,7 +134,7 @@ Las tres salidas que cualquier equipo intenta primero, con su falla concreta. La
 - **Estático** - documentos fijos, de poca variabilidad: manuales, protocolos, plantillas, políticas. Se cargan una vez y se consultan muchas.
 - **Dinámico** - los documentos donde se plasma el trabajo: borradores, análisis, informes en curso, decisiones. Evolucionan todo el tiempo y los tocan varias manos.
 
-![Un criterio divide el conocimiento por su ritmo de cambio: estático (manuales, plantillas, políticas, protocolos) frente a dinámico (borradores, análisis, informes, decisiones)](images/s3-1-1-conocimiento-estatico-dinamico.svg)
+![Un criterio divide el conocimiento por su ritmo de cambio: estático (manuales, plantillas, políticas, protocolos) frente a dinámico (borradores, análisis, informes, decisiones)](images/s3-1-1-conocimiento-estatico-dinamico.png)
 <!-- ascii-source:
               ¿ESTE CONOCIMIENTO CAMBIA?
 
@@ -179,8 +161,6 @@ labels: estático, dinámico, ejemplos por rama, qué se hace con cada uno
 
 Este es el criterio que ordena todo el día. Pedir ejemplos a la sala: el manual de onboarding es estático; el informe que el equipo está escribiendo esta semana es dinámico. Marcar dónde vive el valor: el conocimiento dinámico es el trabajo mismo del equipo, y es el que más duele perder. La clase anterior enseñó que los archivos son la fuente de verdad; hoy la pregunta es qué pasa cuando esa fuente de verdad la editan varios a la vez.
 
-### Presenter feedback
-
 ---
 
 ## 2. El estático ya está resuelto
@@ -202,8 +182,6 @@ Este es el criterio que ordena todo el día. Pedir ejemplos a la sala: el manual
 ### Speaker notes
 
 Estado 2026, con la documentación oficial en la mano: los dos proveedores resolvieron el conocimiento común estático, y bastante mejor que hace un año. Claude sumó RAG a los proyectos pagos (la búsqueda escala hasta 10 veces el límite de contexto) y permisos de edición en Team y Enterprise. ChatGPT abrió el compartir proyectos a todos los planes en octubre de 2025, con dos niveles de acceso. Para un manual, una plantilla o una política, cualquiera de los dos alcanza: se cargan los archivos, el equipo pregunta, el proyecto responde. La honestidad acá compra la credibilidad para la crítica de la lámina siguiente.
-
-### Presenter feedback
 
 ---
 
@@ -228,8 +206,6 @@ Estado 2026, con la documentación oficial en la mano: los dos proveedores resol
 
 La crítica precisa, sin caricatura: los Projects colaboran, pero colaboran sobre fuentes estáticas. La doc de ChatGPT lo dice textual: los chats compartidos se ramifican ("branched, not collaborated on synchronously"); los archivos se suben y se borran enteros. Ninguno de los dos versiona un documento de trabajo con historia de ediciones, autores y posibilidad de volver atrás. Y ambos encierran: un equipo donde la mitad usa Claude y la otra mitad ChatGPT no tiene dónde encontrarse. Los conectores a herramientas externas (GitHub, Notion, Box) intentan cubrir el hueco con sus propias fricciones: GitHub está pensado para código, Notion pide su plan pago, Box está verde. Mencionarlos y seguir; la salida de la clase viene por otro lado.
 
-### Presenter feedback
-
 ---
 
 ## 4. Los niveles de adopción
@@ -250,15 +226,11 @@ La crítica precisa, sin caricatura: los Projects colaboran, pero colaboran sobr
 
 El mapa de madurez que ordena dónde está cada equipo. Ilustrar con dos escenarios del material de la cátedra: una consultora chica opera en los niveles 1 y 2 (metodología común en un Project, cada consultor con su IA); una logística de 200 personas con documentación que cambia a diario necesita el nivel 4. La clase de hoy trabaja el salto del 2 al 3, que es donde la mayoría de los equipos se traba. Adelantar sin desarrollar: la herramienta que van a usar hoy cubre del 1 al 4.
 
-### Presenter feedback
-
 ---
 
 # 4. La forma de trabajar de los equipos de software
 
 **Goal of this section:** Presentar el estándar de trabajo colaborativo sobre documentos (colaboradores, versiones, firmas) como una práctica independiente de cualquier herramienta.
-
-**Presenter feedback:**
 
 ---
 
@@ -280,8 +252,6 @@ El mapa de madurez que ordena dónde está cada equipo. Ilustrar con dos escenar
 
 Anclar en lo ya sembrado: la clase pasada, en el bloque de Claude Code, definieron repositorio como carpeta con historia, donde se ve quién cambió qué y se puede volver atrás. Los desarrolladores trabajan así desde los años 70; la herramienta dominante hoy se llama git, y GitHub es un servicio que la aloja. El punto de la sección: la práctica vale para cualquier documento que edite un equipo, y sobrevive a las herramientas. Las tres láminas siguientes la desarman en sus tres conceptos.
 
-### Presenter feedback
-
 ---
 
 ## 2. Colaboradores
@@ -300,8 +270,6 @@ Anclar en lo ya sembrado: la clase pasada, en el bloque de Claude Code, definier
 ### Speaker notes
 
 El concepto más simple de los tres y el que más contrasta con lo que vivieron: en las misiones compartieron una cuenta y todos escribían como la misma persona. Un colaborador es lo opuesto: identidad propia, permiso explícito, autoría visible. La pregunta de control para cualquier herramienta de equipo: ¿puedo saber quién hizo este cambio? Si la respuesta es no, no hay colaboradores; hay una cuenta con muchas manos.
-
-### Presenter feedback
 
 ---
 
@@ -326,8 +294,6 @@ El concepto más simple de los tres y el que más contrasta con lo que vivieron:
 
 El ancla es el historial de versiones de Google Docs: todos lo usaron alguna vez para rescatar un párrafo borrado. Pedir que levanten la mano quienes tienen hoy en su computadora un archivo con "FINAL" y un número en el nombre; siempre son mayoría. Ese archivo es el síntoma de trabajar sin versionado. Lo que Google Docs hace dentro de un documento, el estándar lo hace para todo el conocimiento del equipo: cada cambio queda registrado con autor y momento, cualquier versión se recupera. En la misión van a romper un documento a propósito y traerlo de vuelta.
 
-### Presenter feedback
-
 ---
 
 ## 4. El conocimiento se comparte a través de las IAs
@@ -338,7 +304,7 @@ El ancla es el historial de versiones de Google Docs: todos lo usaron alguna vez
 - **La conversación es descartable; el documento persiste.** El chat de hoy no lo lee nadie mañana; el documento versionado queda para el equipo.
 - **La consecuencia práctica:** el conocimiento del equipo tiene que vivir donde todas las IAs puedan leerlo y escribirlo.
 
-![Personas con distintas IAs (Claude, ChatGPT, otra IA) convergen en un mismo conocimiento del equipo: documentos versionados, firmados y compartidos](images/s4-4-1-ias-convergen-conocimiento.svg)
+![Personas con distintas IAs (Claude, ChatGPT, otra IA) convergen en un mismo conocimiento del equipo: documentos versionados, firmados y compartidos](images/s4-4-1-ias-convergen-conocimiento.png)
 <!-- ascii-source:
    PERSONA A          PERSONA B          PERSONA C
    + Claude           + ChatGPT          + otra IA
@@ -363,15 +329,11 @@ labels: personas con IAs distintas, conocimiento del equipo
 
 La pieza nueva que ningún manual de git trae: el que edita ya no es solo la persona, es la persona pidiéndoselo a su asistente. En un equipo real conviven cuentas de Claude, de ChatGPT y de lo que venga; obligar a todos a la misma IA es tan realista como obligarlos al mismo teléfono. De ahí el requisito que descalifica a los Projects de los proveedores para este rol: el punto de encuentro tiene que ser neutral. Cerrar la sección: colaboradores, versiones y neutralidad de IA son el estándar. Falta la herramienta.
 
-### Presenter feedback
-
 ---
 
 # 5. OpuLens
 
 **Goal of this section:** Presentar OpuLens como implementación del estándar y verlo funcionar en vivo con dos IAs distintas sobre el mismo documento.
-
-**Presenter feedback:**
 
 ---
 
@@ -392,8 +354,6 @@ La pieza nueva que ningún manual de git trae: el que edita ya no es solo la per
 
 Presentarlo sin vueltas: OpuLens implementa el estándar de la sección anterior para equipos que trabajan sobre documentos. Técnicamente es un conector MCP, la misma pieza que ya saben enchufar; al conectarlo, cualquier IA ve los documentos del equipo, su historia y sus reglas. Detenerse en la firma, que es el rasgo distintivo: la IA nunca firma como "Claude"; firma con el nombre de la persona que pidió el cambio. Ahí se resuelve lo que en las cuentas compartidas era imposible: saber quién hizo qué aunque todos usen asistentes.
 
-### Presenter feedback
-
 ---
 
 ## 2. Cómo se trabaja adentro
@@ -413,8 +373,6 @@ Presentarlo sin vueltas: OpuLens implementa el estándar de la sección anterior
 
 La mecánica de trabajo seguro, que es el estándar hecho rutina. El punto 2 es el que diferencia esto de una carpeta compartida: dos personas editando a la vez no se pisan; la segunda recibe un aviso y reaplica sobre lo nuevo. No hace falta que memoricen la mecánica: sus IAs la conocen y la aplican solas. Lo que sí tienen que exigir como usuarios: resúmenes de edición con contenido, porque son lo que el equipo lee para entender qué pasó en la semana.
 
-### Presenter feedback
-
 ---
 
 ## 3. Sin fricción para empezar
@@ -432,8 +390,6 @@ La mecánica de trabajo seguro, que es el estándar hecho rutina. El punto 2 es 
 ### Speaker notes
 
 El contraste operativo con las alternativas del nivel 3: GitHub pide setup técnico, Notion pide el plan de equipo pago, los Team plans piden asientos. Acá la barrera de entrada es conectar un conector, cosa que hacen desde la clase 1. Esto importa más allá del aula: la adopción de herramientas de equipo muere en la fricción del primer día. Transición a la demo: vamos a verlo.
-
-### Presenter feedback
 
 ---
 
@@ -454,8 +410,6 @@ El contraste operativo con las alternativas del nivel 3: GitHub pide setup técn
 ### Speaker notes
 
 Guion de la demo, tres minutos por paso. Paso 1: Paulo en Claude agrega una línea al documento de demo, firmada. Marco en ChatGPT lo lee sin refrescar nada; la línea está. Paso 2: Marco edita desde ChatGPT; abrir el historial y mostrar las dos firmas con sus resúmenes. Paso 3: pedirle a cualquiera de las dos IAs que revierta la última edición; mostrar que la reversión también queda firmada. Ese tercer paso es el trailer del milestone 3 de la misión. Tener el documento de demo preparado de antemano en el workspace de la cátedra.
-
-### Presenter feedback
 
 ---
 
@@ -479,15 +433,11 @@ Guion de la demo, tres minutos por paso. Paso 1: Paulo en Claude agrega una lín
 
 Cerrar la sección volviendo al mapa de adopción de la sección 3: la misma herramienta acompaña los cuatro niveles, así que el equipo no cambia de infraestructura al madurar. En el nivel 2 conviene ser justos: los Projects de los proveedores también lo cubren, y bien; la diferencia aparece cuando el equipo mezcla IAs o necesita historial. El nivel 4 incluye funcionalidades a medida que se piden en lenguaje natural y un ingeniero implementa. La pregunta de la lámina para llevarse: ¿en qué nivel está tu equipo y qué le falta para el siguiente?
 
-### Presenter feedback
-
 ---
 
 # 6. Plugins: el paquete de trabajo
 
 **Goal of this section:** Retomar los plugins de la clase anterior con la lectura de equipo: empaquetar skills y conectores para que otro reutilice un flujo completo.
-
-**Presenter feedback:**
 
 ---
 
@@ -508,15 +458,11 @@ Cerrar la sección volviendo al mapa de adopción de la sección 3: la misma her
 
 Una lámina sola y con honestidad de ingeniero. Los plugins ya tuvieron su bloque completo la clase pasada (componentes, evaluación, gobernanza); hoy solo cambia el ángulo: pensarlos como el envase del trabajo de Faro para regalárselo a un colega. Y en el mismo movimiento, el límite: el paquete es de Claude y no cruza a ChatGPT, así que en un equipo multi-IA el plugin distribuye la operatoria, y el conocimiento vive en el workspace que todos alcanzan. En la misión no van a armar plugins; van a hacer el movimiento más importante: mudar el conocimiento.
 
-### Presenter feedback
-
 ---
 
 # 7. La misión: Faro es de Atlas
 
 **Goal of this section:** Abrir la misión del día: convertir a Faro en un activo del equipo, con el conocimiento en el workspace común y la prueba de que cualquiera puede continuar el trabajo.
-
-**Presenter feedback:**
 
 ---
 
@@ -535,8 +481,6 @@ Una lámina sola y con honestidad de ingeniero. Los plugins ya tuvieron su bloqu
 ### Speaker notes
 
 Presentar la misión como el cierre del arco de Faro: en la parte 1 el pasante se fue y hubo que reconstruir; hoy el equipo se asegura de que eso no pueda pasar de nuevo. Remarcar el diseño de roles: por primera vez en el curso, dos integrantes trabajan con IAs distintas sobre el mismo conocimiento, cada uno con identidad propia. Es la clase entera puesta en práctica.
-
-### Presenter feedback
 
 ---
 
@@ -558,8 +502,6 @@ Presentar la misión como el cierre del arco de Faro: en la parte 1 el pasante s
 
 Recorrer el mapa sin resolverlo: cada milestone ejercita una pieza de la clase (estático/dinámico, colaboradores, versiones y reversión, producción firmada, transferencia de conocimiento). Vale la pena vender el milestone 3: el error plantado tiene consecuencias de negocio (el directorio leería que el mercado sube cuando cae) y se caza con una cuenta, no con suerte. Y el 5 es el examen del arco completo: si el compañero puede continuar el trabajo sin preguntar nada, el conocimiento es del equipo. Tiempos: una hora de trabajo, debrief al cierre.
 
-### Presenter feedback
-
 ---
 
 ## 3. ¿Preguntas?
@@ -575,8 +517,6 @@ Recorrer el mapa sin resolverlo: cada milestone ejercita una pieza de la clase (
 ### Speaker notes
 
 Ronda de preguntas antes de largar la hora de trabajo. Recordar dónde está el enunciado y que el checklist de la misión pide una cuenta de ChatGPT por grupo.
-
-### Presenter feedback
 
 ---
 
@@ -598,8 +538,6 @@ Ronda de preguntas antes de largar la hora de trabajo. Recordar dónde está el 
 ### Speaker notes
 
 Cierre en tres piezas, de lo conceptual a lo accionable. La primera ordena qué herramienta usar para qué conocimiento. La segunda es la que sobrevive a cualquier cambio de producto: la forma de trabajar de los equipos de software, aplicada al conocimiento. La tercera es el test que pueden correr el lunes en su trabajo: elegir un proceso propio y preguntarse si otro podría retomarlo mañana. Si la respuesta es no, ya saben qué mudar y cómo.
-
-### Presenter feedback
 
 ---
 

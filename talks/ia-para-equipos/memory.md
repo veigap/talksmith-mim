@@ -1,6 +1,6 @@
 # memory.md — ia-para-equipos
 
-**Current step:** 5 — Review (ronda 1) · borrador completo (7 secciones + Conclusions, 22 láminas); vista HTML en vivo disparada en segundo plano
+**Current step:** 7 — Render complete (html-strict) · deck en `output/html/index.html` (29 láminas); a la espera del Paso 8 (Aprendizajes)
 **Topic:** IA para equipos de trabajo — Día 5 del MiM ("Cowork for the Enterprise"): de la automatización personal a la IA compartida a nivel organización.
 **Folder:** talks/ia-para-equipos/
 **Started:** 2026-08-25
@@ -64,3 +64,27 @@ Sesión presencial de 3.5 h (viernes 28/8 según README del repo), misión inclu
 - Status: in_progress (ronda 1)
 - What was decided: el presentador pidió pasar a Review y luego a Polish. Vista HTML en vivo disparada en segundo plano (render html-strict desde draft.md con /usr/bin/python3, que tiene jinja2; el python3 por defecto de homebrew 3.14 no lo tiene).
 - Pending open questions: esperar feedback del presentador o señal de "listo" para congelar draft.md y correr Polish.
+- What was decided (cierre): el presentador revisó los dos puntos de contraste Projects (3.2 y 3.3) y aprobó ("perfecto"); pidió pasar a Polish. Los dos puntos de contraste ya estaban correctos en el draft (doc oficial de julio incorporada al redactar). draft.md congelado. Vista HTML en vivo (draft) renderizada: `output/html/index.html`, 29 láminas (cover + 7 roadmaps + 21 de contenido).
+
+## 2026-08-25 — Step 6 (Polish)
+- Status: complete
+- What was decided: `cp draft.md final.md`; 2 diagramas ASCII dibujados a SVG+PNG con crítica ciega; `final.md` limpiado.
+- Key inputs: `final.md` (byte-copia de draft.md); 2 fences ascii render-driving (láminas 3.1 y 4.4).
+- Diagramas: `s3-1-1-conocimiento-estatico-dinamico` (limpio tras 1 revisión — colisión de labels de rama con las flechas, corregida; aspect ok) y `s4-4-1-ias-convergen-conocimiento` (limpio al primer intento; aspect ok). Ambos SVG estampados con su sha256; PNG deliverables presentes. Refs en final.md reescritas a `.png` (Keynote-safe); 0 refs `.svg`.
+- Feedback: rescue-open sin bullets `[open]`; strip_feedback quitó 31 bloques (9 labels de párrafo). 0 campos Presenter feedback en final.md.
+- Degradación declarada (no defecto): sin capacidad de generación de imágenes en esta sesión → las 2 directivas `<!-- generate-image -->` (láminas 2.1 y 4.3) quedan SIN cumplir; las láminas conservan su texto; las directivas siguen en draft.md y final.md para una futura corrida con capacidad de imagen.
+- Entorno: el pipeline de Polish corre con `/usr/bin/python3` (tiene cairosvg+jinja2; rasterize.py sortea el bloqueo SIP de libcairo cargando el dylib de homebrew por ruta absoluta). El `python3` por defecto (homebrew 3.14) NO tiene esos módulos. Venv de respaldo en `~/.talksmith-venv` (cairosvg+jinja2+pillow, requiere DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib).
+- final.md: 557 líneas, 7 secciones + Conclusions, 22 láminas, 2 refs de imagen que resuelven, sin riesgos setext.
+- Files created/modified: `final.md` (creado + limpiado); `images/s3-1-1-*.{svg,png}`, `images/s4-4-1-*.{svg,png}`; `images/.critique/*`.
+- Pending open questions: decisión de Render (Paso 7) — estilo o saltear.
+
+## 2026-08-25 — Step 7 (Render)
+- Status: complete
+- What was decided: el presentador eligió **html-strict** (las opciones pptx no corren acá: sin Cowork).
+- Key inputs: `final.md`; `output/slide-model.json` (modelo final, estampado desde final.md).
+- Output: `talks/ia-para-equipos/output/html/index.html` (deck Reveal.js autocontenido, 548 KB, **29 láminas** = 7 separadores + 20 de contenido + "¿Preguntas?" + placa de conclusiones). Índice de decks escrito a `talksmith-index.html` (el `index.html` raíz es hecho a mano, sin marcador talksmith → intacto, correcto).
+- Crítica visual: 1 pasada de clasificación sobre las 20 láminas de contenido (ciega, en paralelo). 16 confirmadas; 4 ajustadas: "El estándar existe hace décadas" (titular muy largo → layout que entra), "Dos tipos de conocimiento" y "El conocimiento se comparte a través de las IAs" (se colocó el diagrama al lado del contenido), y ajustes de metadata sin cambio visible en Colaboradores / El encargo del jefe / El dinámico sigue abierto / Empaquetar el trabajo de Faro.
+- Diferido para revisión (no bloqueante): láminas 5 ("Todo depende de una persona") y 15 ("Versiones") esperan ilustración sin generar (las 2 directivas generate-image) → renderizan solo texto por ahora.
+- Nota: ~mitad de las láminas de contenido usan grilla de tarjetas; es inherente al material (secuencias de conjuntos de conceptos rotulados), cada una re-verificada como correcta, no artefacto de default. Variedad visual = edición de contenido en final.md + re-render, si se quiere.
+- Files created/modified: `output/html/index.html`, `output/slide-model.json`, `talksmith-index.html`.
+- Pending open questions: Paso 8 (Aprendizajes) — decisiones de promoción.
