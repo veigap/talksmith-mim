@@ -1,0 +1,29 @@
+        La tarea vale ~15x los tokens de un chat?
+                        |
+              no -------+------- si
+              |                    |
+              v                    v
+        un solo hilo      Los agentes escriben sobre
+                          estado compartido?
+                                   |
+                          si ------+------ no
+                          |                 |
+                          v                 v
+                   un solo hilo, o     supervisor con
+                   limites explicitos  fan-out
+                   entre escritores          |
+                                             v
+                                   Cada accion queda en una
+                                   Task con dueno y rastro?
+                                             |
+                                    no ------+------ si
+                                    |                 |
+                                    v                 v
+                             agentes actuando   organizacion
+                             sin gobierno       gobernable
+
+<!-- ascii-note:
+intent: arbol de decision que resume la clase entera en tres preguntas encadenadas; es la herramienta que la audiencia se lleva.
+emphasize: las tres preguntas como nodos de decision; las dos hojas finales opuestas (agentes actuando sin gobierno / organizacion gobernable).
+labels: las tres preguntas, las ramas si/no, y las cuatro hojas terminales.
+-->

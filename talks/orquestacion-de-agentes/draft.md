@@ -33,6 +33,12 @@ date: sábado 28 de noviembre de 2026
 
 **Presenter feedback:**
 
+- [closed] 2026-08-26 — "Mover todo esto despues del cut line: "Qué es un agente", "Qué ve cada agente, y qué se valida", "La receta, en cinco líneas", "«Tickets con dueño, no mensajes con onda.» · «"Terminado" es un veredicto, no algo que el agente se autoproclama. Cada tarea tiene un solo dueño, un estado que significa algo, y un hilo que se lee como el registro que es.»", "Qué es blast radius", "Los tres requisitos", "Qué es un runtime". Mo"
+  Resolution: Siete láminas cortadas completas y archivadas verbatim en Cut material: 1.2 "Qué es un agente", 2.10 "Qué ve cada agente, y qué se valida", 2.11 "La receta, en cinco líneas", 3.10 "Tasks con dueño, no mensajes con onda", 3.11 "Qué es blast radius" y 3.12 "Los tres requisitos" en este bullet, más 5.1 "Qué es un adapter" en el siguiente. La octava del pedido, "Qué es un runtime", ya estaba cortada el 2026-08-25 y sigue en Cut material; no había nada que mover. Deck de 46 a 39 láminas y secciones de 6/11/13/8/4/4 a 5/9/10/8/3/4. Renumeradas 1.3-1.6 a 1.2-1.5, 3.13 a 3.10 y 5.2-5.4 a 5.1-5.3. Ningún bloque ASCII se movió: las cortadas no llevaban diagrama y todas caían después del último bloque de su sección, así que los ocho slide_id conservan su nombre y no hay re-render extra en el próximo Polish. Barrido de referencias: tres punteros a láminas cortadas reescritos para valerse solos (la promesa que 4.5 se cobraba, los tres destinos de red en las notas de 5.2 y la política de red en las de 5.3), uno renumerado (1.4 a 1.3) y uno stale de antes corregido (la tarjeta de aprobación decía "lámina 4.9", que no existe desde el corte del runtime; ahora dice 4.8). Costuras de contenido, porque tres de las cortadas eran definiciones y dos eran remates: las notas de 1.1 llevan la definición de agente en una línea con sus dos fronteras; las de 2.8 traen el remate de Kore.ai que cerraba la receta; las de 2.9 absorben las dos decisiones de gobierno del caso del préstamo y la bisagra del registro hacia la sección 3; las de 5.2 traen la definición de radio de daño, la analogía de la puerta cortafuego y los tres destinos permitidos; Conclusions 3 glosa el radio de daño en el cuerpo. Reescritos los Goals de las secciones 1, 2 y 5. Tres entradas nuevas en Open questions (agente, blast radius y adapter usados sin definir, con dónde vive cada término y qué se perdió sin reemplazo) y cinco actualizadas (recuento de láminas, cita de Brinsa, cantidad de adapters, runtime y las salvedades en notas). Se pierde sin reemplazo en lámina: la advertencia de que api.anthropic.com figura entre los destinos permitidos de la maqueta de red, y el criterio de los tres requisitos con el que la sección 3 cerraba su método.
+
+- [closed] 2026-08-26 — "Agregar a esa lista "Qué es un adapter"."
+  Resolution: Sumada al mismo corte: lámina 5.1 "Qué es un adapter" eliminada y archivada verbatim en Cut material. La sección 5 baja a 3 láminas y su Goal ya no promete definir adapter ni runtime. La definición corta bajó a las notas de 4.3 (donde aparece el adapter `process` corriendo comandos de shell) y a las notas de 5.1 "Skills, Plugins y MCP", que además avisan de no dar un número si la sala pregunta cuántos adapters hay, porque el corpus trae tres listas distintas. Actualizada la entrada de Open questions sobre la cantidad de adapters, que apuntaba a la lámina cortada.
+
 - [closed] 2026-08-25 — "No hablamos de ticket, unifiquemos como Task en todos lados y aclaramemso qen alguna lado que se usa el termino ticket."
   Resolution: Unificado el término como **Task** (femenino: la Task, las Tasks) en títulos, cuerpo, speaker notes y rótulos de los ASCII: 51 reemplazos con concordancia de género, artículo y participio. La sección 3 pasa a llamarse "La Task". La 3.2 suma una línea de cuerpo que nombra los tres nombres del mismo objeto (clase: Task; sitio de Paperclip: ticket; newsletter de abril: Issue). La cita del sitio se adapta a "Tasks con dueño, no mensajes con onda" y su nota dice explícitamente que el título está adaptado, con el original en inglés intacto. No se tocaron ### Sources, las citas **Original:**, # Cut material ni las Resolutions cerradas.
 
@@ -52,7 +58,7 @@ date: sábado 28 de noviembre de 2026
 
 # 1. Agentes descoordinados
 
-**Goal of this section:** Instalar el problema que la clase resuelve, con vocabulario de management y no de ingeniería: un agente suelto funciona, diez agentes sueltos son un problema de organización. La sección deja definidos agente y orquestación antes de que aparezcan en cualquier argumento posterior.
+**Goal of this section:** Instalar el problema que la clase resuelve, con vocabulario de management y no de ingeniería: un agente suelto funciona, diez agentes sueltos son un problema de organización. La sección deja definida la orquestación antes de que aparezca en cualquier argumento posterior; la definición de agente salió del deck a pedido del presenter y se dicta de palabra al abrir.
 
 **Presenter feedback:**
 
@@ -81,6 +87,8 @@ Mark R. Hinkle describe su propio setup antes de buscar una capa de gestión: un
 
 Abrir la clase acá, no con una definición. Es la lámina del problema sentido y funciona como gancho.
 
+El deck ya no trae lámina que defina agente, así que la definición va de palabra en algún momento de esta lámina o de la siguiente. Un agente es un modelo de lenguaje que usa herramientas en un loop; decide, ejecuta una acción, mira el resultado y vuelve a decidir. Hay dos fronteras que la sala necesita. Frente al chat, que responde y termina, el agente cambia algo afuera (escribe un archivo, abre un PR, manda un mail). Frente al script, que sigue un camino fijo, el agente elige el próximo paso según lo que encontró en el anterior. La definición es de [Anthropic, junio de 2025](https://www.anthropic.com/engineering/multi-agent-research-system), y el costo de esa libertad (unos 4× los tokens de un chat) se gasta en la lámina 2.5.
+
 Leer la cita despacio y dejar que caiga la última frase, que es la que duele: ninguna forma de ver de un vistazo qué estaba costando cada cosa.
 
 Preguntar a la sala cuántos tienen hoy más de una herramienta de AI corriendo sin saber qué gasta cada una. Suele levantar bastantes manos y ancla la clase en su realidad.
@@ -91,37 +99,7 @@ Hinkle es publisher de un newsletter de AI, no un analista independiente, y est�
 
 ---
 
-## 2. Qué es un agente
-
-### Content
-
-Un agente es un modelo de lenguaje que usa herramientas en un loop: decide, ejecuta una acción, mira el resultado y vuelve a decidir. Anthropic define así a un agente: *«modelos de lenguaje que usan herramientas de forma autónoma, en loop»*.
-
-- **Lo que lo separa de un chat** El chat responde y termina. El agente ejecuta acciones que cambian algo afuera: escribe un archivo, abre un PR, manda un mail.
-- **Lo que lo separa de un script** El script sigue un camino fijo. El agente elige el próximo paso según lo que encontró en el anterior.
-- **El costo de esa libertad** Un agente consume alrededor de 4× los tokens de una interacción de chat. `Anthropic, jun-2025`
-
-### Sources
-
-- `corpus/anthropic-multi-agent-research.web.md` — definición "multiple agents (LLMs autonomously using tools in a loop) working together"; multiplicador de tokens 4× agente vs. chat.
-
-### Speaker notes
-
-**Original:** "LLMs autonomously using tools in a loop" — [Anthropic, junio 2025](https://www.anthropic.com/engineering/multi-agent-research-system).
-
-La audiencia del MiM llega con la idea de "IA = chat", y todo el resto de la clase depende de que quede clara la diferencia entre responder y actuar.
-
-La frase citada define agentes en general dentro del artículo de Anthropic, no el sistema de Research en particular. Usarla con ese alcance.
-
-Si alguien pregunta por qué "autonomously": porque nadie aprueba cada paso intermedio. Ese hueco es el que la sección 3 llena con gates.
-
-El 4× lleva directo a la lámina siguiente, que define la unidad en la que se paga.
-
-### Presenter feedback
-
----
-
-## 3. Qué es orquestar
+## 2. Qué es orquestar
 
 ### Content
 
@@ -149,7 +127,7 @@ El punto de management: las cuatro dimensiones que nombra son las cuatro variabl
 
 ---
 
-## 4. Tres niveles de gestión de agentes
+## 3. Tres niveles de gestión de agentes
 
 <!-- template: timeline -->
 
@@ -177,7 +155,7 @@ El Nivel 3 es el objetivo de diseño de Paperclip, y conviene decirlo recién en
 
 ---
 
-## 5. El cambio de modelo mental
+## 4. El cambio de modelo mental
 
 <!-- template: quote -->
 
@@ -204,7 +182,7 @@ Dos fuentes distintas del corpus repiten la frase casi igual, una del newsletter
 
 ---
 
-## 6. La pregunta que sigue
+## 5. La pregunta que sigue
 
 ### Content
 
@@ -230,7 +208,7 @@ Tiene su lámina simétrica en la apertura de la sección 3, que hace el mismo t
 
 # 2. Repartir el trabajo
 
-**Goal of this section:** Dar la receta de reparto de trabajo entre agentes: qué forma funciona, qué límite tiene, cuándo conviene repartir, cuánto cuesta, y con qué patrón coordinarlo. Al salir de la sección la audiencia puede decidir para un caso propio si reparte, con qué patrón y qué está pagando.
+**Goal of this section:** Dar la receta de reparto de trabajo entre agentes: qué forma funciona, qué límite tiene, cuándo conviene repartir, cuánto cuesta, y con qué patrón coordinarlo. Al salir de la sección la audiencia puede decidir para un caso propio si reparte, con qué patrón y qué está pagando. La receta queda repartida en las nueve láminas que la construyen y ya no tiene lámina de cierre que la junte, así que el resumen se dicta de palabra sobre el caso trabajado con el que la sección termina.
 
 **Presenter feedback:**
 
@@ -532,6 +510,8 @@ Leer las tres celdas del intercambio en voz alta y dejar que la sala arme la fra
 
 La columna `Custom` introduce una tercera opción que ninguna de las dos figuras anteriores dibuja. No hay diagrama de ella en el corpus, así que no corresponde dar a entender que se mostró una tercera arquitectura.
 
+El remate de [Kore.ai](https://www.kore.ai/blog/choosing-the-right-orchestration-pattern-for-multi-agent-systems) conviene decirlo con sus palabras, porque es la regla que ordena la tabla entera: elegir el patrón más simple que cumpla el requisito del negocio. Con la lámina de síntesis fuera del deck, esta es la frase que la sala se lleva de la sección.
+
 ### Presenter feedback
 
 ---
@@ -560,69 +540,15 @@ El mejor ejemplo del corpus para una audiencia de negocio: usa un proceso bancar
 
 Notar que el paralelismo acá es el del patrón supervisor de la lámina 2.6, y encaja con el criterio de la sección 2: cotizar el saldo y verificar los fondos son dos lecturas independientes. Ninguna de las dos escribe. La escritura (la transferencia) queda sola y al final.
 
-La lámina siguiente muestra las dos decisiones de gobierno que este mismo caso trae.
+Las dos decisiones de gobierno que este caso trae ya no tienen lámina propia y se dicen acá, sobre el dibujo.
+
+La primera es el reparto del dato. El Loan Agent ve datos de préstamo enmascarados, el Transaction Manager ve saldo y umbrales de política sin datos del préstamo, y el Payment Processor ve identificadores seudonimizados sin datos personales identificables. Cada agente recibe solo su parte, y eso acota lo que puede exponer antes de que actúe. Aclarar que el identificador seudonimizado no tiene relación con los tokens que factura el proveedor del modelo, aunque la fuente en inglés use "tokenized" para las dos cosas.
+
+La segunda es el momento de la validación, que ocurre antes de ejecutar la transferencia: que el saldo coincida con los fondos, que cumpla política y que la cotización siga vigente. Si algo no cierra, el orquestador replanifica. Es un gate, aunque acá lo pase una máquina y no una persona.
+
+Y la bisagra hacia la sección 3, que también salió de lámina y sigue valiendo: el rastro de razonamiento y los detalles de la transacción quedan registrados para cumplimiento y auditoría. El registro es parte del patrón, no un agregado posterior.
 
 Sigue siendo material de proveedor: no hay implementación mostrada ni cliente citado.
-
-### Presenter feedback
-
----
-
-## 10. Qué ve cada agente, y qué se valida
-
-### Content
-
-- **Cada agente recibe solo su parte del dato** Loan Agent ve datos de préstamo enmascarados. Transaction Manager ve saldo y umbrales de política, sin datos del préstamo. Payment Processor ve identificadores seudonimizados, sin PII (datos personales identificables).
-- **La validación ocurre antes de ejecutar** Que el saldo coincida con los fondos, que cumpla política y que la cotización siga vigente. Si algo no cierra, el orquestador replanifica.
-- **Todo queda registrado** El rastro de razonamiento y los detalles de la transacción quedan para cumplimiento y auditoría.
-
-`Kore.ai, oct-2025 (act. jul-2026)`
-
-### Sources
-
-- `corpus/koreai-orchestration-patterns.web.md` — ejemplo "Supervisor — loan payoff", pasos 4, 6, 7 y 8 verbatim; "This ensures minimal data exposure while maintaining continuity"; "The reasoning trace and transaction details are logged for compliance and audit purposes".
-
-### Speaker notes
-
-Punto uno: que cada agente vea solo su parte del dato es una decisión de diseño de seguridad, y es lo que la sección 3 llama radio de daño acotado. Es también la respuesta práctica a "¿y si un agente se comporta mal?": limitar lo que puede ver antes de que actúe.
-
-Sobre PII: son los datos con los que se puede identificar a una persona concreta (nombre, documento, número de cuenta). El caso los reemplaza por identificadores seudonimizados, que no valen nada fuera del sistema que los emitió. Aclarar que esto no tiene relación con los tokens que factura el proveedor del modelo, aunque la fuente en inglés use la palabra "tokenized" para las dos cosas. Son dos sentidos distintos: el token de facturación es un fragmento de texto que se cobra; el identificador seudonimizado es un reemplazo de un dato sensible. En el deck el segundo aparece siempre como "seudonimizado".
-
-Punto dos: la validación ocurre antes de ejecutar la transferencia, no después. Es un gate, aunque acá lo pase una máquina y no una persona.
-
-Punto tres es la bisagra hacia la sección 3: el registro no es un agregado, es parte del patrón.
-
-### Presenter feedback
-
----
-
-## 11. La receta, en cinco líneas
-
-<!-- format: editorial -->
-
-### Content
-
-- **Repartir solo lo que lee** Lo que escribe sobre estado compartido va en un solo hilo, o con límites escritos antes.
-- **Pagar el reparto solo donde vale** Un sistema multi-agente consume alrededor de 15× lo que consume un chat. `Anthropic, jun-2025`
-- **Supervisor cuando importa la trazabilidad** Barato de construir, caro de operar. `Kore.ai, oct-2025`
-- **Red adaptativa cuando importa la latencia** Y nadie tiene la foto completa. `Kore.ai, oct-2025`
-- **A cada agente, solo su parte del dato** Y validar antes de ejecutar, no después. `Kore.ai, oct-2025`
-
-### Sources
-
-- `corpus/anthropic-multi-agent-research.web.md` — multiplicador de 15× sobre chat; condición de viabilidad económica; el límite del dominio.
-- `corpus/koreai-orchestration-patterns.web.md` — tabla de selección de patrón; mínimo privilegio y validación previa en el ejemplo del pago del préstamo; "choose the simplest pattern that effectively meets your business requirements".
-- `corpus/cognition-dont-build-multi-agents.web.md` — el costo de repartir trabajo que muta estado compartido.
-
-### Speaker notes
-
-Es la lámina que la sala fotografía. Las cinco líneas son la sección entera y ninguna necesita saber cómo funciona un modelo por dentro.
-
-El orden no es casual: las dos primeras deciden si se reparte, las dos del medio deciden la forma, y la última es la que se olvida y la que más cuesta cuando falla.
-
-La quinta línea es también la bisagra hacia la sección siguiente. Dar a cada agente solo su parte del dato y validar antes de ejecutar son decisiones que hay que poder mostrar después, y eso pide un lugar donde queden escritas.
-
-[Kore.ai](https://www.kore.ai/blog/choosing-the-right-orchestration-pattern-for-multi-agent-systems) lo resume en una regla que conviene decir: elegir el patrón más simple que cumpla el requisito del negocio.
 
 ### Presenter feedback
 
@@ -773,7 +699,7 @@ Inconsistencia del corpus que conviene tener a mano: el sitio de Paperclip nombr
 
 `blocked` no es una etapa del recorrido. Una Task entra y sale de ahí sin avanzar, y mientras está bloqueada nombra a su dueño y la acción que la destraba, así que ningún trabajo queda parado sin responsable.
 
-La vuelta de in review a in progress sale de los dos controles que ofrece la tarjeta de aprobación del sitio: Approve y Request changes. Negar con una nota devuelve el trabajo con dirección. La tarjeta entera se ve en la lámina 4.9.
+La vuelta de in review a in progress sale de los dos controles que ofrece la tarjeta de aprobación del sitio: Approve y Request changes. Negar con una nota devuelve el trabajo con dirección. La tarjeta entera se ve en la lámina 4.8.
 
 Antes de cerrar, alguien verifica el trabajo contra los criterios escritos; la fuente habla de evidencia adjunta. Quién verifica en la maqueta del sitio es otro agente, `Vera · QA · claude`, y ese punto se cobra en la lámina 4.5.
 
@@ -907,7 +833,7 @@ labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
 
 Segunda vez que la sección dibuja antes de definir: la 3.3 mostró el recorrido de estados y la 3.4 abrió los campos; acá el dibujo va primero otra vez y la 3.7 nombra los cuatro niveles uno por uno. Decirlo en voz alta ayuda, porque la sala reconoce el patrón y sabe que la definición viene enseguida.
 
-El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.4. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
+El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.3. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
 
 El detalle operativo interesante: el agente cita el objetivo que sirve la tarea cuando la toma. Eso convierte la alineación en un dato registrado y no en una intención.
 
@@ -1044,98 +970,7 @@ Cuatro registros del corpus dicen la misma cosa con palabras distintas, y uno de
 
 ---
 
-## 10. Tasks con dueño, no mensajes con onda
-
-<!-- template: quote -->
-
-### Content
-
-> «Tasks con dueño, no mensajes con onda.»
-
-> «"Terminado" es un veredicto, no algo que el agente se autoproclama. Cada tarea tiene un solo dueño, un estado que significa algo, y un hilo que se lee como el registro que es.»
-
-`Paperclip, ago-2026`
-
-### Sources
-
-- `corpus/paperclip-tasks.web.md` — los dos títulos de sección, verbatim.
-
-### Speaker notes
-
-**Original:** "Tickets with owners, not messages with vibes." · "'Done' is a verdict, not a self-report. Every task has one owner, a status that means something, and a thread that reads like the record it is." — [paperclip.ing, agosto 2026](https://paperclip.ing/product/tasks/).
-
-**La cita está adaptada y hay que decirlo si alguien la busca.** El sitio escribe "Tickets with owners, not messages with vibes"; la lámina pone `Tasks` porque el deck unificó el término. La frase en inglés de arriba es la original, sin tocar.
-
-Las dos frases son de la página de producto de Paperclip y sirven como formulación breve de la tesis. Presentarlas como lo que son: copy de marketing bien escrito que da en el clavo conceptual.
-
-"Done is a verdict, not a self-report" tiene un paréntesis crítico que se cobra en la lámina 4.5: en la maqueta del propio sitio, quien verifica el trabajo de un agente a las 02:31 es otro agente (`Vera · QA · claude`). Avisar acá que ese punto vuelve, y dejarlo para allá.
-
-### Presenter feedback
-
----
-
-## 11. Qué es blast radius
-
-### Content
-
-El blast radius es el conjunto de cosas que un agente puede dañar si se equivoca o si alguien lo manipula.
-
-- **Se acota antes de actuar** No se corrige después.
-- **Tres perillas** qué puede leer, a dónde puede salir a la red, con qué credenciales.
-- **Cómo se ve en concreto** La corrida de una Task sale a tres destinos y nada más: el repositorio, el proveedor del modelo y el registro de paquetes. Todo lo demás, denegado por defecto.
-
-`Paperclip, ago-2026 · mock-up`
-
-### Sources
-
-- `corpus/paperclip-security.web.md` — "Autonomy with a blast radius you set"; "Agents move fast; the damage they can do stays bounded"; mock-up "Sandbox — network policy" con `Deny by default` y los tres destinos permitidos para la corrida `PAP-1042`. El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
-- `corpus/koreai-orchestration-patterns.web.md` — mínimo privilegio como parte del patrón supervisor: "The orchestrator provides each agent with only the data necessary to complete its task securely".
-
-### Speaker notes
-
-El término viene de seguridad y la audiencia del MiM probablemente no lo tenga. Explicarlo con la analogía de la puerta cortafuego: no evita el incendio, limita hasta dónde llega.
-
-La formulación de Paperclip es buena y la clase se la puede quedar: la autonomía viene con un radio de daño que alguien define. Quien define ese radio es el manager, y es una decisión que hoy nadie está tomando de forma explícita en la mayoría de las organizaciones.
-
-Los tres destinos salen de [la política de red que el sitio muestra](https://paperclip.ing/product/security/) para la corrida de la Task `PAP-1042`: `api.github.com`, `api.anthropic.com` y `registry.npmjs.org`, con `* everything else` en `deny`. Es una maqueta, así que la forma es la enseñanza y los destinos son ilustrativos. Escribirlos en el pizarrón si la sala quiere verlos.
-
-Decir en voz alta la fila del proveedor del modelo, porque es la que corrige sola una promesa del propio sitio: la misma política que acota el radio de daño deja pasar `api.anthropic.com`. El sitio afirma en otra página que "100% of your data stays on your infra", y no es literal: Paperclip no recibe los datos, el proveedor del modelo sí. La lámina 5.4 lo dice de frente.
-
-Advertencia de la propia página: la política de red aplica solo en proveedores de sandbox que la soporten, y el aislamiento depende del proveedor y de la imagen que se configure. Paperclip provee la superficie para expresar el límite, no el aislamiento.
-
-Conecta directo con el punto 1 de la lámina 2.10: el reparto de datos del caso del préstamo es esta misma idea aplicada antes de que el agente actúe.
-
-### Presenter feedback
-
----
-
-## 12. Los tres requisitos
-
-### Content
-
-- **Instrumentación** Trazado de producción de las decisiones y las interacciones, más checkpoints para retomar desde donde falló. Anthropic lo describe como el sustrato con el que depura su propio sistema. `Anthropic, jun-2025`
-- **Radio de daño acotado** Workspace aislado por corrida, egress restringido a los destinos que la tarea necesita, entorno destruido al liberarse. `Paperclip, ago-2026`
-- **Acceso a herramientas con mínimo privilegio** Cada agente recibe solo el dato y la credencial que su tarea requiere; los secretos se resuelven en tiempo de despacho. `Kore.ai, oct-2025` · `Paperclip, ago-2026`
-
-### Sources
-
-- `corpus/anthropic-multi-agent-research.web.md` — trazado completo de producción de patrones de decisión e interacción; retomar desde el punto de falla en vez de reiniciar; checkpoints y lógica de reintento.
-- `corpus/paperclip-security.web.md` — workspaces de ejecución aislados, leases, egress restringido, referencias a secretos resueltas en runtime, valores user-scoped nunca mostrados.
-- `corpus/koreai-orchestration-patterns.web.md` — mínimo privilegio en el patrón supervisor; sandbox gestionado con cifrado, RBAC y mínimo privilegio en el patrón custom.
-
-### Speaker notes
-
-Los tres requisitos no salen de una sola fuente: se arman con tres registros del corpus que llegan al mismo lugar desde intereses distintos. Vale decirlo, porque el método importa tanto como la lista.
-
-Orden de aplicación en la práctica: primero mínimo privilegio (limita lo que se puede hacer), después radio de daño (limita hasta dónde llega lo que igual pasó), y la instrumentación al final porque solo sirve si las dos anteriores dejaron algo que registrar.
-
-[Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system) agrega un matiz que vale mencionar: monitorean patrones de decisión y estructuras de interacción sin mirar el contenido de las conversaciones individuales, por privacidad. Es una decisión de diseño de auditoría que un manager puede copiar.
-
-### Presenter feedback
-
----
-
-## 13. La prueba de la orquestación
+## 10. La prueba de la orquestación
 
 ### Content
 
@@ -1277,7 +1112,7 @@ labels: CEO, CMO, CTO, Content Writer, SEO Analyst, Social Manager, Dev Agent; r
 
 La idea de management que hay que hacer explícita: se instruye un puesto una vez, en vez de reinstruir un chatbot cada sesión. Es la diferencia entre una descripción de puesto y una conversación.
 
-Los runtimes entre paréntesis son distintos por agente en el mismo árbol, y es el primer uso concreto del término en un ejemplo. Como `runtime` ya no tiene lámina de definición, conviene repetir la frase corta: es el programa que ejecuta al agente. El Social Manager corre con el adapter `process`, que ejecuta comandos de shell, así que ni siquiera es un LLM. El organigrama admite trabajo automatizado clásico como empleado.
+Los runtimes entre paréntesis son distintos por agente en el mismo árbol, y es el primer uso concreto del término en un ejemplo. Como `runtime` ya no tiene lámina de definición, conviene repetir la frase corta: es el programa que ejecuta al agente. El Social Manager corre con el adapter `process`, que ejecuta comandos de shell, así que ni siquiera es un LLM. `adapter` tampoco tiene ya lámina de definición y pide la misma frase corta: es el puente entre Paperclip y el programa que corre al agente; sin adapter, un agente del organigrama es apenas un registro en una base de datos. El organigrama admite trabajo automatizado clásico como empleado.
 
 Los roles y los modelos están desacoplados: se cambia el modelo detrás de un rol sin reescribir el puesto. Para un manager eso es una perilla de costo, y vuelve en la lámina de Budgets.
 
@@ -1341,7 +1176,7 @@ Detalle menor y honesto: "agents don't poll and they don't idle" convive con "sc
 
 ### Speaker notes
 
-Acá se cobra la promesa hecha en la lámina 3.10, y conviene decir el remate con todas las letras: entre las 02:10 y las 02:31 no hubo una sola persona despierta. Un agente hizo el trabajo y otro agente lo aprobó.
+Acá se cobra la promesa que la sección 3 dejó planteada — «terminado» es un veredicto, no algo que el agente se autoproclama — y conviene decir el remate con todas las letras: entre las 02:10 y las 02:31 no hubo una sola persona despierta. Un agente hizo el trabajo y otro agente lo aprobó.
 
 Quién aprueba a las 02:31 tiene nombre en [la maqueta del propio sitio](https://paperclip.ing/product/heartbeats/): `Vera · QA · claude`, es decir un agente corriendo sobre claude. Aprobado por un agente no es aprobado por un humano, y el material de producto no distingue las dos cosas en ningún lado. Es la grieta del "Done is a verdict, not a self-report".
 
@@ -1481,7 +1316,7 @@ El alcance real es más angosto que el titular. [La página](https://paperclip.i
 
 # 5. La capa de abajo
 
-**Goal of this section:** Dar el glosario de la capa que hace funcionar todo lo anterior (adapter, MCP, Skills, sandbox, self-hosting), con el alcance real de cada pieza. Cada pieza se presenta con el límite que el propio sitio le pone, para que la audiencia sepa qué cubre y qué no.
+**Goal of this section:** Dar el glosario de la capa que hace funcionar todo lo anterior (MCP, Skills, sandbox, self-hosting), con el alcance real de cada pieza. Adapter y runtime salieron del deck a pedido del presenter y se dictan de palabra donde aparecen. Cada pieza se presenta con el límite que el propio sitio le pone, para que la audiencia sepa qué cubre y qué no.
 
 **Presenter feedback:**
 
@@ -1490,38 +1325,7 @@ El alcance real es más angosto que el titular. [La página](https://paperclip.i
 
 ---
 
-## 1. Qué es un adapter
-
-### Content
-
-Un adapter es el puente entre Paperclip y el runtime que corre el agente. La definición del sitio es la más nítida: *«Sin un adapter, un agente es apenas un registro en una base de datos; con uno, es un miembro que trabaja en el equipo.»*
-
-- **Las claves son propias** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, como variables de entorno bajo control del usuario.
-- **La factura del proveedor es propia** Nada pasa por un medidor de Paperclip.
-- **El adapter HTTP es la salida universal** Cualquier cosa que reciba un request HTTP puede ser empleado.
-
-`Paperclip, ago-2026` · `The AI Enterprise, abr-2026`
-
-### Sources
-
-- `corpus/paperclip-bring-your-own-agent.web.md` — definición de adapter verbatim; variables de entorno nombradas; "Nothing routes through a Paperclip meter".
-- `corpus/aienterprise-run-company-agents.web.md` — "Anything that can receive an HTTP request can become an employee in your Paperclip org"; enumera siete adapters: claude_local, codex_local, gemini_local, cursor, process, http, openclaw_gateway.
-
-### Speaker notes
-
-**Original:** "Without one an agent is just a record in a database; with one it is a working member of your team." — [paperclip.ing, agosto 2026](https://paperclip.ing/product/bring-your-own-agent/).
-
-El adapter vuelve real la promesa de bring your own agent, y es también donde el corpus deja una inconsistencia que conviene no repetir en lámina.
-
-[El sitio](https://paperclip.ing/product/bring-your-own-agent/) dice que vienen 7 adapters en la caja y nombra cuatro (claude_local, codex_local, gemini_local, hermes_local) "y más". El newsletter de abril enumera exactamente siete pero otros siete: claude_local, codex_local, gemini_local, cursor, process, http, openclaw_gateway. Sin Hermes y con dos adapters que no son LLM. La tira de logos da una tercera lista de ocho. Ninguna lámina debería enumerar adapters sin elegir una fuente con su fecha y decirlo.
-
-El adapter `process` merece un comentario: ejecuta comandos de shell arbitrarios, así que un script de siempre puede ser empleado del organigrama. Para management es el puente entre la automatización que ya existe en la empresa y esta capa nueva.
-
-### Presenter feedback
-
----
-
-## 2. Skills, Plugins y MCP
+## 1. Skills, Plugins y MCP
 
 ### Content
 
@@ -1543,6 +1347,8 @@ Paperclip apila tres capas encima del runtime.
 
 **Original:** "Integrations inherit governance: gates apply to tools too." — [paperclip.ing, agosto 2026](https://paperclip.ing/product/extensions/).
 
+Antes de entrar: el adapter, que abría esta sección hasta que el presenter lo sacó del deck, es el puente entre Paperclip y el programa que corre al agente. Las claves del proveedor y su factura quedan del lado del usuario, y nada pasa por un medidor de Paperclip. El adapter HTTP es la salida universal, así que cualquier cosa que reciba un request HTTP puede ser empleado del organigrama. Si la sala pregunta cuántos adapters vienen, no dar un número: el corpus trae tres listas distintas y ninguna reconcilia.
+
 Desplegar la sigla completa: Model Context Protocol. La analogía útil es el enchufe estándar: antes cada herramienta necesitaba su propio cable a medida; con MCP el agente descubre lo que hay enchufado y lo usa. En la maqueta del sitio, `crm-tools` figura como MCP en estado `Connected`.
 
 El modelo de permisos no está descrito en ningún lado del corpus más allá de "per agent, with permissions", y no se ve cómo se relaciona con el modelo de roles y grants de la página de seguridad. Decirlo como hueco.
@@ -1559,7 +1365,7 @@ El vocabulario del propio sitio no es consistente: en la página principal `SKIL
 
 ---
 
-## 3. Qué es un sandbox
+## 2. Qué es un sandbox
 
 ### Content
 
@@ -1577,7 +1383,9 @@ Un sandbox es un entorno de ejecución aislado: la corrida pasa ahí adentro, co
 
 ### Speaker notes
 
-Es el mecanismo detrás de los tres destinos permitidos que nombra la lámina 3.11. Volver a ella un segundo si hace falta.
+Es el mecanismo detrás de la idea de radio de daño acotado, que ya no tiene lámina propia en el deck: el conjunto de cosas que un agente puede dañar si se equivoca o si alguien lo manipula, acotado antes de actuar y no corregido después. La analogía que funciona es la puerta cortafuego: no evita el incendio, limita hasta dónde llega.
+
+En la maqueta de política de red del sitio, la corrida de una Task sale a tres destinos y nada más — `api.github.com`, `api.anthropic.com` y `registry.npmjs.org` — con todo lo demás denegado por defecto. Escribirlos en el pizarrón si la sala quiere verlos; es una maqueta, así que la forma es la enseñanza y los destinos son ilustrativos.
 
 El hallazgo del Librarian sobre esta página vale como enseñanza de método: es la única [del sitio](https://paperclip.ing/product/security/) que se cubre con salvedades a cada paso, y eso se lee como escrita por ingeniería y no por marketing. Cuando una página de producto se pone precisa, conviene creerle más y no menos.
 
@@ -1587,7 +1395,7 @@ La lectura exacta la da el tercer punto. Una lámina que dijera "Paperclip aísl
 
 ---
 
-## 4. Qué protege el self-hosting
+## 3. Qué protege el self-hosting
 
 ### Content
 
@@ -1608,7 +1416,7 @@ Self-hosting es correr el software en infraestructura propia, con claves propias
 
 Definir el término acá, aunque haya aparecido antes en la lámina 4.1, porque es el que más se malinterpreta en una audiencia de cumplimiento.
 
-La frase del sitio que vale citar: ["the trust model is: you don't have to trust us"](https://paperclip.ing/product/security/). Es un argumento honesto y bien construido, y tiene un límite exacto que el propio sitio dibuja: en la política de red de la lámina 3.10, `api.anthropic.com` aparece permitido. La afirmación precisa es que Paperclip no recibe los datos; el proveedor del modelo sí. Para un sector regulado la pregunta correcta no es dónde corre el software, es a qué proveedor de modelo salen los prompts y bajo qué contrato.
+La frase del sitio que vale citar: ["the trust model is: you don't have to trust us"](https://paperclip.ing/product/security/). Es un argumento honesto y bien construido, y tiene un límite exacto que el propio sitio dibuja: en la maqueta de política de red de su propia página de seguridad, `api.anthropic.com` aparece permitido. La afirmación precisa es que Paperclip no recibe los datos; el proveedor del modelo sí. Para un sector regulado la pregunta correcta no es dónde corre el software, es a qué proveedor de modelo salen los prompts y bajo qué contrato.
 
 Riesgo de composición que ninguna página aborda: traer tu propio agente es heredar la postura de seguridad de ese agente. El único CVE del corpus es de OpenClaw, no de Paperclip: CVE-2026-33579, escalada de privilegios por el mecanismo de pairing, parcheado, reportado en abril de 2026. Y OpenClaw es precisamente uno de los runtimes que el producto invita a contratar.
 
@@ -1710,7 +1518,7 @@ Las tres preguntas están ordenadas de más barata a más cara de responder: la 
 
 1. **Elegir un proceso** repetitivo, con criterio de terminado claro y sin efectos externos irreversibles.
 2. **Escribirla como Task** dueño, estado, hilo y definition of done, antes de tocar ninguna herramienta.
-3. **Definir el radio de daño** qué puede leer, a dónde puede salir, con qué credencial.
+3. **Definir el radio de daño** el conjunto de cosas que el agente puede dañar si se equivoca: qué puede leer, a dónde puede salir, con qué credencial.
 4. **Poner un tope de gasto** y decidir quién aprueba subirlo.
 5. **Nombrar a quien lee el rastro** y con qué frecuencia. Un audit trail que nadie abre no gobierna nada.
 
@@ -1767,16 +1575,19 @@ Dejar la lámina proyectada durante las preguntas.
 
 - **Precio por millón de tokens, para la lámina 2.5.** El material capturado no incluye ninguna lista de precios de ningún proveedor. Tras el pedido del presenter de borrar la lámina de definición, el token se define en una línea en 2.8, la primera lámina que gasta el número; el precio vigente hay que traerlo el día del dictado para que los multiplicadores 4× y 15× se conviertan en pesos. Decidir qué proveedor se toma como referencia.
 - **El deck ya no dice nada sobre la madurez del proyecto.** Con la sección de auditoría cortada salieron también las señales contradictorias (entidad comercial, conteos de estrellas de GitHub, issues abiertos contra contribuidores), todas archivadas en Cut material. Ninguna afirmación reputacional queda en lámina, así que ya no hay nada que re-verificar antes de dictar; a cambio, la clase presenta Paperclip sin decir cuán nuevo ni cuán respaldado está. Si el presenter quiere una línea sobre eso, el material está archivado y la cifra de estrellas a usar sería "74k+" (paperclip.ing, agosto 2026).
-- **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las láminas 3.11 y 3.12 desarrollan las mismas ideas con material sí capturado. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
+- **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las dos láminas que desarrollaban esas ideas con material sí capturado ("Qué es blast radius" y "Los tres requisitos") salieron del deck el 2026-08-26, así que hoy la sección 3 no las sostiene desde ninguna lámina. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
 - **Anécdota del fondo de cobertura con 20+ pestañas de Claude Code sin registro en el corpus.** La lámina 1.1 usa en su lugar la confesión equivalente y capturada de Mark R. Hinkle. Si el presenter prefiere la anécdota del fondo, hace falta la fuente.
-- **Duración contra cantidad de láminas.** 46 láminas más Thesis y Agenda para 2 horas dan unos 2,6 minutos por lámina. Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.3, 3.4, 3.5 y 3.6) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
-- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.2, 5.3 y 5.4 y las notas de 3.10, 3.12, 4.9 y 4.10. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
-- **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. Los `slide_id` se re-derivan de la posición, así que cada reordenamiento los mueve. Estado al 2026-08-25, tras la unificación en `Task`: tres de los ocho bloques cambiaron de payload y se re-renderizan en el próximo Polish (`s3-3-1` la máquina de estados, `s3-9-1` las tres funciones y `sc-2-1` el árbol de decisión); los otros cinco conservan su sello y solo cambiaron de nombre de archivo.
-- **`runtime` quedó usado sin definir, y es a propósito.** La lámina 4.2 "Qué es un runtime" se borró a pedido del presenter (2026-08-25) y él eligió, consultado, dictar la definición de palabra en vez de mover la definición a otra lámina. El término sigue vivo en el cuerpo de 4.1 ("no provee el modelo ni el runtime"), en los rótulos del ASCII del organigrama de 4.3 (`claude_local`, `process`, `openclaw_gateway`, `codex_local`), en 5.1 (el adapter es el puente hacia el runtime), en 5.2 y en las Sources de 3.12 y 5.3. **La más cara es la salvedad de gobierno de 4.8**: "Paperclip frena las acciones que pasan por Paperclip; lo que un agente hace adentro de su propio runtime, no". Sin el término definido, esa frase no se entiende, y es la corrección más importante que la clase le hace al material del producto. Las notas de 4.1 (primer uso), 4.3 y 4.8 llevan la frase corta para decir en sala. **Que una sesión futura no lo "arregle" creyendo que es un descuido**: el deck solo no se sostiene ahí y el presenter lo sabe.
+- **Duración contra cantidad de láminas.** 39 láminas más Thesis y Agenda para 2 horas dan unos 3,1 minutos por lámina. Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.3, 3.4, 3.5 y 3.6) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
+- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.1, 5.2 y 5.3 y las notas de 3.10, 4.7 y 4.8. El corte del 2026-08-26 se llevó dos de sus soportes: la salvedad de que la política de red solo aplica en proveedores de sandbox que la soporten (vivía en "Qué es blast radius") y el criterio de los tres requisitos con el que la clase juzgaba el radio de daño; la primera bajó a las notas de 5.2. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
+- **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. Los `slide_id` se re-derivan de la posición, así que cada reordenamiento los mueve. Estado al 2026-08-26: el corte de siete láminas no movió ninguno de los ocho bloques, porque las cortadas no llevaban diagrama y todas caían después del último bloque de su sección (verificado bloque por bloque). Siguen pendientes de re-render tres de los ocho, por la unificación en `Task` del 2026-08-25 (`s3-3-1` la máquina de estados, `s3-9-1` las tres funciones y `sc-2-1` el árbol de decisión); los otros cinco conservan su sello.
+- **`runtime` quedó usado sin definir, y es a propósito.** La lámina 4.2 "Qué es un runtime" se borró a pedido del presenter (2026-08-25) y él eligió, consultado, dictar la definición de palabra en vez de mover la definición a otra lámina. El término sigue vivo en el cuerpo de 4.1 ("no provee el modelo ni el runtime"), en los rótulos del ASCII del organigrama de 4.3 (`claude_local`, `process`, `openclaw_gateway`, `codex_local`) y en las notas de 4.3, 5.1 y 5.2. El corte del 2026-08-26 se llevó dos de sus usos anteriores, la lámina del adapter y las Sources de "Los tres requisitos". **La más cara es la salvedad de gobierno de 4.8**: "Paperclip frena las acciones que pasan por Paperclip; lo que un agente hace adentro de su propio runtime, no". Sin el término definido, esa frase no se entiende, y es la corrección más importante que la clase le hace al material del producto. Las notas de 4.1 (primer uso), 4.3 y 4.8 llevan la frase corta para decir en sala. **Que una sesión futura no lo "arregle" creyendo que es un descuido**: el deck solo no se sostiene ahí y el presenter lo sabe.
+- **`agente` quedó usado sin definir, y es a propósito.** La lámina "Qué es un agente", que era la 1.2 antes del corte, se borró a pedido del presenter (2026-08-26); esos números ya los ocupan otras láminas, así que buscarla por título en Cut material. Es la palabra que da nombre a la clase y aparece en la tesis, en las cinco secciones y en las cuatro de Conclusions. Las notas de 1.1 llevan la definición en una línea para decir en sala, con las dos fronteras que la audiencia del MiM necesita (frente al chat y frente al script) y el puntero al 4× de tokens, que se gasta en 2.5. **Que una sesión futura no lo "arregle" creyendo que es un descuido.**
+- **`blast radius` / radio de daño quedó usado sin definir.** La lámina "Qué es blast radius", que era la 3.11 antes del corte, se borró a pedido del presenter (2026-08-26). El término sigue vivo en el paso 3 de Conclusions 3, que ahora trae su propia glosa en el cuerpo, y en las notas de 5.2 ("Qué es un sandbox"), donde bajaron la definición corta, la analogía de la puerta cortafuego y los tres destinos permitidos de la maqueta de red. Lo que se perdió sin reemplazo en lámina: la advertencia de que `api.anthropic.com` figura entre los destinos permitidos, que es la corrección que la clase le hace a la promesa de "100% of your data stays on your infra". Sobrevive en las notas de 5.3.
+- **`adapter` quedó usado sin definir.** La lámina "Qué es un adapter", que era la 5.1 antes del corte, se borró a pedido del presenter (2026-08-26), en el mismo pedido que sacó `agente` y `blast radius`. Hoy la 5.1 es "Skills, Plugins y MCP". El término sigue vivo en las notas de 4.3 y en el cuerpo de 5.1 ("Skills, Plugins y MCP"); las dos llevan ahora la frase corta. Es la tercera pieza del glosario de la sección 5 que sale del deck después de `runtime` y `MCP`, así que esa sección quedó en tres láminas y su Goal ya no promete definir ni adapter ni runtime.
 - **Cadena de objetivos: tres niveles contra cuatro.** El sitio dibuja cuatro (`Mission → Project Goal → Agent Goal → Task`) y su propia página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista y ninguna fuente reconcilia las dos. Las láminas 3.6 y 3.7 usan la de cuatro, que es la que el sitio dibuja y la que el diagrama de 3.6 fija; la de tres queda en notas del orador. El porcentaje de avance (un company goal al 64%) sale del widget de la lista de tres, así que no se le pegó a ningún nivel de la de cuatro. Si el presenter quiere hablar de sub-goals por equipo, hay que decidir cuál de las dos listas se adopta en lámina.
 - **El producto promete cortar en cualquier nivel y no dice dónde cae el trabajo cortado.** La página de gobernanza ofrece "Pause, cancel, and rewind controls at every level" y la de presupuestos un hard stop que "marks its work with a clear state"; ninguna de las dos nombra el estado resultante, y `cancelled` no aparece en ninguna fuente del corpus. La lámina 3.5 dibuja esas dos salidas como `PARKED` y `CANCELLED`, con una convención visual distinta de las cuatro cajas del sitio y con la aclaración en el cuerpo, en la atribución visible y en notas de que los dos nombres son de la clase. Tampoco está documentado el retorno desde el tope de gasto: el sitio dice que subir el tope es una aprobación y ahí se corta el rastro, así que el diagrama no dibuja la flecha de vuelta. Es letra chica de la promesa de controles de corte en todo nivel y da buena discusión de gobernanza. Si aparece documentación de Paperclip que nombre esos estados, hay que reemplazar los rótulos y sacar la salvedad.
 - **Ciclo de vida de las Tasks: dos listas incompatibles en el corpus.** El sitio nombra `in progress / blocked / in review / done`; el newsletter de abril reporta `backlog → todo → in_progress → in_review → done`. Las láminas 3.2 y 3.3 usan la del sitio por ser la fuente primaria y más reciente, y el diagrama de 3.5 no dibuja ningún estado de la otra lista. El estado inicial del que arranca ese diagrama (`(creado)`) no está nombrado en ninguna fuente y va rotulado como arranque, no como valor del campo. Si el presenter quiere hablar de un backlog en lámina, hace falta decidir cuál de las dos listas se adopta.
-- **Cantidad de adapters: tres listas distintas.** El sitio dice 7 y nombra cuatro; el newsletter enumera otros siete; la tira de logos da ocho nombres. La lámina 5.1 cita dos fuentes con su fecha y no enumera una lista única. Definir si el presenter quiere fijar una.
+- **Cantidad de adapters: tres listas distintas.** El sitio dice 7 y nombra cuatro; el newsletter enumera otros siete; la tira de logos da ocho nombres. La lámina que citaba dos fuentes con su fecha sin enumerar una lista única ("Qué es un adapter") salió del deck el 2026-08-26. Hoy ninguna lámina nombra adapters; las notas de 5.1 avisan de no dar un número si la sala pregunta. Definir si el presenter quiere fijar una lista.
 - **Redibujo ASCII contra imagen del corpus.** Las figuras de Kore.ai (láminas 2.6 y 2.7) usan las imágenes originales del corpus. Las dos que quedan redibujadas como ASCII son la arquitectura de Anthropic (2.2) y las pilas de contexto (2.3), en ambos casos para tenerlas en la gramática visual del deck y no en la del autor original. Las imágenes originales están en disco si el presenter prefiere usarlas.
 - **Las dos imágenes de Kore.ai son `.webp`.** Step 6 (b) las rasteriza a PNG antes del render, porque Keynote no embebe WebP. Sin acción del presenter.
 - **Líneas de reporte del organigrama de demostración del sitio.** El widget de paperclip.ing lista cinco miembros sin decir quién reporta a quién. La lámina 4.3 usa en su lugar el árbol explícito del newsletter, que sí está dibujado en la fuente.
@@ -1785,6 +1596,231 @@ Dejar la lámina proyectada durante las preguntas.
 
 # Cut material
 
+- **Lámina "1.2 Qué es un agente" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** El deck ya no define **agente**. El Goal de la sección 1 prometía dejarlo definido antes de cualquier argumento posterior y se reescribió; el multiplicador de 4× tokens sobrevive en 2.5, que es donde se gasta. La frase corta para decir en sala está en las notas de 1.1. Archivo verbatim:
+
+  ## 2. Qué es un agente
+
+  ### Content
+
+  Un agente es un modelo de lenguaje que usa herramientas en un loop: decide, ejecuta una acción, mira el resultado y vuelve a decidir. Anthropic define así a un agente: *«modelos de lenguaje que usan herramientas de forma autónoma, en loop»*.
+
+  - **Lo que lo separa de un chat** El chat responde y termina. El agente ejecuta acciones que cambian algo afuera: escribe un archivo, abre un PR, manda un mail.
+  - **Lo que lo separa de un script** El script sigue un camino fijo. El agente elige el próximo paso según lo que encontró en el anterior.
+  - **El costo de esa libertad** Un agente consume alrededor de 4× los tokens de una interacción de chat. `Anthropic, jun-2025`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md` — definición "multiple agents (LLMs autonomously using tools in a loop) working together"; multiplicador de tokens 4× agente vs. chat.
+
+  ### Speaker notes
+
+  **Original:** "LLMs autonomously using tools in a loop" — [Anthropic, junio 2025](https://www.anthropic.com/engineering/multi-agent-research-system).
+
+  La audiencia del MiM llega con la idea de "IA = chat", y todo el resto de la clase depende de que quede clara la diferencia entre responder y actuar.
+
+  La frase citada define agentes en general dentro del artículo de Anthropic, no el sistema de Research en particular. Usarla con ese alcance.
+
+  Si alguien pregunta por qué "autonomously": porque nadie aprueba cada paso intermedio. Ese hueco es el que la sección 3 llena con gates.
+
+  El 4× lleva directo a la lámina siguiente, que define la unidad en la que se paga.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "2.10 Qué ve cada agente, y qué se valida" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** Deja a 2.9 ("Un caso: cómo se descompone") como un caso planteado y sin resolver: 2.9 descompone el pago del préstamo y esta lámina era la que mostraba qué ve cada agente y qué se valida antes de ejecutar. También era la bisagra explícita hacia la sección 3 (el registro como parte del patrón). Las notas de 2.9 recogen las dos ideas en una línea cada una. Archivo verbatim:
+
+  ## 10. Qué ve cada agente, y qué se valida
+
+  ### Content
+
+  - **Cada agente recibe solo su parte del dato** Loan Agent ve datos de préstamo enmascarados. Transaction Manager ve saldo y umbrales de política, sin datos del préstamo. Payment Processor ve identificadores seudonimizados, sin PII (datos personales identificables).
+  - **La validación ocurre antes de ejecutar** Que el saldo coincida con los fondos, que cumpla política y que la cotización siga vigente. Si algo no cierra, el orquestador replanifica.
+  - **Todo queda registrado** El rastro de razonamiento y los detalles de la transacción quedan para cumplimiento y auditoría.
+
+  `Kore.ai, oct-2025 (act. jul-2026)`
+
+  ### Sources
+
+  - `corpus/koreai-orchestration-patterns.web.md` — ejemplo "Supervisor — loan payoff", pasos 4, 6, 7 y 8 verbatim; "This ensures minimal data exposure while maintaining continuity"; "The reasoning trace and transaction details are logged for compliance and audit purposes".
+
+  ### Speaker notes
+
+  Punto uno: que cada agente vea solo su parte del dato es una decisión de diseño de seguridad, y es lo que la sección 3 llama radio de daño acotado. Es también la respuesta práctica a "¿y si un agente se comporta mal?": limitar lo que puede ver antes de que actúe.
+
+  Sobre PII: son los datos con los que se puede identificar a una persona concreta (nombre, documento, número de cuenta). El caso los reemplaza por identificadores seudonimizados, que no valen nada fuera del sistema que los emitió. Aclarar que esto no tiene relación con los tokens que factura el proveedor del modelo, aunque la fuente en inglés use la palabra "tokenized" para las dos cosas. Son dos sentidos distintos: el token de facturación es un fragmento de texto que se cobra; el identificador seudonimizado es un reemplazo de un dato sensible. En el deck el segundo aparece siempre como "seudonimizado".
+
+  Punto dos: la validación ocurre antes de ejecutar la transferencia, no después. Es un gate, aunque acá lo pase una máquina y no una persona.
+
+  Punto tres es la bisagra hacia la sección 3: el registro no es un agregado, es parte del patrón.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "2.11 La receta, en cinco líneas" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** Era el cierre sintético de la sección 2 y la lámina que la sala fotografía; nació del pedido de la ronda 4 de "dar la receta de lo que sirve". Sin ella la sección 2 termina en el caso trabajado y la receta queda repartida en las nueve láminas que la construyen, sin lámina que la junte. Se pierde sin reemplazo el remate de Kore.ai ("elegir el patrón más simple que cumpla el requisito del negocio"), que bajó a las notas de 2.8. Archivo verbatim:
+
+  ## 11. La receta, en cinco líneas
+
+  <!-- format: editorial -->
+
+  ### Content
+
+  - **Repartir solo lo que lee** Lo que escribe sobre estado compartido va en un solo hilo, o con límites escritos antes.
+  - **Pagar el reparto solo donde vale** Un sistema multi-agente consume alrededor de 15× lo que consume un chat. `Anthropic, jun-2025`
+  - **Supervisor cuando importa la trazabilidad** Barato de construir, caro de operar. `Kore.ai, oct-2025`
+  - **Red adaptativa cuando importa la latencia** Y nadie tiene la foto completa. `Kore.ai, oct-2025`
+  - **A cada agente, solo su parte del dato** Y validar antes de ejecutar, no después. `Kore.ai, oct-2025`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md` — multiplicador de 15× sobre chat; condición de viabilidad económica; el límite del dominio.
+  - `corpus/koreai-orchestration-patterns.web.md` — tabla de selección de patrón; mínimo privilegio y validación previa en el ejemplo del pago del préstamo; "choose the simplest pattern that effectively meets your business requirements".
+  - `corpus/cognition-dont-build-multi-agents.web.md` — el costo de repartir trabajo que muta estado compartido.
+
+  ### Speaker notes
+
+  Es la lámina que la sala fotografía. Las cinco líneas son la sección entera y ninguna necesita saber cómo funciona un modelo por dentro.
+
+  El orden no es casual: las dos primeras deciden si se reparte, las dos del medio deciden la forma, y la última es la que se olvida y la que más cuesta cuando falla.
+
+  La quinta línea es también la bisagra hacia la sección siguiente. Dar a cada agente solo su parte del dato y validar antes de ejecutar son decisiones que hay que poder mostrar después, y eso pide un lugar donde queden escritas.
+
+  [Kore.ai](https://www.kore.ai/blog/choosing-the-right-orchestration-pattern-for-multi-agent-systems) lo resume en una regla que conviene decir: elegir el patrón más simple que cumpla el requisito del negocio.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "3.10 Tasks con dueño, no mensajes con onda" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** Cita de la página de producto. Era la promesa que 4.5 ("Una noche sin nadie mirando") se cobraba, y ese puntero se reescribió para valerse solo. El original en inglés, con su atribución, queda archivado acá. Archivo verbatim:
+
+  ## 10. Tasks con dueño, no mensajes con onda
+
+  <!-- template: quote -->
+
+  ### Content
+
+  > «Tasks con dueño, no mensajes con onda.»
+
+  > «"Terminado" es un veredicto, no algo que el agente se autoproclama. Cada tarea tiene un solo dueño, un estado que significa algo, y un hilo que se lee como el registro que es.»
+
+  `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-tasks.web.md` — los dos títulos de sección, verbatim.
+
+  ### Speaker notes
+
+  **Original:** "Tickets with owners, not messages with vibes." · "'Done' is a verdict, not a self-report. Every task has one owner, a status that means something, and a thread that reads like the record it is." — [paperclip.ing, agosto 2026](https://paperclip.ing/product/tasks/).
+
+  **La cita está adaptada y hay que decirlo si alguien la busca.** El sitio escribe "Tickets with owners, not messages with vibes"; la lámina pone `Tasks` porque el deck unificó el término. La frase en inglés de arriba es la original, sin tocar.
+
+  Las dos frases son de la página de producto de Paperclip y sirven como formulación breve de la tesis. Presentarlas como lo que son: copy de marketing bien escrito que da en el clavo conceptual.
+
+  "Done is a verdict, not a self-report" tiene un paréntesis crítico que se cobra en la lámina 4.5: en la maqueta del propio sitio, quien verifica el trabajo de un agente a las 02:31 es otro agente (`Vera · QA · claude`). Avisar acá que ese punto vuelve, y dejarlo para allá.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "3.11 Qué es blast radius" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** El deck ya no define **blast radius / radio de daño**, y el término sigue vivo en el paso 3 de Conclusions 3 ("Definir el radio de daño"), en las notas de 5.2 ("Qué es un sandbox") y en el Goal de la sección 4. Con esta lámina se van también los tres destinos permitidos de la maqueta de red y la salvedad de que la política sólo aplica en proveedores de sandbox que la soporten. Archivo verbatim:
+
+  ## 11. Qué es blast radius
+
+  ### Content
+
+  El blast radius es el conjunto de cosas que un agente puede dañar si se equivoca o si alguien lo manipula.
+
+  - **Se acota antes de actuar** No se corrige después.
+  - **Tres perillas** qué puede leer, a dónde puede salir a la red, con qué credenciales.
+  - **Cómo se ve en concreto** La corrida de una Task sale a tres destinos y nada más: el repositorio, el proveedor del modelo y el registro de paquetes. Todo lo demás, denegado por defecto.
+
+  `Paperclip, ago-2026 · mock-up`
+
+  ### Sources
+
+  - `corpus/paperclip-security.web.md` — "Autonomy with a blast radius you set"; "Agents move fast; the damage they can do stays bounded"; mock-up "Sandbox — network policy" con `Deny by default` y los tres destinos permitidos para la corrida `PAP-1042`. El registro rotula los visuales de la página como "Re-tabulated UI mock-ups".
+  - `corpus/koreai-orchestration-patterns.web.md` — mínimo privilegio como parte del patrón supervisor: "The orchestrator provides each agent with only the data necessary to complete its task securely".
+
+  ### Speaker notes
+
+  El término viene de seguridad y la audiencia del MiM probablemente no lo tenga. Explicarlo con la analogía de la puerta cortafuego: no evita el incendio, limita hasta dónde llega.
+
+  La formulación de Paperclip es buena y la clase se la puede quedar: la autonomía viene con un radio de daño que alguien define. Quien define ese radio es el manager, y es una decisión que hoy nadie está tomando de forma explícita en la mayoría de las organizaciones.
+
+  Los tres destinos salen de [la política de red que el sitio muestra](https://paperclip.ing/product/security/) para la corrida de la Task `PAP-1042`: `api.github.com`, `api.anthropic.com` y `registry.npmjs.org`, con `* everything else` en `deny`. Es una maqueta, así que la forma es la enseñanza y los destinos son ilustrativos. Escribirlos en el pizarrón si la sala quiere verlos.
+
+  Decir en voz alta la fila del proveedor del modelo, porque es la que corrige sola una promesa del propio sitio: la misma política que acota el radio de daño deja pasar `api.anthropic.com`. El sitio afirma en otra página que "100% of your data stays on your infra", y no es literal: Paperclip no recibe los datos, el proveedor del modelo sí. La lámina 5.4 lo dice de frente.
+
+  Advertencia de la propia página: la política de red aplica solo en proveedores de sandbox que la soporten, y el aislamiento depende del proveedor y de la imagen que se configure. Paperclip provee la superficie para expresar el límite, no el aislamiento.
+
+  Conecta directo con el punto 1 de la lámina 2.10: el reparto de datos del caso del préstamo es esta misma idea aplicada antes de que el agente actúe.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "3.12 Los tres requisitos" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** Era el criterio de cierre de la sección 3 — instrumentación, radio de daño acotado, mínimo privilegio — armado con tres registros del corpus que llegan al mismo lugar desde intereses distintos, y con él se va el método de triangulación que el Goal de la sección anuncia. La sección cierra ahora en "La prueba de la orquestación" (3.10). Archivo verbatim:
+
+  ## 12. Los tres requisitos
+
+  ### Content
+
+  - **Instrumentación** Trazado de producción de las decisiones y las interacciones, más checkpoints para retomar desde donde falló. Anthropic lo describe como el sustrato con el que depura su propio sistema. `Anthropic, jun-2025`
+  - **Radio de daño acotado** Workspace aislado por corrida, egress restringido a los destinos que la tarea necesita, entorno destruido al liberarse. `Paperclip, ago-2026`
+  - **Acceso a herramientas con mínimo privilegio** Cada agente recibe solo el dato y la credencial que su tarea requiere; los secretos se resuelven en tiempo de despacho. `Kore.ai, oct-2025` · `Paperclip, ago-2026`
+
+  ### Sources
+
+  - `corpus/anthropic-multi-agent-research.web.md` — trazado completo de producción de patrones de decisión e interacción; retomar desde el punto de falla en vez de reiniciar; checkpoints y lógica de reintento.
+  - `corpus/paperclip-security.web.md` — workspaces de ejecución aislados, leases, egress restringido, referencias a secretos resueltas en runtime, valores user-scoped nunca mostrados.
+  - `corpus/koreai-orchestration-patterns.web.md` — mínimo privilegio en el patrón supervisor; sandbox gestionado con cifrado, RBAC y mínimo privilegio en el patrón custom.
+
+  ### Speaker notes
+
+  Los tres requisitos no salen de una sola fuente: se arman con tres registros del corpus que llegan al mismo lugar desde intereses distintos. Vale decirlo, porque el método importa tanto como la lista.
+
+  Orden de aplicación en la práctica: primero mínimo privilegio (limita lo que se puede hacer), después radio de daño (limita hasta dónde llega lo que igual pasó), y la instrumentación al final porque solo sirve si las dos anteriores dejaron algo que registrar.
+
+  [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system) agrega un matiz que vale mencionar: monitorean patrones de decisión y estructuras de interacción sin mirar el contenido de las conversaciones individuales, por privacidad. Es una decisión de diseño de auditoría que un manager puede copiar.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "5.1 Qué es un adapter" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** El deck ya no define **adapter**, que es la primera pieza que el Goal de la sección 5 nombra en su glosario. El término sigue vivo en las notas de 4.3 (el adapter `process` que ejecuta comandos de shell) y en 5.1 ("Skills, Plugins y MCP"). Se va también la inconsistencia de las tres listas de adapters, que queda sólo en Open questions. Archivo verbatim:
+
+  ## 1. Qué es un adapter
+
+  ### Content
+
+  Un adapter es el puente entre Paperclip y el runtime que corre el agente. La definición del sitio es la más nítida: *«Sin un adapter, un agente es apenas un registro en una base de datos; con uno, es un miembro que trabaja en el equipo.»*
+
+  - **Las claves son propias** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, como variables de entorno bajo control del usuario.
+  - **La factura del proveedor es propia** Nada pasa por un medidor de Paperclip.
+  - **El adapter HTTP es la salida universal** Cualquier cosa que reciba un request HTTP puede ser empleado.
+
+  `Paperclip, ago-2026` · `The AI Enterprise, abr-2026`
+
+  ### Sources
+
+  - `corpus/paperclip-bring-your-own-agent.web.md` — definición de adapter verbatim; variables de entorno nombradas; "Nothing routes through a Paperclip meter".
+  - `corpus/aienterprise-run-company-agents.web.md` — "Anything that can receive an HTTP request can become an employee in your Paperclip org"; enumera siete adapters: claude_local, codex_local, gemini_local, cursor, process, http, openclaw_gateway.
+
+  ### Speaker notes
+
+  **Original:** "Without one an agent is just a record in a database; with one it is a working member of your team." — [paperclip.ing, agosto 2026](https://paperclip.ing/product/bring-your-own-agent/).
+
+  El adapter vuelve real la promesa de bring your own agent, y es también donde el corpus deja una inconsistencia que conviene no repetir en lámina.
+
+  [El sitio](https://paperclip.ing/product/bring-your-own-agent/) dice que vienen 7 adapters en la caja y nombra cuatro (claude_local, codex_local, gemini_local, hermes_local) "y más". El newsletter de abril enumera exactamente siete pero otros siete: claude_local, codex_local, gemini_local, cursor, process, http, openclaw_gateway. Sin Hermes y con dos adapters que no son LLM. La tira de logos da una tercera lista de ocho. Ninguna lámina debería enumerar adapters sin elegir una fuente con su fecha y decirlo.
+
+  El adapter `process` merece un comentario: ejecuta comandos de shell arbitrarios, así que un script de siempre puede ser empleado del organigrama. Para management es el puente entre la automatización que ya existe en la empresa y esta capa nueva.
+
+  ### Presenter feedback
+
+  ---
 - **Lámina "4.2 Qué es un runtime" (borrada a pedido del presenter, 2026-08-25: "«Qué es un runtime» borrarlo, no es para esta audiencia").** Consultado sobre la consecuencia, el presenter eligió borrar solo la lámina y dictar la definición de palabra. El término `runtime` queda usado sin definir en el resto del deck (la salvedad de gobierno de 4.9, los rótulos del ASCII del organigrama, y las láminas de la sección 5); el hueco está registrado en Open questions y anotado en las notas de 4.3, que es la primera lámina que lo usa. Archivo verbatim:
 
   ## 2. Qué es un runtime
