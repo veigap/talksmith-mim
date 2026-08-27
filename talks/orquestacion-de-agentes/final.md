@@ -1347,11 +1347,11 @@ Atlas vende insumos de perforación para Vaca Muerta y opera en español. La emp
 
 - **CEO** Fija dirección y abre los roles que faltan. Es el único puesto del organigrama sin instrucciones escritas.
 - **CMO** Marketing punta a punta: audiencia, posicionamiento, línea editorial, canales, análisis competitivo. No escribe una línea de contenido, delega la producción.
-- **Blog Content Manager** El único que reporta al CMO. Escribe el brief, escribe el draft, hace la revisión final y publica.
+- **Blog Content Manager** El único que reporta al CMO. Escribe el brief, escribe el draft, lo pule en una tercera pasada sobre el mismo documento y publica.
 - **CLO** Riesgo legal, revisión de contratos, cumplimiento regulatorio y gobierno corporativo del negocio de insumos.
 - **DRI** Vigilancia regulatoria. Un heartbeat semanal barre normativa argentina, mide si el cambio toca el negocio y, cuando lo toca, le delega un blog al CMO.
 - **Austral Admin** *(humano, owner)* Toca la estructura: crea agentes, goals y proyectos.
-- **Content Reviewer** *(humano, operator)* Aprueba o rechaza cada brief, cada draft y cada publicación.
+- **Content Reviewer** *(humano, operator)* Aprueba o rechaza el brief, el draft y el contenido final. Esa tercera aprobación es la que autoriza publicar; no hay una aprobación de publicación aparte.
 
 `Instancia del curso, ago-2026`
 
@@ -1386,75 +1386,148 @@ Hay una inconsistencia en la base que conviene conocer por si aparece proyectada
 
 ### Content
 
-El pedido de un blog recorre ocho pasos y cinco aprobaciones, alternados. Cambia de dueño una sola vez. Cuatro aprobaciones están siempre en el camino; la segunda se abre sólo cuando Legales marca riesgo alto.
+Cinco actores, un solo ticket. El pedido recorre las tres etapas del CMO, el dictamen de Legales y las tres fases del Blog Content Manager, y cambia de dueño una sola vez. Hay cinco aprobaciones posibles y cuatro están siempre en el camino: el escalamiento al board se abre sólo cuando Legales marca riesgo alto.
 
-![Recorrido completo de un pedido de blog dentro de la empresa de agentes de Atlas](images/s6-3-1-recorrido-pedido-blog.png)
+![Recorrido de un pedido de blog por los cinco actores de Atlas, de arriba hacia abajo](images/s6-3-1-recorrido-pedido-blog.png)
 <!-- ascii-source:
-              CMO                                BLOG CONTENT MANAGER
-      =================                   ==============================
+      BOARD                CMO                    CLO           BLOG CONTENT MGR      CONTENT-REVIEWER
+   ============      ===============        ============      ==================    ==================
 
-   PEDIDO DE BLOG
-          |
-          v
-  +-------------------+                    +--------------------------+
-  | 1. entiende y     |                    | 5. escribe el brief      |
-  |    propone 3      |                    +--------------------------+
-  |    angulos        |                                 |
-  +-------------------+                                 v
-          |                                  << APROBACION 3 >>
-          v                                     content-reviewer
-    << APROBACION 1 >>                                  |
-       el board elige 1 de 3                            v
-          |                                 +--------------------------+
-          v                                 | 6. escribe el draft      |
-  +-------------------+                     +--------------------------+
-  | 2. pide revision  |                                  |
-  |    legal al CLO   |                                  v
-  +-------------------+                       << APROBACION 4 >>
-          |                                      content-reviewer
-          v                                               |
-  +-------------------+                                   v
-  | 3. el CLO         |                       +--------------------------+
-  |    dictamina      |                       | 7. revision final        |
-  |  GO / CONDICIONES |                       +--------------------------+
-  |     / NO-GO       |                                   |
-  +-------------------+                                   v
-          |                                     << APROBACION 5 >>
-          |  solo si el riesgo es alto             content-reviewer
-          v                                     ( aprobar = publicar )
-    << APROBACION 2 >>                                    |
-       el board decide                                    v
-          |                                   +--------------------------+
-          v                                   | 8. corre                 |
-  +-------------------+                       |    /blog-publisher       |
-  | 4. delega UNA     |                       +--------------------------+
-  |    subtask        |                                   |
-  +-------------------+                                   v
-          |                                        BLOG PUBLICADO
-          +========== handoff ==========>          ticket done
+                     PEDIDO DE BLOG
+                           |
+                           v
+                    +---------------+
+                    | STAGE 1       |
+                    | entiende y    |
+                    | ofrece 3      |
+                    | angulos       |
+                    +---------------+
+                           |
+      +<-------------------+
+      |
+  [ elige 1 de 3 ]
+      |
+      +-------------------&gt;+
+                           v
+                    +---------------+
+                    | STAGE 2       |
+                    | LEGAL REVIEW  |
+                    | REQUEST @CLO  |
+                    | en el hilo,   |
+                    | bloqueante    |
+                    +---------------+
+                           |
+                           +-------------&gt;+
+                                          v
+                                   +--------------+
+                                   |  VEREDICTO   |
+                                   | GO / GO-WITH-|
+                                   | CONDITIONS / |
+                                   |    NO-GO     |
+                                   +--------------+
+                                          |
+                           +<-------------+
+                           v
+                    +---------------+
+                    | STAGE 2.2     |
+                    | actua sobre   |
+                    | el veredicto  |
+                    +---------------+
+                           |
+        riesgo alto,       |
+        NO-GO o condicion  |
+        no satisfacible    |     GO o condiciones satisfacibles
+      +<-------------------+     con riesgo bajo o medio
+      |                    |
+  [ STAGE 2b   ]           |
+  [ el board   ]           |
+  [ decide     ]           |
+      |                    |
+      +-------------------&gt;+
+                           v
+                    +---------------+
+                    | STAGE 3       |
+                    | delega UNA    |
+                    | subtask, con  |
+                    | LEGAL - MUST  |
+                    | HONOR         |
+                    +---------------+
+                           |
+                           +--- handoff -------------&gt;+
+                                                      v
+                                              +----------------+
+                                              | FASE 1         |
+                                              | escribe el doc |
+                                              | concept-brief  |
+                                              +----------------+
+                                                      |
+                                                      +------------&gt;+
+                                                                    v
+                                                             [   GATE 1   ]
+                                                             aprueba el brief
+                                                                    |
+                                                      +<------------+
+                                                      v
+                                              +----------------+
+                                              | FASE 2         |
+                                              | escribe el doc |
+                                              | full-draft     |
+                                              +----------------+
+                                                      |
+                                                      +------------&gt;+
+                                                                    v
+                                                             [   GATE 2   ]
+                                                             aprueba el draft
+                                                                    |
+                                                      +<------------+
+                                                      v
+                                              +----------------+
+                                              | FASE 3         |
+                                              | pulido final   |
+                                              | sobre el MISMO |
+                                              | full-draft     |
+                                              +----------------+
+                                                      |
+                                                      +------------&gt;+
+                                                                    v
+                                                             [   GATE 3   ]
+                                                             aprueba el contenido
+                                                             Y AUTORIZA PUBLICAR
+                                                                    |
+                                                      +<------------+
+                                                      v
+                                              +----------------+
+                                              | /blog-publisher|
+                                              +----------------+
+                                                      |
+                                                      v
+                                               BLOG PUBLICADO
+                                                 ticket done
 
-  En cualquier APROBACION el humano puede pedir cambios: se vuelve al paso
-  anterior, mismo ticket, mismo dueno. Nunca se abre un ticket nuevo.
+  Todo ocurre sobre un unico ticket. El trabajo cambia de dueno una sola vez, en el handoff.
+  Una fase por heartbeat: una corrida hace una fase, o una revision, y para.
+  Pedir cambios en cualquier gate re-PUTea el MISMO documento como nueva revision y reabre
+  EL MISMO gate con la version bumpeada. Nunca se abre un ticket nuevo.
 -->
 <!-- ascii-note:
-intent: el recorrido completo de un pedido de blog dentro de la empresa de agentes de Atlas, dibujado como una escalera donde se alternan PASOS DE TRABAJO (los hace un agente) y APROBACIONES (las decide un humano). La lamina existe para que la audiencia vea de un vistazo cuantas veces un humano tiene que decir que si antes de que un texto escrito por IA salga publicado: son cinco. Todo ocurre sobre un unico ticket que cambia de dueno una sola vez.
+intent: el recorrido completo de un pedido de blog en la empresa de agentes de Atlas, dibujado como diagrama de flujo de arriba hacia abajo con un carril por ACTOR. La lamina existe para que la audiencia vea de un vistazo cuantas veces el trabajo cambia de manos y cuantas veces un humano tiene que decir que si. Vocabulario del procedimiento: STAGE 1 / STAGE 2 / STAGE 2.2 / STAGE 2b / STAGE 3 del lado del CMO, FASE 1 / FASE 2 / FASE 3 y GATE 1 / GATE 2 / GATE 3 del lado del Blog Content Manager.
 
-que muestra, en orden: un pedido de blog entra y lo toma el CMO. (1) El CMO entiende el pedido y propone tres angulos distintos. APROBACION 1: el board elige uno de los tres. (2) El CMO le pide revision legal al CLO, en comentarios sobre el mismo ticket. (3) El CLO dictamina GO, GO CON CONDICIONES o NO-GO. Si el riesgo es alto, y SOLO en ese caso, APROBACION 2: el board decide si sigue o se descarta. (4) El CMO delega UNA sola subtask al Blog Content Manager: ese es el handoff, el unico cruce entre los dos carriles. (5) El Blog Content Manager escribe el brief. APROBACION 3: content-reviewer. (6) Escribe el draft. APROBACION 4: content-reviewer. (7) Hace la revision final. APROBACION 5: content-reviewer, y esta aprobacion ademas autoriza publicar. (8) Corre /blog-publisher y el blog queda publicado, con el ticket cerrado.
+layout: cinco carriles verticales, rotulados arriba como encabezados, en este orden de izquierda a derecha: BOARD, CMO, CLO, BLOG CONTENT MANAGER, CONTENT-REVIEWER. El flujo baja. Cada nodo se dibuja en el carril del actor que lo ejecuta, y cada flecha que cambia de carril es un cambio de manos. El zigzag entre carriles no es ruido: es exactamente lo que la lamina quiere mostrar.
 
-layout: dos carriles verticales lado a lado. Carril izquierdo rotulado CMO, con los pasos 1 a 4 y las aprobaciones 1 y 2. Carril derecho rotulado BLOG CONTENT MANAGER, con los pasos 5 a 8 y las aprobaciones 3, 4 y 5. El flujo baja por el carril izquierdo, cruza una sola vez al derecho por el handoff del paso 4 al paso 5, y sigue bajando. Formato de lamina apaisado: preferir dos columnas anchas y equilibradas antes que una sola columna alta y flaca. Los rotulos de carril arriba de cada columna, como encabezados.
+emphasize: la distincion entre TRABAJO y DECISION. Los nodos de trabajo (STAGE 1, STAGE 2, STAGE 2.2, STAGE 3, FASE 1, FASE 2, FASE 3, /blog-publisher) son cajas rectangulares sobrias. Las decisiones humanas (elige 1 de 3, STAGE 2b, GATE 1, GATE 2, GATE 3) llevan forma propia y color de acento. El VEREDICTO del CLO es un tercer tipo: no es un gate del board ni trabajo del CMO, es un dictamen advisory pero bloqueante, y merece su propia convencion visual.
 
-emphasize: LA DISTINCION VISUAL ENTRE PASO Y APROBACION ES LO MAS IMPORTANTE DEL DIBUJO, y es lo que fallaba en la version anterior. Un paso de trabajo y una aprobacion humana tienen que verse como dos especies distintas a tres metros de distancia: distinta forma, distinto peso, distinto color. Los pasos son cajas rectangulares sobrias y numeradas del 1 al 8. Las aprobaciones son la parada del camino y tienen que resaltar: forma propia (rombo, pastilla o hexagono, lo que la gramatica del deck permita), color de acento, y el nombre de quien decide escrito junto a cada una, legible, no en letra chica.
+emphasize (segundo nivel): FASE 3 dice explicitamente "pulido final sobre el MISMO full-draft". Es el punto que se malinterpreta: la fase 3 no produce un documento nuevo, vuelve sobre el mismo. Que se lea que FASE 2 y FASE 3 tocan el mismo artefacto. GATE 3 lleva "Y AUTORIZA PUBLICAR" porque aprobar el contenido final y autorizar la publicacion son el mismo acto.
 
-emphasize (segundo nivel): el dueno de cada aprobacion. Las aprobaciones 1 y 2 las decide el board; las 3, 4 y 5 las decide content-reviewer, que es una persona concreta. Distinguir los dos dueños entre si (por ejemplo dos acentos distintos dentro de la familia de las aprobaciones) para que se lea que el board decide al principio y el content-reviewer al final. La APROBACION 2 es la unica condicional: marcarla como rama, con su condicion "solo si el riesgo es alto" visible, y que se note que el camino normal la saltea. La APROBACION 5 lleva la glosa "aprobar = publicar" porque es la unica que hace dos cosas a la vez.
+emphasize (tercer nivel): STAGE 2b es la unica rama condicional, con sus dos condiciones rotuladas sobre las flechas (riesgo alto / NO-GO / condicion no satisfacible por un lado; GO o condiciones satisfacibles con riesgo bajo o medio por el otro). El camino normal la saltea. Y el handoff de STAGE 3 a FASE 1 es el unico cambio de dueno del ticket: la flecha mas visible del dibujo, rotulada.
 
-emphasize (tercer nivel): el handoff del paso 4 al paso 5 es el unico cruce entre carriles y merece ser la flecha mas visible del dibujo, rotulada. Es donde el trabajo cambia de dueno.
+labels: BOARD, CMO, CLO, BLOG CONTENT MANAGER y CONTENT-REVIEWER como rotulos de carril. PEDIDO DE BLOG en la entrada; BLOG PUBLICADO y "ticket done" en la salida. Las claves de documento concept-brief y full-draft en monoespaciada, igual que /blog-publisher y LEGAL - MUST HONOR. Al pie, las tres reglas del procedimiento como nota discreta, no como cajas del flujo.
 
-labels: PEDIDO DE BLOG (entrada), CMO y BLOG CONTENT MANAGER (rotulos de carril), CLO y board y content-reviewer (quienes deciden), APROBACION 1 a APROBACION 5, los ocho pasos numerados con su texto, "solo si el riesgo es alto" (condicion de la rama), "handoff" (el cruce), "aprobar = publicar" (glosa de la aprobacion 5), /blog-publisher, BLOG PUBLICADO y "ticket done" (salida). Al pie, la nota del bucle de revision: en cualquier aprobacion el humano puede pedir cambios y se vuelve al paso anterior, mismo ticket, mismo dueno, sin abrir un ticket nuevo. Esa nota va como pie discreto, no como caja del flujo.
+avoid: no volver a las dos columnas de la version anterior, que ocultaban que el CLO y el board son actores distintos del CMO. No usar el mismo color para trabajo, decision y veredicto. No dibujar STAGE 2b en la linea principal como si fuera obligatoria. No traducir STAGE ni GATE al espanol: son el vocabulario del procedimiento que corre. Sin iconos de personas ni de robots.
 
-avoid: no encerrar varios pasos dentro de una misma caja grande, que es exactamente lo que hacia ilegible la version anterior: cada paso y cada aprobacion es su propio nodo. No usar el mismo color para pasos y aprobaciones. No dibujar la aprobacion 2 en la linea principal como si fuera obligatoria. No agregar iconos de personas ni de robots. No traducir ningun rotulo al ingles.
-
-text: los rotulos van en español. El texto de las cajas puede acortarse para que entre, pero los cinco rotulos APROBACION y los nombres de quien decide se conservan completos.
+text: los rotulos de carril y de nodo van como estan. El texto puede acortarse para entrar, pero STAGE 2b, GATE 3, "sobre el MISMO full-draft" y "Y AUTORIZA PUBLICAR" se conservan completos.
 -->
+
+La fase 3 no escribe un documento nuevo: vuelve sobre el mismo `full-draft` de la fase 2. Por eso el draft se aprueba dos veces, y la segunda aprobación es la que publica.
 
 `Instrucciones vivas de los agentes, ago-2026`
 

@@ -1,95 +1,104 @@
-<!-- talksmith-ascii-sha256: 07adcc9d58e12a17a8a026dd9ffc9e19f0e5545bbd2fdc4f152c848789d2f586 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 980" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
+<!-- talksmith-ascii-sha256: 09bdfc0d4370c0707945e1290015bcf69cf0151d0eb7bd2e074c03a417314313 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 26 1510 2396" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
 <title>Cómo se publica un blog en Atlas</title>
-<desc>Ocho pasos de trabajo que hace un agente, alternados con cinco aprobaciones que decide una persona, sobre un único ticket que cambia de dueño una sola vez.</desc>
-<rect x="0" y="0" width="1110" height="980" fill="#FFFFFF"/>
-<defs><marker id="ad" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#3B3535"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto"><path d="M0,0 L13,5.5 L0,11 Z" fill="#DA1B2E"/></marker></defs>
-<text x="285.0" y="52" font-size="16" font-weight="bold" fill="#1F1E1E" letter-spacing="1.6" text-anchor="middle">CMO</text>
-<line x1="95" y1="64" x2="475" y2="64" stroke="#D8D4D4" stroke-width="2"/>
-<text x="855.0" y="52" font-size="16" font-weight="bold" fill="#1F1E1E" letter-spacing="1.6" text-anchor="middle">BLOG CONTENT MANAGER</text>
-<line x1="665" y1="64" x2="1045" y2="64" stroke="#D8D4D4" stroke-width="2"/>
-<rect x="165.0" y="84" width="240" height="36" rx="5" fill="#F2EEEE"/>
-<text x="285.0" y="107" font-weight="bold" fill="#1F1E1E" letter-spacing="1.1" text-anchor="middle">PEDIDO DE BLOG</text>
-<line x1="285.0" y1="120" x2="285.0" y2="152" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="95" y="154" width="380" height="70" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="121" y="195.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">1</text>
-<line x1="141" y1="166" x2="141" y2="212" stroke="#F2EEEE" stroke-width="2"/>
-<text x="157" y="184.0" fill="#1F1E1E">entiende el pedido y propone</text>
-<text x="157" y="204.0" fill="#1F1E1E">tres ángulos distintos</text>
-<line x1="285.0" y1="224" x2="285.0" y2="256" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<polygon points="135.0,287.0 161.0,258 409.0,258 435.0,287.0 409.0,316 161.0,316" fill="#F7BBC1" stroke="#DA1B2E" stroke-width="2.2"/>
-<text x="285.0" y="282.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 1</text>
-<text x="285.0" y="302.0" font-size="13" fill="#DA1B2E" text-anchor="middle">el board elige 1 de 3</text>
-<line x1="285.0" y1="316" x2="285.0" y2="348" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="95" y="350" width="380" height="70" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="121" y="391.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">2</text>
-<line x1="141" y1="362" x2="141" y2="408" stroke="#F2EEEE" stroke-width="2"/>
-<text x="157" y="380.0" fill="#1F1E1E">pide revisión legal al CLO,</text>
-<text x="157" y="400.0" fill="#1F1E1E">en el mismo ticket</text>
-<line x1="285.0" y1="420" x2="285.0" y2="452" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="95" y="454" width="380" height="70" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="121" y="495.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">3</text>
-<line x1="141" y1="466" x2="141" y2="512" stroke="#F2EEEE" stroke-width="2"/>
-<text x="157" y="484.0" fill="#1F1E1E">el CLO dictamina</text>
-<text x="157" y="504.0" fill="#1F1E1E">GO / CON CONDICIONES / NO-GO</text>
-<line x1="285.0" y1="524" x2="285.0" y2="545" stroke="#3B3535" stroke-width="2"/>
-<circle cx="285.0" cy="545" r="4" fill="#3B3535"/>
-<line x1="285.0" y1="545" x2="285.0" y2="562" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)" stroke-dasharray="7 5"/>
-<polygon points="135.0,595.0 161.0,566 409.0,566 435.0,595.0 409.0,624 161.0,624" fill="#F7BBC1" stroke="#DA1B2E" stroke-width="2.2" stroke-dasharray="7 5"/>
-<text x="285.0" y="590.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 2</text>
-<text x="285.0" y="610.0" font-size="13" fill="#DA1B2E" text-anchor="middle">el board decide</text>
-<line x1="285.0" y1="624" x2="285.0" y2="642" stroke="#DA1B2E" stroke-width="1.8" stroke-dasharray="7 5"/>
-<text x="443.0" y="588" font-size="13" fill="#DA1B2E">solo si el riesgo</text>
-<text x="443.0" y="605" font-size="13" fill="#DA1B2E">es alto</text>
-<path d="M 285.0 545 H 60 V 642 H 285.0" fill="none" stroke="#3B3535" stroke-width="2"/>
-<text x="78" y="594" font-size="13" fill="#3B3535" text-anchor="middle" transform="rotate(-90 78 594)">camino normal</text>
-<circle cx="285.0" cy="642" r="4" fill="#3B3535"/>
-<line x1="285.0" y1="642" x2="285.0" y2="658" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="95" y="660" width="380" height="56" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="121" y="694.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">4</text>
-<line x1="141" y1="672" x2="141" y2="704" stroke="#F2EEEE" stroke-width="2"/>
-<text x="157" y="693.0" fill="#1F1E1E">delega UNA subtask</text>
-<path d="M 475 688 H 570 V 182 H 651" fill="none" stroke="#DA1B2E" stroke-width="3.4" marker-end="url(#ar)"/>
-<text x="582" y="430" font-size="15" font-weight="bold" fill="#DA1B2E">handoff</text>
-<text x="582" y="449" font-size="13" fill="#DA1B2E">cambia de dueño</text>
-<rect x="665" y="154" width="380" height="56" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="691" y="188.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">5</text>
-<line x1="711" y1="166" x2="711" y2="198" stroke="#F2EEEE" stroke-width="2"/>
-<text x="727" y="187.0" fill="#1F1E1E">escribe el brief</text>
-<line x1="855.0" y1="210" x2="855.0" y2="242" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<polygon points="705.0,273.0 731.0,244 979.0,244 1005.0,273.0 979.0,302 731.0,302" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
-<text x="855.0" y="268.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 3</text>
-<text x="855.0" y="288.0" font-size="13" fill="#DA1B2E" text-anchor="middle">content-reviewer</text>
-<line x1="855.0" y1="302" x2="855.0" y2="334" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="665" y="336" width="380" height="56" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="691" y="370.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">6</text>
-<line x1="711" y1="348" x2="711" y2="380" stroke="#F2EEEE" stroke-width="2"/>
-<text x="727" y="369.0" fill="#1F1E1E">escribe el draft</text>
-<line x1="855.0" y1="392" x2="855.0" y2="424" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<polygon points="705.0,455.0 731.0,426 979.0,426 1005.0,455.0 979.0,484 731.0,484" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
-<text x="855.0" y="450.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 4</text>
-<text x="855.0" y="470.0" font-size="13" fill="#DA1B2E" text-anchor="middle">content-reviewer</text>
-<line x1="855.0" y1="484" x2="855.0" y2="516" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="665" y="518" width="380" height="56" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="691" y="552.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">7</text>
-<line x1="711" y1="530" x2="711" y2="562" stroke="#F2EEEE" stroke-width="2"/>
-<text x="727" y="551.0" fill="#1F1E1E">hace la revisión final</text>
-<line x1="855.0" y1="574" x2="855.0" y2="606" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<polygon points="705.0,645.0 731.0,608 979.0,608 1005.0,645.0 979.0,682 731.0,682" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
-<text x="855.0" y="630.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 5</text>
-<text x="855.0" y="650.0" font-size="13" fill="#DA1B2E" text-anchor="middle">content-reviewer</text>
-<text x="855.0" y="670.0" font-size="13" fill="#3B3535" text-anchor="middle">aprobar = publicar</text>
-<line x1="855.0" y1="682" x2="855.0" y2="714" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="665" y="716" width="380" height="70" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="691" y="757.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">8</text>
-<line x1="711" y1="728" x2="711" y2="774" stroke="#F2EEEE" stroke-width="2"/>
-<text x="727" y="746.0" fill="#1F1E1E">corre</text>
-<text x="727" y="766.0" fill="#1F1E1E" font-family="'DejaVu Sans Mono', monospace" font-size="14">/blog-publisher</text>
-<line x1="855.0" y1="786" x2="855.0" y2="818" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="685.0" y="820" width="340" height="52" rx="5" fill="#1F1E1E"/>
-<text x="855.0" y="843" font-weight="bold" fill="#FFFFFF" letter-spacing="1.1" text-anchor="middle">BLOG PUBLICADO</text>
-<text x="855.0" y="861" font-size="13" fill="#FFFFFF" text-anchor="middle">ticket done</text>
-<line x1="60" y1="890" x2="1045" y2="890" stroke="#D8D4D4" stroke-width="1.5"/>
-<text x="60" y="912" font-size="13.5" fill="#3B3535">En cualquier aprobación el humano puede pedir cambios: se vuelve al paso anterior, sobre el mismo ticket y con el mismo dueño.</text>
-<text x="60" y="932" font-size="13.5" fill="#3B3535">Nunca se abre un ticket nuevo.</text>
+<desc>Recorrido de un pedido de blog por los cinco actores de Atlas: el trabajo baja y cada cruce de carril es un cambio de manos.</desc>
+<rect x="0" y="0" width="1560" height="2440" fill="#FFFFFF"/>
+<defs><marker id="ad" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#3B3535"/></marker><marker id="am" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#DA1B2E"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L14,6 L0,12 Z" fill="#DA1B2E"/></marker></defs>
+<text x="197.5" y="62" font-size="15" font-weight="bold" fill="#1F1E1E" letter-spacing="1.3" text-anchor="middle">BOARD</text>
+<line x1="74" y1="78" x2="321" y2="78" stroke="#D8D4D4" stroke-width="2"/>
+<rect x="334" y="98" width="287" height="2250" fill="#FAF8F8"/>
+<text x="477.5" y="62" font-size="15" font-weight="bold" fill="#1F1E1E" letter-spacing="1.3" text-anchor="middle">CMO</text>
+<line x1="334" y1="78" x2="621" y2="78" stroke="#D8D4D4" stroke-width="2"/>
+<text x="772.5" y="62" font-size="15" font-weight="bold" fill="#1F1E1E" letter-spacing="1.3" text-anchor="middle">CLO</text>
+<line x1="634" y1="78" x2="911" y2="78" stroke="#D8D4D4" stroke-width="2"/>
+<rect x="924" y="98" width="307" height="2250" fill="#FAF8F8"/>
+<text x="1077.5" y="62" font-size="15" font-weight="bold" fill="#1F1E1E" letter-spacing="1.3" text-anchor="middle">BLOG CONTENT MANAGER</text>
+<line x1="924" y1="78" x2="1231" y2="78" stroke="#D8D4D4" stroke-width="2"/>
+<text x="1395.0" y="62" font-size="15" font-weight="bold" fill="#1F1E1E" letter-spacing="1.3" text-anchor="middle">CONTENT-REVIEWER</text>
+<line x1="1254" y1="78" x2="1536" y2="78" stroke="#D8D4D4" stroke-width="2"/>
+<rect x="357.5" y="132" width="240" height="34" rx="5" fill="#F2EEEE"/>
+<text x="477.5" y="155" font-weight="bold" fill="#1F1E1E" letter-spacing="1.1" text-anchor="middle">PEDIDO DE BLOG</text>
+<rect x="350" y="228" width="255" height="112" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="366" y="254" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">STAGE 1</text>
+<text x="366" y="278" fill="#1F1E1E">Entiende el pedido y ofrece</text>
+<text x="366" y="297" fill="#1F1E1E">tres ángulos genuinamente</text>
+<text x="366" y="316" fill="#1F1E1E">distintos</text>
+<polygon points="90.0,434.0 114.0,402 281.0,402 305.0,434.0 281.0,466 114.0,466" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
+<text x="197.5" y="429.5" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">elige 1 de 3</text>
+<text x="197.5" y="448.5" font-size="12.5" fill="#DA1B2E" text-anchor="middle">el board</text>
+<rect x="350" y="528" width="255" height="112" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="366" y="554" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">STAGE 2</text>
+<text x="366" y="578" fill="#1F1E1E">LEGAL REVIEW REQUEST al CLO,</text>
+<text x="366" y="597" fill="#1F1E1E">en el hilo del mismo ticket.</text>
+<text x="366" y="616" fill="#1F1E1E">Advisory, pero bloqueante.</text>
+<rect x="650" y="702" width="245" height="86" rx="5" fill="#FFFFFF" stroke="#DA1B2E" stroke-width="2.2" stroke-dasharray="8 5"/>
+<text x="772.5" y="731.0" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">VEREDICTO</text>
+<text x="772.5" y="750.0" font-size="12.5" fill="#6B6060" text-anchor="middle">GO · GO-WITH-CONDITIONS</text>
+<text x="772.5" y="769.0" font-size="12.5" fill="#6B6060" text-anchor="middle">NO-GO</text>
+<rect x="350" y="850" width="255" height="92" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="366" y="876" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">STAGE 2.2</text>
+<text x="366" y="900" fill="#1F1E1E">Actúa sobre el veredicto</text>
+<text x="366" y="919" fill="#1F1E1E">del CLO</text>
+<polygon points="90.0,1036.0 114.0,1004 281.0,1004 305.0,1036.0 281.0,1068 114.0,1068" fill="#F7BBC1" stroke="#DA1B2E" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="197.5" y="1031.5" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">STAGE 2b</text>
+<text x="197.5" y="1050.5" font-size="12.5" fill="#DA1B2E" text-anchor="middle">el board decide</text>
+<rect x="350" y="1130" width="255" height="92" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="366" y="1156" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">STAGE 3</text>
+<text x="366" y="1180" fill="#1F1E1E">Delega UNA subtask, con la</text>
+<text x="366" y="1199" fill="#1F1E1E" font-family="'DejaVu Sans Mono', monospace" font-size="13">sección LEGAL - MUST HONOR</text>
+<rect x="940" y="1284" width="275" height="92" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="956" y="1310" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">FASE 1</text>
+<text x="956" y="1334" fill="#1F1E1E">Escribe el documento</text>
+<text x="956" y="1353" fill="#1F1E1E" font-family="'DejaVu Sans Mono', monospace" font-size="13">concept-brief</text>
+<polygon points="1270.0,1470.0 1294.0,1438 1496.0,1438 1520.0,1470.0 1496.0,1502 1294.0,1502" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
+<text x="1395.0" y="1465.5" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">GATE 1</text>
+<text x="1395.0" y="1484.5" font-size="12.5" fill="#DA1B2E" text-anchor="middle">aprueba el brief</text>
+<rect x="940" y="1564" width="275" height="92" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="956" y="1590" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">FASE 2</text>
+<text x="956" y="1614" fill="#1F1E1E">Escribe el documento</text>
+<text x="956" y="1633" fill="#1F1E1E" font-family="'DejaVu Sans Mono', monospace" font-size="13">full-draft</text>
+<polygon points="1270.0,1750.0 1294.0,1718 1496.0,1718 1520.0,1750.0 1496.0,1782 1294.0,1782" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
+<text x="1395.0" y="1745.5" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">GATE 2</text>
+<text x="1395.0" y="1764.5" font-size="12.5" fill="#DA1B2E" text-anchor="middle">aprueba el draft</text>
+<rect x="940" y="1844" width="275" height="92" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="956" y="1870" font-size="12.5" font-weight="bold" fill="#DA1B2E" letter-spacing="1.1">FASE 3</text>
+<text x="956" y="1894" fill="#1F1E1E">Pulido final sobre el</text>
+<text x="956" y="1913" fill="#1F1E1E" font-family="'DejaVu Sans Mono', monospace" font-size="13">MISMO full-draft</text>
+<polygon points="1270.0,2039.0 1294.0,1998 1496.0,1998 1520.0,2039.0 1496.0,2080 1294.0,2080" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
+<text x="1395.0" y="2025.0" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">GATE 3</text>
+<text x="1395.0" y="2044.0" font-size="12.5" fill="#DA1B2E" text-anchor="middle">aprueba el contenido</text>
+<text x="1395.0" y="2063.0" font-size="12.5" fill="#DA1B2E" text-anchor="middle">Y AUTORIZA PUBLICAR</text>
+<rect x="940" y="2142" width="275" height="62" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
+<text x="956" y="2178.0" fill="#1F1E1E" font-family="'DejaVu Sans Mono', monospace" font-size="13">/blog-publisher</text>
+<rect x="937.5" y="2266" width="280" height="54" rx="5" fill="#1F1E1E"/>
+<text x="1077.5" y="2290" font-weight="bold" fill="#FFFFFF" letter-spacing="1.1" text-anchor="middle">BLOG PUBLICADO</text>
+<text x="1077.5" y="2308" font-size="12.5" fill="#FFFFFF" text-anchor="middle">ticket done</text>
+<line x1="477.5" y1="166" x2="477.5" y2="228" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 477.5 340 V 371.0 H 197.5 V 402" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 197.5 466 V 497.0 H 477.5 V 528" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 477.5 640 V 671.0 H 772.5 V 702" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 772.5 788 V 819.0 H 477.5 V 850" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<line x1="477.5" y1="942" x2="477.5" y2="1130" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<circle cx="477.5" cy="996" r="4.5" fill="#3B3535"/>
+<path d="M 477.5 996 H 197.5 V 1004" fill="none" stroke="#DA1B2E" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#am)"/>
+<path d="M 197.5 1068 V 1100 H 477.5" fill="none" stroke="#DA1B2E" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="477.5" cy="1100" r="4.5" fill="#3B3535"/>
+<text x="337.5" y="958" font-size="12" font-weight="bold" fill="#DA1B2E" text-anchor="middle">riesgo alto, NO-GO</text>
+<text x="337.5" y="975" font-size="12" font-weight="normal" fill="#DA1B2E" text-anchor="middle">o condición no satisfacible</text>
+<text x="497.5" y="1030.0" font-size="12" fill="#3B3535">GO, o condiciones satisfacibles</text>
+<text x="497.5" y="1047.0" font-size="12" fill="#3B3535">con riesgo bajo o medio</text>
+<path d="M 477.5 1222 V 1253.0 H 1077.5 V 1284" fill="none" stroke="#DA1B2E" stroke-width="3.6" marker-end="url(#ar)"/>
+<text x="777.5" y="1243.0" font-size="14" font-weight="bold" fill="#DA1B2E" text-anchor="middle">handoff</text>
+<text x="777.5" y="1281.0" font-size="12.5" fill="#DA1B2E" text-anchor="middle">el ticket cambia de dueño, una sola vez</text>
+<path d="M 1077.5 1376 V 1407.0 H 1395.0 V 1438" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 1395.0 1502 V 1533.0 H 1077.5 V 1564" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 1077.5 1656 V 1687.0 H 1395.0 V 1718" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 1395.0 1782 V 1813.0 H 1077.5 V 1844" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 1077.5 1936 V 1967.0 H 1395.0 V 1998" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<path d="M 1395.0 2080 V 2111.0 H 1077.5 V 2142" fill="none" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<line x1="1077.5" y1="2204" x2="1077.5" y2="2266" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
+<line x1="74" y1="2332" x2="1536" y2="2332" stroke="#D8D4D4" stroke-width="1.5"/>
+<text x="74" y="2354" font-size="13" fill="#3B3535">Todo ocurre sobre un único ticket, y el trabajo cambia de dueño una sola vez.</text>
+<text x="74" y="2375" font-size="13" fill="#3B3535">Una fase por heartbeat: una corrida hace una fase, o una revisión, y para. Nunca encadena dos gates.</text>
+<text x="74" y="2396" font-size="13" fill="#3B3535">Pedir cambios en cualquier gate reescribe el MISMO documento como nueva revisión y reabre EL MISMO gate con la versión siguiente. Nunca se abre un ticket nuevo.</text>
 </svg>
