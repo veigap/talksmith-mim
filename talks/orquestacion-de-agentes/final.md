@@ -19,7 +19,7 @@ date: sábado 28 de noviembre de 2026
 
 # Agenda
 
-**Narrative arc:** La clase avanza en dos movimientos. El primero es abstracto y va derecho a la receta: arranca en el problema concreto de tener agentes capaces sin coordinación, da la forma de reparto que funciona con su límite y su precio, los patrones para coordinarla y un caso trabajado, y aterriza en la Task como forma que toman la gobernanza y la auditoría, dibujando cada pieza antes de definirla. El segundo movimiento es particular: aplica todo eso a Paperclip, primero los controles que la plataforma ofrece y después la capa que corre por debajo, con el alcance real de cada pieza. La frontera entre los dos movimientos no es estanca: la sección 3 usa dos maquetas del producto para dibujar sus abstracciones, siempre con la atribución a la vista.
+**Narrative arc:** La clase avanza en tres movimientos. El primero es abstracto y va derecho a la receta: arranca en el problema concreto de tener agentes capaces sin coordinación, da la forma de reparto que funciona con su límite y su precio, los patrones para coordinarla y un caso trabajado, y aterriza en la Task como forma que toman la gobernanza y la auditoría, dibujando cada pieza antes de definirla. El segundo movimiento es particular: aplica todo eso a Paperclip, primero los controles que la plataforma ofrece y después la capa que corre por debajo, con el alcance real de cada pieza. La frontera entre esos dos movimientos no es estanca: la sección 3 usa dos maquetas del producto para dibujar sus abstracciones, siempre con la atribución a la vista. El tercer movimiento es corto y concreto: la instancia que los participantes van a abrir, con sus cinco agentes, sus dos humanos y el recorrido completo de un pedido de blog con sus aprobaciones. Ahí la clase deja de mirar el producto y pasa a mirar una empresa que ya corre, que es la antesala de la misión.
 
 **Sections (in delivery order):**
 
@@ -28,6 +28,7 @@ date: sábado 28 de noviembre de 2026
 - 3. La Task
 - 4. Controles de Paperclip
 - 5. La capa de abajo
+- 6. La misión
 
 ---
 
@@ -1295,6 +1296,228 @@ Para un sector regulado la pregunta correcta no es dónde corre el software, es 
 
 ---
 
+# 6. La misión
+
+**Goal of this section:** Entregar la misión y aterrizarla en la instancia de Paperclip que los participantes van a tener abierta. La primera lámina presenta el encargo: la empresa automatizada que igual se comió un cambio regulatorio, y el agente que van a sumar en tres pasos sin escribir código. Las dos siguientes son el Paso 0, mirar lo que ya corre antes de tocar nada: quiénes son los agentes de Atlas y de qué se hace cargo cada uno, y cómo un pedido de blog atraviesa la empresa hasta publicarse, con cada aprobación y su dueño. La cuarta abre el tramo práctico con los tres pasos en tres tarjetas; el desarrollo lo dicta el presenter sobre la instancia proyectada. Todo lo que la sección afirma sale de la instancia viva y de las instrucciones que los agentes corren, no de la documentación del producto.
+
+---
+
+## 1. La misión: el vigía regulatorio de Atlas
+
+### Content
+
+Sos el CEO de Atlas y ya automatizaste una parte de la empresa: un equipo de agentes que publica tu contenido técnico. Funcionó, hasta que un cambio regulatorio se te coló por el costado y te costó dos veces. Quedaste afuera de una preselección de un cliente grande. Y el blog que pediste para reaccionar salió sin revisión legal, sonó a denuncia política y lo tuviste que bajar.
+
+Dos golpes, una sola causa: nadie vigila el horizonte.
+
+Vas a sumar el agente que lo haga. Primero mirás la empresa que ya corre, y después tres pasos. Sin escribir código.
+
+`Misión del curso, ago-2026`
+
+### Sources
+
+- `corpus/mision-vigia-regulatorio.md.md` — el encuadre completo: la situación de Atlas y el golpe doble (la preselección perdida por la reforma de integridad ligada a la Ley 27.401, y el blog que salió sin revisión legal); el hueco («nadie, ni humano ni agente, vigila el horizonte regulatorio»); el Paso 0 de reconocimiento y los tres pasos; y las tres piezas que conectan la historia (escalera de goals, el proyecto como casa, la task como costura).
+- `corpus/atlas-instancia-viva.md.md` — el goal «Anticipación regulatoria» colgando del goal de compañía, activo en la instancia desde el 2026-08-26.
+
+### Speaker notes
+
+Esta lámina abre el tramo práctico de la clase. Hasta acá la sala vio la teoría y los controles del producto; de acá en adelante mira una empresa que ya corre y le suma una pieza. Conviene decirlo con esas palabras, porque cambia el modo de escuchar.
+
+El encuadre importa más que el detalle del caso. El punto de partida es una empresa que **ya está automatizada y aun así falla**, y falla por una razón de diseño organizacional, no de tecnología: la automatización sólo escribe lo que se le pide. Cada pedido es una Task que marketing lleva por un pipeline con el visto bueno humano al final. Nadie vigila el horizonte. Ese es el hueco, y es un hueco de organigrama.
+
+Los dos golpes conviene contarlos separados, porque enseñan cosas distintas. El primero es de información: un cliente ligado a YPF avisó que sólo iba a contratar proveedores que certifiquen su programa de integridad, en línea con la Ley 27.401, y venía en una reforma que se discutía hacía semanas. Atlas se enteró tarde y quedó afuera. El segundo es de gobierno: cuando el CEO pidió un blog para reaccionar, el encuadre de un tema sensible quedó improvisado por Marketing, que no tiene la expertise regulatoria ni la conciencia del riesgo reputacional. El blog hubo que bajarlo. La lámina siguiente muestra el CLO en el organigrama, y la 6.3 muestra la aprobación legal que hoy impide que eso se repita.
+
+La respuesta que la misión propone es de management y vale enunciarla así: en vez de sumar personas, se suma un rol. El participante no escribe código en ningún momento, conecta piezas de Paperclip. Si alguien de la sala pregunta qué habilidad técnica hace falta, la respuesta honesta es ninguna, y esa es parte de la tesis del curso.
+
+Las tres piezas que atan la historia, por si conviene anticiparlas: el goal nuevo del vigía cuelga del goal de compañía, porque el riesgo regulatorio es materia prima del contenido de marca; el goal vive en un proyecto propio, que es donde corre el heartbeat y quedan las notas de riesgo; y la task de blog asignada al CMO es el único punto donde el dominio regulatorio y el de marketing se tocan. Sin la escalera de goals el agente nuevo sería un agente suelto, que es el error más común al armar un organigrama de agentes.
+
+El tema legislativo del ejemplo es un proyecto de reforma de integridad y transparencia en la cadena de suministro de hidrocarburos: exigiría declarar beneficiarios finales, adoptar programas de integridad y certificar cumplimiento para poder facturar en Vaca Muerta. Es sensible porque toca corrupción, y es material para Atlas porque su compliance se vuelve una ventaja de acceso. La misión ofrece alternativas si el presenter prefiere un tema menos cargado: un cambio al RIGI, regulación de metano y venteo, o certificación técnica obligatoria.
+
+Aviso de estado, importante antes de dictar: la instancia que se va a proyectar **ya tiene al vigía creado**. El guion pide que el participante registre que el rol no existe, y en la máquina existe desde el 26 de agosto. Hay que decidir antes de la clase si se resetea la instancia o si se dicta sobre la empresa ya resuelta y la misión se corre sobre una copia. Está anotado en Open questions.
+
+---
+
+## 2. Quién es quién en Atlas
+
+<!-- format: editorial -->
+
+### Content
+
+Atlas vende insumos de perforación para Vaca Muerta y opera en español. La empresa que van a abrir tiene cinco agentes y dos humanos, todos en el mismo organigrama. El CEO arriba; CMO, CLO y DRI cuelgan de él, y el Blog Content Manager cuelga del CMO.
+
+- **CEO** Fija dirección y abre los roles que faltan. Es el único puesto del organigrama sin instrucciones escritas.
+- **CMO** Marketing punta a punta: audiencia, posicionamiento, línea editorial, canales, análisis competitivo. No escribe una línea de contenido, delega la producción.
+- **Blog Content Manager** El único que reporta al CMO. Escribe el brief, escribe el draft, hace la revisión final y publica.
+- **CLO** Riesgo legal, revisión de contratos, cumplimiento regulatorio y gobierno corporativo del negocio de insumos.
+- **DRI** Vigilancia regulatoria. Un heartbeat semanal barre normativa argentina, mide si el cambio toca el negocio y, cuando lo toca, le delega un blog al CMO.
+- **Austral Admin** *(humano, owner)* Toca la estructura: crea agentes, goals y proyectos.
+- **Content Reviewer** *(humano, operator)* Aprueba o rechaza cada brief, cada draft y cada publicación.
+
+`Instancia del curso, ago-2026`
+
+### Sources
+
+- `corpus/atlas-instancia-viva.md.md` — captura directa de las tablas `companies`, `agents` y `goals` de la instancia el 2026-08-27: las siete filas de agentes con `role`, `reports_to`, estado y `adapter_type`; el `capabilities` verbatim de cada uno; la escalera de goals; y las dos cuentas humanas con su rol.
+- `corpus/atlas-org-setup.md.md` — qué es Atlas (insumos de perforación, español, Vaca Muerta, prefijo ACMA, board-governed); funciones por agente; los dos humanos y su reparto.
+
+### Speaker notes
+
+Esta lámina abre el Paso 0 de la misión, y el Paso 0 tiene una consigna precisa: mirar lo que ya existe antes de crear nada. La [misión](missions/Paperclip/mission.md) lo dice así: la mejor forma de aprender a crear un agente es leer dos que ya funcionan.
+
+Lo que la sala tiene que llevarse de acá es de qué está hecho un agente, más que qué dice cada uno. Un agente no es un prompt suelto: es un rol con jefe (`reportsTo`), un para qué (goal), un dónde (proyecto), un comportamiento escrito (`capabilities`) y un presupuesto. Cuando en la misión creen al Director van a llenar esas mismas casillas, una por una. Conviene abrir la ficha del CMO en pantalla mientras se dicta esto.
+
+El campo `capabilities` es la pieza que más cuesta entender de entrada. Es texto plano y es la descripción de puesto: persiste en cada corrida, no se reescribe por tarea. Ahí está la diferencia con un chatbot, y vale decirla con esas palabras: al puesto se lo instruye una vez.
+
+Los dos humanos están en el organigrama, no mirando de afuera. La regla de la casa en Atlas es corta: el organigrama se toca con la cuenta admin, el trabajo del día a día con la de content reviewer. Esa separación es la que sostiene todas las aprobaciones de la lámina siguiente.
+
+Detalle que no está en lámina y sirve si alguien pregunta: en la base hay siete filas de agentes, no cinco. Dos están `terminated` y son versiones anteriores del mismo rol de relaciones institucionales, reemplazadas por el DRI actual. El rol se rehízo dos veces. Terminar un agente no lo borra, lo saca de circulación y la fila queda, que es exactamente lo que uno querría de un registro de personal.
+
+Los siete corren sobre el mismo adapter, `codex_local`, con DeepSeek detrás. El organigrama de la lámina 4.3 mezclaba runtimes distintos por agente; esta instancia no lo hace, y conviene aclararlo para que nadie crea que la mezcla es obligatoria.
+
+La escalera de goals se ve mejor acá que en cualquier lámina teórica: Atlas tiene un goal de compañía (posicionamiento orgánico vía contenido técnico) y tres sub-goals colgando de él. El tercero, «Anticipación regulatoria», es el del DRI y se creó el 2026-08-26. Sin esa escalera el DRI sería un agente suelto, y ese es el argumento de gestión que la misión quiere que el participante pruebe con las manos.
+
+Salvedad para no afirmar de más: la ficha de un agente incluye presupuesto y heartbeat, pero la captura leyó `companies`, `agents` y `goals`, no los budgets ni las cadencias configuradas. Si alguien pregunta números de presupuesto, mostrarlos en pantalla en vez de decirlos.
+
+Hay una inconsistencia en la base que conviene conocer por si aparece proyectada: el `capabilities` del Blog Content Manager quedó guardado con una sintaxis de link rota que arrastra una versión anterior del texto adentro. La versión vigente dice que sólo publica drafts aprobados y que no es dueño de la estrategia ni del calendario editorial, pero el procedimiento que el agente efectivamente corre le hace escribir el brief y el draft completos. La descripción de puesto quedó atrás del trabajo real. Como enseñanza sirve: las descripciones de puesto envejecen igual que en una empresa de personas.
+
+---
+
+## 3. Cómo se publica un blog en Atlas
+
+### Content
+
+El pedido de un blog recorre ocho pasos y cinco aprobaciones, alternados. Cambia de dueño una sola vez. Cuatro aprobaciones están siempre en el camino; la segunda se abre sólo cuando Legales marca riesgo alto.
+
+![Recorrido completo de un pedido de blog dentro de la empresa de agentes de Atlas](images/s6-3-1-recorrido-pedido-blog.png)
+<!-- ascii-source:
+              CMO                                BLOG CONTENT MANAGER
+      =================                   ==============================
+
+   PEDIDO DE BLOG
+          |
+          v
+  +-------------------+                    +--------------------------+
+  | 1. entiende y     |                    | 5. escribe el brief      |
+  |    propone 3      |                    +--------------------------+
+  |    angulos        |                                 |
+  +-------------------+                                 v
+          |                                  << APROBACION 3 >>
+          v                                     content-reviewer
+    << APROBACION 1 >>                                  |
+       el board elige 1 de 3                            v
+          |                                 +--------------------------+
+          v                                 | 6. escribe el draft      |
+  +-------------------+                     +--------------------------+
+  | 2. pide revision  |                                  |
+  |    legal al CLO   |                                  v
+  +-------------------+                       << APROBACION 4 >>
+          |                                      content-reviewer
+          v                                               |
+  +-------------------+                                   v
+  | 3. el CLO         |                       +--------------------------+
+  |    dictamina      |                       | 7. revision final        |
+  |  GO / CONDICIONES |                       +--------------------------+
+  |     / NO-GO       |                                   |
+  +-------------------+                                   v
+          |                                     << APROBACION 5 >>
+          |  solo si el riesgo es alto             content-reviewer
+          v                                     ( aprobar = publicar )
+    << APROBACION 2 >>                                    |
+       el board decide                                    v
+          |                                   +--------------------------+
+          v                                   | 8. corre                 |
+  +-------------------+                       |    /blog-publisher       |
+  | 4. delega UNA     |                       +--------------------------+
+  |    subtask        |                                   |
+  +-------------------+                                   v
+          |                                        BLOG PUBLICADO
+          +========== handoff ==========>          ticket done
+
+  En cualquier APROBACION el humano puede pedir cambios: se vuelve al paso
+  anterior, mismo ticket, mismo dueno. Nunca se abre un ticket nuevo.
+-->
+<!-- ascii-note:
+intent: el recorrido completo de un pedido de blog dentro de la empresa de agentes de Atlas, dibujado como una escalera donde se alternan PASOS DE TRABAJO (los hace un agente) y APROBACIONES (las decide un humano). La lamina existe para que la audiencia vea de un vistazo cuantas veces un humano tiene que decir que si antes de que un texto escrito por IA salga publicado: son cinco. Todo ocurre sobre un unico ticket que cambia de dueno una sola vez.
+
+que muestra, en orden: un pedido de blog entra y lo toma el CMO. (1) El CMO entiende el pedido y propone tres angulos distintos. APROBACION 1: el board elige uno de los tres. (2) El CMO le pide revision legal al CLO, en comentarios sobre el mismo ticket. (3) El CLO dictamina GO, GO CON CONDICIONES o NO-GO. Si el riesgo es alto, y SOLO en ese caso, APROBACION 2: el board decide si sigue o se descarta. (4) El CMO delega UNA sola subtask al Blog Content Manager: ese es el handoff, el unico cruce entre los dos carriles. (5) El Blog Content Manager escribe el brief. APROBACION 3: content-reviewer. (6) Escribe el draft. APROBACION 4: content-reviewer. (7) Hace la revision final. APROBACION 5: content-reviewer, y esta aprobacion ademas autoriza publicar. (8) Corre /blog-publisher y el blog queda publicado, con el ticket cerrado.
+
+layout: dos carriles verticales lado a lado. Carril izquierdo rotulado CMO, con los pasos 1 a 4 y las aprobaciones 1 y 2. Carril derecho rotulado BLOG CONTENT MANAGER, con los pasos 5 a 8 y las aprobaciones 3, 4 y 5. El flujo baja por el carril izquierdo, cruza una sola vez al derecho por el handoff del paso 4 al paso 5, y sigue bajando. Formato de lamina apaisado: preferir dos columnas anchas y equilibradas antes que una sola columna alta y flaca. Los rotulos de carril arriba de cada columna, como encabezados.
+
+emphasize: LA DISTINCION VISUAL ENTRE PASO Y APROBACION ES LO MAS IMPORTANTE DEL DIBUJO, y es lo que fallaba en la version anterior. Un paso de trabajo y una aprobacion humana tienen que verse como dos especies distintas a tres metros de distancia: distinta forma, distinto peso, distinto color. Los pasos son cajas rectangulares sobrias y numeradas del 1 al 8. Las aprobaciones son la parada del camino y tienen que resaltar: forma propia (rombo, pastilla o hexagono, lo que la gramatica del deck permita), color de acento, y el nombre de quien decide escrito junto a cada una, legible, no en letra chica.
+
+emphasize (segundo nivel): el dueno de cada aprobacion. Las aprobaciones 1 y 2 las decide el board; las 3, 4 y 5 las decide content-reviewer, que es una persona concreta. Distinguir los dos dueños entre si (por ejemplo dos acentos distintos dentro de la familia de las aprobaciones) para que se lea que el board decide al principio y el content-reviewer al final. La APROBACION 2 es la unica condicional: marcarla como rama, con su condicion "solo si el riesgo es alto" visible, y que se note que el camino normal la saltea. La APROBACION 5 lleva la glosa "aprobar = publicar" porque es la unica que hace dos cosas a la vez.
+
+emphasize (tercer nivel): el handoff del paso 4 al paso 5 es el unico cruce entre carriles y merece ser la flecha mas visible del dibujo, rotulada. Es donde el trabajo cambia de dueno.
+
+labels: PEDIDO DE BLOG (entrada), CMO y BLOG CONTENT MANAGER (rotulos de carril), CLO y board y content-reviewer (quienes deciden), APROBACION 1 a APROBACION 5, los ocho pasos numerados con su texto, "solo si el riesgo es alto" (condicion de la rama), "handoff" (el cruce), "aprobar = publicar" (glosa de la aprobacion 5), /blog-publisher, BLOG PUBLICADO y "ticket done" (salida). Al pie, la nota del bucle de revision: en cualquier aprobacion el humano puede pedir cambios y se vuelve al paso anterior, mismo ticket, mismo dueno, sin abrir un ticket nuevo. Esa nota va como pie discreto, no como caja del flujo.
+
+avoid: no encerrar varios pasos dentro de una misma caja grande, que es exactamente lo que hacia ilegible la version anterior: cada paso y cada aprobacion es su propio nodo. No usar el mismo color para pasos y aprobaciones. No dibujar la aprobacion 2 en la linea principal como si fuera obligatoria. No agregar iconos de personas ni de robots. No traducir ningun rotulo al ingles.
+
+text: los rotulos van en español. El texto de las cajas puede acortarse para que entre, pero los cinco rotulos APROBACION y los nombres de quien decide se conservan completos.
+-->
+
+`Instrucciones vivas de los agentes, ago-2026`
+
+### Sources
+
+- `corpus/cmo-blog-request-procedure.md.md` — el procedimiento del CMO: las tres etapas más el escalamiento 2b; los dueños de cada aprobación (board para el ángulo y para el escalamiento, CLO para la revisión legal, content-reviewer para el contenido producido); el chequeo legal en el hilo y bloqueante; la sección `LEGAL - MUST HONOR` obligatoria; y que delegar no es completar.
+- `corpus/blog-content-manager-procedure.md.md` — las tres aprobaciones de contenido sobre un solo ticket; brief y draft como documentos (`concept-brief`, `full-draft`); que aprobar la aprobación 3 es la autorización de publicar; una fase por heartbeat; y el bucle de revisiones con la misma clave de documento y la aprobación reabierta con versión bumpeada.
+- `corpus/atlas-org-setup.md.md` — la descripción del pipeline desde el setup de la company, con las tres aprobaciones humanas y el ticket que queda asignado al Blog Content Manager todo el camino.
+
+### Speaker notes
+
+Esta es la lámina donde la clase ve la Task de la sección 3 haciendo su trabajo en un sistema que corre. Vale nombrarlo: cada aprobación del dibujo es una tarjeta sobre el mismo ticket, y el ticket es el que sostiene el rastro de quién aprobó qué.
+
+Los dos dueños son el CMO y el Blog Content Manager, y el trabajo cambia de manos una sola vez, en el handoff del paso 4 al 5. El CLO participa sin ser dueño: opina sobre el mismo ticket, en comentarios, y no abre un ticket legal aparte. Ese detalle vale más de lo que parece, porque es lo que hace que la revisión legal quede en el mismo rastro que el resto de la decisión.
+
+El CMO nunca escribe contenido. Su salida es dirección: entendimiento del pedido y tres ángulos genuinamente distintos, con título tentativo, punto de vista, audiencia y por qué ahora. Si la sala pregunta por qué tres y no uno, la respuesta del procedimiento es que el board elija, no que el agente decida solo.
+
+La aprobación 2 es la que más discusión da y conviene dictarla con precisión. La revisión del CLO es advisory pero bloqueante: bloquea al CMO, no al board. Con veredicto GO, o con condiciones satisfacibles dentro del contenido y riesgo bajo o medio, el CMO sigue solo. Con NO-GO, riesgo alto, o condiciones que no puede cumplir, no delega y escala al board. La regla escrita en sus instrucciones es que nunca puede pasar por encima de un veredicto legal: un veredicto duro es decisión del board.
+
+La sección `LEGAL - MUST HONOR` de la delegación es el mecanismo que hace que la revisión legal sobreviva al handoff. El CMO transcribe cada condición del veredicto reescrita como regla concreta de producción, del tipo «no nombrar competidores» o «toda afirmación fáctica tiene que ser verificable y citada». Con un GO limpio escribe «Legal: GO, sin condiciones». Tiene prohibido delegar sin esa sección. Es la respuesta concreta a la pregunta de cómo se transporta una decisión de gobierno de un agente a otro.
+
+Un punto de gestión que la sala del MiM agradece: delegar no es completar. El CMO no marca su pedido como hecho cuando lo entrega; lo deja abierto y lo cierra recién cuando el hijo termina. Un manager que da por cerrado lo que delegó pierde el hilo del resultado.
+
+Del lado del Blog Content Manager, tres reglas que explican la forma del dibujo. Todo pasa en un solo ticket, sin sub-tickets ni cadenas de dependencias. Una corrida hace exactamente una fase y para, así que nunca encadena dos aprobaciones en la misma corrida. Y el brief y el draft son documentos sobre el ticket, con revisiones, no adjuntos: se ven en el panel Documents y guardan su historia.
+
+La aprobación 5 es la que hay que remarcar. Aprobar el contenido final y autorizar la publicación son el mismo acto, no hay una aprobación de publicar aparte. Recién con esa aceptación el agente corre `/blog-publisher` y marca el ticket done.
+
+El bucle de revisiones, que en el dibujo es la línea de abajo, funciona igual en las cinco aprobaciones: el humano pide cambios, el agente reescribe el mismo documento como nueva revisión, comenta qué cambió y reabre la misma aprobación con la versión siguiente. Nunca abre un ticket nuevo. El ticket queda asignado al mismo agente de punta a punta.
+
+Salvedad de método, por si alguien contrasta con la documentación: el documento de setup de Atlas describe este pipeline con tres aprobaciones y se saltea las dos del CMO, la elección de ángulo y el chequeo legal. Las cinco del dibujo salen de las instrucciones que los agentes efectivamente corren. Cuando la documentación y el sistema no coinciden, en esta clase le creemos al sistema.
+
+---
+
+## 4. Los tres pasos
+
+### Content
+
+- **1 · A mano** Le pedís el blog al CMO vos mismo.
+- **2 · El vigía** Un goal, un proyecto, y un agente con heartbeat semanal.
+- **3 · Una corrida** Lo disparás una vez y seguís la cadena.
+
+`Misión del curso, ago-2026`
+
+### Sources
+
+- `corpus/mision-vigia-regulatorio.md.md` — los tres pasos de la misión: la línea de base reactiva (Paso 1), la creación del vigía con su goal ladderado, su proyecto y sus `capabilities` (Paso 2), y la corrida única del heartbeat seguida en Activity y en el timeline (Paso 3).
+
+### Speaker notes
+
+Lámina de arranque del tramo práctico. El presenter dicta; el cuerpo es sólo el andamio para que la sala sepa dónde está parada.
+
+Apuntes por si hacen falta, uno por paso.
+
+**Paso 1, a mano.** Con la cuenta de content-reviewer se crea la task de blog en el proyecto de marca y se le asigna al CMO. Fluye por el pipeline de la lámina anterior hasta publicarse. Lo que hay que hacer notar es que funciona y aun así no sirve: pasó sólo porque alguien lo detectó y lo pidió. Es, palabra por palabra, cómo nació el blog que hubo que bajar.
+
+**Paso 2, el vigía.** Acá se cambia a la cuenta admin, porque contratar agentes es facultad del board. Tres cosas en orden: el goal «Anticipación regulatoria» colgado del goal de compañía, el proyecto «Radar Regulatorio» como casa del agente, y el agente con sus `capabilities` escritas. Es contratación directa del board, sin approval. La rutina que se le escribe tiene cuatro movimientos: investigar la normativa argentina del sector, medir materialidad con nivel bajo, medio o alto, abrir una nota de riesgo y delegarle el blog al CMO cuando hay algo material, y dejar una task visible de «sin acción» cuando no lo hay. Esa última vale la pena remarcarla: el caso negativo también deja rastro.
+
+**Paso 3, una corrida.** Se dispara el heartbeat a mano y se sigue la cadena en Activity: investiga, encuentra el riesgo, crea la nota de riesgo, crea la task de blog asignada al CMO. Después se vuelve a content-reviewer para aprobar las aprobaciones. El resultado que cierra la clase es que un solo heartbeat produjo dos tasks y metió un blog en el pipeline sin que nadie lo pidiera.
+
+Si la sala pregunta por las barreras del vigía: contenido técnico y factual, nunca militancia partidaria, y no acusa a personas ni empresas puntuales. El humano sigue siendo la aprobación final, y el vigía propone y arma el brief pero no escribe ni publica.
+
+---
+
 # Conclusions
 
 ## 1. Las cuatro ideas de la clase
@@ -1435,11 +1658,16 @@ Dejar la lámina proyectada durante las preguntas.
 
 # Open questions
 
+- **La instancia está en estado post-misión, y la misión asume el estado inicial.** El guion del Paso 0 pide que el participante registre que **no existe** ningún Director de Relaciones Institucionales, porque ese es el hueco que va a llenar. En la instancia al 2026-08-27 el **DRI existe**, está `idle`, y su goal «Anticipación regulatoria» está activo desde el 2026-08-26. Además hay dos agentes `terminated` que son iteraciones previas del mismo rol. Antes de dictar hay que decidir: resetear la instancia al estado inicial, o dictar la sección 6 sobre la empresa ya resuelta y correr la misión sobre una copia. La lámina 6.1 hoy muestra los cinco activos, DRI incluido, así que si se resetea hay que sacarlo de la lámina.
+- **Cuándo interviene Legales: la misión y el sistema no coinciden.** El guion de la misión dice que la revisión del CLO es obligatoria sólo en temas de alta sensibilidad (corrupción, transparencia) y opcional en baja o media. El procedimiento que el CMO efectivamente corre la hace **bloqueante para todo blog**, sin excepción por sensibilidad. La lámina 6.2 dibuja la versión del sistema y lo dice en notas. Si el presenter prefiere dictar la versión de la misión, hay que cambiar el diagrama y avisar que el sistema real es más estricto.
+- **Presupuestos y cadencias de heartbeat de los agentes de Atlas, sin verificar.** La captura del 2026-08-27 leyó `companies`, `agents` y `goals`. No leyó budgets ni las cadencias configuradas, así que ninguna de las dos cosas puede afirmarse en lámina. El `capabilities` del DRI declara un heartbeat semanal, pero eso es lo que dice su descripción de puesto, no lo que está configurado. Las notas de 6.1 avisan de mostrarlos en pantalla en vez de decirlos. Si se quieren números en lámina, hay que leer esas columnas.
+- **La descripción de puesto del Blog Content Manager contradice lo que el agente hace.** Su `capabilities` en la base dice que sólo publica drafts aprobados y que no es dueño de la estrategia ni del calendario editorial; el procedimiento que corre le hace escribir el brief y el draft completos. El campo además quedó guardado con una sintaxis de link rota que arrastra adentro una versión anterior del texto. Hoy vive en notas de 6.1 como enseñanza sobre descripciones de puesto que envejecen. Decidir si se muestra proyectado o se arregla en la instancia antes de la clase.
+- **Los tres pasos se dictan de palabra.** La 6.4 los enuncia en tres tarjetas a pedido del presenter, que dicta el desarrollo sobre la instancia proyectada; el detalle de cada paso vive en sus notas. Quedan sin usar dos figuras del corpus que servirían si alguno pidiera lámina propia: el diagrama de conexión goal/proyecto/task para el Paso 2, y el de reactivo contra proactivo, que es el que mejor explica por qué el Paso 2 existe. Están en `corpus/mision-vigia-regulatorio.md/images/`.
 - **Precio por millón de tokens, para la lámina 2.5.** El material capturado no incluye ninguna lista de precios de ningún proveedor. Tras el pedido del presenter de borrar la lámina de definición, el token se define en una línea en 2.8, la primera lámina que gasta el número; el precio vigente hay que traerlo el día del dictado para que los multiplicadores 4× y 15× se conviertan en pesos. Decidir qué proveedor se toma como referencia.
 - **El deck ya no dice nada sobre la madurez del proyecto.** Con la sección de auditoría cortada salieron también las señales contradictorias (entidad comercial, conteos de estrellas de GitHub, issues abiertos contra contribuidores), todas archivadas en Cut material. Ninguna afirmación reputacional queda en lámina, así que ya no hay nada que re-verificar antes de dictar; a cambio, la clase presenta Paperclip sin decir cuán nuevo ni cuán respaldado está. Si el presenter quiere una línea sobre eso, el material está archivado y la cifra de estrellas a usar sería "74k+" (paperclip.ing, agosto 2026).
 - **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las dos láminas que desarrollaban esas ideas con material sí capturado ("Qué es blast radius" y "Los tres requisitos") salieron del deck el 2026-08-26, así que hoy la sección 3 no las sostiene desde ninguna lámina. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
 - **Anécdota del fondo de cobertura con 20+ pestañas de Claude Code sin registro en el corpus.** La lámina 1.1 usa en su lugar la confesión equivalente y capturada de Mark R. Hinkle. Si el presenter prefiere la anécdota del fondo, hace falta la fuente.
-- **Duración contra cantidad de láminas.** 39 láminas más Thesis y Agenda para 2 horas dan unos 3,1 minutos por lámina. Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.3, 3.4, 3.5 y 3.6) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
+- **Duración contra cantidad de láminas.** 43 láminas más Thesis y Agenda para 2 horas dan unos 2,8 minutos por lámina (eran 39 y 3,1 antes de la sección 6). Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.3, 3.4, 3.5 y 3.6) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
 - **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.1, 5.2 y 5.3 y las notas de 3.10, 4.7 y 4.8. El corte del 2026-08-26 se llevó dos de sus soportes: la salvedad de que la política de red solo aplica en proveedores de sandbox que la soporten (vivía en "Qué es blast radius") y el criterio de los tres requisitos con el que la clase juzgaba el radio de daño; la primera bajó a las notas de 5.2. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
 - **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. Los `slide_id` se re-derivan de la posición, así que cada reordenamiento los mueve. Estado al 2026-08-26: el corte de siete láminas no movió ninguno de los ocho bloques, porque las cortadas no llevaban diagrama y todas caían después del último bloque de su sección (verificado bloque por bloque). Siguen pendientes de re-render tres de los ocho, por la unificación en `Task` del 2026-08-25 (`s3-3-1` la máquina de estados, `s3-9-1` las tres funciones y `sc-2-1` el árbol de decisión); los otros cinco conservan su sello.
 - **`runtime` quedó usado sin definir, y es a propósito.** La lámina 4.2 "Qué es un runtime" se borró a pedido del presenter (2026-08-25) y él eligió, consultado, dictar la definición de palabra en vez de mover la definición a otra lámina. El término sigue vivo en el cuerpo de 4.1 ("no provee el modelo ni el runtime"), en los rótulos del ASCII del organigrama de 4.3 (`claude_local`, `process`, `openclaw_gateway`, `codex_local`) y en las notas de 4.3, 5.1 y 5.2. El corte del 2026-08-26 se llevó dos de sus usos anteriores, la lámina del adapter y las Sources de "Los tres requisitos". **La más cara es la salvedad de gobierno de 4.8**: "Paperclip frena las acciones que pasan por Paperclip; lo que un agente hace adentro de su propio runtime, no". Sin el término definido, esa frase no se entiende, y es la corrección más importante que la clase le hace al material del producto. Las notas de 4.1 (primer uso), 4.3 y 4.8 llevan la frase corta para decir en sala. **Que una sesión futura no lo "arregle" creyendo que es un descuido**: el deck solo no se sostiene ahí y el presenter lo sabe.

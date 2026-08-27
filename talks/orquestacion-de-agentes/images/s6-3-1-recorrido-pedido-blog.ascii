@@ -1,0 +1,66 @@
+              CMO                                BLOG CONTENT MANAGER
+      =================                   ==============================
+
+   PEDIDO DE BLOG
+          |
+          v
+  +-------------------+                    +--------------------------+
+  | 1. entiende y     |                    | 5. escribe el brief      |
+  |    propone 3      |                    +--------------------------+
+  |    angulos        |                                 |
+  +-------------------+                                 v
+          |                                  << APROBACION 3 >>
+          v                                     content-reviewer
+    << APROBACION 1 >>                                  |
+       el board elige 1 de 3                            v
+          |                                 +--------------------------+
+          v                                 | 6. escribe el draft      |
+  +-------------------+                     +--------------------------+
+  | 2. pide revision  |                                  |
+  |    legal al CLO   |                                  v
+  +-------------------+                       << APROBACION 4 >>
+          |                                      content-reviewer
+          v                                               |
+  +-------------------+                                   v
+  | 3. el CLO         |                       +--------------------------+
+  |    dictamina      |                       | 7. revision final        |
+  |  GO / CONDICIONES |                       +--------------------------+
+  |     / NO-GO       |                                   |
+  +-------------------+                                   v
+          |                                     << APROBACION 5 >>
+          |  solo si el riesgo es alto             content-reviewer
+          v                                     ( aprobar = publicar )
+    << APROBACION 2 >>                                    |
+       el board decide                                    v
+          |                                   +--------------------------+
+          v                                   | 8. corre                 |
+  +-------------------+                       |    /blog-publisher       |
+  | 4. delega UNA     |                       +--------------------------+
+  |    subtask        |                                   |
+  +-------------------+                                   v
+          |                                        BLOG PUBLICADO
+          +========== handoff ==========>          ticket done
+
+
+  En cualquier APROBACION el humano puede pedir cambios: se vuelve al paso
+  anterior, mismo ticket, mismo dueno. Nunca se abre un ticket nuevo.
+
+<!-- ascii-note:
+intent: el recorrido completo de un pedido de blog dentro de la empresa de agentes de Atlas, dibujado como una escalera donde se alternan PASOS DE TRABAJO (los hace un agente) y APROBACIONES (las decide un humano). La lamina existe para que la audiencia vea de un vistazo cuantas veces un humano tiene que decir que si antes de que un texto escrito por IA salga publicado: son cinco. Todo ocurre sobre un unico ticket que cambia de dueno una sola vez.
+
+que muestra, en orden: un pedido de blog entra y lo toma el CMO. (1) El CMO entiende el pedido y propone tres angulos distintos. APROBACION 1: el board elige uno de los tres. (2) El CMO le pide revision legal al CLO, en comentarios sobre el mismo ticket. (3) El CLO dictamina GO, GO CON CONDICIONES o NO-GO. Si el riesgo es alto, y SOLO en ese caso, APROBACION 2: el board decide si sigue o se descarta. (4) El CMO delega UNA sola subtask al Blog Content Manager: ese es el handoff, el unico cruce entre los dos carriles. (5) El Blog Content Manager escribe el brief. APROBACION 3: content-reviewer. (6) Escribe el draft. APROBACION 4: content-reviewer. (7) Hace la revision final. APROBACION 5: content-reviewer, y esta aprobacion ademas autoriza publicar. (8) Corre /blog-publisher y el blog queda publicado, con el ticket cerrado.
+
+layout: dos carriles verticales lado a lado. Carril izquierdo rotulado CMO, con los pasos 1 a 4 y las aprobaciones 1 y 2. Carril derecho rotulado BLOG CONTENT MANAGER, con los pasos 5 a 8 y las aprobaciones 3, 4 y 5. El flujo baja por el carril izquierdo, cruza una sola vez al derecho por el handoff del paso 4 al paso 5, y sigue bajando. Formato de lamina apaisado: preferir dos columnas anchas y equilibradas antes que una sola columna alta y flaca. Los rotulos de carril arriba de cada columna, como encabezados.
+
+emphasize: LA DISTINCION VISUAL ENTRE PASO Y APROBACION ES LO MAS IMPORTANTE DEL DIBUJO, y es lo que fallaba en la version anterior. Un paso de trabajo y una aprobacion humana tienen que verse como dos especies distintas a tres metros de distancia: distinta forma, distinto peso, distinto color. Los pasos son cajas rectangulares sobrias y numeradas del 1 al 8. Las aprobaciones son la parada del camino y tienen que resaltar: forma propia (rombo, pastilla o hexagono, lo que la gramatica del deck permita), color de acento, y el nombre de quien decide escrito junto a cada una, legible, no en letra chica.
+
+emphasize (segundo nivel): el dueno de cada aprobacion. Las aprobaciones 1 y 2 las decide el board; las 3, 4 y 5 las decide content-reviewer, que es una persona concreta. Distinguir los dos dueños entre si (por ejemplo dos acentos distintos dentro de la familia de las aprobaciones) para que se lea que el board decide al principio y el content-reviewer al final. La APROBACION 2 es la unica condicional: marcarla como rama, con su condicion "solo si el riesgo es alto" visible, y que se note que el camino normal la saltea. La APROBACION 5 lleva la glosa "aprobar = publicar" porque es la unica que hace dos cosas a la vez.
+
+emphasize (tercer nivel): el handoff del paso 4 al paso 5 es el unico cruce entre carriles y merece ser la flecha mas visible del dibujo, rotulada. Es donde el trabajo cambia de dueno.
+
+labels: PEDIDO DE BLOG (entrada), CMO y BLOG CONTENT MANAGER (rotulos de carril), CLO y board y content-reviewer (quienes deciden), APROBACION 1 a APROBACION 5, los ocho pasos numerados con su texto, "solo si el riesgo es alto" (condicion de la rama), "handoff" (el cruce), "aprobar = publicar" (glosa de la aprobacion 5), /blog-publisher, BLOG PUBLICADO y "ticket done" (salida). Al pie, la nota del bucle de revision: en cualquier aprobacion el humano puede pedir cambios y se vuelve al paso anterior, mismo ticket, mismo dueno, sin abrir un ticket nuevo. Esa nota va como pie discreto, no como caja del flujo.
+
+avoid: no encerrar varios pasos dentro de una misma caja grande, que es exactamente lo que hacia ilegible la version anterior: cada paso y cada aprobacion es su propio nodo. No usar el mismo color para pasos y aprobaciones. No dibujar la aprobacion 2 en la linea principal como si fuera obligatoria. No agregar iconos de personas ni de robots. No traducir ningun rotulo al ingles.
+
+text: los rotulos van en español. El texto de las cajas puede acortarse para que entre, pero los cinco rotulos APROBACION y los nombres de quien decide se conservan completos.
+-->
