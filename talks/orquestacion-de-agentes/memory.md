@@ -1,7 +1,7 @@
 # memory.md — orquestacion-de-agentes
 
-**Current step:** 7 — Render complete (`html-strict`, segunda corrida) · deck de 50 láminas, fresco contra `final.md`
-**Awaiting:** 2026-08-27 — Step 8 (Learnings). Siguen sin resolver: los tres avisos de láminas `editorial` con cuerpos largos (3.4, 6.2 y C.1), que el presenter fijó con directiva de autor; el `index.html` de la raíz es del presenter, así que el listado sigue yendo a `talksmith-index.html` y el link que él comparte no se actualiza solo; las 3 directivas `generate-image`; y la classify-review y la crítica ciega, que piden `Agent`.
+**Current step:** 7 — Render complete (`html-strict`, tercera corrida) · deck de 50 láminas, fresco, seis audits en verde y render sin un solo aviso
+**Awaiting:** 2026-08-27 — Step 8 (Learnings), que es lo único que queda del workflow. Lo que sigue abierto NO se puede cerrar en esta sesión: las 3 directivas `generate-image`, la crítica ciega de los 9 diagramas y la revisión independiente de clasificación de las 43 láminas piden capacidades que la sesión no expone. Y dos decisiones son del presenter: el precio por millón de tokens de la lámina 2.5, y si la instancia de Atlas se resetea antes de dictar la misión (el vigía ya está creado desde el 2026-08-26).
 **Topic:** Orquestación de Agentes — cómo se organiza, dirige y gobierna un equipo de agentes AI; Paperclip (https://paperclip.ing) es el instrumento con el que se hace
 **Folder:** talks/orquestacion-de-agentes/
 **Started:** 2026-08-24
@@ -376,3 +376,16 @@
 - Key inputs: los cuatro pedidos verbatim; `find_open_notes` + `feedback_cycle` para los cuatro bullets; los seis audits del modelo.
 - Files created/modified: draft.md (43 laminas, 4 bullets nuevos cerrados y espejados), final.md (205.524 bytes), output/slide-model.json (50 laminas), output/html/index.html (50 laminas), config/feedback-backlog.md (+4 filas, 26 para este Talk).
 - Pending open questions: sin cambios respecto de la corrida anterior. Ningun diagrama se re-renderizo: los 9 conservan su sello.
+
+## 2026-08-27 - Step 5 (ronda 10) + Step 6 + Step 7: cierre de pendientes
+- Status: complete
+- Asks log: "Resolve todo lo que falta"
+- What was decided: se cerraron los tres pendientes que dependian del deck; los que quedan abiertos no dependen de trabajo sino de capacidades o de decisiones del presenter.
+  (1) LOS TRES AVISOS DE ANCHO en las laminas `editorial` (3.4 Campos principales, 6.2 Quien es quien, C.1 Las cuatro ideas). El catalogo ofrecia dos salidas: acortar los cuerpos o bajar a `grid`, que da mas lugar. Se acorto, NO se bajo a grid, porque la composicion plana la fijo el presenter con `<!-- format: editorial -->` y bajarlas a tarjetas habria descartado su directiva. Nada se perdio: las nueve precisiones que salieron del cuerpo bajaron a notas del orador, agrupadas en un parrafo por lamina que dice explicitamente que salieron de lamina. Presupuesto ~100 chars por cuerpo; las tres pasan ahora sin aviso.
+  (2) EL ICONO `error_outline` de la lamina 5.2, que el renderizador no resolvia y sustituia por `info` en silencio, pasa a `warning`.
+  (3) LA TARJETA DEL `index.html` DE LA RAIZ decia "por que el ticket es lo que vuelve gobernable a un equipo", vocabulario anterior a la unificacion en Task de la ronda 7. Actualizada, y suma la mencion a la mision. **El link NO estaba roto**: ya apuntaba a `talks/orquestacion-de-agentes/output/html/index.html`, que es el deck nuevo. El `talksmith-index.html` que el renderizador escribe al lado es un listado paralelo, no un reemplazo, porque el indice de la raiz es del presenter y no lleva el marcador `<!-- talksmith:index -->`. Copia de respaldo del index en el scratchpad.
+  DEFECTO PROPIO GRAVE, atrapado por `image_coverage` y corregido: en el Pulido de la ronda 9 se simplifico el script de limpieza y se salteo el paso de consolidacion, asi que **las dos figuras de Kore.ai quedaron apuntando al corpus en `.webp`** en vez de a `images/*.png`. final.md tenia 9 refs en vez de 11, las dos laminas del patron supervisor y de la red adaptativa habrian renderizado sin imagen, y ademas `.webp` es extension prohibida por la regla Keynote-safe. Se re-consolido y re-rasterizo. **Leccion: el paso (b) del Polish (consolidar refs + auditar extensiones) no es opcional aunque "solo" hayan cambiado textos; correrlo entero siempre.**
+  ESTADO FINAL: los seis audits en verde (degenerate_enum, template_diversity, field_coverage, image_coverage, block_coverage, text_coverage con 820 lineas todas presentes) y el render sin un solo aviso, por primera vez en la sesion.
+- Key inputs: el pedido verbatim; los seis audits; `sips` para rasterizar los dos webp.
+- Files created/modified: draft.md (11 cuerpos acortados, 3 parrafos de notas nuevos, 1 bullet cerrado y espejado), final.md (206.213 bytes, 11 refs, 0 prohibidas), output/slide-model.json (50 laminas), output/html/index.html, index.html de la raiz (1 descripcion), config/feedback-backlog.md (27 filas para este Talk).
+- Pending open questions: solo las que no dependen de trabajo. Capacidades ausentes: generate-image (3 directivas), critica ciega de diagramas, classify-review. Decisiones del presenter: precio por millon de tokens (2.5) y el reseteo de la instancia de Atlas antes de dictar la mision.

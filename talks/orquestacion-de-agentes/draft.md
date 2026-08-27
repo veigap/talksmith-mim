@@ -34,6 +34,9 @@ date: sábado 28 de noviembre de 2026
 
 **Presenter feedback:**
 
+- [closed] 2026-08-27 — "Resolve todo lo que falta"
+  Resolution: Resueltos los tres pendientes que dependían del deck y no de una decisión del presenter. (1) Los tres avisos de ancho en las láminas `editorial` (3.4 Campos principales, 6.2 Quién es quién, C.1 Las cuatro ideas): se acortaron los cuerpos para que entren en el presupuesto de ~100 caracteres en vez de bajarlas a `grid`, que era la otra salida del catálogo, porque la composición plana la fijó el presenter con directiva de autor y bajarlas a tarjetas la habría descartado. Nada se perdió: las nueve precisiones que salieron del cuerpo bajaron a las notas del orador, agrupadas en un párrafo por lámina que dice explícitamente que salieron de lámina. Las tres pasan ahora sin aviso. (2) El icono `error_outline` de la lámina 5.2, que el renderizador no resolvía y sustituía por `info` en silencio, pasa a `warning`, que sí existe. (3) La tarjeta del `index.html` de la raíz decía «por qué el ticket es lo que vuelve gobernable a un equipo», vocabulario anterior a la unificación en Task de la ronda 7; se actualizó y suma la mención a la misión, que es la sección nueva. El link ya apuntaba bien: el `talksmith-index.html` que el renderizador escribe al lado es un listado paralelo, no un reemplazo, porque el índice de la raíz es del presenter y no lleva el marcador de Talksmith. Quedan sin resolver, y no por falta de trabajo: las 3 directivas `generate-image`, la crítica ciega de los 9 diagramas y la revisión independiente de clasificación de las 43 láminas, que necesitan capacidades que esta sesión no expone; y las decisiones de contenido que son del presenter (el precio por millón de tokens de la lámina 2.5, y si la instancia de Atlas se resetea antes de dictar la misión).
+
 - [closed] 2026-08-26 — "Mover todo esto despues del cut line: "Qué es un agente", "Qué ve cada agente, y qué se valida", "La receta, en cinco líneas", "«Tickets con dueño, no mensajes con onda.» · «"Terminado" es un veredicto, no algo que el agente se autoproclama. Cada tarea tiene un solo dueño, un estado que significa algo, y un hilo que se lee como el registro que es.»", "Qué es blast radius", "Los tres requisitos", "Qué es un runtime". Mo"
   Resolution: Siete láminas cortadas completas y archivadas verbatim en Cut material: 1.2 "Qué es un agente", 2.10 "Qué ve cada agente, y qué se valida", 2.11 "La receta, en cinco líneas", 3.10 "Tasks con dueño, no mensajes con onda", 3.11 "Qué es blast radius" y 3.12 "Los tres requisitos" en este bullet, más 5.1 "Qué es un adapter" en el siguiente. La octava del pedido, "Qué es un runtime", ya estaba cortada el 2026-08-25 y sigue en Cut material; no había nada que mover. Deck de 46 a 39 láminas y secciones de 6/11/13/8/4/4 a 5/9/10/8/3/4. Renumeradas 1.3-1.6 a 1.2-1.5, 3.13 a 3.10 y 5.2-5.4 a 5.1-5.3. Ningún bloque ASCII se movió: las cortadas no llevaban diagrama y todas caían después del último bloque de su sección, así que los ocho slide_id conservan su nombre y no hay re-render extra en el próximo Polish. Barrido de referencias: tres punteros a láminas cortadas reescritos para valerse solos (la promesa que 4.5 se cobraba, los tres destinos de red en las notas de 5.2 y la política de red en las de 5.3), uno renumerado (1.4 a 1.3) y uno stale de antes corregido (la tarjeta de aprobación decía "lámina 4.9", que no existe desde el corte del runtime; ahora dice 4.8). Costuras de contenido, porque tres de las cortadas eran definiciones y dos eran remates: las notas de 1.1 llevan la definición de agente en una línea con sus dos fronteras; las de 2.8 traen el remate de Kore.ai que cerraba la receta; las de 2.9 absorben las dos decisiones de gobierno del caso del préstamo y la bisagra del registro hacia la sección 3; las de 5.2 traen la definición de radio de daño, la analogía de la puerta cortafuego y los tres destinos permitidos; Conclusions 3 glosa el radio de daño en el cuerpo. Reescritos los Goals de las secciones 1, 2 y 5. Tres entradas nuevas en Open questions (agente, blast radius y adapter usados sin definir, con dónde vive cada término y qué se perdió sin reemplazo) y cinco actualizadas (recuento de láminas, cita de Brinsa, cantidad de adapters, runtime y las salvedades en notas). Se pierde sin reemplazo en lámina: la advertencia de que api.anthropic.com figura entre los destinos permitidos de la maqueta de red, y el criterio de los tres requisitos con el que la sección 3 cerraba su método.
 
@@ -721,12 +724,12 @@ Pregunta útil para la sala: en su organización, ¿qué transición de este dib
 
 En el tablero, una Task se ve así: `PAP-1043 · QA pass on new routes · Blocked by 1042`. Cada campo de adentro habilita una decisión distinta.
 
-- **Clave** El identificador con el que una aprobación, un log de corrida o una Task bloqueada nombran ese trabajo.
-- **Asignado** Un agente responsable por vez. Un humano que quiere pausar o cancelar una corrida apunta a ese nombre.
-- **Estado** La tercera columna del tablero, junto a la clave y el título. Un manager recorre el trabajo por ese campo sin abrir ninguna Task.
-- **Definition of done** Los criterios de aceptación se escriben antes de empezar, y los verifica alguien distinto del que hizo el trabajo. Sin criterios escritos, "terminado" lo declara el propio agente.
-- **Hilo** El agente escribe qué pasó, dónde está el trabajo y qué sigue, con los links. Es el texto que un auditor lee después.
-- **Costo** Cada corrida deja registrados sus comandos, commits, comentarios y costos. Cada tarea termina con un recibo propio.
+- **Clave** El identificador con el que una aprobación, un log o una Task bloqueada nombran ese trabajo.
+- **Asignado** Un agente responsable por vez. Quien quiera pausar o cancelar una corrida apunta a ese nombre.
+- **Estado** Un manager recorre el trabajo por ese campo, sin abrir ninguna Task.
+- **Definition of done** Se escriben antes de empezar, y los verifica alguien distinto del que trabajó.
+- **Hilo** El agente escribe qué pasó, dónde está el trabajo y qué sigue. Es lo que un auditor lee después.
+- **Costo** Cada corrida registra comandos, commits, comentarios y costos. Cada tarea deja su recibo.
 
 `Paperclip, ago-2026 · mock-up`
 
@@ -738,6 +741,8 @@ En el tablero, una Task se ve así: `PAP-1043 · QA pass on new routes · Blocke
 - `corpus/aienterprise-run-company-agents.web.md` — inventario de campos del issue: "Each issue has a title, description, status, priority, and one assignee"; "Only one agent can own a task at a time — enforced automatically to prevent duplicate work".
 
 ### Speaker notes
+
+Tres precisiones que salieron del cuerpo de lámina para que los seis campos entren, y que conviene decir en voz alta. El **Estado** es la tercera columna del tablero, junto a la clave y el título. En el **Hilo**, el agente deja además los links. Y sobre la **Definition of done**: sin criterios escritos, «terminado» lo declara el propio agente, que es exactamente lo que la lámina 3.9 va a llamar el problema.
 
 La lámina 3.2 nombró los cuatro campos que un directorio mira y la 3.3 dibujó el recorrido del estado. Esta abre la Task y muestra qué se escribe adentro de cada campo y qué decisión habilita, que es el nivel al que un manager tiene que bajar antes de delegar nada.
 
@@ -1480,12 +1485,12 @@ Aviso de estado, importante antes de dictar: la instancia que se va a proyectar 
 
 Atlas vende insumos de perforación para Vaca Muerta y opera en español. La empresa que van a abrir tiene cuatro agentes y dos humanos, todos en el mismo organigrama. El CEO arriba; CMO y CLO cuelgan de él, y el Blog Content Manager cuelga del CMO. Nadie vigila el horizonte regulatorio: ese es el puesto que falta.
 
-- **CEO** Fija dirección y abre los roles que faltan. Es el único puesto del organigrama sin instrucciones escritas.
-- **CMO** Marketing punta a punta: audiencia, posicionamiento, línea editorial, canales, análisis competitivo. No escribe una línea de contenido, delega la producción.
+- **CEO** Fija dirección y abre los roles que faltan. El único puesto sin instrucciones escritas.
+- **CMO** Marketing punta a punta. No escribe una línea de contenido: delega la producción.
 - **Blog Content Manager** El único que reporta al CMO. Escribe el brief y el contenido final, y publica.
-- **CLO** Riesgo legal, revisión de contratos, cumplimiento regulatorio y gobierno corporativo del negocio de insumos.
+- **CLO** Riesgo legal, contratos, cumplimiento regulatorio y gobierno corporativo.
 - **Austral Admin** *(humano, owner)* Toca la estructura: crea agentes, goals y proyectos.
-- **Content Reviewer** *(humano, operator)* Elige el ángulo de cada blog y aprueba el contenido final, que es la misma aprobación que autoriza publicar.
+- **Content Reviewer** *(humano, operator)* Elige el ángulo de cada blog y aprueba el contenido final.
 
 `Instancia del curso, ago-2026`
 
@@ -1495,6 +1500,8 @@ Atlas vende insumos de perforación para Vaca Muerta y opera en español. La emp
 - `corpus/atlas-org-setup.md.md` — qué es Atlas (insumos de perforación, español, Vaca Muerta, prefijo ACMA, board-governed); funciones por agente; los dos humanos y su reparto.
 
 ### Speaker notes
+
+Cuatro precisiones que salieron del cuerpo para que las seis fichas entren. El CMO abarca audiencia, posicionamiento, línea editorial, canales y análisis competitivo. El CLO cubre además la revisión de contratos del negocio de insumos. La aprobación del Content Reviewer sobre el contenido final es la misma que autoriza publicar, como muestra la lámina siguiente. Y el CEO es el único puesto del organigrama sin `capabilities` escritas.
 
 Esta lámina abre el Paso 0 de la misión, y el Paso 0 tiene una consigna precisa: mirar lo que ya existe antes de crear nada. La [misión](missions/Paperclip/mission.md) lo dice así: la mejor forma de aprender a crear un agente es leer dos que ya funcionan.
 
@@ -1694,9 +1701,9 @@ Si la sala pregunta por las barreras del vigía: contenido técnico y factual, n
 
 - **Orquestar es una decisión de management** Cuánto paralelizar, con qué presupuesto y bajo qué aprobación. La arquitectura viene después.
 - **El paralelismo depende del dominio** Leer tolera hermanos que no se hablan. Escribir sobre estado compartido, no.
-- **El precio se paga en tokens** Un sistema multi-agente consume alrededor de 15× lo que consume un chat, así que la tarea tiene que valer eso. `Anthropic, jun-2025`
+- **El precio se paga en tokens** Un multi-agente consume unos 15× lo de un chat. La tarea tiene que valer eso.
 - **La Task es la pieza de gobierno** Unidad de trabajo, registro de decisión y rastro de auditoría en el mismo objeto.
-- **El instrumento no toma la decisión** Paperclip pone el organigrama, las Tasks, los heartbeats, los budgets y los gates. Qué acciones se aprueban, qué presupuesto se asigna y quién lee el rastro los sigue definiendo un manager. `Paperclip, ago-2026`
+- **El instrumento no toma la decisión** Paperclip pone los mecanismos. Qué se aprueba y qué se gasta los define un manager.
 
 ### Sources
 
@@ -1709,6 +1716,8 @@ Si la sala pregunta por las barreras del vigía: contenido técnico y factual, n
 ### Speaker notes
 
 Las cinco en orden de la clase. Si el tiempo se acortó, esta es la lámina que no se saltea.
+
+Dos precisiones que salieron del cuerpo para que las cinco fichas entren. El 15× es de [Anthropic, junio de 2025](https://www.anthropic.com/engineering/multi-agent-research-system). Y los mecanismos que Paperclip pone son, con nombre: el organigrama, las Tasks, los heartbeats, los budgets y los gates; lo que sigue siendo decisión humana es qué acciones se aprueban, qué presupuesto se asigna y quién lee el rastro.
 
 La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a demostración de producto: las herramientas cambian, las cuatro decisiones de management no.
 

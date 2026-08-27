@@ -641,12 +641,12 @@ Pregunta útil para la sala: en su organización, ¿qué transición de este dib
 
 En el tablero, una Task se ve así: `PAP-1043 · QA pass on new routes · Blocked by 1042`. Cada campo de adentro habilita una decisión distinta.
 
-- **Clave** El identificador con el que una aprobación, un log de corrida o una Task bloqueada nombran ese trabajo.
-- **Asignado** Un agente responsable por vez. Un humano que quiere pausar o cancelar una corrida apunta a ese nombre.
-- **Estado** La tercera columna del tablero, junto a la clave y el título. Un manager recorre el trabajo por ese campo sin abrir ninguna Task.
-- **Definition of done** Los criterios de aceptación se escriben antes de empezar, y los verifica alguien distinto del que hizo el trabajo. Sin criterios escritos, "terminado" lo declara el propio agente.
-- **Hilo** El agente escribe qué pasó, dónde está el trabajo y qué sigue, con los links. Es el texto que un auditor lee después.
-- **Costo** Cada corrida deja registrados sus comandos, commits, comentarios y costos. Cada tarea termina con un recibo propio.
+- **Clave** El identificador con el que una aprobación, un log o una Task bloqueada nombran ese trabajo.
+- **Asignado** Un agente responsable por vez. Quien quiera pausar o cancelar una corrida apunta a ese nombre.
+- **Estado** Un manager recorre el trabajo por ese campo, sin abrir ninguna Task.
+- **Definition of done** Se escriben antes de empezar, y los verifica alguien distinto del que trabajó.
+- **Hilo** El agente escribe qué pasó, dónde está el trabajo y qué sigue. Es lo que un auditor lee después.
+- **Costo** Cada corrida registra comandos, commits, comentarios y costos. Cada tarea deja su recibo.
 
 `Paperclip, ago-2026 · mock-up`
 
@@ -658,6 +658,8 @@ En el tablero, una Task se ve así: `PAP-1043 · QA pass on new routes · Blocke
 - `corpus/aienterprise-run-company-agents.web.md` — inventario de campos del issue: "Each issue has a title, description, status, priority, and one assignee"; "Only one agent can own a task at a time — enforced automatically to prevent duplicate work".
 
 ### Speaker notes
+
+Tres precisiones que salieron del cuerpo de lámina para que los seis campos entren, y que conviene decir en voz alta. El **Estado** es la tercera columna del tablero, junto a la clave y el título. En el **Hilo**, el agente deja además los links. Y sobre la **Definition of done**: sin criterios escritos, «terminado» lo declara el propio agente, que es exactamente lo que la lámina 3.9 va a llamar el problema.
 
 La lámina 3.2 nombró los cuatro campos que un directorio mira y la 3.3 dibujó el recorrido del estado. Esta abre la Task y muestra qué se escribe adentro de cada campo y qué decisión habilita, que es el nivel al que un manager tiene que bajar antes de delegar nada.
 
@@ -1345,12 +1347,12 @@ Aviso de estado, importante antes de dictar: la instancia que se va a proyectar 
 
 Atlas vende insumos de perforación para Vaca Muerta y opera en español. La empresa que van a abrir tiene cuatro agentes y dos humanos, todos en el mismo organigrama. El CEO arriba; CMO y CLO cuelgan de él, y el Blog Content Manager cuelga del CMO. Nadie vigila el horizonte regulatorio: ese es el puesto que falta.
 
-- **CEO** Fija dirección y abre los roles que faltan. Es el único puesto del organigrama sin instrucciones escritas.
-- **CMO** Marketing punta a punta: audiencia, posicionamiento, línea editorial, canales, análisis competitivo. No escribe una línea de contenido, delega la producción.
+- **CEO** Fija dirección y abre los roles que faltan. El único puesto sin instrucciones escritas.
+- **CMO** Marketing punta a punta. No escribe una línea de contenido: delega la producción.
 - **Blog Content Manager** El único que reporta al CMO. Escribe el brief y el contenido final, y publica.
-- **CLO** Riesgo legal, revisión de contratos, cumplimiento regulatorio y gobierno corporativo del negocio de insumos.
+- **CLO** Riesgo legal, contratos, cumplimiento regulatorio y gobierno corporativo.
 - **Austral Admin** *(humano, owner)* Toca la estructura: crea agentes, goals y proyectos.
-- **Content Reviewer** *(humano, operator)* Elige el ángulo de cada blog y aprueba el contenido final, que es la misma aprobación que autoriza publicar.
+- **Content Reviewer** *(humano, operator)* Elige el ángulo de cada blog y aprueba el contenido final.
 
 `Instancia del curso, ago-2026`
 
@@ -1360,6 +1362,8 @@ Atlas vende insumos de perforación para Vaca Muerta y opera en español. La emp
 - `corpus/atlas-org-setup.md.md` — qué es Atlas (insumos de perforación, español, Vaca Muerta, prefijo ACMA, board-governed); funciones por agente; los dos humanos y su reparto.
 
 ### Speaker notes
+
+Cuatro precisiones que salieron del cuerpo para que las seis fichas entren. El CMO abarca audiencia, posicionamiento, línea editorial, canales y análisis competitivo. El CLO cubre además la revisión de contratos del negocio de insumos. La aprobación del Content Reviewer sobre el contenido final es la misma que autoriza publicar, como muestra la lámina siguiente. Y el CEO es el único puesto del organigrama sin `capabilities` escritas.
 
 Esta lámina abre el Paso 0 de la misión, y el Paso 0 tiene una consigna precisa: mirar lo que ya existe antes de crear nada. La [misión](missions/Paperclip/mission.md) lo dice así: la mejor forma de aprender a crear un agente es leer dos que ya funcionan.
 
@@ -1542,9 +1546,9 @@ Si la sala pregunta por las barreras del vigía: contenido técnico y factual, n
 
 - **Orquestar es una decisión de management** Cuánto paralelizar, con qué presupuesto y bajo qué aprobación. La arquitectura viene después.
 - **El paralelismo depende del dominio** Leer tolera hermanos que no se hablan. Escribir sobre estado compartido, no.
-- **El precio se paga en tokens** Un sistema multi-agente consume alrededor de 15× lo que consume un chat, así que la tarea tiene que valer eso. `Anthropic, jun-2025`
+- **El precio se paga en tokens** Un multi-agente consume unos 15× lo de un chat. La tarea tiene que valer eso.
 - **La Task es la pieza de gobierno** Unidad de trabajo, registro de decisión y rastro de auditoría en el mismo objeto.
-- **El instrumento no toma la decisión** Paperclip pone el organigrama, las Tasks, los heartbeats, los budgets y los gates. Qué acciones se aprueban, qué presupuesto se asigna y quién lee el rastro los sigue definiendo un manager. `Paperclip, ago-2026`
+- **El instrumento no toma la decisión** Paperclip pone los mecanismos. Qué se aprueba y qué se gasta los define un manager.
 
 ### Sources
 
@@ -1557,6 +1561,8 @@ Si la sala pregunta por las barreras del vigía: contenido técnico y factual, n
 ### Speaker notes
 
 Las cinco en orden de la clase. Si el tiempo se acortó, esta es la lámina que no se saltea.
+
+Dos precisiones que salieron del cuerpo para que las cinco fichas entren. El 15× es de [Anthropic, junio de 2025](https://www.anthropic.com/engineering/multi-agent-research-system). Y los mecanismos que Paperclip pone son, con nombre: el organigrama, las Tasks, los heartbeats, los budgets y los gates; lo que sigue siendo decisión humana es qué acciones se aprueban, qué presupuesto se asigna y quién lee el rastro.
 
 La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a demostración de producto: las herramientas cambian, las cuatro decisiones de management no.
 
