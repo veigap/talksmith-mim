@@ -1,11 +1,11 @@
 {
  "mode": "final",
- "slides": 49,
- "rendered": "2026-08-27T13:31:34",
+ "slides": 50,
+ "rendered": "2026-08-27T13:47:38",
  "source": {
   "file": "final.md",
-  "sha256": "0686da29ffc8bbd393b254249d34b5c41aecbb7e160760669e53ec64abd7ac1d",
-  "bytes": 205535
+  "sha256": "b883bddd30ce8ee11417be3557c6a6dbff0270b42117daf9699b8b8122df6efc",
+  "bytes": 205524
  },
  "title": "Agentes Inteligentes",
  "institution": "Master in Management (MiM), IAE Business School, Universidad Austral",

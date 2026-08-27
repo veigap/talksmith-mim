@@ -1343,13 +1343,12 @@ Aviso de estado, importante antes de dictar: la instancia que se va a proyectar 
 
 ### Content
 
-Atlas vende insumos de perforación para Vaca Muerta y opera en español. La empresa que van a abrir tiene cinco agentes y dos humanos, todos en el mismo organigrama. El CEO arriba; CMO, CLO y DRI cuelgan de él, y el Blog Content Manager cuelga del CMO.
+Atlas vende insumos de perforación para Vaca Muerta y opera en español. La empresa que van a abrir tiene cuatro agentes y dos humanos, todos en el mismo organigrama. El CEO arriba; CMO y CLO cuelgan de él, y el Blog Content Manager cuelga del CMO. Nadie vigila el horizonte regulatorio: ese es el puesto que falta.
 
 - **CEO** Fija dirección y abre los roles que faltan. Es el único puesto del organigrama sin instrucciones escritas.
 - **CMO** Marketing punta a punta: audiencia, posicionamiento, línea editorial, canales, análisis competitivo. No escribe una línea de contenido, delega la producción.
 - **Blog Content Manager** El único que reporta al CMO. Escribe el brief y el contenido final, y publica.
 - **CLO** Riesgo legal, revisión de contratos, cumplimiento regulatorio y gobierno corporativo del negocio de insumos.
-- **DRI** Vigilancia regulatoria. Un heartbeat semanal barre normativa argentina, mide si el cambio toca el negocio y, cuando lo toca, le delega un blog al CMO.
 - **Austral Admin** *(humano, owner)* Toca la estructura: crea agentes, goals y proyectos.
 - **Content Reviewer** *(humano, operator)* Elige el ángulo de cada blog y aprueba el contenido final, que es la misma aprobación que autoriza publicar.
 
@@ -1370,11 +1369,13 @@ El campo `capabilities` es la pieza que más cuesta entender de entrada. Es text
 
 Los dos humanos están en el organigrama, no mirando de afuera. La regla de la casa en Atlas es corta: el organigrama se toca con la cuenta admin, el trabajo del día a día con la de content reviewer. Esa separación es la que sostiene todas las aprobaciones de la lámina siguiente.
 
-Detalle que no está en lámina y sirve si alguien pregunta: en la base hay siete filas de agentes, no cinco. Dos están `terminated` y son versiones anteriores del mismo rol de relaciones institucionales, reemplazadas por el DRI actual. El rol se rehízo dos veces. Terminar un agente no lo borra, lo saca de circulación y la fila queda, que es exactamente lo que uno querría de un registro de personal.
+La lámina muestra cuatro agentes a propósito: es la empresa **antes** de la misión. El puesto de vigilancia regulatoria es el que la sala va a crear en el Paso 2, así que nombrarlo acá le sacaría el sentido al Paso 0. Si aparece proyectado en la instancia, decir que ya está creado de una corrida anterior y que la misión se hace igual.
 
-Los siete corren sobre el mismo adapter, `codex_local`, con DeepSeek detrás. El organigrama de la lámina 4.3 mezclaba runtimes distintos por agente; esta instancia no lo hace, y conviene aclararlo para que nadie crea que la mezcla es obligatoria.
+Detalle que no está en lámina y sirve si alguien pregunta: en la base hay siete filas de agentes. Además del vigía ya creado, dos están `terminated` y son versiones anteriores de ese mismo rol de relaciones institucionales. El rol se rehízo dos veces. Terminar un agente no lo borra, lo saca de circulación y la fila queda, que es exactamente lo que uno querría de un registro de personal.
 
-La escalera de goals se ve mejor acá que en cualquier lámina teórica: Atlas tiene un goal de compañía (posicionamiento orgánico vía contenido técnico) y tres sub-goals colgando de él. El tercero, «Anticipación regulatoria», es el del DRI y se creó el 2026-08-26. Sin esa escalera el DRI sería un agente suelto, y ese es el argumento de gestión que la misión quiere que el participante pruebe con las manos.
+Los agentes de la instancia corren todos sobre el mismo adapter, `codex_local`, con DeepSeek detrás. El organigrama de la lámina 4.3 mezclaba runtimes distintos por agente; esta instancia no lo hace, y conviene aclararlo para que nadie crea que la mezcla es obligatoria.
+
+La escalera de goals se ve mejor acá que en cualquier lámina teórica: Atlas tiene un goal de compañía (posicionamiento orgánico vía contenido técnico) y sub-goals colgando de él, uno por frente de trabajo. Ese es el enganche hacia la misión, y conviene dejarlo picando sin resolverlo: el puesto nuevo también va a necesitar su goal colgado del de compañía, porque si no queda como un agente suelto. Es el argumento de gestión que el Paso 2 hace probar con las manos.
 
 Salvedad para no afirmar de más: la ficha de un agente incluye presupuesto y heartbeat, pero la captura leyó `companies`, `agents` y `goals`, no los budgets ni las cadencias configuradas. Si alguien pregunta números de presupuesto, mostrarlos en pantalla en vez de decirlos.
 
@@ -1385,8 +1386,6 @@ Hay una inconsistencia en la base que conviene conocer por si aparece proyectada
 ## 3. Cómo se publica un blog en Atlas
 
 ### Content
-
-El pedido de un blog recorre seis pasos y dos aprobaciones. Cambia de dueño una sola vez. El humano aprueba la dirección al principio y el resultado al final; en el medio no aprueba nada. Hay una tercera aprobación excepcional, que se abre sólo cuando Legales marca riesgo alto.
 
 ![Recorrido de un pedido de blog: seis pasos, dos aprobaciones numeradas y un escalamiento excepcional](images/s6-3-1-recorrido-pedido-blog.png)
 <!-- ascii-source:
@@ -1468,8 +1467,6 @@ avoid: no encerrar varios pasos dentro de una misma caja grande: cada paso y cad
 
 text: los rotulos van en español. El texto de las cajas puede acortarse para que entre, pero los rotulos APROBACION 1, ESCALAMIENTO y APROBACION 2 y los nombres de quien decide se conservan completos.
 -->
-
-`Instrucciones vivas de los agentes, ago-2026`
 
 ### Sources
 

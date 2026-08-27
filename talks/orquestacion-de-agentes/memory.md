@@ -1,7 +1,7 @@
 # memory.md — orquestacion-de-agentes
 
-**Current step:** 7 — Render complete (`html-strict`) · deck de 49 láminas en `output/html/index.html`, sellado y verificado fresco contra `final.md`
-**Awaiting:** 2026-08-27 — Step 8 (Learnings): promoción de patrones recurrentes a `config/learnings.md` y la decisión de promover el Talk a `knowledge-library/`. Antes conviene mirar el deck. Tres avisos del render sin resolver (láminas editorial con cuerpos largos: 3.4, 6.2 y C.1) y el `index.html` de la raíz es del presenter, así que el listado quedó en `talksmith-index.html`.
+**Current step:** 7 — Render complete (`html-strict`, segunda corrida) · deck de 50 láminas, fresco contra `final.md`
+**Awaiting:** 2026-08-27 — Step 8 (Learnings). Siguen sin resolver: los tres avisos de láminas `editorial` con cuerpos largos (3.4, 6.2 y C.1), que el presenter fijó con directiva de autor; el `index.html` de la raíz es del presenter, así que el listado sigue yendo a `talksmith-index.html` y el link que él comparte no se actualiza solo; las 3 directivas `generate-image`; y la classify-review y la crítica ciega, que piden `Agent`.
 **Topic:** Orquestación de Agentes — cómo se organiza, dirige y gobierna un equipo de agentes AI; Paperclip (https://paperclip.ing) es el instrumento con el que se hace
 **Folder:** talks/orquestacion-de-agentes/
 **Started:** 2026-08-24
@@ -362,3 +362,17 @@
 - Key inputs: catalogo `slide-templates.md` y schema `slide-model.md` leidos enteros; los seis audits; `build_html.py` de la 0.90.0 con `/usr/bin/python3`.
 - Files created/modified: output/slide-model.json (49 laminas, sellado contra final.md 0686da29), output/html/index.html (2.463.082 bytes, autocontenido), output/html/.render.json, talksmith-index.html en la raiz.
 - Pending open questions: los tres avisos de laminas editorial. El `talksmith-index.html` contra el `index.html` propio del presenter. La classify-review y la critica ciega siguen sin poder correr. Las 3 directivas `generate-image` siguen sin cumplir. Sigue abierto el precio por millon de tokens (2.5) y el aviso de que la instancia de Atlas ya tiene el vigia creado antes de dictar la mision.
+
+## 2026-08-27 - Step 5 (Review, ronda 9) + Step 6 + Step 7 (re-render)
+- Status: complete
+- Asks log: cuatro pedidos de corte sobre la seccion 6, mas uno estructural.
+- What was decided:
+  (1) FUERA LA TARJETA DEL DRI de la 6.2. El motivo es pedagogico y conviene no perderlo: el Director de Relaciones Institucionales ES el puesto que la sala crea en el Paso 2 de la mision, asi que nombrarlo en el "quien es quien" mostraba la empresa ya resuelta y le sacaba el sentido al Paso 0. Barrido: el lead pasa de cinco a cuatro agentes, la linea de reporte deja de nombrarlo, y suma "Nadie vigila el horizonte regulatorio: ese es el puesto que falta", que hace al reves el trabajo que hacia la tarjeta. En notas se reescribieron tres parrafos (el conteo de la base, la escalera de goals y el del adapter) para que ninguno adelante el vigia.
+  (2) FUERA la atribucion `Instrucciones vivas de los agentes, ago-2026` del cuerpo de la 6.3. Las Sources la conservan. Quedan sin tocar las otras tres atribuciones de la seccion 6, porque el pedido nombro solo esta.
+  (3) FUERA el remate "El humano aprueba la direccion al principio y el resultado al final..." del cuerpo de la 6.3.
+  (4) LA 6.3 QUEDA SOLO CON LA IMAGEN. Fuera tambien "El pedido de un blog recorre seis pasos y dos aprobaciones." La lamina cambia de plantilla, de `content-image` a `image-full`, que es lo que el catalogo manda cuando el cuerpo es solo la imagen. Todo lo que salio de lamina en las cuatro rondas sigue en las notas del orador.
+  (5) SEPARADOR DE CONCLUSIONS, que faltaba. Es un H1 que NO figura en `deck.sections`, asi que por catalogo va `divider` y no `section-agenda`: no hay posicion del roadmap que resaltar. El deck pasa de 49 a 50 laminas.
+  DEFECTO PROPIO, corregido: al cerrar los tres bullets de corrido, cada `close` inserta su linea de Resolution y corre la numeracion, asi que las tres resoluciones quedaron pegadas al bullet equivocado. Se reasignaron a mano. **Leccion: cerrar de abajo hacia arriba, o releer los numeros de linea entre cierre y cierre.**
+- Key inputs: los cuatro pedidos verbatim; `find_open_notes` + `feedback_cycle` para los cuatro bullets; los seis audits del modelo.
+- Files created/modified: draft.md (43 laminas, 4 bullets nuevos cerrados y espejados), final.md (205.524 bytes), output/slide-model.json (50 laminas), output/html/index.html (50 laminas), config/feedback-backlog.md (+4 filas, 26 para este Talk).
+- Pending open questions: sin cambios respecto de la corrida anterior. Ningun diagrama se re-renderizo: los 9 conservan su sello.

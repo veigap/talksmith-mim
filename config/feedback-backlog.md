@@ -852,3 +852,27 @@ Reuse existing tags before inventing new ones. In use: slop-pattern, accuracy, s
   feedback: "Lo que me gusgtaria que usemos el teminos en el diagrama stage 1/stage 2 y que sea un diagrama de frijo de arriba bajo donde lanes son los distintos actores."
   resolution: Diagrama redibujado como flujo de arriba hacia abajo con un carril por actor, cinco en total: BOARD, CMO, CLO, BLOG CONTENT MANAGER, CONTENT-REVIEWER. Cada nodo vive en el carril de quien lo ejecuta, así que toda flecha que cruza de carril es un cambio de manos, que es lo que la lámina quiere mostrar. Adoptado el vocabulario del procedimiento: STAGE 1 / STAGE 2 / STAGE 2.2 / STAGE 2b / STAGE 3 del lado del CMO y FASE 1-3 con GATE 1-3 del lado del Blog Content Manager, sin traducir. Tres especies visuales en vez de dos, porque el CLO no encajaba en ninguna de las anteriores: cajas blancas para trabajo, hexágonos rosados para decisión humana, y caja punteada para el veredicto del CLO, que es advisory pero bloqueante y no es ni una cosa ni la otra. STAGE 2b sigue siendo la única rama condicional, con sus dos condiciones rotuladas y el camino normal bajando derecho. El handoff de STAGE 3 a FASE 1 es la única flecha roja: es el único cambio de dueño del ticket. Al pie, las tres reglas del procedimiento. El dibujo pasa de apaisado a vertical, que es lo que pide un flujo de arriba hacia abajo con cinco carriles.
   tags: [slide-content, visual, rewrite]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "3. Cómo se publica un blog en Atlas"
+  feedback: "Borra estos txtos «Instrucciones vivas de los agentes, ago-2026»"
+  resolution: Eliminada la atribución `Instrucciones vivas de los agentes, ago-2026` del cuerpo de la 6.3. Las Sources de la lámina siguen citando los tres registros del corpus, así que la procedencia no se pierde: sale de lámina, no del archivo. Quedan sin tocar las otras tres atribuciones de la sección 6 (`Misión del curso` en 6.1 y 6.4, `Instancia del curso` en 6.2), porque el pedido nombró solo esta.
+  tags: [slide-content, cut, rewrite]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "2. Quién es quién en Atlas"
+  feedback: "Borra «DRI · Vigilancia regulatoria. Un heartbeat semanal barre normativa argentina, mide si el cambio toca el negocio y, cuando lo toca, le delega un blog al CMO.». Este no deberia estar."
+  resolution: Eliminada del cuerpo de la 6.3 la línea "El humano aprueba la dirección al principio y el resultado al final; en el medio no aprueba nada. Hay una tercera aprobación excepcional, que se abre sólo cuando Legales marca riesgo alto." El cuerpo queda en dos oraciones y el diagrama sostiene solo el argumento: las dos aprobaciones numeradas se ven rellenas y el escalamiento punteado y sin número, que es la misma distinción que hacía la frase. La formulación sobrevive en las notas del orador, donde la lámina ya la tenía como remate para dictar apurado.
+  tags: [slide-content, cut, redundant]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "3. Cómo se publica un blog en Atlas"
+  feedback: "Deja en «Cómo se publica un blog en Atlas» solo la imagen, no ponas subtitulo."
+  resolution: El cuerpo de la 6.3 queda vacío: fuera también la línea "El pedido de un blog recorre seis pasos y dos aprobaciones. Cambia de dueño una sola vez." La lámina pasa a ser el diagrama a sangre bajo el encabezado, sin subtítulo ni atribución en lámina. Cambia de plantilla: de `content-image` (que exige prosa que encabece) a `image-full`, que es la que el catálogo manda cuando el cuerpo es sólo la imagen. Todo lo que salió de lámina en las tres rondas de hoy sigue en las notas del orador, que llevan el recorrido completo, el argumento en una línea para dictar apurado y la salvedad sobre el corpus desactualizado.
+  tags: [slide-content, cut, visual]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "3. Cómo se publica un blog en Atlas"
+  feedback: "Borra «El humano aprueba la dirección al principio y el resultado al final; en el medio no aprueba nada. Hay una tercera aprobación excepcional, que se abre sólo cuando Legales marca riesgo alto.»"
+  resolution: Eliminada del cuerpo de la 6.3 la línea "El humano aprueba la dirección al principio y el resultado al final; en el medio no aprueba nada. Hay una tercera aprobación excepcional, que se abre sólo cuando Legales marca riesgo alto." El cuerpo queda en dos oraciones y el diagrama sostiene solo el argumento: las dos aprobaciones numeradas se ven rellenas y el escalamiento punteado y sin número, que es la misma distinción que hacía la frase. La formulación sobrevive en las notas del orador, donde la lámina ya la tenía como remate para dictar apurado.
+  tags: [slide-content, cut, redundant]
