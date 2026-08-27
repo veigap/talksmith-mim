@@ -1049,35 +1049,34 @@ Las dos palabras que quedan sin desplegar acá son runtime y self-hosted. `self-
 
 ---
 
-## 2. OpenClaw y Paperclip
+## 2. CoWork y Paperclip
 
-<!-- template: quote -->
+<!-- template: statement -->
 <!-- generate-image: right | la diferencia entre una pieza suelta y una estructura que la contiene y le da lugar -->
 
 ### Content
 
-> «OpenClaw es un empleado, Paperclip es la compañía.»
-
-Resolver Vicky (@resolvervicky), en el muro de testimonios del propio sitio.
-
-`Paperclip, ago-2026`
+CoWork es un empleado, Paperclip es la compañía.
 
 ### Sources
 
-- `corpus/paperclip-home.web.md` — testimonio de Resolver Vicky (@resolvervicky), verbatim.
+- `corpus/paperclip-home.web.md` — la forma de la analogía sale del testimonio de Resolver Vicky (@resolvervicky), verbatim: "OpenClaw is an employee, Paperclip is the company." **La lámina la adapta**: cambia OpenClaw por CoWork y la enuncia en la voz del presenter, sin atribuir. No es una cita.
 - `corpus/github-paperclip-repo.web.md` — la misma frase reportada como línea central del README; el registro es una reconstrucción a mano (GitHub devolvió 403), así que la atribución al README no está verificada y no va a lámina.
 
 ### Speaker notes
 
-**Original:** "OpenClaw is an employee, Paperclip is the company." — Resolver Vicky (@resolvervicky), [muro de testimonios de paperclip.ing](https://paperclip.ing/), agosto 2026.
+**La línea de la lámina es del presenter, no una cita, y conviene decirlo si alguien la busca.** La forma viene de un testimonio del sitio de Paperclip — **Original:** "OpenClaw is an employee, Paperclip is the company.", de Resolver Vicky (@resolvervicky), [muro de testimonios de paperclip.ing](https://paperclip.ing/), agosto 2026 — y la clase la reformula cambiando OpenClaw por CoWork, que es la herramienta que esta audiencia ya usó. Por eso va sin comillas y sin atribución: enunciarla como cita sería atribuirle a alguien algo que no dijo.
 
 Es la bisagra entre los dos movimientos de la clase y conviene usarla como tal.
 
-Sobre la fuente: la frase está verificada como testimonio en el sitio de Paperclip, y eso es lo que dice la lámina. Circula además una versión que la atribuye al README del proyecto, pero viene de una reconstrucción a mano, porque el fetcher recibió un 403 de GitHub y no hay captura verbatim. No decirla como cita del README.
+La analogía aguanta el cambio porque el argumento no es sobre el producto sino sobre el nivel: una herramienta que hace el trabajo es un empleado; lo que le pone jefe, presupuesto y aprobaciones es la compañía. Sirve con cualquier runtime que la sala conozca.
 
-El muro de testimonios no es evidencia de nada: son autoseleccionados, sin fecha y sin link, y el marquee los repite cinco veces en el HTML.
+El muro de testimonios del que sale la formulación original no es evidencia de nada: los testimonios son autoseleccionados, sin fecha y sin link, y el marquee los repite cinco veces en el HTML. Con la línea enunciada en primera persona ese problema desaparece, porque ya no se está citando a nadie.
 
 ### Presenter feedback
+
+- [closed] 2026-08-27 — "cambiemos «OpenClaw es un empleado, Paperclip es la compañía.» por CoWork y sin persona quien lo diga a yo"
+  Resolution: La lámina 4.2 pasa de cita ajena a afirmación del presenter. El cuerpo queda en «CoWork es un empleado, Paperclip es la compañía.», sin comillas, sin blockquote, sin atribución y sin la etiqueta `Paperclip, ago-2026`. El título de la lámina pasa a "CoWork y Paperclip". Cambia también la plantilla, de `quote` a `statement`, y no es cosmético: el catálogo define la diferencia por de quién son las palabras, y dice explícitamente que enunciar una afirmación propia envuelta en comillas es una atribución falsa que la audiencia lee como cita. Con la línea en primera persona, `quote` sería exactamente ese error. Entra en `statement` sin problema: nueve palabras contra el tope de ~16 que esa plantilla admite por ser a sangre y no achicar el cuerpo. Trazabilidad conservada: las Sources siguen citando los dos registros y ahora dicen en negrita que la lámina ADAPTA el testimonio de Resolver Vicky, cambiando OpenClaw por CoWork y quitando la atribución; las notas del orador abren avisando que la línea es del presenter y no una cita, con el original en inglés intacto y su fuente linkeada. Es el mismo criterio que el deck ya usó con «Tasks con dueño, no mensajes con onda», que también está adaptada y marcada como tal. Las notas suman además por qué la analogía aguanta el cambio de producto: el argumento no es sobre la herramienta sino sobre el nivel, así que sirve con cualquier runtime que la sala conozca. Se cae, por innecesaria, la advertencia sobre el muro de testimonios como evidencia débil: ya no se está citando a nadie.
 
 ---
 

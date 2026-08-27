@@ -1,6 +1,6 @@
 # memory.md — orquestacion-de-agentes
 
-**Current step:** 7 — Render complete (`html-strict`, tercera corrida) · deck de 50 láminas, fresco, seis audits en verde y render sin un solo aviso
+**Current step:** 7 — Render complete (`html-strict`, cuarta corrida) · 50 láminas, seis audits en verde, render sin avisos
 **Awaiting:** 2026-08-27 — Step 8 (Learnings), que es lo único que queda del workflow. Lo que sigue abierto NO se puede cerrar en esta sesión: las 3 directivas `generate-image`, la crítica ciega de los 9 diagramas y la revisión independiente de clasificación de las 43 láminas piden capacidades que la sesión no expone. Y dos decisiones son del presenter: el precio por millón de tokens de la lámina 2.5, y si la instancia de Atlas se resetea antes de dictar la misión (el vigía ya está creado desde el 2026-08-26).
 **Topic:** Orquestación de Agentes — cómo se organiza, dirige y gobierna un equipo de agentes AI; Paperclip (https://paperclip.ing) es el instrumento con el que se hace
 **Folder:** talks/orquestacion-de-agentes/
@@ -389,3 +389,14 @@
 - Key inputs: el pedido verbatim; los seis audits; `sips` para rasterizar los dos webp.
 - Files created/modified: draft.md (11 cuerpos acortados, 3 parrafos de notas nuevos, 1 bullet cerrado y espejado), final.md (206.213 bytes, 11 refs, 0 prohibidas), output/slide-model.json (50 laminas), output/html/index.html, index.html de la raiz (1 descripcion), config/feedback-backlog.md (27 filas para este Talk).
 - Pending open questions: solo las que no dependen de trabajo. Capacidades ausentes: generate-image (3 directivas), critica ciega de diagramas, classify-review. Decisiones del presenter: precio por millon de tokens (2.5) y el reseteo de la instancia de Atlas antes de dictar la mision.
+
+## 2026-08-27 - Step 5 (ronda 11) + re-render
+- Status: complete
+- Asks log: "cambiemos «OpenClaw es un empleado, Paperclip es la compania.» por CoWork y sin persona quien lo diga a yo"
+- What was decided: la lamina 4.2 pasa de CITA AJENA a AFIRMACION DEL PRESENTER. Cuerpo: "CoWork es un empleado, Paperclip es la compania.", sin comillas, sin blockquote, sin atribucion y sin la etiqueta `Paperclip, ago-2026`. Titulo de lamina a "CoWork y Paperclip".
+  CAMBIO DE PLANTILLA, y no es cosmetico: `quote` -> `statement`. El catalogo define la diferencia por DE QUIEN SON LAS PALABRAS y dice explicitamente que envolver una afirmacion propia en comillas es una atribucion falsa que la audiencia lee como cita. Con la linea en primera persona, dejarla en `quote` habria sido exactamente ese error. Entra holgada en statement: nueve palabras contra el tope de ~16 (statement es a sangre y no achica el cuerpo).
+  TRAZABILIDAD CONSERVADA, con el mismo criterio que el deck ya uso para "Tasks con dueno, no mensajes con onda": las Sources siguen citando los dos registros y ahora dicen en negrita que la lamina ADAPTA el testimonio de Resolver Vicky (@resolvervicky), cambiando OpenClaw por CoWork y quitando la atribucion; las notas abren avisando que la linea es del presenter y no una cita, con el original en ingles intacto y su fuente linkeada.
+  Las notas suman por que la analogia aguanta el cambio de producto: el argumento no es sobre la herramienta sino sobre el nivel (lo que hace el trabajo es un empleado; lo que le pone jefe, presupuesto y aprobaciones es la compania), asi que sirve con cualquier runtime que la sala conozca. Se cayo, por innecesaria, la advertencia sobre el muro de testimonios como evidencia debil: ya no se cita a nadie.
+  OJO PARA EL DICTADO: el deck nombra CoWork una sola vez y no lo explica en ningun lado. OpenClaw sigue apareciendo en la cita de apertura (1.1, el setup de Hinkle) y en las notas de 5.3 (el CVE de OpenClaw). Que la analogia use una herramienta que el deck no presenta es una decision del presenter, que da esa clase en el mismo curso.
+- Files created/modified: draft.md (1 lamina reescrita, 1 bullet cerrado y espejado), final.md (206.781 bytes), output/slide-model.json, output/html/index.html, config/feedback-backlog.md (28 filas para este Talk).
+- Pending open questions: sin cambios. Ningun diagrama se re-renderizo.
