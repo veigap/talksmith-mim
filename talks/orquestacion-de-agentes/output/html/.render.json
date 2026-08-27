@@ -1,10 +1,15 @@
 {
  "mode": "final",
- "slides": 53,
- "rendered": "2026-08-25T16:51:09",
+ "slides": 49,
+ "rendered": "2026-08-27T13:31:34",
+ "source": {
+  "file": "final.md",
+  "sha256": "0686da29ffc8bbd393b254249d34b5c41aecbb7e160760669e53ec64abd7ac1d",
+  "bytes": 205535
+ },
  "title": "Agentes Inteligentes",
  "institution": "Master in Management (MiM), IAE Business School, Universidad Austral",
- "class": "Orquestación de Agentes — coordinación, tickets y gobernanza",
+ "class": "Orquestación de Agentes — coordinación, Tasks y gobernanza",
  "presenter": "Paulo Veiga, Marco Sorondo y Claudio Righetti",
  "date": "sábado 28 de noviembre de 2026",
  "lang": "es"

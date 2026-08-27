@@ -1482,11 +1482,11 @@ Atlas vende insumos de perforación para Vaca Muerta y opera en español. La emp
 
 - **CEO** Fija dirección y abre los roles que faltan. Es el único puesto del organigrama sin instrucciones escritas.
 - **CMO** Marketing punta a punta: audiencia, posicionamiento, línea editorial, canales, análisis competitivo. No escribe una línea de contenido, delega la producción.
-- **Blog Content Manager** El único que reporta al CMO. Escribe el brief, escribe el draft, lo pule en una tercera pasada sobre el mismo documento y publica.
+- **Blog Content Manager** El único que reporta al CMO. Escribe el brief y el contenido final, y publica.
 - **CLO** Riesgo legal, revisión de contratos, cumplimiento regulatorio y gobierno corporativo del negocio de insumos.
 - **DRI** Vigilancia regulatoria. Un heartbeat semanal barre normativa argentina, mide si el cambio toca el negocio y, cuando lo toca, le delega un blog al CMO.
 - **Austral Admin** *(humano, owner)* Toca la estructura: crea agentes, goals y proyectos.
-- **Content Reviewer** *(humano, operator)* Aprueba o rechaza el brief, el draft y el contenido final. Esa tercera aprobación es la que autoriza publicar; no hay una aprobación de publicación aparte.
+- **Content Reviewer** *(humano, operator)* Elige el ángulo de cada blog y aprueba el contenido final, que es la misma aprobación que autoriza publicar.
 
 `Instancia del curso, ago-2026`
 
@@ -1523,185 +1523,124 @@ Hay una inconsistencia en la base que conviene conocer por si aparece proyectada
 
 ### Content
 
-Cinco actores, un solo ticket. El pedido recorre las tres etapas del CMO, el dictamen de Legales y las tres fases del Blog Content Manager, y cambia de dueño una sola vez. Hay cinco aprobaciones posibles y cuatro están siempre en el camino: el escalamiento al board se abre sólo cuando Legales marca riesgo alto.
+El pedido de un blog recorre seis pasos y dos aprobaciones. Cambia de dueño una sola vez. El humano aprueba la dirección al principio y el resultado al final; en el medio no aprueba nada. Hay una tercera aprobación excepcional, que se abre sólo cuando Legales marca riesgo alto.
 
 ```ascii
-      BOARD                CMO                    CLO           BLOG CONTENT MGR      CONTENT-REVIEWER
-   ============      ===============        ============      ==================    ==================
+              CMO                                BLOG CONTENT MANAGER
+      =================                   ==============================
 
-                     PEDIDO DE BLOG
-                           |
-                           v
-                    +---------------+
-                    | STAGE 1       |
-                    | entiende y    |
-                    | ofrece 3      |
-                    | angulos       |
-                    +---------------+
-                           |
-      +<-------------------+
-      |
-  [ elige 1 de 3 ]
-      |
-      +------------------->+
-                           v
-                    +---------------+
-                    | STAGE 2       |
-                    | LEGAL REVIEW  |
-                    | REQUEST @CLO  |
-                    | en el hilo,   |
-                    | bloqueante    |
-                    +---------------+
-                           |
-                           +------------->+
-                                          v
-                                   +--------------+
-                                   |  VEREDICTO   |
-                                   | GO / GO-WITH-|
-                                   | CONDITIONS / |
-                                   |    NO-GO     |
-                                   +--------------+
-                                          |
-                           +<-------------+
-                           v
-                    +---------------+
-                    | STAGE 2.2     |
-                    | actua sobre   |
-                    | el veredicto  |
-                    +---------------+
-                           |
-        riesgo alto,       |
-        NO-GO o condicion  |
-        no satisfacible    |     GO o condiciones satisfacibles
-      +<-------------------+     con riesgo bajo o medio
-      |                    |
-  [ STAGE 2b   ]           |
-  [ el board   ]           |
-  [ decide     ]           |
-      |                    |
-      +------------------->+
-                           v
-                    +---------------+
-                    | STAGE 3       |
-                    | delega UNA    |
-                    | subtask, con  |
-                    | LEGAL - MUST  |
-                    | HONOR         |
-                    +---------------+
-                           |
-                           +--- handoff ------------->+
-                                                      v
-                                              +----------------+
-                                              | FASE 1         |
-                                              | escribe el doc |
-                                              | concept-brief  |
-                                              +----------------+
-                                                      |
-                                                      +------------>+
-                                                                    v
-                                                             [   GATE 1   ]
-                                                             aprueba el brief
-                                                                    |
-                                                      +<------------+
-                                                      v
-                                              +----------------+
-                                              | FASE 2         |
-                                              | escribe el doc |
-                                              | full-draft     |
-                                              +----------------+
-                                                      |
-                                                      +------------>+
-                                                                    v
-                                                             [   GATE 2   ]
-                                                             aprueba el draft
-                                                                    |
-                                                      +<------------+
-                                                      v
-                                              +----------------+
-                                              | FASE 3         |
-                                              | pulido final   |
-                                              | sobre el MISMO |
-                                              | full-draft     |
-                                              +----------------+
-                                                      |
-                                                      +------------>+
-                                                                    v
-                                                             [   GATE 3   ]
-                                                             aprueba el contenido
-                                                             Y AUTORIZA PUBLICAR
-                                                                    |
-                                                      +<------------+
-                                                      v
-                                              +----------------+
-                                              | /blog-publisher|
-                                              +----------------+
-                                                      |
-                                                      v
-                                               BLOG PUBLICADO
-                                                 ticket done
+   PEDIDO DE BLOG
+          |
+          v
+  +-------------------+
+  | 1. entiende y     |
+  |    propone 3      |
+  |    angulos        |
+  +-------------------+
+          |
+          v
+    << APROBACION 1 >>
+       el board elige 1 de 3
+          |
+          v
+  +-------------------+
+  | 2. pide revision  |
+  |    legal al CLO   |
+  +-------------------+
+          |
+          v
+  +-------------------+
+  | 3. el CLO         |
+  |    dictamina      |
+  |  GO / CONDICIONES |
+  |     / NO-GO       |
+  +-------------------+
+          |
+          |  solo si el riesgo es alto
+          + - - - - - ->  [[ ESCALAMIENTO ]]
+          |                  el board decide
+          |  camino normal    seguir o descartar
+          v
+  +-------------------+                    +--------------------------+
+  | 4. delega UNA     |                    | 5. escribe el brief y    |
+  |    subtask        |                    |    el contenido final    |
+  +-------------------+                    +--------------------------+
+          |                                             |
+          +========= handoff =========>                 v
+                                              << APROBACION 2 >>
+                                                 content-reviewer
+                                              ( aprobar = publicar )
+                                                          |
+                                                          v
+                                            +--------------------------+
+                                            | 6. corre                 |
+                                            |    /blog-publisher       |
+                                            +--------------------------+
+                                                          |
+                                                          v
+                                                  BLOG PUBLICADO
+                                                    ticket done
 
 
-  Todo ocurre sobre un unico ticket. El trabajo cambia de dueno una sola vez, en el handoff.
-  Una fase por heartbeat: una corrida hace una fase, o una revision, y para.
-  Pedir cambios en cualquier gate re-PUTea el MISMO documento como nueva revision y reabre
-  EL MISMO gate con la version bumpeada. Nunca se abre un ticket nuevo.
+  En la APROBACION 2 el humano puede pedir cambios: el agente reescribe el mismo
+  documento y vuelve a pedir la misma aprobacion. Nunca se abre un ticket nuevo.
 ```
+
 <!-- ascii-note:
-intent: el recorrido completo de un pedido de blog en la empresa de agentes de Atlas, dibujado como diagrama de flujo de arriba hacia abajo con un carril por ACTOR. La lamina existe para que la audiencia vea de un vistazo cuantas veces el trabajo cambia de manos y cuantas veces un humano tiene que decir que si. Vocabulario del procedimiento: STAGE 1 / STAGE 2 / STAGE 2.2 / STAGE 2b / STAGE 3 del lado del CMO, FASE 1 / FASE 2 / FASE 3 y GATE 1 / GATE 2 / GATE 3 del lado del Blog Content Manager.
+intent: el recorrido completo de un pedido de blog dentro de la empresa de agentes de Atlas, dibujado como una escalera donde se alternan PASOS DE TRABAJO (los hace un agente) y APROBACIONES (las decide un humano). La lamina existe para que la audiencia vea de un vistazo cuando tiene que decidir un humano antes de que un texto escrito por IA salga publicado: dos veces, al principio y al final, mas una tercera excepcional. Todo ocurre sobre un unico ticket que cambia de dueno una sola vez.
 
-layout: cinco carriles verticales, rotulados arriba como encabezados, en este orden de izquierda a derecha: BOARD, CMO, CLO, BLOG CONTENT MANAGER, CONTENT-REVIEWER. El flujo baja. Cada nodo se dibuja en el carril del actor que lo ejecuta, y cada flecha que cambia de carril es un cambio de manos. El zigzag entre carriles no es ruido: es exactamente lo que la lamina quiere mostrar.
+que muestra, en orden: un pedido de blog entra y lo toma el CMO. (1) El CMO entiende el pedido y propone tres angulos distintos. APROBACION 1: el board elige uno de los tres. (2) El CMO le pide revision legal al CLO, en comentarios sobre el mismo ticket. (3) El CLO dictamina GO, GO CON CONDICIONES o NO-GO. Si el riesgo es alto, y SOLO en ese caso, se abre el ESCALAMIENTO: el board decide si sigue o se descarta; el camino normal lo saltea. (4) El CMO delega UNA sola subtask al Blog Content Manager: ese es el handoff, el unico cruce entre los dos carriles. (5) El Blog Content Manager escribe el brief y el contenido final, los dos como documentos sobre el ticket, sin pedir aprobacion en el medio. APROBACION 2: content-reviewer, y esta aprobacion ademas autoriza publicar. (6) Corre /blog-publisher y el blog queda publicado, con el ticket cerrado.
 
-emphasize: la distincion entre TRABAJO y DECISION. Los nodos de trabajo (STAGE 1, STAGE 2, STAGE 2.2, STAGE 3, FASE 1, FASE 2, FASE 3, /blog-publisher) son cajas rectangulares sobrias. Las decisiones humanas (elige 1 de 3, STAGE 2b, GATE 1, GATE 2, GATE 3) llevan forma propia y color de acento. El VEREDICTO del CLO es un tercer tipo: no es un gate del board ni trabajo del CMO, es un dictamen advisory pero bloqueante, y merece su propia convencion visual.
+layout: dos carriles verticales lado a lado. Carril izquierdo rotulado CMO, con los pasos 1 a 4, la APROBACION 1 y la rama del ESCALAMIENTO. Carril derecho rotulado BLOG CONTENT MANAGER, con los pasos 5 y 6 y la APROBACION 2. El flujo baja por el carril izquierdo, cruza una sola vez al derecho por el handoff del paso 4 al paso 5, y sigue bajando. El carril derecho es mas corto que el izquierdo: no rellenar el hueco con adornos, el desbalance es informacion (el trabajo de gobierno esta arriba, la produccion abajo). Formato de lamina apaisado: preferir dos columnas anchas y equilibradas antes que una sola columna alta y flaca. Los rotulos de carril arriba de cada columna, como encabezados.
 
-emphasize (segundo nivel): FASE 3 dice explicitamente "pulido final sobre el MISMO full-draft". Es el punto que se malinterpreta: la fase 3 no produce un documento nuevo, vuelve sobre el mismo. Que se lea que FASE 2 y FASE 3 tocan el mismo artefacto. GATE 3 lleva "Y AUTORIZA PUBLICAR" porque aprobar el contenido final y autorizar la publicacion son el mismo acto.
+emphasize: LA DISTINCION VISUAL ENTRE PASO Y APROBACION ES LO MAS IMPORTANTE DEL DIBUJO. Un paso de trabajo y una aprobacion humana tienen que verse como dos especies distintas a tres metros de distancia: distinta forma, distinto peso, distinto color. Los pasos son cajas rectangulares sobrias y numeradas del 1 al 6. Las aprobaciones son la parada del camino y tienen que resaltar: forma propia (rombo, pastilla o hexagono, lo que la gramatica del deck permita), color de acento, y el nombre de quien decide escrito junto a cada una, legible, no en letra chica.
 
-emphasize (tercer nivel): STAGE 2b es la unica rama condicional, con sus dos condiciones rotuladas sobre las flechas (riesgo alto / NO-GO / condicion no satisfacible por un lado; GO o condiciones satisfacibles con riesgo bajo o medio por el otro). El camino normal la saltea. Y el handoff de STAGE 3 a FASE 1 es el unico cambio de dueno del ticket: la flecha mas visible del dibujo, rotulada.
+emphasize (segundo nivel): SON DOS APROBACIONES NUMERADAS Y UNA EXCEPCION SIN NUMERAR. El ESCALAMIENTO no lleva numero a proposito: si se numera, el dibujo vuelve a decir que hay tres aprobaciones y se pierde el argumento de la lamina. Dibujarlo como rama lateral, con su condicion "solo si el riesgo es alto" visible, con el rotulo "camino normal" sobre la flecha que lo saltea, y en una variante visual mas tenue que las dos aprobaciones numeradas (por ejemplo contorno punteado) para que se lea como excepcion y no como paso. Los dueños tambien se distinguen: la APROBACION 1 y el ESCALAMIENTO los decide el board; la APROBACION 2 la decide content-reviewer, que es una persona concreta. La APROBACION 2 lleva la glosa "aprobar = publicar" porque hace dos cosas a la vez.
 
-labels: BOARD, CMO, CLO, BLOG CONTENT MANAGER y CONTENT-REVIEWER como rotulos de carril. PEDIDO DE BLOG en la entrada; BLOG PUBLICADO y "ticket done" en la salida. Las claves de documento concept-brief y full-draft en monoespaciada, igual que /blog-publisher y LEGAL - MUST HONOR. Al pie, las tres reglas del procedimiento como nota discreta, no como cajas del flujo.
+emphasize (tercer nivel): el handoff del paso 4 al paso 5 es el unico cruce entre carriles y merece ser la flecha mas visible del dibujo, rotulada. Es donde el trabajo cambia de dueno.
 
-avoid: no volver a las dos columnas de la version anterior, que ocultaban que el CLO y el board son actores distintos del CMO. No usar el mismo color para trabajo, decision y veredicto. No dibujar STAGE 2b en la linea principal como si fuera obligatoria. No traducir STAGE ni GATE al espanol: son el vocabulario del procedimiento que corre. Sin iconos de personas ni de robots.
+labels: PEDIDO DE BLOG (entrada), CMO y BLOG CONTENT MANAGER (rotulos de carril), CLO y board y content-reviewer (quienes deciden), APROBACION 1, ESCALAMIENTO y APROBACION 2, los seis pasos numerados con su texto, "solo si el riesgo es alto" (condicion de la rama), "camino normal" (la flecha que la saltea), "handoff" (el cruce), "aprobar = publicar" (glosa de la aprobacion 2), /blog-publisher, BLOG PUBLICADO y "ticket done" (salida). Al pie, la nota del bucle de revision: en la aprobacion 2 el humano puede pedir cambios, el agente reescribe el mismo documento y vuelve a pedir la misma aprobacion, sin abrir un ticket nuevo. Esa nota va como pie discreto, no como caja del flujo.
 
-text: los rotulos de carril y de nodo van como estan. El texto puede acortarse para entrar, pero STAGE 2b, GATE 3, "sobre el MISMO full-draft" y "Y AUTORIZA PUBLICAR" se conservan completos.
+avoid: no encerrar varios pasos dentro de una misma caja grande: cada paso y cada aprobacion es su propio nodo. No usar el mismo color para pasos y aprobaciones. No numerar el ESCALAMIENTO ni dibujarlo en la linea principal como si fuera obligatorio. No agregar aprobaciones intermedias para el brief ni para el draft: no existen, y una version anterior de este dibujo las tenia. No agregar iconos de personas ni de robots. No traducir ningun rotulo al ingles.
+
+text: los rotulos van en español. El texto de las cajas puede acortarse para que entre, pero los rotulos APROBACION 1, ESCALAMIENTO y APROBACION 2 y los nombres de quien decide se conservan completos.
 -->
-
-La fase 3 no escribe un documento nuevo: vuelve sobre el mismo `full-draft` de la fase 2. Por eso el draft se aprueba dos veces, y la segunda aprobación es la que publica.
 
 `Instrucciones vivas de los agentes, ago-2026`
 
 ### Sources
 
 - `corpus/cmo-blog-request-procedure.md.md` — el procedimiento del CMO: las tres etapas más el escalamiento 2b; los dueños de cada aprobación (board para el ángulo y para el escalamiento, CLO para la revisión legal, content-reviewer para el contenido producido); el chequeo legal en el hilo y bloqueante; la sección `LEGAL - MUST HONOR` obligatoria; y que delegar no es completar.
-- `corpus/blog-content-manager-procedure.md.md` — las tres aprobaciones de contenido sobre un solo ticket; brief y draft como documentos (`concept-brief`, `full-draft`); que aprobar la aprobación 3 es la autorización de publicar; una fase por heartbeat; y el bucle de revisiones con la misma clave de documento y la aprobación reabierta con versión bumpeada.
-- `corpus/atlas-org-setup.md.md` — la descripción del pipeline desde el setup de la company, con las tres aprobaciones humanas y el ticket que queda asignado al Blog Content Manager todo el camino.
+- `corpus/blog-content-manager-procedure.md.md` — el procedimiento del Blog Content Manager. ⚠️ El registro documenta el modelo viejo, de tres aprobaciones de contenido (brief, draft, final). **El procedimiento se cambió el 2026-08-27 a una sola aprobación**: brief y contenido final se escriben seguidos, los dos como documentos sobre el ticket (`concept-brief`, `full-draft`), sin tarjeta en el medio, y la única tarjeta que se abre es la del contenido final, que además autoriza publicar. El bucle de revisiones no cambió: mismo documento, misma clave, aprobación reabierta con versión bumpeada.
+- `corpus/atlas-org-setup.md.md` — la descripción del pipeline desde el setup de la company y el ticket que queda asignado al Blog Content Manager todo el camino. ⚠️ Igual que el registro anterior, describe el pipeline previo al cambio del 2026-08-27.
 
 ### Speaker notes
 
 Esta es la lámina donde la clase ve la Task de la sección 3 haciendo su trabajo en un sistema que corre. Vale nombrarlo: cada aprobación del dibujo es una tarjeta sobre el mismo ticket, y el ticket es el que sostiene el rastro de quién aprobó qué.
 
+El argumento de la lámina, en una línea, por si se dicta apurado: el humano aprueba **la dirección** al principio y **el resultado** al final, y en el medio no aprueba nada. Ese reparto es la decisión de gobierno, y es replicable fuera de Paperclip.
+
 Los dos dueños son el CMO y el Blog Content Manager, y el trabajo cambia de manos una sola vez, en el handoff del paso 4 al 5. El CLO participa sin ser dueño: opina sobre el mismo ticket, en comentarios, y no abre un ticket legal aparte. Ese detalle vale más de lo que parece, porque es lo que hace que la revisión legal quede en el mismo rastro que el resto de la decisión.
 
 El CMO nunca escribe contenido. Su salida es dirección: entendimiento del pedido y tres ángulos genuinamente distintos, con título tentativo, punto de vista, audiencia y por qué ahora. Si la sala pregunta por qué tres y no uno, la respuesta del procedimiento es que el board elija, no que el agente decida solo.
 
-La aprobación 2 es la que más discusión da y conviene dictarla con precisión. La revisión del CLO es advisory pero bloqueante: bloquea al CMO, no al board. Con veredicto GO, o con condiciones satisfacibles dentro del contenido y riesgo bajo o medio, el CMO sigue solo. Con NO-GO, riesgo alto, o condiciones que no puede cumplir, no delega y escala al board. La regla escrita en sus instrucciones es que nunca puede pasar por encima de un veredicto legal: un veredicto duro es decisión del board.
+El escalamiento es el que más discusión da y conviene dictarlo con precisión. La revisión del CLO es advisory pero bloqueante: bloquea al CMO, no al board. Con veredicto GO, o con condiciones satisfacibles dentro del contenido y riesgo bajo o medio, el CMO sigue solo y el escalamiento nunca se abre. Con NO-GO, riesgo alto, o condiciones que no puede cumplir, no delega y escala al board. La regla escrita en sus instrucciones es que nunca puede pasar por encima de un veredicto legal: un veredicto duro es decisión del board. Por eso en el dibujo no lleva número: no es la tercera aprobación del camino, es la que aparece cuando el camino se sale de lo normal.
 
 La sección `LEGAL - MUST HONOR` de la delegación es el mecanismo que hace que la revisión legal sobreviva al handoff. El CMO transcribe cada condición del veredicto reescrita como regla concreta de producción, del tipo «no nombrar competidores» o «toda afirmación fáctica tiene que ser verificable y citada». Con un GO limpio escribe «Legal: GO, sin condiciones». Tiene prohibido delegar sin esa sección. Es la respuesta concreta a la pregunta de cómo se transporta una decisión de gobierno de un agente a otro.
 
 Un punto de gestión que la sala del MiM agradece: delegar no es completar. El CMO no marca su pedido como hecho cuando lo entrega; lo deja abierto y lo cierra recién cuando el hijo termina. Un manager que da por cerrado lo que delegó pierde el hilo del resultado.
 
-Del lado del Blog Content Manager, tres reglas que explican la forma del dibujo. Todo pasa en un solo ticket, sin sub-tickets ni cadenas de dependencias. Una corrida hace exactamente una fase y para, así que nunca encadena dos aprobaciones en la misma corrida. Y el brief y el draft son documentos sobre el ticket, con revisiones, no adjuntos: se ven en el panel Documents y guardan su historia.
+Del lado del Blog Content Manager, tres reglas que explican la forma del dibujo. Todo pasa en un solo ticket, sin sub-tickets ni cadenas de dependencias. Escribe el brief y el contenido final de corrido, sin pedir permiso en el medio, y abre una sola tarjeta al final. Y el brief y el contenido son documentos sobre el ticket, con revisiones, no adjuntos: se ven en el panel Documents y guardan su historia. El brief sigue existiendo aunque ya no se apruebe: es donde queda escrito el porqué del post, y el que aprueba lo tiene al lado cuando lee el contenido.
 
-La aprobación 5 es la que hay que remarcar. Aprobar el contenido final y autorizar la publicación son el mismo acto, no hay una aprobación de publicar aparte. Recién con esa aceptación el agente corre `/blog-publisher` y marca el ticket done.
+La aprobación 2 es la que hay que remarcar. Aprobar el contenido final y autorizar la publicación son el mismo acto, no hay una aprobación de publicar aparte. Recién con esa aceptación el agente corre `/blog-publisher` y marca el ticket done.
 
-El bucle de revisiones, que en el dibujo es la línea de abajo, funciona igual en las cinco aprobaciones: el humano pide cambios, el agente reescribe el mismo documento como nueva revisión, comenta qué cambió y reabre la misma aprobación con la versión siguiente. Nunca abre un ticket nuevo. El ticket queda asignado al mismo agente de punta a punta.
+El bucle de revisiones, que en el dibujo es la línea de abajo, funciona así: el humano pide cambios, el agente reescribe el mismo documento como nueva revisión, comenta qué cambió y reabre la misma aprobación con la versión siguiente. Nunca abre un ticket nuevo. El ticket queda asignado al mismo agente de punta a punta.
 
-Salvedad de método, por si alguien contrasta con la documentación: el documento de setup de Atlas describe este pipeline con tres aprobaciones y se saltea las dos del CMO, la elección de ángulo y el chequeo legal. Las cinco del dibujo salen de las instrucciones que los agentes efectivamente corren. Cuando la documentación y el sistema no coinciden, en esta clase le creemos al sistema.
+Acá está el precio del diseño y conviene decirlo, porque es la pregunta que va a hacer alguien de la sala: con una sola aprobación al final, un rechazo es caro. Antes un post mal encarado moría en el brief; ahora muere escrito entero. La respuesta es que la dirección ya se aprobó arriba, en la aprobación 1, que es la salida barata de verdad; lo que el reviewer juzga al final es ejecución, no rumbo. Es la misma decisión que toma un director que aprueba el enfoque de un informe y después el informe, y no cada capítulo.
+
+Salvedad de método, por si alguien contrasta con la documentación: el documento de setup de Atlas describe un pipeline de tres aprobaciones de contenido y se saltea las dos del CMO, la elección de ángulo y el chequeo legal. Está doblemente desactualizado, porque el procedimiento del Blog Content Manager se cambió el 2026-08-27 y hoy tiene una sola. Lo que el dibujo muestra sale de las instrucciones que los agentes efectivamente corren. Cuando la documentación y el sistema no coinciden, en esta clase le creemos al sistema, y esta lámina es el ejemplo.
 
 ### Presenter feedback
-
-- [closed] 2026-08-27 — "El diagrama no parece correcto del recorrido. Escribe draft esta d2 veces. Fijate si falta info ..."
-  Resolution: Diagrama rehecho entero contra las fuentes, que hasta hoy no estaban en el corpus: la sección 6 citaba cinco registros (`cmo-blog-request-procedure`, `blog-content-manager-procedure`, `atlas-org-setup`, `atlas-instancia-viva`, `mision-vigia-regulatorio`) y ninguno existía; el presenter los dejó en `research/articles/` y pasaron por el Librarian antes de tocar el dibujo. Tres errores de fondo corregidos, los tres del lado del Blog Content Manager. (1) La FASE 3 no produce un documento nuevo: es pulido final sobre el MISMO `full-draft` de la fase 2, y por eso el draft se aprueba dos veces. El dibujo anterior la llamaba "revisión final", que tapaba exactamente eso y es lo que el presenter marcó. (2) El bucle de revisiones estaba mal descrito: no se vuelve al paso anterior, se reescribe el mismo documento como nueva revisión y se reabre EL MISMO gate con la versión bumpeada, sin abrir ticket nuevo. (3) Faltaban dos hechos del procedimiento que sí son de gestión: una fase por heartbeat (una corrida hace una fase o una revisión y para, nunca encadena dos gates) y las claves de documento `concept-brief` y `full-draft`, que son lo que vuelve legible que la fase 3 toque el mismo artefacto. Barrido colateral en la 6.2, que decía que el content-reviewer aprueba "cada brief, cada draft y cada publicación": no hay aprobación de publicación aparte, la tercera aprobación del contenido es la que autoriza publicar. El cuerpo de la 6.3 suma la línea que enuncia la corrección, y el lead pasa a contar el recorrido por actores en vez de por pasos.
-- [closed] 2026-08-27 — "Lo que me gusgtaria que usemos el teminos en el diagrama stage 1/stage 2 y que sea un diagrama de frijo de arriba bajo donde lanes son los distintos actores."
-  Resolution: Diagrama redibujado como flujo de arriba hacia abajo con un carril por actor, cinco en total: BOARD, CMO, CLO, BLOG CONTENT MANAGER, CONTENT-REVIEWER. Cada nodo vive en el carril de quien lo ejecuta, así que toda flecha que cruza de carril es un cambio de manos, que es lo que la lámina quiere mostrar. Adoptado el vocabulario del procedimiento: STAGE 1 / STAGE 2 / STAGE 2.2 / STAGE 2b / STAGE 3 del lado del CMO y FASE 1-3 con GATE 1-3 del lado del Blog Content Manager, sin traducir. Tres especies visuales en vez de dos, porque el CLO no encajaba en ninguna de las anteriores: cajas blancas para trabajo, hexágonos rosados para decisión humana, y caja punteada para el veredicto del CLO, que es advisory pero bloqueante y no es ni una cosa ni la otra. STAGE 2b sigue siendo la única rama condicional, con sus dos condiciones rotuladas y el camino normal bajando derecho. El handoff de STAGE 3 a FASE 1 es la única flecha roja: es el único cambio de dueño del ticket. Al pie, las tres reglas del procedimiento. El dibujo pasa de apaisado a vertical, que es lo que pide un flujo de arriba hacia abajo con cinco carriles.
 
 ---
 
@@ -1883,6 +1822,8 @@ Dejar la lámina proyectada durante las preguntas.
 ---
 
 # Open questions
+
+- **El pipeline de blog se rediseñó el 2026-08-27, y la lámina 6.3 documenta el diseño nuevo.** El Blog Content Manager pasó de tres aprobaciones de contenido (brief, draft, final) a **una sola**: escribe el brief y el contenido final de corrido, los dos como documentos sobre el ticket, y abre una única tarjeta al final que además autoriza publicar. El pipeline completo queda en dos aprobaciones humanas —el ángulo, arriba, en el CMO; el contenido final, abajo— más el escalamiento legal, que sigue siendo condicional y sin numerar. El cambio se aplicó a las instrucciones vivas del agente (`BLOG_CREATION_WORKFLOW.md`, `AGENTS.md`, `HEARTBEAT.md`, `TOOLS.md`), con backups `*.bak.20260827-*-onegate`. **Tres cosas quedan pendientes antes de dictar:** (a) `missions/Paperclip/atlas-org-setup.md` todavía describe el pipeline viejo y hay que actualizarlo; (b) los cuatro registros de corpus de esta sección no están en disco, así que las Sources de 6.1 a 6.3 apuntan a archivos que no existen —lo verificado salió de leer las instrucciones vivas de los agentes, que es mejor fuente pero no es la que el deck cita—; (c) el ticket `ACMA-167` quedó con una tarjeta del modelo viejo pendiente y hay que migrarlo antes de proyectar la instancia. **Y una advertencia para el ensayo:** el diseño nuevo todavía no se vio correr punta a punta. Si se dicta antes de probarlo, decir eso en sala en vez de mostrarlo como hecho consumado.
 
 - **La instancia está en estado post-misión, y la misión asume el estado inicial.** El guion del Paso 0 pide que el participante registre que **no existe** ningún Director de Relaciones Institucionales, porque ese es el hueco que va a llenar. En la instancia al 2026-08-27 el **DRI existe**, está `idle`, y su goal «Anticipación regulatoria» está activo desde el 2026-08-26. Además hay dos agentes `terminated` que son iteraciones previas del mismo rol. Antes de dictar hay que decidir: resetear la instancia al estado inicial, o dictar la sección 6 sobre la empresa ya resuelta y correr la misión sobre una copia. La lámina 6.1 hoy muestra los cinco activos, DRI incluido, así que si se resetea hay que sacarlo de la lámina.
 - **Cuándo interviene Legales: la misión y el sistema no coinciden.** El guion de la misión dice que la revisión del CLO es obligatoria sólo en temas de alta sensibilidad (corrupción, transparencia) y opcional en baja o media. El procedimiento que el CMO efectivamente corre la hace **bloqueante para todo blog**, sin excepción por sensibilidad. La lámina 6.2 dibuja la versión del sistema y lo dice en notas. Si el presenter prefiere dictar la versión de la misión, hay que cambiar el diagrama y avisar que el sistema real es más estricto.
