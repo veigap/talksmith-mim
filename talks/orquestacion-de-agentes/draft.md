@@ -182,31 +182,12 @@ Esta lámina es la bisagra de la primera sección y conviene darle aire. El rest
 
 Dos fuentes distintas del corpus repiten la frase casi igual, una del newsletter y otra de un testimonio en el sitio de Paperclip. Se puede mencionar como señal de que la formulación circula, no como evidencia de nada.
 
-### Presenter feedback
-
----
-
-## 5. La pregunta que sigue
-
-### Content
-
-Si dirigir agentes se parece a dirigir un equipo, la primera decisión de diseño es la misma que en cualquier organización: **cuánto trabajo corre en paralelo**.
-
-- **La respuesta ingenua** Más agentes en paralelo, más rápido.
-- **La respuesta documentada** Depende del dominio, y las dos posiciones tienen evidencia.
-
-### Sources
-
-- `corpus/cognition-dont-build-multi-agents.web.md`
-- `corpus/anthropic-multi-agent-research.web.md`
-
-### Speaker notes
-
-Lámina de transición corta. Sirve para avisar que lo que viene es un desacuerdo real entre dos equipos serios y no una encuesta de opciones.
-
-Tiene su lámina simétrica en la apertura de la sección 3, que hace el mismo trabajo de bisagra hacia la tesis de la Task.
+Esta lámina cierra la sección, así que el puente hacia la siguiente se dice de palabra, sin lámina de transición: si dirigir agentes se parece a dirigir un equipo, la primera decisión de diseño es la misma que en cualquier organización, **cuánto trabajo corre en paralelo**. Avisar además que lo que viene es un desacuerdo real entre dos equipos serios (Anthropic y Cognition) y no una encuesta de opciones. La respuesta ingenua es que más agentes en paralelo van más rápido; la documentada es que depende del dominio, y las dos posiciones tienen evidencia.
 
 ### Presenter feedback
+
+- [closed] 2026-08-27 — "Borrar «La pregunta que sigue»"
+  Resolution: Lámina "1.5 La pregunta que sigue" eliminada y archivada verbatim en Cut material. La sección 1 baja a 4 láminas y el deck a 42; no hubo renumeración porque era la última de su sección. Era la transición que cerraba la sección y abría el desacuerdo entre Anthropic y Cognition que la sección 2 desarrolla, así que el puente bajó verbatim a las notas de "El cambio de modelo mental", que ahora cierra la sección: la pregunta del paralelismo, el aviso de que lo que viene es un desacuerdo real entre dos equipos serios y no una encuesta de opciones, y las dos respuestas (la ingenua y la documentada). Barrido: la 3.1 era su par simétrico y su nota decía "simétrica a la 1.7", puntero que además estaba stale desde el corte de la ronda 8 porque la sección 1 nunca tuvo siete láminas; ahora dice que su par se cortó y que quedó sola haciendo el trabajo de bisagra. Ninguna otra referencia apuntaba a esta lámina.
 
 ---
 
@@ -225,11 +206,12 @@ Tiene su lámina simétrica en la apertura de la sección 3, que hace el mismo t
 
 ### Content
 
-Un subagente es un agente que otro agente crea para una parte del trabajo, con su propia ventana de contexto. En el sistema de Anthropic, crear uno es una llamada a herramienta del agente principal: `run_subagent`.
+Un subagente es un agente que otro agente crea para una parte del trabajo, con su propia ventana de contexto. Crearlo es una acción del agente principal en marcha, no una pieza que alguien configuró antes.
 
-- **Ventana de contexto** El texto que el modelo puede tener a la vista en una sola corrida. La de Anthropic trunca a partir de los 200.000 tokens, y por eso el plan se guarda afuera.
+- **Ventana de contexto** El texto que el modelo puede tener a la vista en una sola corrida. Es finita, y por eso el plan se guarda afuera.
 - **Fan-out / fan-in** El agente principal reparte subtareas y después junta los resultados.
 - **Lo que devuelve un subagente** Hallazgos destilados, no su historial completo.
+- **Por qué existe la figura** Un contexto propio por subtarea, y un solo lugar donde se juntan los resultados.
 
 `Anthropic, jun-2025`
 
@@ -239,11 +221,16 @@ Un subagente es un agente que otro agente crea para una parte del trabajo, con s
 
 ### Speaker notes
 
-Definir esto antes del diagrama de la lámina siguiente, que lo usa entero.
+Definir esto antes del diagrama de la lámina siguiente, que lo usa entero. La lámina es una definición conceptual a propósito: los tres términos valen para cualquier sistema multi-agente, no sólo para el que la lámina siguiente dibuja.
 
-El detalle de los 200.000 tokens explica por qué en el diagrama de [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system) la caja `Memory` está afuera del agente principal: el plan se escribe ahí antes de que exista ningún subagente, porque la ventana del lead no va a sobrevivir el loop.
+Los números y los nombres propios quedaron acá para no atar la definición a un proveedor. En el sistema de [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system), que es de donde sale el material, crear un subagente es literalmente una llamada a herramienta del agente principal, `run_subagent`, y su ventana de contexto trunca a partir de los 200.000 tokens. Ese segundo dato es el que explica por qué en el diagrama de la lámina siguiente la caja `Memory` está afuera del agente principal: el plan se escribe ahí antes de que exista ningún subagente, porque la ventana del lead no va a sobrevivir el loop.
+
+Si la sala pregunta si esto es propio de Anthropic, la respuesta honesta es que el mecanismo (crear un trabajador con contexto propio y pedirle un resultado destilado) es general, y que el tamaño exacto de la ventana y el nombre de la herramienta cambian con cada proveedor.
 
 ### Presenter feedback
+
+- [closed] 2026-08-27 — "«Qué es un subagente» no esta tan enfocada a Anthropic sino mas una definicion coceptual"
+  Resolution: La lámina 2.1 pasa de definición ilustrada con el caso de Anthropic a definición conceptual. Salieron del cuerpo los dos anclajes de proveedor: la llamada a herramienta `run_subagent` y el truncado a 200.000 tokens, que quedaban como si fueran propiedades del subagente y no de una implementación. El lead ahora dice lo que sí es general (crear un subagente es una acción del agente principal en marcha, no una pieza configurada antes) y la ventana de contexto se define por lo que importa, que es que sea finita. Suma una cuarta tarjeta, «Por qué existe la figura», que enuncia el para qué en abstracto: un contexto propio por subtarea y un solo lugar donde se juntan los resultados. Nada se perdió: los números y los nombres propios bajaron a notas, con el dato de los 200.000 tokens conservando su función, que es explicar por qué en el diagrama de la lámina siguiente la caja Memory está afuera del agente principal. Las notas suman además la respuesta a la pregunta que la lámina ahora invita: el mecanismo es general, y lo que cambia con cada proveedor es el tamaño de la ventana y el nombre de la herramienta. La atribución `Anthropic, jun-2025` se conserva en lámina porque el material sigue saliendo de ahí y la regla de casa es fuente visible.
 
 ---
 
@@ -279,13 +266,13 @@ emphasize: el rombo (lead arriba, tres subagentes en paralelo abajo); los self-l
 labels: Consulta, Lead agent (orchestrator), Memory (plan), Search subagent 1-3, Citations subagent, Informe final.
 -->
 
-**+90,2%** sobre un agente único, en la eval interna de Anthropic (prueba propia, sin rúbrica ni conjunto de prueba públicos). `Anthropic, jun-2025`
-
 ### Sources
 
 - `corpus/anthropic-multi-agent-research.web.md` — fig1 `fig1-architecture-overview.png`, transcripción completa; "a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval"; el registro marca que la eval es interna y no publica rúbrica ni conjunto de prueba.
 
 ### Speaker notes
+
+El número que la lámina ya no muestra, por si conviene decirlo: **+90,2% sobre un agente único**, en la eval interna de Anthropic. Es prueba propia, sin rúbrica ni conjunto de prueba públicos, así que se dice como lo que es o no se dice.
 
 Sobre "eval": es la prueba con la que un equipo mide a su propio sistema. Que sea interna significa que nadie de afuera puede repetirla, y por eso el 90,2% se cita como el número que [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system) reporta sobre sí misma. La configuración que lo produce es Opus 4 de lead con Sonnet 4 de subagentes.
 
@@ -294,6 +281,9 @@ El caso concreto que Anthropic da: pedir todos los miembros de directorio de las
 Los self-loops de cada subagente importan: cada uno itera adentro antes de devolver, y por eso devuelve un hallazgo y no su historial.
 
 ### Presenter feedback
+
+- [closed] 2026-08-27 — "Borrar «+90,2% sobre un agente único, en la eval interna de Anthropic (prueba propia, sin rúbrica ni conjunto de prueba públicos).»"
+  Resolution: Eliminado el +90,2% de la lámina 2.2, en los dos lugares donde estaba. Del cuerpo salió la línea entera con su atribución. Y del diagrama salió el rótulo «+90,2% sobre un agente único», que estaba dibujado adentro del SVG como título en rojo: no venía del ASCII sino que el renderizador lo había levantado de la prosa de la lámina, así que borrar el texto del cuerpo no lo habría sacado del dibujo. Se editó el SVG a mano y se recortó el viewBox 44 unidades desde arriba para cerrar el hueco que dejó el título; el encuadre pasa de un desbalance de 2,27× a 1,14×. El sello del SVG queda intacto porque el ASCII no cambió ni un carácter, así que el próximo Pulido no lo va a re-renderizar ni a pisar la edición. Se revisaron los otros ocho diagramas por el mismo motivo: ninguno lleva texto inyectado desde la prosa, todos sus rótulos vienen del ASCII. El número sobrevive en las notas del orador, con la salvedad de que es prueba propia sin rúbrica ni conjunto de prueba públicos, para que el presenter decida si lo dice.
 
 ---
 
@@ -593,7 +583,7 @@ Las dos se contestan con la misma pieza, y el resto de la clase se apoya en ella
 
 ### Speaker notes
 
-Lámina bisagra, simétrica a la 1.7. Sin ella la sala llega a la Task a mitad de la clase sin ver por qué el argumento se mueve de arquitectura a gobierno.
+Lámina bisagra. Sin ella la sala llega a la Task a mitad de la clase sin ver por qué el argumento se mueve de arquitectura a gobierno. Su par en la sección 1 se cortó, así que esta quedó sola haciendo ese trabajo: darle aire.
 
 Decirlo con esas palabras: hasta acá elegimos una forma de repartir trabajo. Lo que sigue es cómo se rinde cuenta de ese trabajo.
 
@@ -1868,6 +1858,32 @@ Dejar la lámina proyectada durante las preguntas.
 - **Fase 2 corrida sobre `fig3-clio-usage-embedding-plot.webp`, sin uso en lámina.** El registro advierte que no tiene ejes, leyenda ni conteos. Sus porcentajes de uso (10% software, 8% contenido técnico, 8% estrategias de crecimiento, 7% investigación académica, 5% verificación de información) salen de la prosa del artículo. Queda disponible si el presenter quiere una lámina sobre quién usa research multi-agente.
 
 # Cut material
+
+- **Lámina "1.5 La pregunta que sigue" (cortada a pedido del presenter, 2026-08-27).** Era la transición que cerraba la sección 1 y abría el desacuerdo entre Anthropic y Cognition que la sección 2 desarrolla. La sección baja a 4 láminas y cierra en "El cambio de modelo mental". El puente no se pierde: bajó verbatim a las notas de esa lámina, con la pregunta del paralelismo y las dos respuestas. Su par simétrico, la 3.1, queda sola haciendo ese trabajo de bisagra, y su nota lo dice. Archivo verbatim:
+
+  ## 5. La pregunta que sigue
+
+  ### Content
+
+  Si dirigir agentes se parece a dirigir un equipo, la primera decisión de diseño es la misma que en cualquier organización: **cuánto trabajo corre en paralelo**.
+
+  - **La respuesta ingenua** Más agentes en paralelo, más rápido.
+  - **La respuesta documentada** Depende del dominio, y las dos posiciones tienen evidencia.
+
+  ### Sources
+
+  - `corpus/cognition-dont-build-multi-agents.web.md`
+  - `corpus/anthropic-multi-agent-research.web.md`
+
+  ### Speaker notes
+
+  Lámina de transición corta. Sirve para avisar que lo que viene es un desacuerdo real entre dos equipos serios y no una encuesta de opciones.
+
+  Tiene su lámina simétrica en la apertura de la sección 3, que hace el mismo trabajo de bisagra hacia la tesis de la Task.
+
+  ### Presenter feedback
+
+  ---
 
 - **Lámina "1.2 Qué es un agente" (cortada a pedido del presenter, 2026-08-26, en el mismo pedido que movió siete láminas al Cut material).** El deck ya no define **agente**. El Goal de la sección 1 prometía dejarlo definido antes de cualquier argumento posterior y se reescribió; el multiplicador de 4× tokens sobrevive en 2.5, que es donde se gasta. La frase corta para decir en sala está en las notas de 1.1. Archivo verbatim:
 

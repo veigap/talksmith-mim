@@ -1032,3 +1032,21 @@ Reuse existing tags before inventing new ones. In use: slop-pattern, accuracy, s
   feedback: ""una empresa por empleado" cambialo por "un ticker (accion) por empleado""
   resolution: Milestone 5 de la lámina reescrito como "un ticker (acción) por empleado". El enunciado de la misión sigue diciendo "repartir las empresas"; avisar si también hay que cambiarlo.
   tags: [terminology, slide-content]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "4. El cambio de modelo mental"
+  feedback: "Borrar «La pregunta que sigue»"
+  resolution: Lámina "1.5 La pregunta que sigue" eliminada y archivada verbatim en Cut material. La sección 1 baja a 4 láminas y el deck a 42; no hubo renumeración porque era la última de su sección. Era la transición que cerraba la sección y abría el desacuerdo entre Anthropic y Cognition que la sección 2 desarrolla, así que el puente bajó verbatim a las notas de "El cambio de modelo mental", que ahora cierra la sección: la pregunta del paralelismo, el aviso de que lo que viene es un desacuerdo real entre dos equipos serios y no una encuesta de opciones, y las dos respuestas (la ingenua y la documentada). Barrido: la 3.1 era su par simétrico y su nota decía "simétrica a la 1.7", puntero que además estaba stale desde el corte de la ronda 8 porque la sección 1 nunca tuvo siete láminas; ahora dice que su par se cortó y que quedó sola haciendo el trabajo de bisagra. Ninguna otra referencia apuntaba a esta lámina.
+  tags: [slide-content, cut, length]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "1. Qué es un subagente"
+  feedback: "«Qué es un subagente» no esta tan enfocada a Anthropic sino mas una definicion coceptual"
+  resolution: La lámina 2.1 pasa de definición ilustrada con el caso de Anthropic a definición conceptual. Salieron del cuerpo los dos anclajes de proveedor: la llamada a herramienta `run_subagent` y el truncado a 200.000 tokens, que quedaban como si fueran propiedades del subagente y no de una implementación. El lead ahora dice lo que sí es general (crear un subagente es una acción del agente principal en marcha, no una pieza configurada antes) y la ventana de contexto se define por lo que importa, que es que sea finita. Suma una cuarta tarjeta, «Por qué existe la figura», que enuncia el para qué en abstracto: un contexto propio por subtarea y un solo lugar donde se juntan los resultados. Nada se perdió: los números y los nombres propios bajaron a notas, con el dato de los 200.000 tokens conservando su función, que es explicar por qué en el diagrama de la lámina siguiente la caja Memory está afuera del agente principal. Las notas suman además la respuesta a la pregunta que la lámina ahora invita: el mecanismo es general, y lo que cambia con cada proveedor es el tamaño de la ventana y el nombre de la herramienta. La atribución `Anthropic, jun-2025` se conserva en lámina porque el material sigue saliendo de ahí y la regla de casa es fuente visible.
+  tags: [slide-content, rewrite, too-academic]
+- talk: orquestacion-de-agentes
+  date: 2026-08-27
+  location: Slide "2. La forma que funciona"
+  feedback: "Borrar «+90,2% sobre un agente único, en la eval interna de Anthropic (prueba propia, sin rúbrica ni conjunto de prueba públicos).»"
+  resolution: Eliminado el +90,2% de la lámina 2.2, en los dos lugares donde estaba. Del cuerpo salió la línea entera con su atribución. Y del diagrama salió el rótulo «+90,2% sobre un agente único», que estaba dibujado adentro del SVG como título en rojo: no venía del ASCII sino que el renderizador lo había levantado de la prosa de la lámina, así que borrar el texto del cuerpo no lo habría sacado del dibujo. Se editó el SVG a mano y se recortó el viewBox 44 unidades desde arriba para cerrar el hueco que dejó el título; el encuadre pasa de un desbalance de 2,27× a 1,14×. El sello del SVG queda intacto porque el ASCII no cambió ni un carácter, así que el próximo Pulido no lo va a re-renderizar ni a pisar la edición. Se revisaron los otros ocho diagramas por el mismo motivo: ninguno lleva texto inyectado desde la prosa, todos sus rótulos vienen del ASCII. El número sobrevive en las notas del orador, con la salvedad de que es prueba propia sin rúbrica ni conjunto de prueba públicos, para que el presenter decida si lo dice.
+  tags: [slide-content, cut, visual]

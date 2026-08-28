@@ -1,6 +1,6 @@
 # memory.md — orquestacion-de-agentes
 
-**Current step:** 7 — Render complete (`html-strict`, cuarta corrida) · 50 láminas, seis audits en verde, render sin avisos
+**Current step:** 7 — Render complete (`html-strict`, quinta corrida) · 42 láminas de contenido + 7 separadores = 49; seis audits en verde, render sin avisos
 **Awaiting:** 2026-08-27 — Step 8 (Learnings), que es lo único que queda del workflow. Lo que sigue abierto NO se puede cerrar en esta sesión: las 3 directivas `generate-image`, la crítica ciega de los 9 diagramas y la revisión independiente de clasificación de las 43 láminas piden capacidades que la sesión no expone. Y dos decisiones son del presenter: el precio por millón de tokens de la lámina 2.5, y si la instancia de Atlas se resetea antes de dictar la misión (el vigía ya está creado desde el 2026-08-26).
 **Topic:** Orquestación de Agentes — cómo se organiza, dirige y gobierna un equipo de agentes AI; Paperclip (https://paperclip.ing) es el instrumento con el que se hace
 **Folder:** talks/orquestacion-de-agentes/
@@ -400,3 +400,15 @@
   OJO PARA EL DICTADO: el deck nombra CoWork una sola vez y no lo explica en ningun lado. OpenClaw sigue apareciendo en la cita de apertura (1.1, el setup de Hinkle) y en las notas de 5.3 (el CVE de OpenClaw). Que la analogia use una herramienta que el deck no presenta es una decision del presenter, que da esa clase en el mismo curso.
 - Files created/modified: draft.md (1 lamina reescrita, 1 bullet cerrado y espejado), final.md (206.781 bytes), output/slide-model.json, output/html/index.html, config/feedback-backlog.md (28 filas para este Talk).
 - Pending open questions: sin cambios. Ningun diagrama se re-renderizo.
+
+## 2026-08-27 - Step 5 (ronda 12) + re-render
+- Status: complete
+- Asks log: cuatro pedidos seguidos sobre la primera mitad del deck.
+- What was decided:
+  (1) CORTADA "1.5 La pregunta que sigue", archivada verbatim. Seccion 1 baja a 4 laminas y el deck a 42; no hubo renumeracion porque era la ultima de su seccion. Era la transicion que abria el desacuerdo Anthropic/Cognition, asi que el puente bajo verbatim a las notas de "El cambio de modelo mental", que ahora cierra la seccion. Barrido: la nota de la 3.1 decia "simetrica a la 1.7", puntero stale desde el corte de la ronda 8 (la seccion 1 nunca tuvo siete laminas); ahora dice que su par se corto y que quedo sola haciendo de bisagra.
+  (2) "QUE ES UN SUBAGENTE" (2.1) pasa de definicion ilustrada con el caso de Anthropic a definicion conceptual. Salieron del cuerpo `run_subagent` y el truncado a 200.000 tokens, que quedaban como si fueran propiedades del subagente y no de una implementacion. Suma una cuarta tarjeta, "Por que existe la figura". Los numeros y nombres propios bajaron a notas, con el dato de los 200.000 tokens conservando su funcion (explicar por que la caja Memory esta afuera del lead en el diagrama siguiente).
+  (3) y (4) FUERA EL +90,2%, EN LOS DOS LUGARES DONDE ESTABA. El presenter pidio primero sacarlo del cuerpo y despues del diagrama, y el segundo pedido fue necesario: el rotulo estaba dibujado ADENTRO del SVG como titulo en rojo, y NO venia del ASCII sino que el renderizador lo habia levantado de la prosa de la lamina. **Esto es importante para el futuro: borrar texto del cuerpo de una lamina NO lo saca del diagrama.** Se edito el SVG a mano y se recorto el viewBox 44 unidades desde arriba para cerrar el hueco; el encuadre pasa de 2,27x de desbalance a 1,14x. El sello del SVG queda intacto porque el ASCII no cambio, asi que el proximo Polish no lo re-renderiza ni pisa la edicion. Se revisaron los otros ocho diagramas por el mismo motivo: ninguno lleva texto inyectado desde la prosa.
+  DEFECTO PROPIO, atrapado por text_coverage: al re-extraer el lead de la 2.1 desde final.md, el script tomo solo la primera oracion y perdio la segunda. Corregido antes de renderizar. Es el segundo hallazgo real de ese audit en la sesion.
+  APRENDIDA LA LECCION DE LA RONDA ANTERIOR: los bullets se cerraron de abajo hacia arriba, asi que ninguna resolucion quedo pegada al bullet equivocado.
+- Files created/modified: draft.md (1 lamina cortada, 2 reescritas, 4 bullets cerrados y espejados), final.md (208.888 bytes), images/s2-2-1-orchestrator-worker.{svg,png} (editado a mano, sello conservado), output/slide-model.json (49), output/html/index.html, config/feedback-backlog.md (32 filas para este Talk).
+- Pending open questions: sin cambios.
