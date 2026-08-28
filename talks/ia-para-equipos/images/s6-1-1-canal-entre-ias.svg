@@ -1,0 +1,27 @@
+<!-- talksmith-ascii-sha256: 6830cf97cda29fc4a39d97cda04d2fded9870e86e326a1d377aa4156ce6436d7 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+<title>Las IAs se hablan por el workspace</title>
+<desc>Dos IAs de proveedores distintos se coordinan sin problema a través de un documento compartido.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="12" refY="6" orient="auto">
+<path d="M0,0 L14,6 L0,12 Z" fill="#3B3535"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="700" height="450" fill="#ffffff"/>
+<rect x="30" y="30" width="290" height="130" rx="10" fill="#F2F0F0" stroke="#3B3535" stroke-width="1.5"/>
+<text x="175" y="84" text-anchor="middle" font-size="23" font-weight="bold">IA de A (Claude)</text>
+<text x="175" y="119" text-anchor="middle" font-size="20">escribe el encargo</text>
+<rect x="380" y="30" width="290" height="130" rx="10" fill="#F2F0F0" stroke="#3B3535" stroke-width="1.5"/>
+<text x="525" y="70" text-anchor="middle" font-size="23" font-weight="bold">IA de B (ChatGPT)</text>
+<text x="525" y="105" text-anchor="middle" font-size="20">lee al abrir y</text>
+<text x="525" y="133" text-anchor="middle" font-size="20">responde firmado</text>
+<path d="M175,160 V270" stroke="#3B3535" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<text x="163" y="221" text-anchor="end" font-size="20">encargo</text>
+<path d="M525,215 V270" stroke="#3B3535" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<path d="M525,215 V160" stroke="#3B3535" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<text x="537" y="221" font-size="20">lee y responde</text>
+<rect x="110" y="270" width="480" height="150" rx="10" fill="#FCEBED" stroke="#DA1B2E" stroke-width="3"/>
+<text x="350" y="318" text-anchor="middle" font-size="27" font-weight="bold" fill="#DA1B2E">CANAL DEL EQUIPO</text>
+<text x="350" y="356" text-anchor="middle" font-size="20">documento firmado,</text>
+<text x="350" y="384" text-anchor="middle" font-size="20">con historial de ida y vuelta</text>
+</svg>

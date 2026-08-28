@@ -888,3 +888,147 @@ Reuse existing tags before inventing new ones. In use: slop-pattern, accuracy, s
   feedback: "cambiemos «OpenClaw es un empleado, Paperclip es la compañía.» por CoWork y sin persona quien lo diga a yo"
   resolution: La lámina 4.2 pasa de cita ajena a afirmación del presenter. El cuerpo queda en «CoWork es un empleado, Paperclip es la compañía.», sin comillas, sin blockquote, sin atribución y sin la etiqueta `Paperclip, ago-2026`. El título de la lámina pasa a "CoWork y Paperclip". Cambia también la plantilla, de `quote` a `statement`, y no es cosmético: el catálogo define la diferencia por de quién son las palabras, y dice explícitamente que enunciar una afirmación propia envuelta en comillas es una atribución falsa que la audiencia lee como cita. Con la línea en primera persona, `quote` sería exactamente ese error. Entra en `statement` sin problema: nueve palabras contra el tope de ~16 que esa plantilla admite por ser a sangre y no achicar el cuerpo. Trazabilidad conservada: las Sources siguen citando los dos registros y ahora dicen en negrita que la lámina ADAPTA el testimonio de Resolver Vicky, cambiando OpenClaw por CoWork y quitando la atribución; las notas del orador abren avisando que la línea es del presenter y no una cita, con el original en inglés intacto y su fuente linkeada. Es el mismo criterio que el deck ya usó con «Tasks con dueño, no mensajes con onda», que también está adaptada y marcada como tal. Las notas suman además por qué la analogía aguanta el cambio de producto: el argumento no es sobre la herramienta sino sobre el nivel, así que sirve con cualquier runtime que la sala conozca. Se cae, por innecesaria, la advertencia sobre el muro de testimonios como evidencia débil: ya no se está citando a nadie.
   tags: [slide-content, rewrite, sources, tone]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Agenda
+  feedback: ""Los "qué pasa si..."" cambialo por "Qué pasa si queremos extender estos conceptos a nivel organizacion?""
+  resolution: Sección 2 renombrada en la agenda y en su encabezado (con signos de apertura y tilde).
+  tags: [rename, positioning]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Agenda
+  feedback: ""La misión: Faro es de Atlas" cambialo por "La misión: Faro Enterprise""
+  resolution: Sección 7 renombrada en la agenda y en su encabezado. Ojo: el enunciado (missions/Enterprise/mission.md) sigue titulado "Faro es de Atlas"; decidir si también se renombra.
+  tags: [rename, positioning]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. La escalera de las clases anteriores"
+  feedback: ""responde de memoria; no ve tu mundo" cambialo por "La IA responde de su memoria de entrenamiento, no basado en los documentos reales actualizados""
+  resolution: Rótulo del peldaño CHAT SOLO reescrito en el diagrama (en dos líneas por ancho).
+  tags: [slide-content, rewrite, terminology]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. La escalera de las clases anteriores"
+  feedback: ""lee y actúa: noticias, mail, calendario" cambialo por "lee y actúa utilizando herramientas reales: noticias, mail, calendario y aplicaciones en general""
+  resolution: Rótulo de CONECTORES reescrito con las herramientas reales y "aplicaciones".
+  tags: [slide-content, rewrite, terminology]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. La escalera de las clases anteriores"
+  feedback: ""guias de trabajo invocables, permiten reutilizar trabajo pasado repetitivo""
+  resolution: Rótulo de HABILIDADES reemplazado por esa definición.
+  tags: [slide-content, rewrite, terminology]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. La escalera de las clases anteriores"
+  feedback: ""trabaja solo, con cadencia fija" cambialo por "La IA deja de ser reactiva y pasa a ser proactiva (+ autonomía)""
+  resolution: Rótulo de TAREAS PROGRAMADAS reescrito.
+  tags: [slide-content, rewrite, terminology]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. La escalera de las clases anteriores"
+  feedback: ""baja a tus carpetas y archivos reales" cambialo por "baja a tus carpetas y trabaja con archivos reales de tu computadora""
+  resolution: Rótulo de COWORK reescrito.
+  tags: [slide-content, rewrite, terminology]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Cada pieza, su escenario"
+  feedback: ""Se agregan de la biblioteca y se autorizan una vez" no es una explicacion de como se usa, es una explicacion burda de como se configuran y como se manejan sus permisos"
+  resolution: Celda de uso de Conectores reescrita como uso real: "Se pide en el chat; la IA llama a la app conectada".
+  tags: [slide-content, rewrite, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Cada pieza, su escenario"
+  feedback: "la memoria se puede pedir en cualquier idioma, no solo el castellano. se verifica en un chat nuevo es solo una buena practica que no hace al uso esencial"
+  resolution: Celda de Memoria reescrita a "Se le pide que recuerde, en lenguaje natural"; la verificación en chat nuevo bajó a las notas como buena práctica.
+  tags: [slide-content, rewrite, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Cada pieza, su escenario"
+  feedback: ""Armá el reporte con nuestro formato" cambialo por "/reporte-semanal -> Arma el reporte utilizando los conectores financieros, luego escribilos en un archivo y envialo por Gmail a colegas""
+  resolution: El ejemplo de Habilidades ahora es el comando `/reporte-semanal` con su flujo completo (conectores financieros, archivo, Gmail).
+  tags: [slide-content, rewrite, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Cada pieza, su escenario"
+  feedback: ""Instrucciones escritas una vez, se invocan por nombre" cambialo por "Flujos de trabajo enteros, invocados con un solo comando""
+  resolution: Celda de uso de Habilidades reescrita.
+  tags: [slide-content, rewrite, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Cada pieza, su escenario"
+  feedback: ""Se describe el trabajo y la cadencia; se prueba con Run now" cambialo por "Se describe una secuencia de pasos -puede ser invocando un skill o a traves de un prompt que reutiliza skills (o no)-, luego se ejecuta solo.""
+  resolution: Celda de Tareas programadas reescrita; el Run now bajó a las notas como buena práctica.
+  tags: [slide-content, rewrite, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Cada pieza, su escenario"
+  feedback: ""La app de escritorio, sobre una carpeta concedida" cambialo por "Paramos a Claude/ChatGPT en una carpeta para que analice, edite y cree archivos""
+  resolution: Celda de Cowork reescrita.
+  tags: [slide-content, rewrite, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "3. Plugins: el paquete"
+  feedback: "Poner conectores de ventas de ejemplo (Apollo, Canva, Gmail, Claude in Chrome) + skills /outreach-diario, /trend-semanales y /engagement-linkedin + el empaquetado en Plugin para evolucionar y compartir esa forma de trabajar (o proveerla como servicio a clientes)"
+  resolution: Lámina reescrita con el ejemplo de ventas completo: los cuatro conectores, las tres skills con sus pipelines paso a paso y el remate del paquete compartible o vendible como servicio. Notas actualizadas: recorrer /outreach-diario en voz alta.
+  tags: [expand, slide-content]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. ...quiero editar un archivo con un colega"
+  feedback: "agregar un estimado de tiempo perdido en tareas de transmision/descarga/apertura/carga al chat, esfuerzo cognitivo de comparar versiones, reversion, costo de almacenamiento; y el estimado *compuesto* de años sin solución superadora"
+  resolution: Dos ítems nuevos: "el costo de cada vuelta" (el desglose completo, 10-15 min por ciclo) y "el costo compuesto" (una hora semanal por persona, más de una semana laboral al año por archivo). Notas: los números son ilustrativos y se arman en vivo con la sala, componiendo ciclos × semanas × años.
+  tags: [expand, slide-content, add-visual]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. Las necesidades, destiladas"
+  feedback: "agregar una frase que plantee un objetivo: sistema centralizado accesible desde cualquier dispositivo o IA, compartir selectivo decidido por el usuario, y repositorio compartido para las organizaciones"
+  resolution: Frase-objetivo agregada en negrita al pie de la lámina, con la explicación del compartir selectivo en las notas.
+  tags: [slide-content, positioning]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "3. La tabla de herramientas"
+  feedback: "tambien agregar que cada proveedor de IA tiende a evitar que estas funcionalidades puedan ser compartidas para evitar la fuga de usuarios"
+  resolution: El encabezado de la lámina ahora trae la lectura de incentivos (a cada proveedor le conviene que nada se comparta fuera de su plataforma), y las notas la desarrollan: la columna Cross-AI no está vacía por accidente.
+  tags: [slide-content, positioning]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "1. Un repositorio que no depende de nada tuyo"
+  feedback: "en el grafico, cada persona tambien tiene que tener su propio repositorio que puede elegir compartir selectivamente con el equipo (consideracion de seguridad importante)"
+  resolution: Diagrama redibujado con la capa de repositorios personales y la flecha de "comparte selectivamente" hacia el repositorio del equipo; ítem nuevo en la lámina y notas con "nada se comparte por defecto".
+  tags: [visual, slide-content, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "4. Demo: dos IAs, un documento"
+  feedback: "la demo en vivo la hago yo como presentador usando claude en mi computadora y chatgpt en mi celular"
+  resolution: Demo reescrita para un solo presentador: Claude en la computadora proyectada, ChatGPT en el celular; suma la prueba cross-device a la cross-AI y el guion de notas quedó paso a paso con esa mecánica.
+  tags: [rewrite, slide-content]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "3. Repaso: subagentes, delegar hacia adentro"
+  feedback: "aclarar que esta slide es de repaso"
+  resolution: Título cambiado a "Repaso: subagentes, delegar hacia adentro" y primera línea en negrita marcándolo como repaso que se refresca porque la misión los usa.
+  tags: [positioning, slide-content]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "4. Lo que armaron es un sistema multi-agente"
+  feedback: "no mezclar subagentes aca porque confunde: los sub-agentes son multiagente a nivel individual; el sistema colaborativo es cuando el agente de una persona se comunica con el de otra, o cuando los agentes de una misma persona (su claude y su chatgpt) comparten conocimiento y se comunican a través de él, en vivo o asincrónico (lo más común, seguro y trazable)"
+  resolution: Lámina reescrita con los dos niveles (individual con subagentes vs colaborativo) y el ítem "en vivo o asincrónico"; los subagentes salieron del diagrama, que ahora muestra solo el nivel colaborativo. Notas reescritas para separar los niveles.
+  tags: [rewrite, restructure, accuracy]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "4. Lo que armaron es un sistema multi-agente"
+  feedback: "agrega una slide posterior: si no somos programadores no queremos autonomía 100% sin supervisión humana por más cool que parezca; trae problemas y es difícil de hacer funcionar bien; con versionado podemos revertir errores y se puede hacer con tareas programadas"
+  resolution: Lámina nueva 6.5 "Autonomía, con supervisión": la autonomía total no es el objetivo, el versionado como red de seguridad, y la dosis justa (tareas programadas acotadas + revisión humana).
+  tags: [add-slide, slide-content]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "5. Autonomía, con supervisión"
+  feedback: "agregar tambien que la autonomía es algo que se obtiene incrementalmente con la correcta evolucion y supervision del sistema, de la mano de la práctica y el aumento del expertise que construyen los miembros de la organización a raíz del uso de herramientas de IA"
+  resolution: Ítem nuevo "La autonomía se gana de a poco" con esa idea; las notas suman la trayectoria de las dos curvas (evolución supervisada del sistema + expertise de la gente) como lo que permite soltar la mano gradualmente.
+  tags: [slide-content, expand]
+- talk: ia-para-equipos
+  date: 2026-08-27
+  location: Slide "2. Los siete milestones"
+  feedback: ""una empresa por empleado" cambialo por "un ticker (accion) por empleado""
+  resolution: Milestone 5 de la lámina reescrito como "un ticker (acción) por empleado". El enunciado de la misión sigue diciendo "repartir las empresas"; avisar si también hay que cambiarlo.
+  tags: [terminology, slide-content]

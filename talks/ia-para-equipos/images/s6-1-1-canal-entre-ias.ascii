@@ -1,0 +1,15 @@
+ IA de A (Claude)         IA de B (ChatGPT)
+ escribe el encargo       lee al abrir y
+        |                 responde firmado
+        |                        |
+        +-----------+------------+
+                    |
+            CANAL DEL EQUIPO
+         documento firmado, con
+        historial de ida y vuelta
+
+<!-- ascii-note:
+intent: mostrar a dos IAs de proveedores distintos coordinándose por un documento compartido
+emphasize: el canal como punto de encuentro; composición compacta y vertical (relación de aspecto cercana a 1.6:1, nunca apaisada extrema) con tipografía grande para proyección
+labels: IA de A, IA de B, canal del equipo
+-->

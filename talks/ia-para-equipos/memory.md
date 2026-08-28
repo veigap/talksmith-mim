@@ -1,6 +1,6 @@
 # memory.md — ia-para-equipos
 
-**Current step:** 7 — Render complete (html-strict) · deck en `output/html/index.html` (29 láminas); a la espera del Paso 8 (Aprendizajes)
+**Current step:** 8 — Learnings complete (workflow terminado)
 **Topic:** IA para equipos de trabajo — Día 5 del MiM ("Cowork for the Enterprise"): de la automatización personal a la IA compartida a nivel organización.
 **Folder:** talks/ia-para-equipos/
 **Started:** 2026-08-25
@@ -55,36 +55,67 @@ Sesión presencial de 3.5 h (viernes 28/8 según README del repo), misión inclu
 
 ## 2026-08-25 — Step 4 (Draft)
 - Status: complete
-- What was decided: borrador completo escrito de punta a punta — 7 secciones + Conclusions, 22 láminas, siguiendo el arco del briefing. Thesis y agenda redactadas; frontmatter completo (3.5 h, viernes 28/8, presentadores Paulo Veiga, Marco Sorondo y Claudio Righetti).
-- Key inputs: los 9 registros de corpus; los dos hallazgos de contraste Projects (RAG + permisos) a validar en Review.
-- Files created/modified: `draft.md` (617 líneas, 22 láminas, 0 bullets de feedback pendientes).
-- Pending open questions: cerrar el Paso 4 nunca se registró en la sesión previa; el borrador quedó listo pero sin señal de "listo" del presentador. Validar en Review los dos claims de contraste (Claude Projects con RAG/permisos; ChatGPT Projects con edit/chat desde oct 2025).
+- Asks log:
+  - 2026-08-25 — "class / fecha / modo" → "IA para equipos de trabajo" · "Viernes 28 de agosto de 2026" · modo B
+- What was decided: draft completo en modo B; pusheado a pedido del presenter antes del pase del Composer (pendiente).
+- Key inputs: corpus (9 registros) + estructura acordada en conversación.
+- Files created/modified: draft.md
+- Pending open questions: pase del Composer sin correr.
 
 ## 2026-08-25 — Step 5 (Review)
-- Status: in_progress (ronda 1)
-- What was decided: el presentador pidió pasar a Review y luego a Polish. Vista HTML en vivo disparada en segundo plano (render html-strict desde draft.md con /usr/bin/python3, que tiene jinja2; el python3 por defecto de homebrew 3.14 no lo tiene).
-- Pending open questions: esperar feedback del presentador o señal de "listo" para congelar draft.md y correr Polish.
-- What was decided (cierre): el presentador revisó los dos puntos de contraste Projects (3.2 y 3.3) y aprobó ("perfecto"); pidió pasar a Polish. Los dos puntos de contraste ya estaban correctos en el draft (doc oficial de julio incorporada al redactar). draft.md congelado. Vista HTML en vivo (draft) renderizada: `output/html/index.html`, 29 láminas (cover + 7 roadmaps + 21 de contenido).
-
-## 2026-08-25 — Step 6 (Polish)
 - Status: complete
-- What was decided: `cp draft.md final.md`; 2 diagramas ASCII dibujados a SVG+PNG con crítica ciega; `final.md` limpiado.
-- Key inputs: `final.md` (byte-copia de draft.md); 2 fences ascii render-driving (láminas 3.1 y 4.4).
-- Diagramas: `s3-1-1-conocimiento-estatico-dinamico` (limpio tras 1 revisión — colisión de labels de rama con las flechas, corregida; aspect ok) y `s4-4-1-ias-convergen-conocimiento` (limpio al primer intento; aspect ok). Ambos SVG estampados con su sha256; PNG deliverables presentes. Refs en final.md reescritas a `.png` (Keynote-safe); 0 refs `.svg`.
-- Feedback: rescue-open sin bullets `[open]`; strip_feedback quitó 31 bloques (9 labels de párrafo). 0 campos Presenter feedback en final.md.
-- Degradación declarada (no defecto): sin capacidad de generación de imágenes en esta sesión → las 2 directivas `<!-- generate-image -->` (láminas 2.1 y 4.3) quedan SIN cumplir; las láminas conservan su texto; las directivas siguen en draft.md y final.md para una futura corrida con capacidad de imagen.
-- Entorno: el pipeline de Polish corre con `/usr/bin/python3` (tiene cairosvg+jinja2; rasterize.py sortea el bloqueo SIP de libcairo cargando el dylib de homebrew por ruta absoluta). El `python3` por defecto (homebrew 3.14) NO tiene esos módulos. Venv de respaldo en `~/.talksmith-venv` (cairosvg+jinja2+pillow, requiere DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib).
-- final.md: 557 líneas, 7 secciones + Conclusions, 22 láminas, 2 refs de imagen que resuelven, sin riesgos setext.
-- Files created/modified: `final.md` (creado + limpiado); `images/s3-1-1-*.{svg,png}`, `images/s4-4-1-*.{svg,png}`; `images/.critique/*`.
-- Pending open questions: decisión de Render (Paso 7) — estilo o saltear.
+- Asks log:
+  - 2026-08-25 — "feedback por chat (misión): skill del pasante" → aplicado (M4 nuevo en misión + lámina 8.2 + corpus)
+  - 2026-08-25 — "feedback por chat: comunicación entre IAs, tareas programadas, subagentes, lectura multi-agente" → aplicado (misión: canal en M5, M6 piloto automático, Extra cartelera; draft: sección 6 nueva "El sistema multi-agente", renumeración 7/8)
+  - 2026-08-25 — "topología de workspaces para inter-grupos (¿por grupo + cartelera común, o único?)" → pending
+  - 2026-08-27 — "feedback por chat: reestructura de la mitad frontal" → aplicado: draft reescrito completo. Nueva estructura: 1 Recap uso personal (escalera + tabla de ejemplos por pieza + plugins repaso + Faro hasta hoy) · 2 Los "qué pasa si" (bucle WhatsApp/Drive, revertir/dispositivos, compartir memoria/skills, cambiar de IA, caso límite con lámina propia) · 3 Lo que hace falta (necesidades destiladas, Projects 2026, tabla grande con fila OpuLens) · 4 La solución superadora (repositorio independiente, qué entra, gramática) · 5 OpuLens (cierre nuevo: "los qué pasa si, resueltos") · 6 multi-agente · 7 misión. Niveles de adopción a Cut material; plugins al recap; misión pasa a sección 7.
+- What was decided: (2026-08-27, por chat) el incidente del M3 pasa de saboteador secreto a error honesto de uno de los dos empleados (moraleja blameless); producción con 2 tickers, uno por empleado (YPF/Vista; Tenaris con más empleados); lámina nueva de repaso .md en la sección 4.
+- Key inputs: desrobotizar aplicado a mission.md (43/50); 4 rondas de feedback en draft (13+5+4+2 viñetas) todas cerradas y espejadas.
+- Files created/modified: missions/Enterprise/mission.md, draft.md, corpus/mission-faro-es-de-atlas.md.md
+- Pending open questions: topología inter-grupos; texto de la skill auditar-pulso a precargar; pase del Composer.
 
-## 2026-08-25 — Step 7 (Render)
+## 2026-08-28 — Step 6 (Polish)
 - Status: complete
-- What was decided: el presentador eligió **html-strict** (las opciones pptx no corren acá: sin Cowork).
-- Key inputs: `final.md`; `output/slide-model.json` (modelo final, estampado desde final.md).
-- Output: `talks/ia-para-equipos/output/html/index.html` (deck Reveal.js autocontenido, 548 KB, **29 láminas** = 7 separadores + 20 de contenido + "¿Preguntas?" + placa de conclusiones). Índice de decks escrito a `talksmith-index.html` (el `index.html` raíz es hecho a mano, sin marcador talksmith → intacto, correcto).
-- Crítica visual: 1 pasada de clasificación sobre las 20 láminas de contenido (ciega, en paralelo). 16 confirmadas; 4 ajustadas: "El estándar existe hace décadas" (titular muy largo → layout que entra), "Dos tipos de conocimiento" y "El conocimiento se comparte a través de las IAs" (se colocó el diagrama al lado del contenido), y ajustes de metadata sin cambio visible en Colaboradores / El encargo del jefe / El dinámico sigue abierto / Empaquetar el trabajo de Faro.
-- Diferido para revisión (no bloqueante): láminas 5 ("Todo depende de una persona") y 15 ("Versiones") esperan ilustración sin generar (las 2 directivas generate-image) → renderizan solo texto por ahora.
-- Nota: ~mitad de las láminas de contenido usan grilla de tarjetas; es inherente al material (secuencias de conjuntos de conceptos rotulados), cada una re-verificada como correcta, no artefacto de default. Variedad visual = edición de contenido en final.md + re-render, si se quiere.
-- Files created/modified: `output/html/index.html`, `output/slide-model.json`, `talksmith-index.html`.
-- Pending open questions: Paso 8 (Aprendizajes) — decisiones de promoción.
+- Asks log:
+- What was decided: final.md derivado de draft.md y limpiado.
+- Key inputs: 5 bloques ASCII; 2 directivas generate-image.
+- Files created/modified: final.md; images/ (5 SVG + 5 PNG + sidecars); images/.critique/ (logs y PNGs de crítica).
+- Pending open questions: s1-1-1-escalera-uso-personal quedó unresolved tras 2 iteraciones (defecto menor: el cabezal de la flecha del eje vertical no lee claramente "hacia arriba"; causa probable marker orient=auto sobre chevron pre-rotado; fix sugerido: cabezal como path explícito sin marker). Log en images/.critique/s1-1-1-escalera-uso-personal.md. Los otros 4 bloques clean on first pass (s2-1-1, s4-1-1, s6-1-1, s6-4-1). Las 2 directivas generate-image (s2-5 silla vacía, s4-4 capas de versiones) quedaron sin generar: la sesión no expone capacidad de generación de imágenes; las láminas conservan su texto.
+
+## 2026-08-28 — Step 7 (Render)
+- Status: complete
+- Asks log:
+  - 2026-08-28 — "¿estilo de render?" → "html-strict"
+- What was decided: render html-strict.
+- Key inputs: final.md (48725 bytes, sha e3ab222a759f…), slide-model.json (36 slides).
+- Files created/modified: output/slide-model.json (FILL manual + fix: lámina del bucle reclasificada de content+cards+image con 1 card a content-image con 2 facts, tras fallo de degenerate_enum), output/html/index.html (940KB).
+- Pending open questions: la tabla grande (3.3) se modeló como comparison de 7 columnas (el contrato sugiere 2-3): verificar visualmente que no desborde; reveal:together aplicado. Export a PDF pendiente si se pide (chrome headless con reintentos).
+
+## 2026-08-28 — Ronda post-render (feedback por chat, 9 ítems)
+- Aplicado sobre draft+final+modelo+deck: barra vacía de la escalera resuelta (fact con contenido); láminas "me quiero cambiar" y "cómo se trabaja adentro" pasadas a icon-list (grilla 2x3 asimétrica); título "Projects: la solución a medias (y cerrada a propósito)..."; tabla con Notion (solo .md, muy limitado) y Drive (versiona a medias según archivo, autoría parcial, muy lento); láminas nuevas "Git y GitHub: la solución de los programadores" + statement "Lo que necesitamos"; canal s6-1-1 re-estilado (tipografía 11.5→22 en flechas, clean); lámina nueva "Arquitecturas multi-agente" (5 diseños, process); "Lo que van a armar es un sistema multi-agente" (futuro) con diagrama s6-5-1 nuevo (tareas programadas dentro de cada dupla, clean 1ª iteración; s6-4-1 viejo movido a _to_delete/); ítem "Empezar simple" en Autonomía. Deck re-renderizado: 39 slides, audits ok.
+
+## 2026-08-28 — Ronda "Equipos aumentados" (feedback por chat)
+- Título de la clase: "Equipos aumentados: colegas humanos, colegas artificiales" (elegido entre 4 propuestas; frontmatter + modelo).
+- Escenarios de la sección 2 numerados en el título ("Escenario N: ...") para que las referencias de 3.1 cierren.
+- Sección 6 renombrada "Sumando múltiples agentes a nuestro equipo" y reordenada en 9 láminas: Repaso .md (movida desde la sección 4) → CLAUDE.md: agentes como carpetas (NUEVA: el archivo es su cerebro, la carpeta su espacio/memoria; highlight "dar de alta un colega artificial es escribirle su CLAUDE.md y darle una carpeta") → Repaso subagentes → Arquitecturas → Los agentes se comunican a través de un medio (NUEVA: principio general; misma computadora = carpeta común; personas distintas = nube: OpuLens u otra de la tabla) → Las IAs se hablan por el workspace → Tareas programadas que hablan con el workspace (renombrada) → Lo que van a armar → Autonomía.
+- Pasada narrativa "colegas": tesis reescrita (colega artificial del equipo), highlight en Faro hasta hoy ("el primer colega artificial que contrataron"), Escenario 5 como el colega humano del que todo depende, fact del "punto de encuentro del equipo aumentado" en 4.1, "Faro pasa a ser un colega de Atlas" en 7.1, highlight de cierre en Conclusiones.
+- Deck re-renderizado: 41 slides, audits ok.
+
+## 2026-08-28 — Ronda interacción + quizzes + objetivos
+- 4 láminas de interacción (1-4 de las 5 propuestas): "¿Cuál usaste esta semana?" (1.9, statement), "Confesionario de versiones" (2.2, 2 cards), "¿De qué depende tu equipo?" (2.7, statement, siembra la prueba de fuego), "¿Qué usa tu equipo hoy?" (3.4, statement post-tabla).
+- Ejemplo Talksmith en el repaso de subagentes (fila nueva + notas meta: "el deck que están viendo es el resultado de esa arquitectura").
+- "Objetivos de la clase" como primera lámina tras la portada, sin pill (icon-list de 4 objetivos, uno por tramo del arco).
+- Quizzes de repaso (template quiz con reveal): ronda de 5 antes de la escalera (chat solo, conectores, habilidades, tareas, Cowork; memoria excluida a pedido; correctas en posiciones variadas), quiz de plugins (puente a 1.11), quiz de formato .md (abre sección 6), quiz de CLAUDE.md, y ronda rápida de 4 sin opciones para subagentes (qué es / cómo se creaba / con quién se comunica / cuánto dura ZZZ, con la nota "los subagentes no se hablan entre sí: esa limitación es la que el workspace supera").
+- Deck re-renderizado: 58 slides, audits ok. Los diagramas re-anclados a ids s1-7-1, s6-12-1, s6-14-1 (sin re-render, digests intactos).
+
+## 2026-08-28 — Step 8 (Learnings)
+- Status: complete
+- Asks log:
+  - 2026-08-28 — "¿promover regla de terminología? ¿promover a knowledge-library?" → "no hay aprendizajes, promovelo a knowledge library"
+- What was decided: sin promoción de reglas a learnings.md; Talk promovida a la knowledge-library.
+- Key inputs: corpus + final.md + imágenes.
+- Files created/modified: knowledge-library/equipos-aumentados-y-conocimiento-compartido/ (nuevo, con 2 diagramas), knowledge-library/opulens-workspace-compartido/ (nuevo), knowledge-library/arquitecturas-multiagente-y-autonomia/ (nuevo, con 2 diagramas), mision-faro-el-caso-del-curso/index.md (extendido: Parte 3), plugins-y-extensiones-de-claude/index.md (extendido: lectura de equipo + límite cross-AI). PDF exportado: output/equipos-aumentados.pdf (59 páginas; el export de chrome sigue intermitente, salió al 4º intento).
+- Pending open questions: ver # Open questions de final.md (workspace demo, seeding, topología inter-grupos, README del repo desactualizado).
+
+## Nota de merge (2026-08-28)
+Hubo una historia paralela: una sesión en la máquina de Paulo (commits del 25/8, "Update teminology" / "ai for teams") corrió Review→Polish→Render sobre el draft temprano de 22 láminas y dejó 2 diagramas propios (`images/s3-1-1-conocimiento-estatico-dinamico.*`, `images/s4-4-1-ias-convergen-conocimiento.*`) y un deck de 29 láminas. Esta línea (58 láminas) la supersede por completo; en el rebase se conservó la nuestra para final.md, memory.md y el deck. Los 2 diagramas de esa corrida quedaron en images/ sin referenciar: candidatos a _to_delete si Marco confirma.

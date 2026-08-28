@@ -1,0 +1,22 @@
+ CHAT SOLO      responde de su memoria de entrenamiento,
+                no de documentos reales actualizados
+    |
+ + CONECTORES   lee y actúa con herramientas reales:
+                noticias, mail, calendario, aplicaciones
+    |
+ + MEMORIA      retiene preferencias y contexto entre chats
+    |
+ + HABILIDADES  guías de trabajo invocables;
+                reutilizan trabajo repetitivo
+    |
+ + TAREAS       la IA deja de ser reactiva y pasa
+   PROGRAMADAS  a ser proactiva (+ autonomía)
+    |
+ + COWORK       baja a tus carpetas y trabaja con
+                archivos reales de tu computadora
+
+<!-- ascii-note:
+intent: reconstruir la escalera del curso: cada clase agregó una capa sobre el chat pelado
+emphasize: el orden ascendente; cada peldaño suma al anterior
+labels: chat solo, conectores, memoria, habilidades, tareas programadas, Cowork
+-->

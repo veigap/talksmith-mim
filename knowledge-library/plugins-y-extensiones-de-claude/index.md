@@ -5,7 +5,10 @@ sources:
   - talk: claude-cowork-part2
     date: 2026-08-11
     contributed: Los cuatro componentes de un plugin con la pregunta práctica que responde cada uno, el criterio de elección por trabajo concreto, la revisión previa a instalar, las cuatro políticas de administración por organización, los once plugins oficiales de Anthropic y el estado del directorio.
-last_updated: 2026-08-11
+  - talk: ia-para-equipos
+    date: 2026-08-28
+    contributed: La lectura de equipo del plugin (un conjunto de conectores y skills que replican una forma de trabajar), el ejemplo completo de ventas con tres skills encadenadas, y el límite cross-AI (los plugins no cruzan de proveedor; el conocimiento del equipo va al workspace neutral).
+last_updated: 2026-08-28
 ---
 
 # Plugins y extensiones de Claude
@@ -99,3 +102,8 @@ Además de extender capacidades, es el mecanismo de **persistencia**: los archiv
 - [`../../talks/claude-cowork-part2/research/corpus/manage-org-plugins.web.md`](../../talks/claude-cowork-part2/research/corpus/manage-org-plugins.web.md). Las cuatro políticas de administración y el ajuste por grupo.
 - [`../../talks/claude-cowork-part2/research/corpus/cowork-plugins-blog.web.md`](../../talks/claude-cowork-part2/research/corpus/cowork-plugins-blog.web.md). Los once plugins oficiales con su función.
 - [`../../talks/claude-cowork-part2/research/corpus/plugins-directory.web.md`](../../talks/claude-cowork-part2/research/corpus/plugins-directory.web.md). Proceso de revisión, insignia Anthropic Verified y advertencia sobre plugins de la comunidad.
+
+
+## La lectura de equipo (y el límite cross-AI)
+
+Definición de trabajo del Día 5: *un plugin es un conjunto de conectores y skills que, en su conjunto, permiten replicar una forma de trabajar con varios procesos*. El ejemplo desplegado: un equipo de ventas con Apollo, Canva, Gmail y Claude in Chrome como conectores, y tres skills que los orquestan (`/outreach-diario`: nicho → empresas con Apollo → 100 contactos → email personalizado por contacto → formato de marca en Canva → envío por Gmail; `/trends-semanales`; `/engagement-linkedin`). Empaquetado, ese sistema evoluciona en un lugar y se comparte con colegas, o se provee como servicio a clientes. El límite que define dónde usarlo: los plugins son una pieza de Claude y no cruzan a otra IA — en un equipo multi-IA el plugin distribuye la operatoria de quienes usan Claude, y el conocimiento vive en el workspace que todos alcanzan (ver [`../equipos-aumentados-y-conocimiento-compartido/index.md`](../equipos-aumentados-y-conocimiento-compartido/index.md)).

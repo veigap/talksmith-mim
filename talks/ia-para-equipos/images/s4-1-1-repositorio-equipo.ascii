@@ -1,0 +1,18 @@
+   PERSONA A          PERSONA B          PERSONA C
+   + Claude           + ChatGPT          + otra IA
+      |                  |                  |
+ [repositorio       [repositorio      [repositorio
+   personal]          personal]         personal]
+      |                  |                  |
+       \    comparte  |  selectivamente   /
+        +----------------+----------------+
+                         |
+              REPOSITORIO DEL EQUIPO
+           conocimiento, archivos y
+          funcionalidades compartidos
+
+<!-- ascii-note:
+intent: cada persona tiene su repositorio propio y decide qué comparte; lo compartido converge en el repositorio del equipo
+emphasize: los repositorios personales como capa intermedia; la flecha de compartir selectivo hacia el repositorio del equipo
+labels: personas con IAs distintas, repositorio personal de cada una, compartir selectivo, repositorio del equipo
+-->

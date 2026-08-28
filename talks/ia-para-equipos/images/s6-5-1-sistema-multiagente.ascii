@@ -1,0 +1,14 @@
+    empleado A + Claude           empleado B + ChatGPT
+  con sus tareas programadas    con sus tareas programadas
+   (resumen de actividad)        (vigía de cambios)
+             |                            |
+             +------------+---------------+
+                          |
+                WORKSPACE COMPARTIDO
+            documentos - canal - actividad
+
+<!-- ascii-note:
+intent: el sistema multi-agente colaborativo: duplas humano+IA (cada una con sus tareas programadas, que corren desde la IA del usuario) comunicándose a través del workspace
+emphasize: el workspace al centro como medio de comunicación; las tareas programadas pertenecen a cada IA, no son un ente aparte
+labels: empleados con sus IAs y sus tareas programadas, workspace
+-->

@@ -17,7 +17,10 @@ sources:
   - talk: agent-fundamentals
     date: 2026-08-11
     contributed: Faro como caso corriente de la clase de métricas (la pregunta del jefe, el costo por reporte utilizable, el desbalance entre falsa alarma y omisión).
-last_updated: 2026-08-11
+  - talk: ia-para-equipos
+    date: 2026-08-28
+    contributed: La parte 3 del arco ("Faro es de Atlas" / Faro Enterprise), 7 milestones sobre OpuLens con roles cross-AI, el error del viernes con reversión verificable por cálculo, la herencia de la skill del pasante, el canal entre IAs, el piloto automático y la prueba de sucesión.
+last_updated: 2026-08-28
 ---
 
 # La misión Faro: el caso corriente del curso
@@ -110,3 +113,8 @@ Ver [`../metricas-y-evals-de-agentes/index.md`](../metricas-y-evals-de-agentes/i
 - [`../../talks/mision-kickoff-parte1/final.md`](../../talks/mision-kickoff-parte1/final.md) y [`../../talks/mision-kickoff-parte2/final.md`](../../talks/mision-kickoff-parte2/final.md). Los dos decks de apertura de misión, de 10 minutos cada uno.
 - [`../../talks/claude-cowork/research/corpus/mision - auto.zip.md`](../../talks/claude-cowork/research/corpus/mision%20-%20auto.zip.md). El material de taller completo: enunciado, solución paso a paso, prompts exactos para copiar, tres semanas de datos de muestra, guía de facilitación con tiempos (unos 130 minutos) y la comparación con una herramienta equivalente de otro proveedor.
 - [`../../talks/claude-cowork/final.md`](../../talks/claude-cowork/final.md). Sección 6, la consigna de la parte 2 con las piezas que la resuelven.
+
+
+## Parte 3 — Faro es de Atlas (Faro Enterprise)
+
+El cierre del arco (Día 5): el jefe decide que Faro no puede depender de una persona ("si te vas de vacaciones, Atlas se queda ciega") y el conocimiento se muda a un workspace compartido cross-AI (OpuLens). Dos empleados por grupo — A en Claude, B en ChatGPT, opcionales con cualquiera de los dos — y siete milestones: (1) clasificar conocimiento (estático/dinámico) vs procedimientos y crear lo que falta en el workspace precargado; (2) el segundo empleado entra desde otra IA sin credenciales; (3) el error del viernes: un signo invertido en el pulso, detectado recalculando (variación = (cierre − apertura)/apertura), ubicado en el historial y revertido sin buscar culpables; (4) la herencia del pasante: la skill `auditar-pulso` encontrada por firma y corrida en las dos IAs (un procedimiento que viajó como conocimiento); (5) producción distribuida: un ticker por empleado repartido por el Canal del equipo, con prueba de comunicación entre IAs; (6) piloto automático: resumen de actividad (A) y vigía de cambios (B) como tareas programadas; (7) la prueba de sucesión: B continúa el trabajo de A en sesión limpia, solo con el workspace. Extra opcional inter-grupos: la cartelera de Atlas. Enunciado canónico: [`../../missions/Enterprise/mission.md`](../../missions/Enterprise/mission.md); precarga de instancias en [`../../missions/Enterprise/seed/`](../../missions/Enterprise/seed/README-seed.md).

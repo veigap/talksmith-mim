@@ -1,0 +1,51 @@
+<!-- talksmith-ascii-sha256: 5437be85416ac9204c10dd5964dc335b77bdf2252c930da563551db7f3dee539 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 316" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+  <title>Un repositorio que no depende de nada tuyo</title>
+  <desc>Cada persona tiene su repositorio propio y decide qué comparte; lo compartido converge en el repositorio del equipo.</desc>
+  <defs>
+    <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#3B3535"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="646" height="316" fill="#ffffff"/>
+
+  <g text-anchor="middle">
+    <text x="113" y="40" font-size="15" font-weight="bold">Persona A</text>
+    <text x="113" y="58" font-size="12">con Claude</text>
+    <text x="323" y="40" font-size="15" font-weight="bold">Persona B</text>
+    <text x="323" y="58" font-size="12">con ChatGPT</text>
+    <text x="533" y="40" font-size="15" font-weight="bold">Persona C</text>
+    <text x="533" y="58" font-size="12">con otra IA</text>
+  </g>
+
+  <line x1="113" y1="64" x2="113" y2="79" stroke="#3B3535" stroke-width="1.5"/>
+  <line x1="323" y1="64" x2="323" y2="79" stroke="#3B3535" stroke-width="1.5"/>
+  <line x1="533" y1="64" x2="533" y2="79" stroke="#3B3535" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="80" width="170" height="48" rx="6" fill="#F2F2F2" stroke="#3B3535" stroke-width="1.5"/>
+    <rect x="238" y="80" width="170" height="48" rx="6" fill="#F2F2F2" stroke="#3B3535" stroke-width="1.5"/>
+    <rect x="448" y="80" width="170" height="48" rx="6" fill="#F2F2F2" stroke="#3B3535" stroke-width="1.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="113" y="100" font-size="13" font-weight="bold">Repositorio personal</text>
+    <text x="113" y="118" font-size="10">conocimiento · archivos · skills</text>
+    <text x="323" y="100" font-size="13" font-weight="bold">Repositorio personal</text>
+    <text x="323" y="118" font-size="10">conocimiento · archivos · skills</text>
+    <text x="533" y="100" font-size="13" font-weight="bold">Repositorio personal</text>
+    <text x="533" y="118" font-size="10">conocimiento · archivos · skills</text>
+  </g>
+
+  <line x1="113" y1="128" x2="213" y2="204" stroke="#3B3535" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="323" y1="128" x2="323" y2="204" stroke="#3B3535" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="533" y1="128" x2="433" y2="204" stroke="#3B3535" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="243" y="154" width="160" height="22" fill="#ffffff"/>
+  <text x="323" y="169" font-size="12.5" font-weight="bold" font-style="italic" text-anchor="middle">comparte selectivamente</text>
+
+  <rect x="123" y="204" width="400" height="84" rx="8" fill="#FBE9EB" stroke="#DA1B2E" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="323" y="238" font-size="16" font-weight="bold" fill="#DA1B2E">Repositorio del equipo</text>
+    <text x="323" y="262" font-size="12.5">conocimiento, archivos y funcionalidades compartidos</text>
+  </g>
+</svg>

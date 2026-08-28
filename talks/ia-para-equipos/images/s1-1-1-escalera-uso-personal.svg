@@ -1,0 +1,50 @@
+<!-- talksmith-ascii-sha256: ce94460f438b07e74032c29985979fac6c50b9555ee533f76108119c364c5aa1 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 0 764 456" font-family="Helvetica, Arial, sans-serif">
+  <title>La escalera de las clases anteriores</title>
+  <desc>Recorrer la escalera de abajo hacia arriba: cada peldaño tuvo su clase y cada capa le agregó algo al chat pelado.</desc>
+  <defs>
+    <marker id="up" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="2" orient="auto">
+      <path d="M 0 10 L 6 2 L 12 10" fill="none" stroke="#9B9494" stroke-width="2"/>
+    </marker>
+  </defs>
+  <rect x="16" y="0" width="764" height="456" fill="#ffffff"/>
+
+  <line x1="40" y1="430" x2="40" y2="34" stroke="#9B9494" stroke-width="2" marker-end="url(#up)"/>
+
+  <line x1="147" y1="362" x2="147" y2="374" stroke="#9B9494" stroke-width="2"/>
+  <line x1="202" y1="292" x2="202" y2="304" stroke="#9B9494" stroke-width="2"/>
+  <line x1="257" y1="222" x2="257" y2="234" stroke="#9B9494" stroke-width="2"/>
+  <line x1="312" y1="152" x2="312" y2="164" stroke="#9B9494" stroke-width="2"/>
+  <line x1="367" y1="82" x2="367" y2="94" stroke="#9B9494" stroke-width="2"/>
+
+  <rect x="64" y="374" width="210" height="58" rx="8" fill="#F2F0F0" stroke="#9B9494" stroke-width="1.5"/>
+  <text x="80" y="409" font-size="15" font-weight="bold" fill="#3B3535">CHAT SOLO</text>
+  <text x="288" y="398" font-size="12.5" fill="#3B3535">responde de su memoria de entrenamiento,</text>
+  <text x="288" y="415" font-size="12.5" fill="#3B3535">no de documentos reales actualizados</text>
+
+  <rect x="119" y="304" width="210" height="58" rx="8" fill="#F2F0F0" stroke="#9B9494" stroke-width="1.5"/>
+  <text x="135" y="339" font-size="15" font-weight="bold" fill="#3B3535">+ CONECTORES</text>
+  <text x="343" y="328" font-size="12.5" fill="#3B3535">lee y actúa con herramientas reales:</text>
+  <text x="343" y="345" font-size="12.5" fill="#3B3535">noticias, mail, calendario, aplicaciones</text>
+
+  <rect x="174" y="234" width="210" height="58" rx="8" fill="#F2F0F0" stroke="#9B9494" stroke-width="1.5"/>
+  <text x="190" y="269" font-size="15" font-weight="bold" fill="#3B3535">+ MEMORIA</text>
+  <text x="398" y="258" font-size="12.5" fill="#3B3535">retiene preferencias y contexto</text>
+  <text x="398" y="275" font-size="12.5" fill="#3B3535">entre chats</text>
+
+  <rect x="229" y="164" width="210" height="58" rx="8" fill="#F2F0F0" stroke="#9B9494" stroke-width="1.5"/>
+  <text x="245" y="199" font-size="15" font-weight="bold" fill="#3B3535">+ HABILIDADES</text>
+  <text x="453" y="188" font-size="12.5" fill="#3B3535">guías de trabajo invocables;</text>
+  <text x="453" y="205" font-size="12.5" fill="#3B3535">reutilizan trabajo repetitivo</text>
+
+  <rect x="284" y="94" width="210" height="58" rx="8" fill="#F2F0F0" stroke="#9B9494" stroke-width="1.5"/>
+  <text x="300" y="117" font-size="15" font-weight="bold" fill="#3B3535">+ TAREAS</text>
+  <text x="300" y="137" font-size="15" font-weight="bold" fill="#3B3535">PROGRAMADAS</text>
+  <text x="508" y="118" font-size="12.5" fill="#3B3535">la IA deja de ser reactiva y pasa</text>
+  <text x="508" y="135" font-size="12.5" fill="#3B3535">a ser proactiva (+ autonomía)</text>
+
+  <rect x="339" y="24" width="210" height="58" rx="8" fill="#ffffff" stroke="#DA1B2E" stroke-width="2"/>
+  <text x="355" y="59" font-size="15" font-weight="bold" fill="#DA1B2E">+ COWORK</text>
+  <text x="563" y="48" font-size="12.5" fill="#3B3535">baja a tus carpetas y trabaja con</text>
+  <text x="563" y="65" font-size="12.5" fill="#3B3535">archivos reales de tu computadora</text>
+</svg>
