@@ -66,44 +66,12 @@ date: sábado 28 de noviembre de 2026
 
 **Presenter feedback:**
 
----
-
-## 1. Diez agentes, ninguna organización
-
-<!-- template: quote -->
-<!-- generate-image: right | dispersión sin centro: piezas capaces que trabajan cada una por su lado, sin nada que las una -->
-
-### Content
-
-> «Agentes capaces. Coordinación cero. Ninguna misión compartida. Ninguna forma de ver de un vistazo qué me estaba costando cada cosa.»
-
-Mark R. Hinkle describe su propio setup antes de buscar una capa de gestión: una instancia de OpenClaw por acá, una sesión de Claude Code por allá, un par de scripts en cron a medio olvidar.
-
-`The AI Enterprise, abr-2026`
-
-### Sources
-
-- `corpus/aienterprise-run-company-agents.web.md` — confesión de apertura del autor, verbatim; inventario del setup previo (OpenClaw, Claude Code, scripts en cron).
-
-### Speaker notes
-
-**Original:** "Capable agents. Zero coordination. No shared mission. No way to see what anything was costing me at a glance." — [Mark R. Hinkle, The AI Enterprise, abril 2026](https://www.theaienterprise.io/p/run-company-ai-agents-paperclip).
-
-Abrir la clase acá, no con una definición. Es la lámina del problema sentido y funciona como gancho.
-
-El deck ya no trae lámina que defina agente, así que la definición va de palabra en algún momento de esta lámina o de la siguiente. Un agente es un modelo de lenguaje que usa herramientas en un loop; decide, ejecuta una acción, mira el resultado y vuelve a decidir. Hay dos fronteras que la sala necesita. Frente al chat, que responde y termina, el agente cambia algo afuera (escribe un archivo, abre un PR, manda un mail). Frente al script, que sigue un camino fijo, el agente elige el próximo paso según lo que encontró en el anterior. La definición es de [Anthropic, junio de 2025](https://www.anthropic.com/engineering/multi-agent-research-system), y el costo de esa libertad (unos 4× los tokens de un chat) se gasta en la lámina 2.5.
-
-Leer la cita despacio y dejar que caiga la última frase, que es la que duele: ninguna forma de ver de un vistazo qué estaba costando cada cosa.
-
-Preguntar a la sala cuántos tienen hoy más de una herramienta de AI corriendo sin saber qué gasta cada una. Suele levantar bastantes manos y ancla la clase en su realidad.
-
-Hinkle es publisher de un newsletter de AI, no un analista independiente, y está a mitad de camino de armar el setup que describe. Como fuente sirve para el problema, no para la evaluación del producto.
-
-### Presenter feedback
+- [closed] 2026-08-28 — "Borrar "AGENTES DESCOORDINADOS" — sería este slide "Agentes capaces. Coordinación cero. Ninguna misión compartida. Ninguna forma de ver de un vistazo qué me estaba costando cada cosa.""
+  Resolution: Aclarado por el presenter: "AGENTES DESCOORDINADOS" es el rótulo de sección que la lámina 1.1 muestra arriba, y como esa lámina es de tipo cita y no lleva título propio, ese rótulo era el único texto grande en pantalla. El pedido era la lámina, no la sección. Lámina 1.1 "Diez agentes, ninguna organización" eliminada completa y archivada verbatim en Cut material: era la apertura de la clase, con la confesión de Mark R. Hinkle como gancho del problema sentido. La sección 1 pasa a abrir en "Objetivos" y baja de 5 a 4 láminas; renumeradas 1.2-1.5 a 1.1-1.4. Bajó a las notas de la nueva apertura todo lo que era carga de la clase y no de la lámina: la definición de agente con sus dos fronteras y el puntero al 4x de tokens (estaba acá desde el corte de "Qué es un agente" el 2026-08-26 y una entrada de Open questions pide expresamente no perderla), la pregunta de apertura a la sala, la cita de Hinkle como línea dictable con atribución, y la salvedad de que Hinkle es publisher de un newsletter y sirve para el problema y no para evaluar el producto. Reescritas dos notas que se cobraban la lámina cortada: la de "Objetivos" empezaba "Va después del gancho y no antes, a propósito" y ahora explica que es la apertura y cómo instalar el problema de palabra; la del nombre "empresa virtualizada de agentes" citaba la lámina anterior por título y ahora atribuye el planteo de la ausencia a la sección 1. Renumeradas dos referencias cruzadas vivas (1.3 a 1.2 en Objetivos, 1.4 a 1.3 en la sección 3) y actualizadas dos entradas de Open questions, la de la anécdota del fondo de cobertura y la de agente-sin-definir, que apuntaban a la lámina 1.1. Borrado el sidecar images/s1-1-1-aside.imgprompt: la directiva generate-image de esta lámina nunca se había cumplido y quedan dos en el deck. Sin renombres de diagrama: la sección 1 no tiene ninguno.
 
 ---
 
-## 2. Objetivos
+## 1. Objetivos
 
 <!-- format: editorial -->
 
@@ -126,13 +94,15 @@ En Cowork la clase le delegaba trabajo a un agente. Hoy son muchos, y juntos for
 
 ### Speaker notes
 
+El deck ya no trae lámina que defina agente, así que la definición va de palabra acá o en la siguiente. Un agente es un modelo de lenguaje que usa herramientas en un loop; decide, ejecuta una acción, mira el resultado y vuelve a decidir. Hay dos fronteras que la sala necesita. Frente al chat, que responde y termina, el agente cambia algo afuera (escribe un archivo, abre un PR, manda un mail). Frente al script, que sigue un camino fijo, el agente elige el próximo paso según lo que encontró en el anterior. La definición es de [Anthropic, junio de 2025](https://www.anthropic.com/engineering/multi-agent-research-system), y el costo de esa libertad (unos 4× los tokens de un chat) se gasta en la lámina 2.5.
+
 La lámina es deliberadamente corta: cuatro rótulos y una línea de cuerpo cada uno. Todo el desarrollo vive acá abajo, en estas notas, y se dicta. Si se lee la lámina en voz alta se pierde el minuto y medio que vale.
 
-Va después del gancho y no antes, a propósito. La lámina 1.1 abre con el problema sentido, y una lista de objetivos delante de esa confesión la desactiva. Acá la sala ya sintió el problema y recién entonces escucha qué se lleva.
+Esta lámina abre la clase. El gancho que la precedía —la confesión de Mark R. Hinkle sobre su propio setup sin coordinación— se cortó a pedido del presenter, así que el problema sentido ya no llega desde una lámina y hay que instalarlo de palabra antes de leer los objetivos. Sirve la pregunta directa a la sala: cuántos tienen hoy más de una herramienta de AI corriendo sin saber qué gasta cada una. Suele levantar bastantes manos, ancla la clase en su realidad y deja a la sala habiendo sentido el problema justo antes de escuchar qué se lleva. Si se prefiere citar, la confesión sigue disponible: «Agentes capaces. Coordinación cero. Ninguna misión compartida. Ninguna forma de ver de un vistazo qué me estaba costando cada cosa.» — [Mark R. Hinkle, The AI Enterprise, abril 2026](https://www.theaienterprise.io/p/run-company-ai-agents-paperclip); vale la salvedad de que Hinkle es publisher de un newsletter de AI, no un analista independiente, así que sirve para el problema y no para evaluar el producto.
 
 El primer objetivo es el que sostiene a los otros seis, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los seis que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
 
-Sobre el nombre: la clase lo llama **empresa virtualizada de agentes**, en singular y con esas palabras. «Organización agéntica» es la misma idea con vocabulario más técnico y conviene no alternar los dos en sala, porque suenan a dos cosas distintas. El deck lo venía construyendo sin nombrarlo: la lámina anterior se llama «Diez agentes, ninguna organización» y plantea la ausencia; la 3.9 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo acá le da a la sala una etiqueta para todo lo que sigue.
+Sobre el nombre: la clase lo llama **empresa virtualizada de agentes**, en singular y con esas palabras. «Organización agéntica» es la misma idea con vocabulario más técnico y conviene no alternar los dos en sala, porque suenan a dos cosas distintas. El deck lo venía construyendo sin nombrarlo: la sección 1 plantea la ausencia —agentes capaces sin nada que los organice— y la 3.8 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo acá le da a la sala una etiqueta para todo lo que sigue.
 
 La definición corta, para decir en sala: una empresa virtualizada de agentes es un conjunto de agentes donde cada uno tiene un puesto con instrucciones permanentes, un jefe, un presupuesto y un rastro de lo que hizo. **Lo que la vuelve una empresa y no un grupo de herramientas es que esas cuatro cosas existan, no la cantidad de agentes.** Ese es el matiz que hay que dejar clavado, porque es el error de lectura más común: la sala tiende a pensar que la diferencia es de escala y es de estructura.
 
@@ -146,7 +116,7 @@ El segundo objetivo es el que más agradece la conexión explícita. La Task no 
 
 No leerlos uno por uno. Se muestran, se nombra el hilo con las tres palabras, y se sigue. La lámina existe para que la sala sepa dónde está parada, no para dictarla.
 
-El segundo, orquestar, es el que le da nombre a la clase y su cuerpo es la definición de la lámina 1.3, palabra por palabra: decidir quién hace qué, en qué orden, con qué información y bajo qué límite de gasto. Vale decir que esas cuatro decisiones son de management y no de arquitectura, que es la tesis de la clase en una línea.
+El segundo, orquestar, es el que le da nombre a la clase y su cuerpo es la definición de la lámina 1.2, palabra por palabra: decidir quién hace qué, en qué orden, con qué información y bajo qué límite de gasto. Vale decir que esas cuatro decisiones son de management y no de arquitectura, que es la tesis de la clase en una línea.
 
 El sexto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
 
@@ -176,7 +146,7 @@ Salvedad de honestidad: el último objetivo depende de que la sección 6 se dict
 
 ---
 
-## 3. Qué es orquestar
+## 2. Qué es orquestar
 
 ### Content
 
@@ -204,7 +174,7 @@ El punto de management: las cuatro dimensiones que nombra son las cuatro variabl
 
 ---
 
-## 4. Tres niveles de gestión de agentes
+## 3. Tres niveles de gestión de agentes
 
 <!-- template: timeline -->
 
@@ -232,7 +202,7 @@ El Nivel 3 es el objetivo de diseño de Paperclip, y conviene decirlo recién en
 
 ---
 
-## 5. El cambio de modelo mental
+## 4. El cambio de modelo mental
 
 <!-- template: quote -->
 
@@ -627,6 +597,15 @@ Sigue siendo material de proveedor: no hay implementación mostrada ni cliente c
 
 **Presenter feedback:**
 
+- [closed] 2026-08-28 — "Borrar "De elegir patrón a rendir cuentas""
+  Resolution: Lámina 3.1 "De elegir patrón a rendir cuentas" eliminada completa y archivada verbatim en Cut material. Era la bisagra que cerraba el movimiento de arquitectura y abría el de gobierno; su par simétrico de la sección 1, "La pregunta que sigue", ya se había cortado el 2026-08-27, así que la sección 3 pasa a abrir directamente en "Qué es una Task" y baja de 10 a 9 láminas. El planteo no se pierde: las dos preguntas del directorio (quién autorizó, cuánto costó) con sus dos respuestas bajaron a las notas de la nueva 3.1, que ahora hereda ese trabajo de apertura. Renumeradas las nueve láminas de la sección (3.2-3.10 a 3.1-3.9) y renombrados los tres tripletes de diagrama por posición, con mv y sin re-render: s3-3-1-ciclo-vida-task a s3-2-1, s3-6-1-linaje-objetivos a s3-5-1 y s3-9-1-task-tres-trabajos a s3-8-1; el sello talksmith-ascii-sha256 sigue correspondiendo al payload, que no cambió. Barrido de las 14 referencias cruzadas vivas (secciones 1, 3 y 5 más cuatro entradas de Open questions), sin tocar las que viven dentro de Resolutions cerradas ni de Cut material. Una referencia se reescribió en vez de renumerarse: la nota de Campos principales que se cobraba "la segunda pregunta de la lámina 3.1" ahora nombra la imputación del gasto por sí sola. Se pierde sin lámina propia la observación de que los tres patrones de coordinación tratan la trazabilidad como propiedad deseable sin darle mecanismo, que era el aporte del registro de Kore.ai a esta lámina.
+
+- [closed] 2026-08-28 — "Borrar "Con esa cadena escrita, Paperclip promete que «los agentes saben qué hacer y por qué».""
+  Resolution: Línea de cierre eliminada del cuerpo de la lámina 3.6 "Qué es una mission y qué es un goal". El cuerpo termina ahora en las cuatro tarjetas de la cadena y su atribución; nada más se tocó. La promesa del producto no se pierde: la línea **Original:** de las notas, que existía para dar el inglés de esa cita traducida y quedaba huérfana sin ella, se reescribió como nota de procedencia que dice explícitamente que la promesa ya no va en lámina y queda a mano por si la sala pregunta qué se gana con escribir la cadena entera. Las cuatro entradas de Sources quedan intactas, incluida la del README que reporta la misma frase.
+
+- [closed] 2026-08-28 — "Borrar "La cuarta pregunta, revertir lo ya ejecutado, no tiene respuesta seria para acciones externas. Un post publicado o un mail enviado no se deshacen.""
+  Resolution: Línea de cierre eliminada del cuerpo de la lámina 3.9 "La prueba de la orquestación". El cuerpo queda en las tres preguntas numeradas y su atribución, y la enumeración sigue siendo coherente porque el cuerpo ya decía "las tres preguntas". La corrección al material fuente no se pierde y sigue siendo dictable: el párrafo de notas que empezaba "El cuarto punto es una corrección deliberada" apuntaba a una línea que ya no existe, así que se reescribió para introducir la cuarta pregunta por sí mismo, con el post publicado y el mail enviado como ejemplos, antes de pasar al argumento sobre rewind que ya estaba. Sources sin cambios: el registro sigue marcando que rewind aparece una sola vez y nunca se define. La entrada de Open questions sobre el trabajo cortado y la del paso 1 de la misión, que también nombran rewind, no dependían de esta línea.
+
 - [closed] 2026-08-25 — ""Missions y linaje de objetivos". Mover "Missions y linaje de objetivos" antes de la defincion de cada uno de estos elementos."
   Resolution: Movida "Missions y linaje de objetivos" de la sección 4 a la sección 3 como lámina 3.6, justo antes de "Qué es una mission y qué es un goal" (3.7). Sección 3 pasa a 13 láminas y sección 4 a 8; renumeradas ambas y actualizadas 11 referencias cruzadas. Reescritos el Goal de la sección 3 (ahora nombra la figura de dibujar-y-después-definir, que aparece dos veces) y el arco narrativo; el Goal de la sección 4 ya no anuncia Missions. La 3.7 pierde el cierre que apuntaba hacia adelante y ahora abre nombrando lo ya visto en la 3.6. Diagrama s4-5-1-linaje-objetivos pasa a s3-6-1 y s4-9-1-tarjeta-aprobacion a s4-8-1.
 
@@ -638,35 +617,7 @@ Sigue siendo material de proveedor: no hay implementación mostrada ni cliente c
 
 ---
 
-## 1. De elegir patrón a rendir cuentas
-
-### Content
-
-Las tres secciones anteriores contestaron **cómo se reparte el trabajo**. Ninguna contestó las dos preguntas que un directorio hace primero:
-
-- **¿Quién autorizó esto?** El patrón dice quién ejecuta. No dice quién aprobó.
-- **¿Cuánto costó?** El multiplicador dice cuánto gasta. No dice a qué se le imputa.
-
-Las dos se contestan con la misma pieza, y el resto de la clase se apoya en ella.
-
-### Sources
-
-- `corpus/koreai-orchestration-patterns.web.md` — los tres patrones resuelven coordinación; la trazabilidad aparece como propiedad deseable, sin mecanismo propio.
-- `corpus/paperclip-tasks.web.md` — el ticket como unidad con dueño, estado, hilo y definition of done.
-
-### Speaker notes
-
-Lámina bisagra. Sin ella la sala llega a la Task a mitad de la clase sin ver por qué el argumento se mueve de arquitectura a gobierno. Su par en la sección 1 se cortó, así que esta quedó sola haciendo ese trabajo: darle aire.
-
-Decirlo con esas palabras: hasta acá elegimos una forma de repartir trabajo. Lo que sigue es cómo se rinde cuenta de ese trabajo.
-
-La respuesta es una sola pieza y conviene no adelantarla; la lámina 3.9 la muestra entera.
-
-### Presenter feedback
-
----
-
-## 2. Qué es una Task
+## 1. Qué es una Task
 
 ### Content
 
@@ -688,6 +639,8 @@ La clase la llama **Task**. El sitio de Paperclip la llama `ticket` y el newslet
 
 ### Speaker notes
 
+Esta lámina abre la sección y hereda el trabajo de bisagra que hacía la lámina anterior, cortada a pedido del presenter. Antes de definir nada conviene decir en voz alta de dónde viene el movimiento: las tres secciones anteriores contestaron **cómo se reparte el trabajo** y ninguna contestó las dos preguntas que un directorio hace primero. Quién autorizó esto: el patrón dice quién ejecuta, no quién aprobó. Cuánto costó: el multiplicador dice cuánto gasta, no a qué se le imputa. Las dos se contestan con la misma pieza, que es la que esta lámina define, y el resto de la clase se apoya en ella.
+
 Buena parte de la sala trabaja con Jira o Asana y la palabra les es familiar; lo que hay que hacer explícito es que acá la Task no es un artefacto de seguimiento, es la interfaz por la que se le habla a un agente.
 
 Nota de inconsistencia del corpus que conviene tener a mano: el ciclo de vida aparece dos veces con listas distintas. [El sitio de Paperclip](https://paperclip.ing/product/tasks/) nombra in progress / blocked / in review / done; [el newsletter de abril](https://www.theaienterprise.io/p/run-company-ai-agents-paperclip) reporta backlog → todo → in_progress → in_review → done. Ninguna es autoritativa.
@@ -696,7 +649,7 @@ Nota de inconsistencia del corpus que conviene tener a mano: el ciclo de vida ap
 
 ---
 
-## 3. Ciclo de vida de una Task
+## 2. Ciclo de vida de una Task
 
 ### Content
 
@@ -762,7 +715,7 @@ La flecha a `CANCELLED` sale de `IN PROGRESS` para que el dibujo se lea, pero el
 
 De `PARKED` no sale ninguna flecha de vuelta porque la fuente no documenta el retorno. Lo que sí dice el sitio es que subir el tope es una aprobación, no una edición de configuración, así que la respuesta honesta a "¿cómo se retoma?" es que alguien aprueba más presupuesto y el corpus no describe qué pasa después.
 
-Inconsistencia del corpus que conviene tener a mano: el sitio de Paperclip nombra in progress / blocked / in review / done, y el newsletter de abril reporta backlog → todo → in_progress → in_review → done. Las dos listas no coinciden y ninguna es autoritativa. El deck usa la del sitio por ser fuente primaria y de agosto, y la lámina 3.2 ya la fijó.
+Inconsistencia del corpus que conviene tener a mano: el sitio de Paperclip nombra in progress / blocked / in review / done, y el newsletter de abril reporta backlog → todo → in_progress → in_review → done. Las dos listas no coinciden y ninguna es autoritativa. El deck usa la del sitio por ser fuente primaria y de agosto, y la lámina 3.1 ya la fijó.
 
 `blocked` no es una etapa del recorrido. Una Task entra y sale de ahí sin avanzar, y mientras está bloqueada nombra a su dueño y la acción que la destraba, así que ningún trabajo queda parado sin responsable.
 
@@ -779,7 +732,7 @@ Pregunta útil para la sala: en su organización, ¿qué transición de este dib
 
 ---
 
-## 4. Campos principales de una Task
+## 3. Campos principales de una Task
 
 <!-- format: editorial -->
 
@@ -805,15 +758,15 @@ En el tablero, una Task se ve así: `PAP-1043 · QA pass on new routes · Blocke
 
 ### Speaker notes
 
-Tres precisiones que salieron del cuerpo de lámina para que los seis campos entren, y que conviene decir en voz alta. El **Estado** es la tercera columna del tablero, junto a la clave y el título. En el **Hilo**, el agente deja además los links. Y sobre la **Definition of done**: sin criterios escritos, «terminado» lo declara el propio agente, que es exactamente lo que la lámina 3.9 va a llamar el problema.
+Tres precisiones que salieron del cuerpo de lámina para que los seis campos entren, y que conviene decir en voz alta. El **Estado** es la tercera columna del tablero, junto a la clave y el título. En el **Hilo**, el agente deja además los links. Y sobre la **Definition of done**: sin criterios escritos, «terminado» lo declara el propio agente, que es exactamente lo que la lámina 3.8 va a llamar el problema.
 
-La lámina 3.2 nombró los cuatro campos que un directorio mira y la 3.3 dibujó el recorrido del estado. Esta abre la Task y muestra qué se escribe adentro de cada campo y qué decisión habilita, que es el nivel al que un manager tiene que bajar antes de delegar nada.
+La lámina 3.1 nombró los cuatro campos que un directorio mira y la 3.2 dibujó el recorrido del estado. Esta abre la Task y muestra qué se escribe adentro de cada campo y qué decisión habilita, que es el nivel al que un manager tiene que bajar antes de delegar nada.
 
 [El newsletter de abril](https://www.theaienterprise.io/p/run-company-ai-agents-paperclip) enumera dos campos que el sitio no nombra: descripción y prioridad. La prioridad figura en la lista de campos y en ningún lado del material capturado se explica cómo la usa el agente cuando elige trabajo en un heartbeat. Decirlo como hueco si alguien pregunta.
 
-Distinción que se presta a confusión: los seis valores active, idle, running, error, paused y terminated son el estado del **agente**. La Task tiene los cuatro que dibujó la lámina 3.3.
+Distinción que se presta a confusión: los seis valores active, idle, running, error, paused y terminated son el estado del **agente**. La Task tiene los cuatro que dibujó la lámina 3.2.
 
-El presupuesto mensual de gasto también es un campo del agente. Lo que la Task lleva es el costo de sus corridas, y esa es la respuesta a la segunda pregunta de la lámina 3.1: a qué se le imputa.
+El presupuesto mensual de gasto también es un campo del agente. Lo que la Task lleva es el costo de sus corridas, y esa es la pieza que contesta a qué se le imputa el gasto.
 
 El campo que más se saltea en la práctica es la definition of done. Sirve preguntar a la sala quién escribe criterios de aceptación antes de delegarle una tarea a una persona; con agentes el hueco se paga más rápido.
 
@@ -828,7 +781,7 @@ La clave `PAP-1043` sale del tablero de demostración del sitio, que es una maqu
 
 ---
 
-## 5. Subtasks: el trabajo se define partiéndolo
+## 4. Subtasks: el trabajo se define partiéndolo
 
 ### Content
 
@@ -867,7 +820,7 @@ Si alguien pregunta qué pasa cuando el plan cambia: la aprobación se resetea y
 
 ---
 
-## 6. Missions y linaje de objetivos
+## 5. Missions y linaje de objetivos
 
 ### Content
 
@@ -900,9 +853,9 @@ labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
 
 ### Speaker notes
 
-Segunda vez que la sección dibuja antes de definir: la 3.3 mostró el recorrido de estados y la 3.4 abrió los campos; acá el dibujo va primero otra vez y la 3.7 nombra los cuatro niveles uno por uno. Decirlo en voz alta ayuda, porque la sala reconoce el patrón y sabe que la definición viene enseguida.
+Segunda vez que la sección dibuja antes de definir: la 3.2 mostró el recorrido de estados y la 3.3 abrió los campos; acá el dibujo va primero otra vez y la 3.6 nombra los cuatro niveles uno por uno. Decirlo en voz alta ayuda, porque la sala reconoce el patrón y sabe que la definición viene enseguida.
 
-El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.4. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
+El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.3. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
 
 El detalle operativo interesante: el agente cita el objetivo que sirve la tarea cuando la toma. Eso convierte la alineación en un dato registrado y no en una intención.
 
@@ -917,7 +870,7 @@ Los cuatro renglones del ejemplo son la maqueta [del sitio](https://paperclip.in
 
 ---
 
-## 7. Qué es una mission y qué es un goal
+## 6. Qué es una mission y qué es un goal
 
 ### Content
 
@@ -927,8 +880,6 @@ Cada nivel de la cadena nombra una cosa distinta, y uno solo lo escribe una pers
 - **Project goal** El resultado en el que esa mission se descompone, y que agrupa trabajo de varios agentes. `Ship collaboration features`
 - **Agent goal** La porción de ese resultado que un agente toma como suya y cita al levantar la tarea. `Implement real-time sync`
 - **Task** La unidad de trabajo, con su dueño, su estado y su rastro. Es el nivel donde el trabajo se ejecuta. `Write WebSocket handler for document updates`
-
-Con esa cadena escrita, Paperclip promete que *«los agentes saben qué hacer y por qué»*.
 
 `Paperclip, ago-2026 · mock-up`
 
@@ -941,11 +892,11 @@ Con esa cadena escrita, Paperclip promete que *«los agentes saben qué hacer y 
 
 ### Speaker notes
 
-**Original:** "Every piece of work is given context that traces back to the company mission. Your agents will know *what* to do and *why*." — [paperclip.ing, agosto 2026](https://paperclip.ing/).
+Promesa del producto que la lámina ya no muestra en cuerpo, cortada a pedido del presenter, y que conviene tener a mano si la sala pregunta qué se gana con escribir la cadena entera: "Every piece of work is given context that traces back to the company mission. Your agents will know *what* to do and *why*." — [paperclip.ing, agosto 2026](https://paperclip.ing/).
 
 Company y mission no son lo mismo, y conviene decirlo apenas se nombran. La Company es la entidad de más arriba, con su presupuesto mensual y su organigrama colgando; la mission es el enunciado que esa Company se fija. Un mismo deployment puede correr varias companies con datos aislados entre sí.
 
-Conflicto de fuentes que la clase resuelve por decisión propia: el sitio cuenta cuatro niveles (Mission / Project Goal / Agent Goal / Task) y la página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista. El deck usa la de cuatro porque es la que el sitio dibuja y la que la lámina anterior acaba de mostrar. Mismo criterio que con las dos listas de estados de la lámina 3.3.
+Conflicto de fuentes que la clase resuelve por decisión propia: el sitio cuenta cuatro niveles (Mission / Project Goal / Agent Goal / Task) y la página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista. El deck usa la de cuatro porque es la que el sitio dibuja y la que la lámina anterior acaba de mostrar. Mismo criterio que con las dos listas de estados de la lámina 3.2.
 
 Los goals llevan porcentaje de avance: el widget de la página de tasks muestra un company goal al 64%. Ese widget pertenece a la lista de tres niveles, así que no conviene pegarle ese número a un project goal en lámina.
 
@@ -953,13 +904,13 @@ La frase citada aparece idéntica en el sitio y en la reconstrucción del [READM
 
 La decisión de gestión que deja esta lámina: el único nivel que escribe una persona es la mission. Todo lo de abajo lo derivan agentes, así que una mission mal escrita produce una cadena entera de objetivos mal escritos, y el error recién se ve en las tareas.
 
-La cadena ya se vio entera en la 3.6, con el diagrama de la maqueta y el trabajo huérfano. Esta lámina no la vuelve a contar: nombra cada nivel y dice quién lo escribe. Si el tiempo aprieta, la 3.6 se muestra y esta se recorre leyendo solo los cuatro rótulos en negrita.
+La cadena ya se vio entera en la 3.5, con el diagrama de la maqueta y el trabajo huérfano. Esta lámina no la vuelve a contar: nombra cada nivel y dice quién lo escribe. Si el tiempo aprieta, la 3.5 se muestra y esta se recorre leyendo solo los cuatro rótulos en negrita.
 
 ### Presenter feedback
 
 ---
 
-## 8. Qué es un audit trail
+## 7. Qué es un audit trail
 
 ### Content
 
@@ -986,7 +937,7 @@ Para el negocio: un audit trail sirve si alguien lo lee. La pregunta útil es qu
 
 ---
 
-## 9. La Task hace tres trabajos a la vez
+## 8. La Task hace tres trabajos a la vez
 
 ### Content
 
@@ -1039,7 +990,7 @@ Cuatro registros del corpus dicen la misma cosa con palabras distintas, y uno de
 
 ---
 
-## 10. La prueba de la orquestación
+## 9. La prueba de la orquestación
 
 ### Content
 
@@ -1048,8 +999,6 @@ Un sistema de agentes se puede llamar gobernado si tiene respuesta para las tres
 1. **¿Cómo se bloquea una acción antes de que ocurra?** Approval gates sobre las acciones que la organización designe.
 2. **¿Cómo queda registrada?** Rastro por corrida, con costo y con la persona que aprobó.
 3. **¿Cómo se detiene lo que ya está corriendo?** Pausa y cancelación en cualquier nivel.
-
-La cuarta pregunta, revertir lo ya ejecutado, no tiene respuesta seria para acciones externas. Un post publicado o un mail enviado no se deshacen.
 
 `Paperclip, ago-2026`
 
@@ -1061,7 +1010,7 @@ La cuarta pregunta, revertir lo ya ejecutado, no tiene respuesta seria para acci
 
 Es el criterio con el que la audiencia puede juzgar cualquier producto de orquestación, incluido el que viene en la sección siguiente. Las tres preguntas se aplican en sala a la herramienta que alguien esté evaluando.
 
-El cuarto punto es una corrección deliberada al material fuente. [La página de gobernanza de Paperclip](https://paperclip.ing/product/governance/) lista "Pause, cancel, and rewind controls at every level". La palabra *rewind* aparece una sola vez en todo el corpus, no se define en ningún lado, e implica deshacer efectos ya ejecutados afuera, que para una publicación o un mail no es creíble. Marcarlo acá enseña el hábito que la clase quiere dejar: leer el material de un producto contra sí mismo, y desconfiar de la palabra que aparece una sola vez y nunca se define.
+Corrección deliberada al material fuente que la lámina ya no lleva en cuerpo y que conviene decir de palabra: hay una cuarta pregunta —cómo se revierte lo ya ejecutado— que no tiene respuesta seria para acciones externas, porque un post publicado o un mail enviado no se deshacen. [La página de gobernanza de Paperclip](https://paperclip.ing/product/governance/) lista "Pause, cancel, and rewind controls at every level". La palabra *rewind* aparece una sola vez en todo el corpus, no se define en ningún lado, e implica deshacer efectos ya ejecutados afuera, que para una publicación o un mail no es creíble. Marcarlo acá enseña el hábito que la clase quiere dejar: leer el material de un producto contra sí mismo, y desconfiar de la palabra que aparece una sola vez y nunca se define.
 
 Si alguien pregunta por qué importa la distinción entre bloquear y detener: bloquear ocurre antes de la acción y es barato; detener ocurre durante y deja trabajo a medias que alguien tiene que limpiar.
 
@@ -1374,7 +1323,7 @@ Mirar la forma de la tarjeta, que es lo que un manager puede copiar aunque no us
 
 La revisión de planes es el mecanismo más interesante de la página: los planes son documentos versionados, la aprobación se liga a una revisión concreta, y cambiar el plan resetea la aprobación. Es la defensa contra el corrimiento de alcance silencioso, y no aparece en ninguna otra fuente del corpus.
 
-El feed por compañía es la vista agregada de lo que la lámina 3.9 dibujó como tercera cara de la Task: cada gate y cada corrida quedan en un mismo stream.
+El feed por compañía es la vista agregada de lo que la lámina 3.8 dibujó como tercera cara de la Task: cada gate y cada corrida quedan en un mismo stream.
 
 El alcance real es más angosto que el titular. [La página](https://paperclip.ing/product/governance/) promete que "toda acción sensible puede parar en un gate humano"; [el FAQ del mismo sitio](https://paperclip.ing/) lo acota a lo que los agentes pueden hacerle a Paperclip. La lectura correcta, y la que hay que decir: Paperclip frena las acciones que pasan por Paperclip. Lo que un agente hace adentro de su propio runtime, no. Es la salvedad más cara del deck y descansa en un término que ya no tiene lámina: si la sala no lo tiene claro a esta altura, definir `runtime` en el momento antes de decir la salvedad.
 
@@ -1912,17 +1861,17 @@ Dejar la lámina proyectada durante las preguntas.
 - **Precio por millón de tokens, para la lámina 2.5.** El material capturado no incluye ninguna lista de precios de ningún proveedor. Tras el pedido del presenter de borrar la lámina de definición, el token se define en una línea en 2.8, la primera lámina que gasta el número; el precio vigente hay que traerlo el día del dictado para que los multiplicadores 4× y 15× se conviertan en pesos. Decidir qué proveedor se toma como referencia.
 - **El deck ya no dice nada sobre la madurez del proyecto.** Con la sección de auditoría cortada salieron también las señales contradictorias (entidad comercial, conteos de estrellas de GitHub, issues abiertos contra contribuidores), todas archivadas en Cut material. Ninguna afirmación reputacional queda en lámina, así que ya no hay nada que re-verificar antes de dictar; a cambio, la clase presenta Paperclip sin decir cuán nuevo ni cuán respaldado está. Si el presenter quiere una línea sobre eso, el material está archivado y la cifra de estrellas a usar sería "74k+" (paperclip.ing, agosto 2026).
 - **Cita atribuida a "Brinsa" sin registro en el corpus.** El encuadre pedido para la sección 3 incluía dos frases atribuidas a Brinsa: *"Orchestration is not the magic. Orchestration is the seatbelt."* y *"If you can't explain how an agent's action gets blocked, logged, and reversed, you don't have orchestration. You have hope."* Ninguna aparece en `research/corpus/` ni en `research/web/`, y tampoco el nombre. Las dos láminas que desarrollaban esas ideas con material sí capturado ("Qué es blast radius" y "Los tres requisitos") salieron del deck el 2026-08-26, así que hoy la sección 3 no las sostiene desde ninguna lámina. Si el presenter quiere las citas textuales, hace falta ingestar la fuente con `/talksmith:ingest` antes de que vayan a lámina.
-- **Anécdota del fondo de cobertura con 20+ pestañas de Claude Code sin registro en el corpus.** La lámina 1.1 usa en su lugar la confesión equivalente y capturada de Mark R. Hinkle. Si el presenter prefiere la anécdota del fondo, hace falta la fuente.
-- **Duración contra cantidad de láminas.** 43 láminas más Thesis y Agenda para 2 horas dan unos 2,8 minutos por lámina (eran 39 y 3,1 antes de la sección 6). Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.3, 3.4, 3.5 y 3.6) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
-- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.1, 5.2 y 5.3 y las notas de 3.10, 4.7 y 4.8. El corte del 2026-08-26 se llevó dos de sus soportes: la salvedad de que la política de red solo aplica en proveedores de sandbox que la soporten (vivía en "Qué es blast radius") y el criterio de los tres requisitos con el que la clase juzgaba el radio de daño; la primera bajó a las notas de 5.2. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
+- **Anécdota del fondo de cobertura con 20+ pestañas de Claude Code sin registro en el corpus.** La confesión equivalente y capturada de Mark R. Hinkle, que el deck usaba en su lugar, se cortó con la lámina de apertura el 2026-08-28 y hoy sobrevive solo como cita dictable en las notas de la lámina que abre la sección 1. Si el presenter prefiere la anécdota del fondo, hace falta la fuente.
+- **Duración contra cantidad de láminas.** 43 láminas más Thesis y Agenda para 2 horas dan unos 2,8 minutos por lámina (eran 39 y 3,1 antes de la sección 6). Entre la fusión de las secciones 2 y 3 y el corte de la sección de auditoría, el deck perdió 16 láminas respecto del draft revisado por el Composer y ahora sobra tiempo. Las cuatro láminas nuevas de la sección 3 (3.2, 3.3, 3.4 y 3.5) consumen parte de ese margen. Conviene decidir en el ensayo dónde se usa el resto: el caso trabajado (2.9 y 2.10), la discusión sobre gates en 4.10 y las preguntas son los candidatos naturales.
+- **Las salvedades sobre Paperclip viven ahora solo en las notas del orador.** Con la sección de auditoría cortada, las cuatro correcciones que la clase hacía en lámina (el borde en que actúa el tope de gasto, el alcance real de Governance, el límite del self-hosting y la palabra `rewind`) quedaron repartidas entre el cuerpo de 4.1, 5.2 y 5.3 y las notas de 3.9, 4.7 y 4.8. El corte del 2026-08-26 se llevó dos de sus soportes: la salvedad de que la política de red solo aplica en proveedores de sandbox que la soporten (vivía en "Qué es blast radius") y el criterio de los tres requisitos con el que la clase juzgaba el radio de daño; la primera bajó a las notas de 5.2. Si el presenter dicta sin leer las notas, la sala escucha las promesas del sitio sin la letra chica. Decidir si alguna de esas líneas tiene que subir al cuerpo de su lámina.
 - **Tres figuras renderizadas quedaron sin lámina.** La fusión de las secciones 2 y 3 cortó las láminas que usaban `s2-2-1` (fan-out de Cognition), `s2-7-1` (grafo de comunicación) y `s2-9-1` (hilo único con desborde de contexto). Los SVG y sus PNG siguen en `images/` y se pueden recuperar si alguna vuelve. Los `slide_id` se re-derivan de la posición, así que cada reordenamiento los mueve. Estado al 2026-08-26: el corte de siete láminas no movió ninguno de los ocho bloques, porque las cortadas no llevaban diagrama y todas caían después del último bloque de su sección (verificado bloque por bloque). Siguen pendientes de re-render tres de los ocho, por la unificación en `Task` del 2026-08-25 (`s3-3-1` la máquina de estados, `s3-9-1` las tres funciones y `sc-2-1` el árbol de decisión); los otros cinco conservan su sello.
 - **`runtime` quedó usado sin definir, y es a propósito.** La lámina 4.2 "Qué es un runtime" se borró a pedido del presenter (2026-08-25) y él eligió, consultado, dictar la definición de palabra en vez de mover la definición a otra lámina. El término sigue vivo en el cuerpo de 4.1 ("no provee el modelo ni el runtime"), en los rótulos del ASCII del organigrama de 4.3 (`claude_local`, `process`, `openclaw_gateway`, `codex_local`) y en las notas de 4.3, 5.1 y 5.2. El corte del 2026-08-26 se llevó dos de sus usos anteriores, la lámina del adapter y las Sources de "Los tres requisitos". **La más cara es la salvedad de gobierno de 4.8**: "Paperclip frena las acciones que pasan por Paperclip; lo que un agente hace adentro de su propio runtime, no". Sin el término definido, esa frase no se entiende, y es la corrección más importante que la clase le hace al material del producto. Las notas de 4.1 (primer uso), 4.3 y 4.8 llevan la frase corta para decir en sala. **Que una sesión futura no lo "arregle" creyendo que es un descuido**: el deck solo no se sostiene ahí y el presenter lo sabe.
-- **`agente` quedó usado sin definir, y es a propósito.** La lámina "Qué es un agente", que era la 1.2 antes del corte, se borró a pedido del presenter (2026-08-26); esos números ya los ocupan otras láminas, así que buscarla por título en Cut material. Es la palabra que da nombre a la clase y aparece en la tesis, en las cinco secciones y en las cuatro de Conclusions. Las notas de 1.1 llevan la definición en una línea para decir en sala, con las dos fronteras que la audiencia del MiM necesita (frente al chat y frente al script) y el puntero al 4× de tokens, que se gasta en 2.5. **Que una sesión futura no lo "arregle" creyendo que es un descuido.**
+- **`agente` quedó usado sin definir, y es a propósito.** La lámina "Qué es un agente", que era la 1.2 antes del corte, se borró a pedido del presenter (2026-08-26); esos números ya los ocupan otras láminas, así que buscarla por título en Cut material. Es la palabra que da nombre a la clase y aparece en la tesis, en las cinco secciones y en las cuatro de Conclusions. Las notas de la lámina que abre la sección 1 llevan la definición en una línea para decir en sala (estaban en «Diez agentes, ninguna organización» hasta que esa lámina se cortó el 2026-08-28, y bajaron con ella), con las dos fronteras que la audiencia del MiM necesita (frente al chat y frente al script) y el puntero al 4× de tokens, que se gasta en 2.5. **Que una sesión futura no lo "arregle" creyendo que es un descuido.**
 - **`blast radius` / radio de daño quedó usado sin definir.** La lámina "Qué es blast radius", que era la 3.11 antes del corte, se borró a pedido del presenter (2026-08-26). El término sigue vivo en el paso 3 de Conclusions 3, que ahora trae su propia glosa en el cuerpo, y en las notas de 5.2 ("Qué es un sandbox"), donde bajaron la definición corta, la analogía de la puerta cortafuego y los tres destinos permitidos de la maqueta de red. Lo que se perdió sin reemplazo en lámina: la advertencia de que `api.anthropic.com` figura entre los destinos permitidos, que es la corrección que la clase le hace a la promesa de "100% of your data stays on your infra". Sobrevive en las notas de 5.3.
 - **`adapter` quedó usado sin definir.** La lámina "Qué es un adapter", que era la 5.1 antes del corte, se borró a pedido del presenter (2026-08-26), en el mismo pedido que sacó `agente` y `blast radius`. Hoy la 5.1 es "Skills, Plugins y MCP". El término sigue vivo en las notas de 4.3 y en el cuerpo de 5.1 ("Skills, Plugins y MCP"); las dos llevan ahora la frase corta. Es la tercera pieza del glosario de la sección 5 que sale del deck después de `runtime` y `MCP`, así que esa sección quedó en tres láminas y su Goal ya no promete definir ni adapter ni runtime.
-- **Cadena de objetivos: tres niveles contra cuatro.** El sitio dibuja cuatro (`Mission → Project Goal → Agent Goal → Task`) y su propia página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista y ninguna fuente reconcilia las dos. Las láminas 3.6 y 3.7 usan la de cuatro, que es la que el sitio dibuja y la que el diagrama de 3.6 fija; la de tres queda en notas del orador. El porcentaje de avance (un company goal al 64%) sale del widget de la lista de tres, así que no se le pegó a ningún nivel de la de cuatro. Si el presenter quiere hablar de sub-goals por equipo, hay que decidir cuál de las dos listas se adopta en lámina.
-- **El producto promete cortar en cualquier nivel y no dice dónde cae el trabajo cortado.** La página de gobernanza ofrece "Pause, cancel, and rewind controls at every level" y la de presupuestos un hard stop que "marks its work with a clear state"; ninguna de las dos nombra el estado resultante, y `cancelled` no aparece en ninguna fuente del corpus. La lámina 3.5 dibuja esas dos salidas como `PARKED` y `CANCELLED`, con una convención visual distinta de las cuatro cajas del sitio y con la aclaración en el cuerpo, en la atribución visible y en notas de que los dos nombres son de la clase. Tampoco está documentado el retorno desde el tope de gasto: el sitio dice que subir el tope es una aprobación y ahí se corta el rastro, así que el diagrama no dibuja la flecha de vuelta. Es letra chica de la promesa de controles de corte en todo nivel y da buena discusión de gobernanza. Si aparece documentación de Paperclip que nombre esos estados, hay que reemplazar los rótulos y sacar la salvedad.
-- **Ciclo de vida de las Tasks: dos listas incompatibles en el corpus.** El sitio nombra `in progress / blocked / in review / done`; el newsletter de abril reporta `backlog → todo → in_progress → in_review → done`. Las láminas 3.2 y 3.3 usan la del sitio por ser la fuente primaria y más reciente, y el diagrama de 3.5 no dibuja ningún estado de la otra lista. El estado inicial del que arranca ese diagrama (`(creado)`) no está nombrado en ninguna fuente y va rotulado como arranque, no como valor del campo. Si el presenter quiere hablar de un backlog en lámina, hace falta decidir cuál de las dos listas se adopta.
+- **Cadena de objetivos: tres niveles contra cuatro.** El sitio dibuja cuatro (`Mission → Project Goal → Agent Goal → Task`) y su propia página de tasks cuenta tres (company goal, sub-goals por equipo, y el goal que el agente cita al tomar la tarea). No son la misma lista y ninguna fuente reconcilia las dos. Las láminas 3.5 y 3.6 usan la de cuatro, que es la que el sitio dibuja y la que el diagrama de 3.5 fija; la de tres queda en notas del orador. El porcentaje de avance (un company goal al 64%) sale del widget de la lista de tres, así que no se le pegó a ningún nivel de la de cuatro. Si el presenter quiere hablar de sub-goals por equipo, hay que decidir cuál de las dos listas se adopta en lámina.
+- **El producto promete cortar en cualquier nivel y no dice dónde cae el trabajo cortado.** La página de gobernanza ofrece "Pause, cancel, and rewind controls at every level" y la de presupuestos un hard stop que "marks its work with a clear state"; ninguna de las dos nombra el estado resultante, y `cancelled` no aparece en ninguna fuente del corpus. La lámina 3.4 dibuja esas dos salidas como `PARKED` y `CANCELLED`, con una convención visual distinta de las cuatro cajas del sitio y con la aclaración en el cuerpo, en la atribución visible y en notas de que los dos nombres son de la clase. Tampoco está documentado el retorno desde el tope de gasto: el sitio dice que subir el tope es una aprobación y ahí se corta el rastro, así que el diagrama no dibuja la flecha de vuelta. Es letra chica de la promesa de controles de corte en todo nivel y da buena discusión de gobernanza. Si aparece documentación de Paperclip que nombre esos estados, hay que reemplazar los rótulos y sacar la salvedad.
+- **Ciclo de vida de las Tasks: dos listas incompatibles en el corpus.** El sitio nombra `in progress / blocked / in review / done`; el newsletter de abril reporta `backlog → todo → in_progress → in_review → done`. Las láminas 3.1 y 3.2 usan la del sitio por ser la fuente primaria y más reciente, y el diagrama de 3.4 no dibuja ningún estado de la otra lista. El estado inicial del que arranca ese diagrama (`(creado)`) no está nombrado en ninguna fuente y va rotulado como arranque, no como valor del campo. Si el presenter quiere hablar de un backlog en lámina, hace falta decidir cuál de las dos listas se adopta.
 - **Cantidad de adapters: tres listas distintas.** El sitio dice 7 y nombra cuatro; el newsletter enumera otros siete; la tira de logos da ocho nombres. La lámina que citaba dos fuentes con su fecha sin enumerar una lista única ("Qué es un adapter") salió del deck el 2026-08-26. Hoy ninguna lámina nombra adapters; las notas de 5.1 avisan de no dar un número si la sala pregunta. Definir si el presenter quiere fijar una lista.
 - **Redibujo ASCII contra imagen del corpus.** Las figuras de Kore.ai (láminas 2.6 y 2.7) usan las imágenes originales del corpus. Las dos que quedan redibujadas como ASCII son la arquitectura de Anthropic (2.2) y las pilas de contexto (2.3), en ambos casos para tenerlas en la gramática visual del deck y no en la del autor original. Las imágenes originales están en disco si el presenter prefiere usarlas.
 - **Las dos imágenes de Kore.ai son `.webp`.** Step 6 (b) las rasteriza a PNG antes del render, porque Keynote no embebe WebP. Sin acción del presenter.
@@ -1931,6 +1880,73 @@ Dejar la lámina proyectada durante las preguntas.
 - **Fase 2 corrida sobre `fig3-clio-usage-embedding-plot.webp`, sin uso en lámina.** El registro advierte que no tiene ejes, leyenda ni conteos. Sus porcentajes de uso (10% software, 8% contenido técnico, 8% estrategias de crecimiento, 7% investigación académica, 5% verificación de información) salen de la prosa del artículo. Queda disponible si el presenter quiere una lámina sobre quién usa research multi-agente.
 
 # Cut material
+
+- **Lámina "1.1 Diez agentes, ninguna organización" (cortada a pedido del presenter, 2026-08-28).** Era la lámina de apertura de la clase: la confesión de Mark R. Hinkle sobre su propio setup sin coordinación, usada como gancho del problema sentido antes de cualquier definición. La sección 1 pasa a abrir en "Objetivos" y baja de 5 a 4 láminas. Bajaron a las notas de esa nueva apertura, porque son carga de la clase y no de la lámina: la definición de agente con sus dos fronteras y el puntero al 4× de tokens (que ya venía acá desde el corte de "Qué es un agente" el 2026-08-26, y que una entrada de Open questions pide expresamente no perder), la pregunta de apertura a la sala sobre herramientas de AI corriendo sin saber qué gastan, la cita de Hinkle como línea dictable con su atribución, y la salvedad de que Hinkle es publisher de un newsletter y sirve para el problema y no para evaluar el producto. Se pierde la directiva `generate-image` de esta lámina, que nunca se había cumplido: quedan dos en el deck. Archivo verbatim:
+
+  ## 1. Diez agentes, ninguna organización
+
+  <!-- template: quote -->
+  <!-- generate-image: right | dispersión sin centro: piezas capaces que trabajan cada una por su lado, sin nada que las una -->
+
+  ### Content
+
+  > «Agentes capaces. Coordinación cero. Ninguna misión compartida. Ninguna forma de ver de un vistazo qué me estaba costando cada cosa.»
+
+  Mark R. Hinkle describe su propio setup antes de buscar una capa de gestión: una instancia de OpenClaw por acá, una sesión de Claude Code por allá, un par de scripts en cron a medio olvidar.
+
+  `The AI Enterprise, abr-2026`
+
+  ### Sources
+
+  - `corpus/aienterprise-run-company-agents.web.md` — confesión de apertura del autor, verbatim; inventario del setup previo (OpenClaw, Claude Code, scripts en cron).
+
+  ### Speaker notes
+
+  **Original:** "Capable agents. Zero coordination. No shared mission. No way to see what anything was costing me at a glance." — [Mark R. Hinkle, The AI Enterprise, abril 2026](https://www.theaienterprise.io/p/run-company-ai-agents-paperclip).
+
+  Abrir la clase acá, no con una definición. Es la lámina del problema sentido y funciona como gancho.
+
+  El deck ya no trae lámina que defina agente, así que la definición va de palabra en algún momento de esta lámina o de la siguiente. Un agente es un modelo de lenguaje que usa herramientas en un loop; decide, ejecuta una acción, mira el resultado y vuelve a decidir. Hay dos fronteras que la sala necesita. Frente al chat, que responde y termina, el agente cambia algo afuera (escribe un archivo, abre un PR, manda un mail). Frente al script, que sigue un camino fijo, el agente elige el próximo paso según lo que encontró en el anterior. La definición es de [Anthropic, junio de 2025](https://www.anthropic.com/engineering/multi-agent-research-system), y el costo de esa libertad (unos 4× los tokens de un chat) se gasta en la lámina 2.5.
+
+  Leer la cita despacio y dejar que caiga la última frase, que es la que duele: ninguna forma de ver de un vistazo qué estaba costando cada cosa.
+
+  Preguntar a la sala cuántos tienen hoy más de una herramienta de AI corriendo sin saber qué gasta cada una. Suele levantar bastantes manos y ancla la clase en su realidad.
+
+  Hinkle es publisher de un newsletter de AI, no un analista independiente, y está a mitad de camino de armar el setup que describe. Como fuente sirve para el problema, no para la evaluación del producto.
+
+  ### Presenter feedback
+
+  ---
+
+- **Lámina "3.1 De elegir patrón a rendir cuentas" (cortada a pedido del presenter, 2026-08-28).** Era la bisagra que cerraba el movimiento de arquitectura y abría el de gobierno: nombraba las dos preguntas del directorio —quién autorizó, cuánto costó— que la sección 3 contesta con la Task. Su par simétrico de la sección 1, "La pregunta que sigue", ya se había cortado el 2026-08-27, así que la sección 3 pasa a abrir directamente en "Qué es una Task" y baja de 10 a 9 láminas. El planteo de las dos preguntas no se pierde: bajó a las notas de esa lámina, que ahora abre la sección. Queda sin lámina propia la observación de que los tres patrones de coordinación tratan la trazabilidad como propiedad deseable sin darle mecanismo. Archivo verbatim:
+
+  ## 1. De elegir patrón a rendir cuentas
+
+  ### Content
+
+  Las tres secciones anteriores contestaron **cómo se reparte el trabajo**. Ninguna contestó las dos preguntas que un directorio hace primero:
+
+  - **¿Quién autorizó esto?** El patrón dice quién ejecuta. No dice quién aprobó.
+  - **¿Cuánto costó?** El multiplicador dice cuánto gasta. No dice a qué se le imputa.
+
+  Las dos se contestan con la misma pieza, y el resto de la clase se apoya en ella.
+
+  ### Sources
+
+  - `corpus/koreai-orchestration-patterns.web.md` — los tres patrones resuelven coordinación; la trazabilidad aparece como propiedad deseable, sin mecanismo propio.
+  - `corpus/paperclip-tasks.web.md` — el ticket como unidad con dueño, estado, hilo y definition of done.
+
+  ### Speaker notes
+
+  Lámina bisagra. Sin ella la sala llega a la Task a mitad de la clase sin ver por qué el argumento se mueve de arquitectura a gobierno. Su par en la sección 1 se cortó, así que esta quedó sola haciendo ese trabajo: darle aire.
+
+  Decirlo con esas palabras: hasta acá elegimos una forma de repartir trabajo. Lo que sigue es cómo se rinde cuenta de ese trabajo.
+
+  La respuesta es una sola pieza y conviene no adelantarla; la lámina 3.9 la muestra entera.
+
+  ### Presenter feedback
+
+  ---
 
 - **Lámina "1.5 La pregunta que sigue" (cortada a pedido del presenter, 2026-08-27).** Era la transición que cerraba la sección 1 y abría el desacuerdo entre Anthropic y Cognition que la sección 2 desarrolla. La sección baja a 4 láminas y cierra en "El cambio de modelo mental". El puente no se pierde: bajó verbatim a las notas de esa lámina, con la pregunta del paralelismo y las dos respuestas. Su par simétrico, la 3.1, queda sola haciendo ese trabajo de bisagra, y su nota lo dice. Archivo verbatim:
 
