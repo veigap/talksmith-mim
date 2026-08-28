@@ -103,7 +103,72 @@ Hinkle es publisher de un newsletter de AI, no un analista independiente, y est�
 
 ---
 
-## 2. Qué es orquestar
+## 2. Objetivos
+
+### Content
+
+En Cowork la clase le delegaba trabajo a un agente. Hoy son muchos, y juntos forman una empresa.
+
+- **Entender la empresa virtualizada** Puesto, jefe, presupuesto y rastro en cada agente. Eso la vuelve una empresa.
+- **Decidir si repartir** Cuándo conviene dividir un trabajo, con qué patrón y qué cuesta.
+- **Escribir una Task** La delegación de Cowork, con dueño, estado, hilo y criterio de cierre.
+- **Juzgar una herramienta** Cómo se bloquea una acción, cómo queda registrada y cómo se detiene.
+- **Ver Paperclip por dentro** Los mecanismos que gobiernan una empresa de agentes, con su alcance real.
+- **Sumar un puesto** Un rol nuevo en una empresa que ya corre, sin escribir código.
+
+### Sources
+
+- Encuadre propio del curso, no del corpus. Los cuatro objetivos se derivan de los `Goal of this section` de este deck, uno por movimiento de la clase: el primero cubre las secciones 1 y 2, el segundo la 3, el tercero la prueba de orquestación que atraviesa 3 a 5, y el cuarto la sección 6.
+- La continuidad con las clases anteriores sale de sus propias tesis, en `talks/claude-cowork` («el usuario delega resultados completos combinando sus piezas») y `talks/agent-fundamentals` («un agente sirve o no sirve según una medida de desempeño definida antes de construirlo»).
+
+### Speaker notes
+
+La lámina es deliberadamente corta: cuatro rótulos y una línea de cuerpo cada uno. Todo el desarrollo vive acá abajo, en estas notas, y se dicta. Si se lee la lámina en voz alta se pierde el minuto y medio que vale.
+
+Va después del gancho y no antes, a propósito. La lámina 1.1 abre con el problema sentido, y una lista de objetivos delante de esa confesión la desactiva. Acá la sala ya sintió el problema y recién entonces escucha qué se lleva.
+
+El primer objetivo es el que sostiene a los otros cinco, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los cinco que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
+
+Sobre el nombre: la clase lo llama **empresa virtualizada de agentes**, en singular y con esas palabras. «Organización agéntica» es la misma idea con vocabulario más técnico y conviene no alternar los dos en sala, porque suenan a dos cosas distintas. El deck lo venía construyendo sin nombrarlo: la lámina anterior se llama «Diez agentes, ninguna organización» y plantea la ausencia; la 3.9 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo acá le da a la sala una etiqueta para todo lo que sigue.
+
+La definición corta, para decir en sala: una empresa virtualizada de agentes es un conjunto de agentes donde cada uno tiene un puesto con instrucciones permanentes, un jefe, un presupuesto y un rastro de lo que hizo. **Lo que la vuelve una empresa y no un grupo de herramientas es que esas cuatro cosas existan, no la cantidad de agentes.** Ese es el matiz que hay que dejar clavado, porque es el error de lectura más común: la sala tiende a pensar que la diferencia es de escala y es de estructura.
+
+La conexión con lo anterior también conviene decirla, porque es lo que vuelve al concepto una consecuencia y no una novedad: en Cowork cada uno delegaba a un agente y ya usaba subagentes, así que la pieza suelta la conocen. Lo que aparece hoy es lo que hay alrededor de esa pieza cuando son muchas.
+
+El arco entre clases es lo que hay que decir en voz alta, porque es lo que vuelve a esta clase una continuación y no un tema nuevo. En las clases de Cowork el movimiento fue pasar de chatear a delegar: el agente baja a la computadora y se le encarga un resultado completo, con sus archivos, sus Projects, sus Skills y sus subagentes. En la clase de fundamentos el movimiento fue exigirle una medida de desempeño definida antes de construirlo, para distinguir una demo de una delegación. Esta clase agrega el problema que aparece cuando los agentes son varios a la vez, que ya no es de capacidad sino de organización.
+
+Conviene nombrar el hilo con esas tres palabras y en ese orden: delegar, medir, gobernar. La sala reconoce las dos primeras porque las practicó. Y el sujeto cambia con la tercera: en Cowork el sujeto era un agente, acá es una organización.
+
+El segundo objetivo es el que más agradece la conexión explícita. La Task no es un concepto nuevo que aparece en esta clase: es la misma delegación que ya hicieron en Cowork, ahora con las cuatro cosas que la vuelven auditable. Decirlo así ahorra media sección.
+
+No leerlos uno por uno. Se muestran, se nombra el hilo con las tres palabras, y se sigue. La lámina existe para que la sala sepa dónde está parada, no para dictarla.
+
+El quinto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
+
+Salvedad de honestidad: el último objetivo depende de que la sección 6 se dicte de verdad. Si el tiempo aprieta y la misión queda afuera, conviene no prometerlo acá o decir que queda como trabajo posterior. Los otros cinco se cumplen aunque la clase termine en la sección 5.
+
+### Presenter feedback
+
+- [closed] 2026-08-28 — "Y como objetivo, ver papercliping"
+  Resolution: Agregado el objetivo "Ver Paperclip por dentro · los mecanismos que gobiernan una empresa de agentes, con su alcance real". Faltaba y era un hueco real: las secciones 4 y 5 son once láminas de Paperclip y ningún objetivo las cubría. "Juzgar una herramienta" es el criterio abstracto que la sección 3 construye, no el recorrido por el producto. Va quinto, entre el criterio y la misión, porque ese es el orden de la clase: primero se arma el criterio, después se lo aplica a un producto concreto, después se suma un puesto. Con seis objetivos en ese orden la lámina funciona además como mapa del recorrido, y las notas lo dicen. Las dos palabras que hacen el trabajo son «alcance real», que es el vocabulario del Goal de la sección 5: la clase muestra cada mecanismo y también dónde termina, corrigiendo lo que el material del producto exagera. Las notas suman el matiz que hay que decir apenas se nombra el producto, porque es la pregunta que la sala hace: Paperclip es el instrumento y no el tema, y si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso. El cuerpo entra en 73 caracteres, dentro del rango de los otros cinco (62-77), así que la grilla pasa de 3+2 a dos filas de tres sin que ninguna tarjeta desentone. Actualizada además la salvedad del final: el que depende de que la sección 6 se dicte de verdad ya no es el cuarto sino el último, y ahora dice que los otros cinco se cumplen aunque la clase termine en la sección 5.
+
+- [closed] 2026-08-28 — "Sigo sin ver en los objectivos el entender que es una empreza virtualizada de agentes. Connectada."
+  Resolution: Agregado como PRIMER objetivo "Entender la empresa virtualizada", que faltaba: los cuatro que había eran todos de acción (decidir, escribir, juzgar, sumar) y ninguno de comprensión, cuando la comprensión es justamente la pieza de la que cuelgan los otros cuatro. Va primero por eso. El concepto sale del lead, donde estaba como encuadre, y pasa a ser un objetivo declarado; el lead se acorta a 96 caracteres y ahora sólo hace la conexión con Cowork (allá se le delegaba a un agente, hoy son muchos y juntos forman una empresa), que es lo que el pedido llama "conectada". Unificado el nombre: la clase lo llama **empresa virtualizada de agentes** y ya no alterna con "organización agéntica", que era la misma idea con vocabulario más técnico; las notas dicen explícitamente que no se mezclen los dos en sala porque suenan a dos cosas distintas. El cuerpo del objetivo nuevo se acortó de 108 a 76 caracteres para emparejarlo con los otros cuatro (62-70): en una grilla de cinco, uno notoriamente más largo rompe la lectura de un vistazo, y el contraste "y no un grupo de herramientas" era además el patrón "X, no Y" que `desrobotizar` prohíbe, así que bajó a notas donde se dice completo y en negrita. La disposición pasa de fila a grilla, porque cinco ítems con cuerpos de ~70 caracteres exceden el presupuesto de la fila (que a N=5 exige ≤60) y la grilla los acomoda en 3+2 sin achicar la letra. Las notas suman el matiz que el presenter tiene que dejar clavado, que es el error de lectura más común: la diferencia entre una empresa de agentes y un grupo de herramientas es de estructura, no de escala.
+
+- [closed] 2026-08-28 — "Revisa la de objecticos y hacela mas compacta."
+  Resolution: Lámina compactada sin perder nada. El lead baja de 205 a 127 caracteres: dice lo mismo en una oración en vez de dos, conservando las dos cosas que las rondas anteriores le pidieron, la continuidad con Cowork y el concepto de organización agéntica con su definición. Los cuatro cuerpos bajan a 64-70 caracteres y quedan parejos entre sí, que es lo que hace que una fila de cuatro tarjetas se lea de un vistazo; el más largo pasa de 76 a 70. Se conservó la disposición en fila, que ya era la más compacta para cuatro ítems: una sola banda horizontal en vez de una grilla. No se sacó ninguno de los cuatro objetivos ni se movió contenido a notas para adelgazar la lámina, porque el material que se recortó era redundancia de redacción y no información. Las notas suman una línea que dice por qué la lámina es corta a propósito y advierte que no se lee en voz alta: el desarrollo está en las notas y se dicta, y leer la lámina desperdicia el minuto y medio que vale.
+
+- [closed] 2026-08-28 — "Creo que tambien el objectino no es solo cowork, es traer es poner en la mesa «Organizaticion Agenticas»"
+  Resolution: La lámina 1.2 deja de ser sólo la continuación de Cowork y pone el concepto sobre la mesa con nombre: **organización agéntica**. El lead lo enuncia y lo define en la misma línea (varios agentes con puesto, jefe, presupuesto y rastro), y el cuarto objetivo pasa de "Sumar un rol · agregar un agente a una empresa" a "Sumar un puesto · agregarle un rol a una organización que ya corre", que usa el vocabulario nuevo en vez de rodearlo. El término no existía en ninguna parte del deck, aunque la idea es su columna vertebral y estaba construida sin nombre: la lámina 1.1 se llama "Diez agentes, ninguna organización" y plantea la ausencia; la 3.9 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo en la apertura le da a la sala una etiqueta para todo lo que sigue, y las notas listan esos cuatro puntos de aterrizaje para que el término no quede huérfano. Las notas suman además la definición corta para decir en sala y el matiz que hace la diferencia: lo que vuelve organización a un conjunto de agentes es que existan puesto, jefe, presupuesto y rastro, no la cantidad de agentes. Y el arco de tres palabras (delegar, medir, gobernar) ahora dice también qué cambia con la tercera: el sujeto. En Cowork era un agente; acá es una organización.
+
+- [closed] 2026-08-28 — "Estoy pensando en una lista de objetivos como un slide. Que sugeris que seria ?. Ponelo aca."
+  Resolution: Lámina "Objetivos" agregada como 1.2, después del gancho y no antes: la 1.1 abre con el problema sentido y sus propias notas piden abrir ahí y no con una definición, así que una lista de objetivos delante la habría desactivado. La sección 1 pasa a 5 láminas y el deck a 43; renumeradas 1.2-1.4 a 1.3-1.5 y corregida la única referencia cruzada afectada (la nota de 3.6, que apuntaba a la escalera de la lámina 1.3 y ahora apunta a la 1.4). Los cuatro objetivos se redactaron como CAPACIDADES y no como ideas, a propósito: el deck ya cierra con "Las cuatro ideas de la clase", y si la lámina de apertura listara ideas la sala leería el remate en el minuto tres y el cierre aterrizaría en falso. Cada objetivo sale de un `Goal of this section` que ya estaba escrito, uno por movimiento: decidir si repartir cubre las secciones 1 y 2, escribir una Task la 3, juzgar una herramienta la prueba de orquestación que atraviesa 3 a 5, y sumar un rol la 6. Las Sources dicen explícitamente que el encuadre es del curso y no del corpus, para que nadie busque un registro que no existe. Las notas avisan que el cuarto objetivo depende de que la sección 6 se dicte de verdad, y que si el tiempo aprieta conviene no prometerlo.
+- [closed] 2026-08-28 — "Me gustaria que los objectivos esten un poco connectados a las presentaciones de cowork. Es decir, lo que ven es una evolucion"
+  Resolution: Los cuatro objetivos se conectan con el arco del curso, verificado contra las tesis de las clases anteriores y no inventado: `talks/claude-cowork` dice que el usuario «delega resultados completos combinando sus piezas», y `talks/agent-fundamentals` que «un agente sirve o no sirve según una medida de desempeño definida antes de construirlo». El lead nombra esa continuidad en una línea (en Cowork se aprendió a delegar un resultado completo, en la anterior a medir si el agente sirve, y acá los agentes son varios a la vez) y el segundo objetivo la hace concreta: la Task no es un concepto nuevo, es la misma delegación de Cowork con dueño, estado, hilo y criterio de cierre. La evolución se dice en prosa plana y no como fórmula de arco: `desrobotizar` prohíbe los titulares «De X a Y» y las plantillas «X deja de Y y pasa a Z», que son la forma obvia y la equivocada de escribir esto. Las notas llevan el arco completo con el detalle de cada clase y la instrucción de nombrarlo con tres palabras en orden, delegar, medir, gobernar, que son dos que la sala ya practicó y una que es la de hoy.
+
+---
+
+## 3. Qué es orquestar
 
 ### Content
 
@@ -131,7 +196,7 @@ El punto de management: las cuatro dimensiones que nombra son las cuatro variabl
 
 ---
 
-## 3. Tres niveles de gestión de agentes
+## 4. Tres niveles de gestión de agentes
 
 <!-- template: timeline -->
 
@@ -159,7 +224,7 @@ El Nivel 3 es el objetivo de diseño de Paperclip, y conviene decirlo recién en
 
 ---
 
-## 4. El cambio de modelo mental
+## 5. El cambio de modelo mental
 
 <!-- template: quote -->
 
@@ -829,7 +894,7 @@ labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
 
 Segunda vez que la sección dibuja antes de definir: la 3.3 mostró el recorrido de estados y la 3.4 abrió los campos; acá el dibujo va primero otra vez y la 3.7 nombra los cuatro niveles uno por uno. Decirlo en voz alta ayuda, porque la sala reconoce el patrón y sabe que la definición viene enseguida.
 
-El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.3. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
+El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.4. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
 
 El detalle operativo interesante: el agente cita el objetivo que sirve la tarea cuando la toma. Eso convierte la alineación en un dato registrado y no en una intención.
 

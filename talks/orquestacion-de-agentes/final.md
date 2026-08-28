@@ -71,7 +71,53 @@ Hinkle es publisher de un newsletter de AI, no un analista independiente, y est�
 
 ---
 
-## 2. Qué es orquestar
+## 2. Objetivos
+
+### Content
+
+En Cowork la clase le delegaba trabajo a un agente. Hoy son muchos, y juntos forman una empresa.
+
+- **Entender la empresa virtualizada** Puesto, jefe, presupuesto y rastro en cada agente. Eso la vuelve una empresa.
+- **Decidir si repartir** Cuándo conviene dividir un trabajo, con qué patrón y qué cuesta.
+- **Escribir una Task** La delegación de Cowork, con dueño, estado, hilo y criterio de cierre.
+- **Juzgar una herramienta** Cómo se bloquea una acción, cómo queda registrada y cómo se detiene.
+- **Ver Paperclip por dentro** Los mecanismos que gobiernan una empresa de agentes, con su alcance real.
+- **Sumar un puesto** Un rol nuevo en una empresa que ya corre, sin escribir código.
+
+### Sources
+
+- Encuadre propio del curso, no del corpus. Los cuatro objetivos se derivan de los `Goal of this section` de este deck, uno por movimiento de la clase: el primero cubre las secciones 1 y 2, el segundo la 3, el tercero la prueba de orquestación que atraviesa 3 a 5, y el cuarto la sección 6.
+- La continuidad con las clases anteriores sale de sus propias tesis, en `talks/claude-cowork` («el usuario delega resultados completos combinando sus piezas») y `talks/agent-fundamentals` («un agente sirve o no sirve según una medida de desempeño definida antes de construirlo»).
+
+### Speaker notes
+
+La lámina es deliberadamente corta: cuatro rótulos y una línea de cuerpo cada uno. Todo el desarrollo vive acá abajo, en estas notas, y se dicta. Si se lee la lámina en voz alta se pierde el minuto y medio que vale.
+
+Va después del gancho y no antes, a propósito. La lámina 1.1 abre con el problema sentido, y una lista de objetivos delante de esa confesión la desactiva. Acá la sala ya sintió el problema y recién entonces escucha qué se lleva.
+
+El primer objetivo es el que sostiene a los otros cinco, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los cinco que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
+
+Sobre el nombre: la clase lo llama **empresa virtualizada de agentes**, en singular y con esas palabras. «Organización agéntica» es la misma idea con vocabulario más técnico y conviene no alternar los dos en sala, porque suenan a dos cosas distintas. El deck lo venía construyendo sin nombrarlo: la lámina anterior se llama «Diez agentes, ninguna organización» y plantea la ausencia; la 3.9 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo acá le da a la sala una etiqueta para todo lo que sigue.
+
+La definición corta, para decir en sala: una empresa virtualizada de agentes es un conjunto de agentes donde cada uno tiene un puesto con instrucciones permanentes, un jefe, un presupuesto y un rastro de lo que hizo. **Lo que la vuelve una empresa y no un grupo de herramientas es que esas cuatro cosas existan, no la cantidad de agentes.** Ese es el matiz que hay que dejar clavado, porque es el error de lectura más común: la sala tiende a pensar que la diferencia es de escala y es de estructura.
+
+La conexión con lo anterior también conviene decirla, porque es lo que vuelve al concepto una consecuencia y no una novedad: en Cowork cada uno delegaba a un agente y ya usaba subagentes, así que la pieza suelta la conocen. Lo que aparece hoy es lo que hay alrededor de esa pieza cuando son muchas.
+
+El arco entre clases es lo que hay que decir en voz alta, porque es lo que vuelve a esta clase una continuación y no un tema nuevo. En las clases de Cowork el movimiento fue pasar de chatear a delegar: el agente baja a la computadora y se le encarga un resultado completo, con sus archivos, sus Projects, sus Skills y sus subagentes. En la clase de fundamentos el movimiento fue exigirle una medida de desempeño definida antes de construirlo, para distinguir una demo de una delegación. Esta clase agrega el problema que aparece cuando los agentes son varios a la vez, que ya no es de capacidad sino de organización.
+
+Conviene nombrar el hilo con esas tres palabras y en ese orden: delegar, medir, gobernar. La sala reconoce las dos primeras porque las practicó. Y el sujeto cambia con la tercera: en Cowork el sujeto era un agente, acá es una organización.
+
+El segundo objetivo es el que más agradece la conexión explícita. La Task no es un concepto nuevo que aparece en esta clase: es la misma delegación que ya hicieron en Cowork, ahora con las cuatro cosas que la vuelven auditable. Decirlo así ahorra media sección.
+
+No leerlos uno por uno. Se muestran, se nombra el hilo con las tres palabras, y se sigue. La lámina existe para que la sala sepa dónde está parada, no para dictarla.
+
+El quinto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
+
+Salvedad de honestidad: el último objetivo depende de que la sección 6 se dicte de verdad. Si el tiempo aprieta y la misión queda afuera, conviene no prometerlo acá o decir que queda como trabajo posterior. Los otros cinco se cumplen aunque la clase termine en la sección 5.
+
+---
+
+## 3. Qué es orquestar
 
 ### Content
 
@@ -97,7 +143,7 @@ El punto de management: las cuatro dimensiones que nombra son las cuatro variabl
 
 ---
 
-## 3. Tres niveles de gestión de agentes
+## 4. Tres niveles de gestión de agentes
 
 <!-- template: timeline -->
 
@@ -123,7 +169,7 @@ El Nivel 3 es el objetivo de diseño de Paperclip, y conviene decirlo recién en
 
 ---
 
-## 4. El cambio de modelo mental
+## 5. El cambio de modelo mental
 
 <!-- template: quote -->
 
@@ -733,7 +779,7 @@ labels: MISSION, PROJECT GOAL, AGENT GOAL, TASK.
 
 Segunda vez que la sección dibuja antes de definir: la 3.3 mostró el recorrido de estados y la 3.4 abrió los campos; acá el dibujo va primero otra vez y la 3.7 nombra los cuatro niveles uno por uno. Decirlo en voz alta ayuda, porque la sala reconoce el patrón y sabe que la definición viene enseguida.
 
-El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.3. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
+El linaje de objetivos separa el Nivel 2 del Nivel 3 de la escalera de la lámina 1.4. Sin él hay agentes especializados corriendo en paralelo; con él hay una compañía.
 
 El detalle operativo interesante: el agente cita el objetivo que sirve la tarea cuando la toma. Eso convierte la alineación en un dato registrado y no en una intención.
 

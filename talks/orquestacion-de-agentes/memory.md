@@ -1,6 +1,6 @@
 # memory.md — orquestacion-de-agentes
 
-**Current step:** 7 — Render complete (`html-strict`, quinta corrida) · 42 láminas de contenido + 7 separadores = 49; seis audits en verde, render sin avisos
+**Current step:** 7 — Render complete (`html-strict`, sexta corrida) · 43 láminas de contenido + 7 separadores = 50; seis audits en verde
 **Awaiting:** 2026-08-27 — Step 8 (Learnings), que es lo único que queda del workflow. Lo que sigue abierto NO se puede cerrar en esta sesión: las 3 directivas `generate-image`, la crítica ciega de los 9 diagramas y la revisión independiente de clasificación de las 43 láminas piden capacidades que la sesión no expone. Y dos decisiones son del presenter: el precio por millón de tokens de la lámina 2.5, y si la instancia de Atlas se resetea antes de dictar la misión (el vigía ya está creado desde el 2026-08-26).
 **Topic:** Orquestación de Agentes — cómo se organiza, dirige y gobierna un equipo de agentes AI; Paperclip (https://paperclip.ing) es el instrumento con el que se hace
 **Folder:** talks/orquestacion-de-agentes/
@@ -412,3 +412,42 @@
   APRENDIDA LA LECCION DE LA RONDA ANTERIOR: los bullets se cerraron de abajo hacia arriba, asi que ninguna resolucion quedo pegada al bullet equivocado.
 - Files created/modified: draft.md (1 lamina cortada, 2 reescritas, 4 bullets cerrados y espejados), final.md (208.888 bytes), images/s2-2-1-orchestrator-worker.{svg,png} (editado a mano, sello conservado), output/slide-model.json (49), output/html/index.html, config/feedback-backlog.md (32 filas para este Talk).
 - Pending open questions: sin cambios.
+
+## 2026-08-28 - Step 5 (ronda 13): lamina de Objetivos
+- Status: complete
+- Asks log: "Estoy pensando en una lista de objetivos como un slide. Que sugeris que seria ?. Ponelo aca." / "Me gustaria que los objectivos esten un poco connectados a las presentaciones de cowork. Es decir, lo que ven es una evolucion"
+- What was decided: lamina "Objetivos" agregada como 1.2. Seccion 1 a 5 laminas, deck a 43 de contenido.
+  POSICION, 1.2 Y NO 1.1: la 1.1 abre con el problema sentido y sus propias notas piden abrir ahi y no con una definicion. Una lista de objetivos delante de la confesion de Hinkle desactiva el gancho. Despues del gancho la sala ya sintio el problema y recien entonces escucha que se lleva.
+  REDACCION COMO CAPACIDADES, NO COMO IDEAS, y es la decision de diseno que sostiene la lamina: el deck ya cierra con "Las cuatro ideas de la clase". Si la lamina de apertura listara ideas, la sala leeria el remate en el minuto tres y el cierre aterrizaria en falso. Objetivos = verbos que el participante hace; conclusiones = ideas que la clase concluye. Distinto registro, cero solapamiento.
+  LOS CUATRO salen de los `Goal of this section` que ya estaban escritos, uno por movimiento: decidir si repartir (secciones 1-2), escribir una Task (3), juzgar una herramienta (la prueba de orquestacion, 3-5), sumar un rol (6).
+  LA EVOLUCION ENTRE CLASES, verificada y no inventada. Se leyeron las tesis de los decks hermanos: `talks/claude-cowork` ("el usuario delega resultados completos combinando sus piezas") y `talks/agent-fundamentals` ("un agente sirve o no sirve segun una medida de desempeno definida antes de construirlo"), mas el orden real del curso segun los tags del index.html (Practica, Practica parte 2, Clase 4 Fundamentos, Clase 5 Orquestacion). El arco es delegar -> medir -> gobernar. El lead lo nombra en una linea y el segundo objetivo lo hace concreto: la Task es la misma delegacion de Cowork con dueno, estado, hilo y criterio de cierre.
+  **Escrito en prosa plana a proposito.** `desrobotizar` prohibe los titulares de arco "De X a Y" y las plantillas "X deja de Y y pasa a Z", que son la forma obvia -- y la equivocada -- de escribir una evolucion. Las notas llevan el arco completo y la instruccion de nombrarlo con tres palabras en orden.
+  SOURCES: dicen explicitamente que el encuadre es del curso y NO del corpus, con los dos decks hermanos nombrados por carpeta, para que ninguna sesion futura busque un registro que no existe. Es el mismo problema que aparecio con la seccion 6 antes de que se ingestaran las fuentes de Atlas, resuelto por adelantado.
+  SALVEDAD EN NOTAS: el cuarto objetivo depende de que la seccion 6 se dicte de verdad; si el tiempo aprieta, no prometerlo.
+  Barrido: renumeradas 1.2-1.4 a 1.3-1.5 y corregida la unica referencia cruzada afectada (la nota de 3.6 apuntaba a la escalera de la lamina 1.3, ahora 1.4).
+- Files created/modified: draft.md (1 lamina nueva, 2 bullets cerrados y espejados), final.md (211.754 bytes), output/slide-model.json (50), output/html/index.html, config/feedback-backlog.md (34 filas para este Talk).
+- Pending open questions: sin cambios.
+
+## 2026-08-28 - Step 5 (ronda 14): "organizacion agentica" como concepto de la clase
+- Status: complete
+- Asks log: "Creo que tambien el objectino no es solo cowork, es traer es poner en la mesa «Organizaticion Agenticas»"
+- What was decided: la lamina 1.2 deja de ser solo la continuacion de Cowork y pone el concepto sobre la mesa CON NOMBRE: **organizacion agentica**. El lead lo enuncia y lo define en la misma linea (varios agentes con puesto, jefe, presupuesto y rastro), y el cuarto objetivo pasa de "Sumar un rol / agregar un agente a una empresa" a "Sumar un puesto / agregarle un rol a una organizacion que ya corre", usando el vocabulario nuevo en vez de rodearlo.
+  HALLAZGO QUE JUSTIFICA EL CAMBIO: el termino NO existia en ninguna parte del deck (grep sobre draft.md, cero ocurrencias), aunque la idea es su columna vertebral y estaba construida sin nombre. Los cuatro anclajes: la lamina 1.1 se llama "Diez agentes, ninguna organizacion" y plantea la ausencia; la 3.9 la entrega ("sin esa pieza hay agentes actuando, con ella hay una organizacion que se puede inspeccionar y frenar"); la seccion 4 recorre sus mecanismos, que son los de cualquier organizacion (organigrama, presupuesto, aprobaciones, auditoria); y la seccion 6 muestra una corriendo. El deck construia el concepto y nunca lo nombraba.
+  Las notas listan esos cuatro puntos de aterrizaje para que el termino no quede huerfano, y suman la definicion corta para decir en sala mas el matiz que importa: lo que vuelve organizacion a un conjunto de agentes es que existan puesto, jefe, presupuesto y rastro, NO la cantidad de agentes.
+  El arco de tres palabras (delegar, medir, gobernar) ahora dice tambien QUE CAMBIA con la tercera: el sujeto. En Cowork era un agente; aca es una organizacion.
+  NO SE TOCARON, y quedan como candidatos si el presenter quiere llevar el concepto mas arriba: la Thesis, que dice "un equipo de agentes se vuelve gobernable" y podria decir organizacion; y el `class:` del frontmatter, que dice "Orquestacion de Agentes - coordinacion, Tasks y gobernanza". Los dos son decision del presenter, no del orquestador.
+- Files created/modified: draft.md (1 lamina reescrita, 1 bullet cerrado y espejado), final.md (212.870 bytes), output/slide-model.json, output/html/index.html, config/feedback-backlog.md (35 filas para este Talk).
+- Pending open questions: sin cambios.
+
+## 2026-08-28 - Step 5 (rondas 15-16): objetivos compactos + el objetivo de comprension
+- Status: complete
+- Asks log: "Revisa la de objecticos y hacela mas compacta." / "Sigo sin ver en los objectivos el entender que es una empreza virtualizada de agentes. Connectada."
+- What was decided:
+  (15) COMPACTADA. Lead de 205 a 127 caracteres y los cuatro cuerpos emparejados en 64-70. No se saco ningun objetivo ni se movio contenido a notas para adelgazar: lo recortado era redundancia de redaccion. Nota nueva que avisa que la lamina es corta a proposito y NO se lee en voz alta.
+  (16) FALTABA EL OBJETIVO DE COMPRENSION, y el presenter tuvo razon: los cuatro que habia eran todos de ACCION (decidir, escribir, juzgar, sumar) y ninguno de ENTENDER, cuando la comprension es la pieza de la que cuelgan los otros cuatro. Agregado "Entender la empresa virtualizada" COMO PRIMER OBJETIVO. El concepto sale del lead, donde estaba como encuadre, y pasa a ser objetivo declarado; el lead baja a 96 caracteres y solo hace la conexion con Cowork, que es lo que el pedido llama "conectada".
+  **NOMBRE UNIFICADO: "empresa virtualizada de agentes".** El deck alternaba con "organizacion agentica" (introducido en la ronda 14). Son la misma idea; se eligio la del presenter por ser mas concreta para una audiencia de negocios ("empresa" es la palabra del negocio, "virtualizada" dice que existe como software). Las notas dicen explicitamente que NO se alternen los dos en sala porque suenan a dos cosas distintas.
+  El cuerpo del objetivo nuevo se acorto de 108 a 77 caracteres para emparejarlo con los otros (62-70): en una grilla de cinco, uno notoriamente mas largo rompe la lectura de un vistazo. Y el contraste que se corto ("y no un grupo de herramientas") era ademas el patron "X, no Y" que `desrobotizar` prohibe; bajo a notas, donde se dice completo y en negrita.
+  DISPOSICION de fila a grilla: cinco items con cuerpos de ~70 exceden el presupuesto de la fila, que a N=5 exige <=60. La grilla los acomoda en 3+2 sin achicar la letra.
+  MATIZ QUE LAS NOTAS DEJAN CLAVADO, porque es el error de lectura mas comun: la diferencia entre una empresa de agentes y un grupo de herramientas es DE ESTRUCTURA, no de escala. Cuatro cosas por agente (puesto, jefe, presupuesto, rastro), no cantidad de agentes.
+- Files created/modified: draft.md (lamina 1.2 reescrita dos veces, 2 bullets cerrados y espejados), final.md (213.965 bytes), output/slide-model.json, output/html/index.html, config/feedback-backlog.md (37 filas para este Talk).
+- Pending open questions: sin cambios. Siguen como candidatos que el presenter no pidio tocar: la Thesis ("un equipo de agentes se vuelve gobernable") y el `class:` del frontmatter, que podrian adoptar el termino nuevo.
