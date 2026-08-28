@@ -73,15 +73,18 @@ Hinkle es publisher de un newsletter de AI, no un analista independiente, y est�
 
 ## 2. Objetivos
 
+<!-- format: editorial -->
+
 ### Content
 
 En Cowork la clase le delegaba trabajo a un agente. Hoy son muchos, y juntos forman una empresa.
 
-- **Entender la empresa virtualizada** Puesto, jefe, presupuesto y rastro en cada agente. Eso la vuelve una empresa.
-- **Decidir si repartir** Cuándo conviene dividir un trabajo, con qué patrón y qué cuesta.
-- **Escribir una Task** La delegación de Cowork, con dueño, estado, hilo y criterio de cierre.
-- **Juzgar una herramienta** Cómo se bloquea una acción, cómo queda registrada y cómo se detiene.
-- **Ver Paperclip por dentro** Los mecanismos que gobiernan una empresa de agentes, con su alcance real.
+- **Entender la empresa virtualizada** Puesto, jefe, presupuesto y rastro en cada agente.
+- **Orquestar** Quién hace qué, en qué orden, con qué información y con qué tope.
+- **Decidir si repartir** Cuándo conviene dividir un trabajo, y qué cuesta hacerlo.
+- **Escribir una Task** La delegación de Cowork, con dueño, estado, hilo y cierre.
+- **Juzgar una herramienta** Cómo se bloquea una acción, cómo se registra y cómo se detiene.
+- **Ver Paperclip por dentro** Sus mecanismos, con el alcance real de cada uno.
 - **Sumar un puesto** Un rol nuevo en una empresa que ya corre, sin escribir código.
 
 ### Sources
@@ -95,7 +98,7 @@ La lámina es deliberadamente corta: cuatro rótulos y una línea de cuerpo cada
 
 Va después del gancho y no antes, a propósito. La lámina 1.1 abre con el problema sentido, y una lista de objetivos delante de esa confesión la desactiva. Acá la sala ya sintió el problema y recién entonces escucha qué se lleva.
 
-El primer objetivo es el que sostiene a los otros cinco, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los cinco que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
+El primer objetivo es el que sostiene a los otros seis, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los seis que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
 
 Sobre el nombre: la clase lo llama **empresa virtualizada de agentes**, en singular y con esas palabras. «Organización agéntica» es la misma idea con vocabulario más técnico y conviene no alternar los dos en sala, porque suenan a dos cosas distintas. El deck lo venía construyendo sin nombrarlo: la lámina anterior se llama «Diez agentes, ninguna organización» y plantea la ausencia; la 3.9 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo acá le da a la sala una etiqueta para todo lo que sigue.
 
@@ -111,7 +114,9 @@ El segundo objetivo es el que más agradece la conexión explícita. La Task no 
 
 No leerlos uno por uno. Se muestran, se nombra el hilo con las tres palabras, y se sigue. La lámina existe para que la sala sepa dónde está parada, no para dictarla.
 
-El quinto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
+El segundo, orquestar, es el que le da nombre a la clase y su cuerpo es la definición de la lámina 1.3, palabra por palabra: decidir quién hace qué, en qué orden, con qué información y bajo qué límite de gasto. Vale decir que esas cuatro decisiones son de management y no de arquitectura, que es la tesis de la clase en una línea.
+
+El sexto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
 
 Salvedad de honestidad: el último objetivo depende de que la sección 6 se dicte de verdad. Si el tiempo aprieta y la misión queda afuera, conviene no prometerlo acá o decir que queda como trabajo posterior. Los otros cinco se cumplen aunque la clase termine en la sección 5.
 

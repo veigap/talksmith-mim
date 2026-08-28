@@ -105,15 +105,18 @@ Hinkle es publisher de un newsletter de AI, no un analista independiente, y est�
 
 ## 2. Objetivos
 
+<!-- format: editorial -->
+
 ### Content
 
 En Cowork la clase le delegaba trabajo a un agente. Hoy son muchos, y juntos forman una empresa.
 
-- **Entender la empresa virtualizada** Puesto, jefe, presupuesto y rastro en cada agente. Eso la vuelve una empresa.
-- **Decidir si repartir** Cuándo conviene dividir un trabajo, con qué patrón y qué cuesta.
-- **Escribir una Task** La delegación de Cowork, con dueño, estado, hilo y criterio de cierre.
-- **Juzgar una herramienta** Cómo se bloquea una acción, cómo queda registrada y cómo se detiene.
-- **Ver Paperclip por dentro** Los mecanismos que gobiernan una empresa de agentes, con su alcance real.
+- **Entender la empresa virtualizada** Puesto, jefe, presupuesto y rastro en cada agente.
+- **Orquestar** Quién hace qué, en qué orden, con qué información y con qué tope.
+- **Decidir si repartir** Cuándo conviene dividir un trabajo, y qué cuesta hacerlo.
+- **Escribir una Task** La delegación de Cowork, con dueño, estado, hilo y cierre.
+- **Juzgar una herramienta** Cómo se bloquea una acción, cómo se registra y cómo se detiene.
+- **Ver Paperclip por dentro** Sus mecanismos, con el alcance real de cada uno.
 - **Sumar un puesto** Un rol nuevo en una empresa que ya corre, sin escribir código.
 
 ### Sources
@@ -127,7 +130,7 @@ La lámina es deliberadamente corta: cuatro rótulos y una línea de cuerpo cada
 
 Va después del gancho y no antes, a propósito. La lámina 1.1 abre con el problema sentido, y una lista de objetivos delante de esa confesión la desactiva. Acá la sala ya sintió el problema y recién entonces escucha qué se lleva.
 
-El primer objetivo es el que sostiene a los otros cinco, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los cinco que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
+El primer objetivo es el que sostiene a los otros seis, y es de comprensión y no de acción: entender qué es una **empresa virtualizada de agentes**. Los seis que siguen son cosas que el participante hace o ve; este es la pieza sin la cual los otros no se entienden, por eso va primero. El orden de los seis es el de la clase, así que la lámina funciona además como mapa: cada objetivo dice en qué parte del recorrido se paga.
 
 Sobre el nombre: la clase lo llama **empresa virtualizada de agentes**, en singular y con esas palabras. «Organización agéntica» es la misma idea con vocabulario más técnico y conviene no alternar los dos en sala, porque suenan a dos cosas distintas. El deck lo venía construyendo sin nombrarlo: la lámina anterior se llama «Diez agentes, ninguna organización» y plantea la ausencia; la 3.9 la entrega («sin esa pieza hay agentes actuando, con ella hay una organización que se puede inspeccionar y frenar»); la sección 4 recorre sus mecanismos, que son los de cualquier organización (organigrama, presupuesto, aprobaciones, auditoría); y la sección 6 muestra una corriendo. Nombrarlo acá le da a la sala una etiqueta para todo lo que sigue.
 
@@ -143,11 +146,16 @@ El segundo objetivo es el que más agradece la conexión explícita. La Task no 
 
 No leerlos uno por uno. Se muestran, se nombra el hilo con las tres palabras, y se sigue. La lámina existe para que la sala sepa dónde está parada, no para dictarla.
 
-El quinto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
+El segundo, orquestar, es el que le da nombre a la clase y su cuerpo es la definición de la lámina 1.3, palabra por palabra: decidir quién hace qué, en qué orden, con qué información y bajo qué límite de gasto. Vale decir que esas cuatro decisiones son de management y no de arquitectura, que es la tesis de la clase en una línea.
+
+El sexto objetivo, ver Paperclip por dentro, tiene un matiz que conviene decir apenas se nombra el producto: Paperclip es el instrumento y no el tema. La clase lo usa para ver funcionando lo que las secciones 1 a 3 dan en abstracto, y lo lee con criterio, corrigiendo lo que el propio material del producto exagera. Las dos palabras que hacen ese trabajo en el objetivo son «alcance real»: la clase muestra cada mecanismo y también dónde termina. Si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso.
 
 Salvedad de honestidad: el último objetivo depende de que la sección 6 se dicte de verdad. Si el tiempo aprieta y la misión queda afuera, conviene no prometerlo acá o decir que queda como trabajo posterior. Los otros cinco se cumplen aunque la clase termine en la sección 5.
 
 ### Presenter feedback
+
+- [closed] 2026-08-28 — "Creo que falta en box de Orquestracion"
+  Resolution: Agregado el objetivo "Orquestar", que faltaba pese a dar nombre a la clase: estaba escondido dentro de "con qué patrón" en el objetivo de repartir. Su cuerpo es la definición de la lámina 1.3 palabra por palabra (quién hace qué, en qué orden, con qué información y bajo qué tope de gasto), así que la lámina de apertura y la de definición dicen lo mismo y no hay dos versiones del término dando vueltas. Va segundo, después de entender la empresa y antes de decidir si repartir, porque orquestar es el marco y repartir es una decisión adentro de ese marco. El objetivo de repartir queda entonces con lo que le es propio, el cuándo y el cuánto cuesta, y le cede el "con qué patrón" al nuevo. Con siete objetivos la lámina llega a su techo, así que se recortaron los siete cuerpos a 48-65 caracteres (venían de 62-77) y la disposición pasa a la plana, sin tarjetas: es la única que acomoda siete en 4+3 centrado, mientras que la grilla los habría dejado en 3+3+1 con uno colgando solo en la última fila. La composición plana además es la más liviana, que es lo que el presenter pidió dos rondas atrás. Las notas suman que las cuatro decisiones que nombra orquestar son de management y no de arquitectura, que es la tesis de la clase en una línea.
 
 - [closed] 2026-08-28 — "Y como objetivo, ver papercliping"
   Resolution: Agregado el objetivo "Ver Paperclip por dentro · los mecanismos que gobiernan una empresa de agentes, con su alcance real". Faltaba y era un hueco real: las secciones 4 y 5 son once láminas de Paperclip y ningún objetivo las cubría. "Juzgar una herramienta" es el criterio abstracto que la sección 3 construye, no el recorrido por el producto. Va quinto, entre el criterio y la misión, porque ese es el orden de la clase: primero se arma el criterio, después se lo aplica a un producto concreto, después se suma un puesto. Con seis objetivos en ese orden la lámina funciona además como mapa del recorrido, y las notas lo dicen. Las dos palabras que hacen el trabajo son «alcance real», que es el vocabulario del Goal de la sección 5: la clase muestra cada mecanismo y también dónde termina, corrigiendo lo que el material del producto exagera. Las notas suman el matiz que hay que decir apenas se nombra el producto, porque es la pregunta que la sala hace: Paperclip es el instrumento y no el tema, y si alguien pregunta si la clase enseña Paperclip, la respuesta honesta es que enseña a mirar cualquier herramienta de orquestación y usa esta como caso. El cuerpo entra en 73 caracteres, dentro del rango de los otros cinco (62-77), así que la grilla pasa de 3+2 a dos filas de tres sin que ninguna tarjeta desentone. Actualizada además la salvedad del final: el que depende de que la sección 6 se dicte de verdad ya no es el cuarto sino el último, y ahora dice que los otros cinco se cumplen aunque la clase termine en la sección 5.
