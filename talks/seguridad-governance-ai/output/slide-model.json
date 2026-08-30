@@ -57,10 +57,11 @@
       "notes": "El giro. \"Cuando pegás algo en una IA sentís que se lo estás diciendo a un programa en tu compu. Pero no: ese texto sale de tu máquina, viaja por internet y llega a los servidores de otra empresa, en otro país. En el momento en que apretaron 'enviar', el código secreto de Samsung dejó de estar dentro de Samsung.\" Dejar que la sala piense antes de revelar."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "El caso Samsung (2023)",
       "title": "Capa 1: perdieron el control",
-      "rows": [
+      "notes": "Bajar la velocidad. Interacción: \"hasta acá, ¿apareció algún hacker en esta historia?\". Precisión: según los términos de la herramienta en ese momento, lo que pegabas podía usarse para seguir entrenando el modelo.",
+      "cards": [
         {
           "label": "No podían borrarlo."
         },
@@ -70,14 +71,14 @@
         {
           "label": "Podía usarse para entrenar el modelo."
         }
-      ],
-      "notes": "Bajar la velocidad. Interacción: \"hasta acá, ¿apareció algún hacker en esta historia?\". Precisión: según los términos de la herramienta en ese momento, lo que pegabas podía usarse para seguir entrenando el modelo."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "El caso Samsung (2023)",
       "title": "Capa 2: sin red legal",
-      "rows": [
+      "notes": "Decir en voz alta, como cue al público: \"Guarden estas tres palabras; en un rato vuelven.\" No definir los términos todavía — sembrarlos con lenguaje llano y prometer el callback (vuelven con nombre y apellido en la sección de GDPR).",
+      "cards": [
         {
           "label": "NDA"
         },
@@ -87,14 +88,14 @@
         {
           "label": "Derecho a borrar"
         }
-      ],
-      "notes": "Decir en voz alta, como cue al público: \"Guarden estas tres palabras; en un rato vuelven.\" No definir los términos todavía — sembrarlos con lenguaje llano y prometer el callback (vuelven con nombre y apellido en la sección de GDPR)."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "El caso Samsung (2023)",
       "title": "No hubo hackers",
-      "rows": [
+      "notes": "El \"clic\" de toda la charla — silencio deliberado de 3–4 segundos. \"El muro quedó perfectamente intacto. Nadie entró. El dato no fue robado: salió caminando por la puerta de adelante, de la mano de un empleado con permiso. El perímetro no se rompió. Se esquivó.\"",
+      "cards": [
         {
           "label": "No hubo malware."
         },
@@ -104,15 +105,15 @@
         {
           "label": "El dato salió por la puerta de adelante."
         }
-      ],
-      "notes": "El \"clic\" de toda la charla — silencio deliberado de 3–4 segundos. \"El muro quedó perfectamente intacto. Nadie entró. El dato no fue robado: salió caminando por la puerta de adelante, de la mano de un empleado con permiso. El perímetro no se rompió. Se esquivó.\""
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "El caso Samsung (2023)",
       "title": "Qué le costó a Samsung",
       "lead": "El daño real, sin exagerar:",
-      "rows": [
+      "notes": "\"El daño no fue que alguien lo usara. El daño fue que ya no podían controlarlo.\" No hay evidencia pública de robo por un competidor ni de desastre financiero medible. El punto no es el tamaño de la multa: es que el riesgo se materializó y no hay botón de deshacer.",
+      "cards": [
         {
           "label": "Pérdida irreversible de control sobre IP confidencial."
         },
@@ -122,8 +123,7 @@
         {
           "label": "El caso de estudio universal."
         }
-      ],
-      "notes": "\"El daño no fue que alguien lo usara. El daño fue que ya no podían controlarlo.\" No hay evidencia pública de robo por un competidor ni de desastre financiero medible. El punto no es el tamaño de la multa: es que el riesgo se materializó y no hay botón de deshacer."
+      ]
     },
     {
       "template": "stat",
@@ -147,7 +147,7 @@
       "notes": "Teaser deliberado: mostrar los números sin explicar todavía el porqué — la explicación es el resto de la charla. No atribuir multas a Samsung (no las hubo). El 4,44M y el +670K vuelven en la Sección 4 (\"¿se acuerdan de este número?\"). Cada estadística lleva su fuente visible en forma corta."
     },
     {
-      "template": "comparison",
+      "template": "value-columns",
       "section": "El caso Samsung (2023)",
       "title": "Las dos caras de la seguridad",
       "columns": [
@@ -214,18 +214,20 @@
         "Personal Data es la categoría legal amplia: todo lo vinculable (IP, ubicación, comportamiento, inferencias). PII es un subconjunto.",
         "Error típico: \"le saqué el nombre, ya no es personal\" — falso si se puede reidentificar."
       ],
-      "image": {
+      "notes": "Los dos términos quedan en inglés porque así aparecen en herramientas y contratos. No nombrar ninguna ley todavía. El error del manager: creer que anonimizó porque sacó el nombre. Vuelve como Mito 4.",
+      "media": {
         "src": "images/s2-2-1-pii-vs-personal-data.png",
         "alt": "PII como subconjunto de Personal Data"
       },
-      "notes": "Los dos términos quedan en inglés porque así aparecen en herramientas y contratos. No nombrar ninguna ley todavía. El error del manager: creer que anonimizó porque sacó el nombre. Vuelve como Mito 4."
+      "design": "split-right"
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Fundamentos",
       "title": "Tres términos, en 60 segundos",
       "lead": "Tres palabras que enseguida van a ver dibujadas:",
-      "rows": [
+      "notes": "~60 segundos, pasada rápida. Los tres se vuelven a ver dibujados en el diagrama siguiente. Callback a Samsung: \"sin control de residencia\" era una de las tres palabras tachadas; en Estándares se resuelve con artículo (GDPR Arts. 44–49).",
+      "cards": [
         {
           "label": "API",
           "body": "el canal estándar por el que dos sistemas se hablan. Cada vez que escribís en una IA, ese texto sale de tu máquina y cruza al menos una API — el punto donde preguntar: ¿entrena con mis datos? ¿cuánto los retiene? ¿qué contrato (DPA)?"
@@ -238,22 +240,21 @@
           "label": "Residencia de datos",
           "body": "en qué país quedan alojados físicamente los datos — y por lo tanto qué leyes los rigen y qué transferencias internacionales están en juego."
         }
-      ],
-      "notes": "~60 segundos, pasada rápida. Los tres se vuelven a ver dibujados en el diagrama siguiente. Callback a Samsung: \"sin control de residencia\" era una de las tres palabras tachadas; en Estándares se resuelve con artículo (GDPR Arts. 44–49)."
+      ]
     },
     {
       "template": "content-image",
       "section": "Fundamentos",
       "title": "La arquitectura, en tres saltos",
-      "layout": "image-top",
       "facts": [
         "Dónde viven los datos determina qué leyes los rigen — tu PC → Internet → Servidor SaaS → Proveedor IA, tres saltos, tres llamadas API."
       ],
-      "image": {
+      "notes": "Recorrer los tres saltos siguiendo la cadena del dibujo. El segundo salto cruza la frontera (el dato pasa a vivir en otro país → dispara la pregunta de residencia). El tercer nodo (Proveedor IA) puede retener tu texto y entrenar con él — por eso se resalta en rojo. Este diagrama es la única referencia visual de la cadena en todo el deck.",
+      "media": {
         "src": "images/s2-4-1-arquitectura-tres-saltos.png",
         "alt": "Diagrama de red: tu PC → Internet → Servidor SaaS → Proveedor IA"
       },
-      "notes": "Recorrer los tres saltos siguiendo la cadena del dibujo. El segundo salto cruza la frontera (el dato pasa a vivir en otro país → dispara la pregunta de residencia). El tercer nodo (Proveedor IA) puede retener tu texto y entrenar con él — por eso se resalta en rojo. Este diagrama es la única referencia visual de la cadena en todo el deck."
+      "design": "banded"
     },
     {
       "template": "concept-breakdown",
@@ -294,10 +295,11 @@
       "notes": "Analogía del mesero (primera vez): un mesero clásico lleva y trae mensajes; MCP es darle a ese mesero las llaves de tus sistemas. No demonizar — es lo que vuelve útiles a los agentes. Cambia la categoría del riesgo, que es el slide siguiente."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "MCP y agentes",
       "title": "MCP, un poco más de cerca",
-      "rows": [
+      "notes": "MCP es un protocolo — una convención de cómo la IA le pide cosas a una herramienta — no un producto ni una empresa. Para la sala: cada conector MCP es una puerta nueva, que es lo que desarrolla el slide siguiente.",
+      "cards": [
         {
           "label": "MCP = Model Context Protocol",
           "body": "un estándar abierto (2024) para conectar un modelo de IA con herramientas y datos externos — archivos, bases, calendarios, otros sistemas."
@@ -314,8 +316,7 @@
           "label": "Sigue siendo una API que actúa",
           "body": "MCP es simplemente el estándar con el que hoy se construye esa conexión."
         }
-      ],
-      "notes": "MCP es un protocolo — una convención de cómo la IA le pide cosas a una herramienta — no un producto ni una empresa. Para la sala: cada conector MCP es una puerta nueva, que es lo que desarrolla el slide siguiente."
+      ]
     },
     {
       "template": "statement",
@@ -445,10 +446,11 @@
       "notes": "Divisor. \"Todo lo que sigue lo pueden implementar esta semana, sin pedirle nada a IT.\" Cinco hábitos, cero presupuesto."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Buenas prácticas",
       "title": "Clasificá antes de pegar",
-      "rows": [
+      "notes": "Regla 1 de la hoja final. \"¿De qué nivel es este dato?\" toma tres segundos y evita el 90% de los incidentes. Ejemplo: lista de precios pública → verde; forecast del trimestre → amarillo; lista de clientes → rojo.",
+      "cards": [
         {
           "label": "Aplicá los 3 niveles",
           "body": "público / interno / confidencial-regulado."
@@ -461,14 +463,14 @@
           "label": "El hábito",
           "body": "una pregunta de 3 segundos antes de cada pegado."
         }
-      ],
-      "notes": "Regla 1 de la hoja final. \"¿De qué nivel es este dato?\" toma tres segundos y evita el 90% de los incidentes. Ejemplo: lista de precios pública → verde; forecast del trimestre → amarillo; lista de clientes → rojo."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Buenas prácticas",
       "title": "Mínimo privilegio",
-      "rows": [
+      "notes": "Regla 3. Paga la deuda sembrada en MCP: el riesgo del agente se administra acotando permisos, no confiando en que se porte bien. No le das la llave maestra al que viene a regar las plantas. Primera defensa contra inyección de prompts.",
+      "cards": [
         {
           "label": "Acceso mínimo necesario",
           "body": "cada conector y agente, solo lo que su tarea requiere."
@@ -481,14 +483,14 @@
           "label": "Si no necesita mandar mails",
           "body": "no le des mail."
         }
-      ],
-      "notes": "Regla 3. Paga la deuda sembrada en MCP: el riesgo del agente se administra acotando permisos, no confiando en que se porte bien. No le das la llave maestra al que viene a regar las plantas. Primera defensa contra inyección de prompts."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Buenas prácticas",
       "title": "Higiene de cuenta y secretos",
-      "rows": [
+      "notes": "Las credenciales pegadas en un prompt quedan en el historial del proveedor — un secreto que ya no controlás. Cuentas compartidas rompen la trazabilidad. MFA/SSO es lo mínimo.",
+      "cards": [
         {
           "label": "MFA / SSO activado",
           "body": "y no compartir cuentas."
@@ -501,14 +503,14 @@
           "label": "60 segundos de paranoia sana",
           "body": "el historial de tu chat es un archivo más que puede filtrarse."
         }
-      ],
-      "notes": "Las credenciales pegadas en un prompt quedan en el historial del proveedor — un secreto que ya no controlás. Cuentas compartidas rompen la trazabilidad. MFA/SSO es lo mínimo."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Buenas prácticas",
       "title": "Verificá la salida",
-      "rows": [
+      "notes": "Regla 5. La alucinación es un riesgo de decisión, no solo técnico. \"Seguro de sí mismo\" ≠ \"correcto\". Siembra el Mito 5.",
+      "cards": [
         {
           "label": "La IA suena segura de sí misma",
           "body": "aunque esté equivocada — y fabrica citas."
@@ -521,14 +523,14 @@
           "label": "Verificá todo lo que tenga consecuencias",
           "body": "números, afirmaciones legales, decisiones sobre personas."
         }
-      ],
-      "notes": "Regla 5. La alucinación es un riesgo de decisión, no solo técnico. \"Seguro de sí mismo\" ≠ \"correcto\". Siembra el Mito 5."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Buenas prácticas",
       "title": "Cuando algo sale mal: reportá rápido",
-      "rows": [
+      "notes": "Slide agregado desde el benchmark (gap 2): respuesta a incidentes como tema propio. Si reportar da miedo, los incidentes se entierran y los descubrís tarde y mal.",
+      "cards": [
         {
           "label": "Avisá ya",
           "body": "pegaste lo que no debías / un agente hizo lo que no debía tu manager, seguridad o IT."
@@ -545,8 +547,7 @@
           "label": "El manager marca el tono",
           "body": "quien reporta un error propio no se castiga."
         }
-      ],
-      "notes": "Slide agregado desde el benchmark (gap 2): respuesta a incidentes como tema propio. Si reportar da miedo, los incidentes se entierran y los descubrís tarde y mal."
+      ]
     },
     {
       "template": "section-agenda",
@@ -664,10 +665,11 @@
       "notes": "La distinción leyes vs. auditorías es media batalla ganada. Mención (gap 6): existe el NIST AI RMF — gobernar, mapear, medir, gestionar — que formaliza \"seguro = gobernado\". Se profundiza en la sección de Argentina."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Estándares y leyes",
       "title": "GDPR",
-      "rows": [
+      "notes": "Extraterritorial: no hace falta oficina en Europa, basta tratar datos de personas en la UE. Enforcement real: Meta €1.200 millones (2023). No adelantar el callback de Samsung: es el slide siguiente.",
+      "cards": [
         {
           "label": "GDPR — General Data Protection Regulation",
           "body": "la ley de datos personales de la UE, en vigor desde 2018."
@@ -684,14 +686,14 @@
           "label": "El DPA (Art. 28)",
           "body": "el contrato obligatorio con tu proveedor."
         }
-      ],
-      "notes": "Extraterritorial: no hace falta oficina en Europa, basta tratar datos de personas en la UE. Enforcement real: Meta €1.200 millones (2023). No adelantar el callback de Samsung: es el slide siguiente."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Estándares y leyes",
       "title": "¿A quién aplica GDPR?",
-      "rows": [
+      "notes": "El malentendido más común: pensar que GDPR es \"un problema europeo\". El criterio es la ubicación del titular. Por eso el \"Efecto Bruselas\": terminó siendo el estándar de facto global.",
+      "cards": [
         {
           "label": "El criterio no es dónde está tu empresa",
           "body": "es dónde está la persona cuyos datos tratás."
@@ -700,11 +702,10 @@
           "label": "La pregunta",
           "body": "\"¿Alguno de los datos que trato pertenece a una persona en la UE?\" — si es sí, GDPR ya te alcanza."
         }
-      ],
-      "notes": "El malentendido más común: pensar que GDPR es \"un problema europeo\". El criterio es la ubicación del titular. Por eso el \"Efecto Bruselas\": terminó siendo el estándar de facto global."
+      ]
     },
     {
-      "template": "comparison",
+      "template": "value-columns",
       "section": "Estándares y leyes",
       "title": "Las tres palabras de Samsung, con nombre legal",
       "columns": [
@@ -756,10 +757,11 @@
       "notes": "\"GDPR y HIPAA te dicen qué cumplir. La debida diligencia sobre el proveedor es cómo te asegurás de que puede ayudarte a cumplirlo.\" La herramienta más reutilizable de la sección: sirve tal cual en la próxima compra de software."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Estándares y leyes",
       "title": "EU AI Act",
-      "rows": [
+      "notes": "No regula \"la IA\", regula usos por nivel de riesgo — y los de alto riesgo son los gerenciales. El grueso rige desde agosto de 2026. Transición: \"¿y acá, en Argentina?\"",
+      "cards": [
         {
           "label": "Clasifica usos, no la tecnología",
           "body": "riesgo inaceptable (prohibido) · alto riesgo (contratación, crédito, salud) · limitado (transparencia) · mínimo."
@@ -776,8 +778,7 @@
           "label": "Regla práctica",
           "body": "preguntá en qué nivel de riesgo cae tu caso de uso antes de desplegarlo."
         }
-      ],
-      "notes": "No regula \"la IA\", regula usos por nivel de riesgo — y los de alto riesgo son los gerenciales. El grueso rige desde agosto de 2026. Transición: \"¿y acá, en Argentina?\""
+      ]
     },
     {
       "template": "section-agenda",
@@ -815,10 +816,11 @@
       "notes": "Divisor. Casi toda la charla fue Cara 2 (promesas incumplidas). Esta sección completa el cuadro con la Cara 1: cómo atacan a tu IA (inyección) y cómo la IA potencia a los atacantes (deepfakes)."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "La era de los agentes",
       "title": "Qué es la inyección de prompts",
-      "rows": [
+      "notes": "La IA no tiene forma innata de separar \"orden que debo obedecer\" de \"texto que me pidieron leer\". Es la razón estructural por la que \"confiar en que se porte bien\" no alcanza. Transición: \"veamos cada forma\".",
+      "cards": [
         {
           "label": "Inyección de prompts",
           "body": "lograr que una IA ignore sus instrucciones originales y siga otras — coladas por quien la usa o por algo que la IA lee."
@@ -835,14 +837,14 @@
           "label": "Dos formas",
           "body": "la directa (te la hacés vos o alguien con acceso) y la indirecta (escondida en algo que la IA lee)."
         }
-      ],
-      "notes": "La IA no tiene forma innata de separar \"orden que debo obedecer\" de \"texto que me pidieron leer\". Es la razón estructural por la que \"confiar en que se porte bien\" no alcanza. Transición: \"veamos cada forma\"."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "La era de los agentes",
       "title": "Inyección de prompts",
-      "rows": [
+      "notes": "La indirecta es la contraintuitiva y peligrosa: pedís resumir un PDF y el PDF trae instrucciones escondidas. Para un chatbot termina en una mala respuesta; con agentes es otra historia (slide siguiente).",
+      "cards": [
         {
           "label": "Directa",
           "body": "el usuario empuja al modelo a saltarse sus reglas."
@@ -855,8 +857,7 @@
           "label": "El riesgo",
           "body": "no es solo lo que le das — es lo que consume."
         }
-      ],
-      "notes": "La indirecta es la contraintuitiva y peligrosa: pedís resumir un PDF y el PDF trae instrucciones escondidas. Para un chatbot termina en una mala respuesta; con agentes es otra historia (slide siguiente)."
+      ]
     },
     {
       "template": "process",
@@ -880,10 +881,11 @@
       "notes": "⚠️ Ilustrativo — no es un incidente documentado; muestra el mecanismo. El ataque no necesita que el manager haga nada mal — el vector es el documento, no el usuario. Callback: \"el riesgo no es lo que le das, es lo que consume\"."
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "La era de los agentes",
       "title": "Los agentes amplifican el riesgo",
-      "rows": [
+      "notes": "El chatbot engañado dice tonterías; el agente engañado hace cosas — con tus accesos. La combinación peligrosa: contenido externo no confiable + permisos amplios + ausencia de confirmación humana.",
+      "cards": [
         {
           "label": "Un agente con permisos que lee contenido malicioso",
           "body": "puede ejecutar acciones: enviar, borrar, exponer."
@@ -896,14 +898,14 @@
           "label": "Por eso mínimo privilegio no era un consejo",
           "body": "era la defensa."
         }
-      ],
-      "notes": "El chatbot engañado dice tonterías; el agente engañado hace cosas — con tus accesos. La combinación peligrosa: contenido externo no confiable + permisos amplios + ausencia de confirmación humana."
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "La era de los agentes",
       "title": "Deepfakes e ingeniería social",
-      "rows": [
+      "notes": "Slide agregado desde el benchmark (gap 1). Los roles de alto riesgo son los de la sala (ejecutivos, finanzas, legales). La defensa es de proceso, no tecnológica: confirmación por otro canal, a un número que ya conocías. Es la Cara 1 modernizada.",
+      "cards": [
         {
           "label": "La IA también es el arma del atacante",
           "body": "phishing hiperpersonalizado, clonación de voz, video falso — baratos y convincentes."
@@ -919,8 +921,7 @@
           "label": "Aprobaciones de dinero o datos",
           "body": "confirmación out-of-band (otro canal, número conocido)."
         }
-      ],
-      "notes": "Slide agregado desde el benchmark (gap 1). Los roles de alto riesgo son los de la sala (ejecutivos, finanzas, legales). La defensa es de proceso, no tecnológica: confirmación por otro canal, a un número que ya conocías. Es la Cara 1 modernizada."
+      ]
     },
     {
       "template": "process",
@@ -988,7 +989,7 @@
       "notes": "Cerrar el arco donde empezó: \"si dentro de un año se acuerdan de una sola cosa, que sea la historia de Samsung — y que el daño no fue que alguien usara el dato, sino que ya no podían controlarlo.\" Tener a mano los cinco slides de backup."
     },
     {
-      "template": "comparison",
+      "template": "value-columns",
       "section": "Conclusions",
       "title": "Samsung ↔ GDPR (backup)",
       "columns": [
@@ -1028,14 +1029,15 @@
         "Encargado: procesa según instrucciones (el proveedor de IA).",
         "DPA (Art. 28): el contrato obligatorio que los une."
       ],
-      "image": {
+      "notes": "Backup. La prueba: ¿quién decide para qué se usan los datos? Tu empresa es responsable, el proveedor es encargado — y esa relación requiere un DPA. \"¿Tiene DPA?\" separa IA gobernada de shadow AI.",
+      "media": {
         "src": "images/sc-4-1-controller-vs-processor.png",
         "alt": "Controller vs. processor bajo GDPR"
       },
-      "notes": "Backup. La prueba: ¿quién decide para qué se usan los datos? Tu empresa es responsable, el proveedor es encargado — y esa relación requiere un DPA. \"¿Tiene DPA?\" separa IA gobernada de shadow AI."
+      "design": "split-right"
     },
     {
-      "template": "comparison",
+      "template": "value-columns",
       "section": "Conclusions",
       "title": "Derechos del titular (GDPR) (backup)",
       "columns": [
@@ -1067,7 +1069,7 @@
       "notes": "Backup. El \"clic\" para el manager: todo lo que te gustaría exigir como usuario es lo que tu empresa le debe a sus clientes. Con IA no gobernada no podés cumplir ninguno de estos pedidos. Plazo general: 1 mes; ejercerlos es gratis."
     },
     {
-      "template": "comparison",
+      "template": "value-columns",
       "section": "Conclusions",
       "title": "GDPR vs. HIPAA (backup)",
       "columns": [
@@ -1114,5 +1116,10 @@
       "sub": "\"Las herramientas no causan filtraciones; los hábitos sí.\"",
       "notes": "Backup. El índice de todo lo que una organización madura termina gestionando — imposible de cubrir en 2 horas. Útil como respuesta a \"¿y qué más hay?\". La AUP (una página) es el paso siguiente natural."
     }
-  ]
+  ],
+  "_source": {
+    "file": "final.md",
+    "sha256": "3dc15eb707f6175b63b191ad1aa5fda7afdb3cc61cb486e733c512ded052bb0a",
+    "bytes": 86206
+  }
 }

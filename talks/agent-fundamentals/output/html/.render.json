@@ -1,0 +1,16 @@
+{
+ "mode": "final",
+ "slides": 49,
+ "rendered": "2026-08-28T18:31:12",
+ "source": {
+  "file": "final.md",
+  "sha256": "c045d62089f9592aa37db1c13a3af7d9e50d3b44efe6487d0897b31ae7ebd379",
+  "bytes": 59554
+ },
+ "title": "Agentes Inteligentes",
+ "institution": "Master in Management (MiM), IAE Business School, Universidad Austral",
+ "class": "Clase 4 — Agent Fundamentals: adopción, historia y métricas",
+ "presenter": "Paulo Veiga, Marco Sorondo y Claudio Righetti",
+ "date": "2026-08-11",
+ "lang": "es"
+}

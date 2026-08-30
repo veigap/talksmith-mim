@@ -77,6 +77,19 @@ footer, header, hgroup, main, menu, nav, section {
 .reveal .backgrounds{background:var(--page)}
 .reveal .slides{text-align:left}
 .reveal .slides>section{height:100%;padding:0;container-type:inline-size}
+/* PDF export (`?print-pdf`). Reveal's print stylesheet forces `.slides` to `height:auto`, so a
+   slide box that asks for `height:100%` collapses onto its own content: the stage loses the 720px
+   canvas every `cqw` and the fit pass measure against, the body is laid out at its natural height
+   and runs past the printed page — which is the sliver of a clipped row that shows up along the
+   bottom of the exported pages. Pin the printed slide to the deck's canvas instead; `overflow`
+   keeps a full-bleed slide from bleeding into the next page. Reveal sets the same width inline a
+   moment later, but it must be right *before* that, because Reveal measures each slide's
+   scrollHeight to decide how many pages it spans. Descendant, not child: the print view moves
+   every slide into a `.pdf-page` wrapper, so `.slides>section` stops matching — which is also
+   why `container-type` has to be restated here, or every `cqw` in the deck resolves against the
+   wrong box. */
+.reveal-print .reveal .slides section{width:1280px;height:720px;overflow:hidden;container-type:inline-size}
+.reveal-print .reveal .slides section.slide{background:var(--slide)}
 .reveal .slides>section.slide{background:var(--slide)}
 .reveal ::selection{background:var(--pill)}
 .reveal .progress{color:var(--red)}
@@ -158,17 +171,63 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 /* the media centres in its track, but the content column must **stretch**: the fit pass measures
    .cbody's own height to decide whether to scale, and a shrink-to-fit box always "fits". */
 .stage.d-split>.cbody{align-self:stretch}
+/* ...and so must the media, for a different reason: a split's picture is bounded by its ROW — what
+   the head leaves — and NOT by the slide-wide `max-height` cap further down. A portrait figure
+   reaches its *width* bound long before that cap, computes a height taller than the row, and, the
+   figure frame being `overflow:visible` so an inline SVG's hairline is not clipped, paints straight
+   over the title. Stretching `.smedia` and giving the frame the row's height turns that cap into a
+   percentage the picture can actually resolve against; `overflow:hidden` is only a backstop, and
+   cannot crop, because the picture is now bounded before it reaches it. */
+.stage.d-split>.smedia{align-self:stretch}
+.stage.d-split>.smedia>.imgph{height:100%;overflow:hidden}
+.stage.d-split>.smedia>.imgph.svg>svg,
+.stage.d-split>.smedia>.imgph.has>:is(img,video,iframe){max-height:100%}
+/* `max-height:100%` says the right thing and an inline SVG obeys it, but a **raster does not**: a
+   percentage max-height on a replaced element resolves against the containing block's height, that
+   block's height is itself `100%`, and Chrome gives up and treats the whole thing as `none`. So the
+   <img> kept the height its width implied — twice its frame — and the frame's `overflow:hidden`,
+   there only as a backstop, became a crop: the bottom third of the picture simply gone.
+   Stretching it as a grid item asks no percentage question at all. The frame is already a grid
+   (`place-items:center`); an item with `auto` size and `stretch` alignment takes the area's box
+   exactly, and `object-fit:contain` fits the picture inside it at its own aspect ratio. The caps
+   `max-height` is deliberately NOT set here: the design's own cap (32cqw banded) is a length and
+   resolves fine, so it still applies and still wins over the inert percentage above.
+   **Stills only.** A `<video>` is left on the plain path: it is already 16:9, so it never reaches
+   the crop this fixes, and stretching it is actively worse — the element paints its own black
+   background, so the letterbox `object-fit` leaves turns into two black bands around the clip. */
+.stage.d-split>.smedia>.imgph.has>img,
+.stage.d-banded>.smedia>.imgph.has>img{
+  align-self:stretch;justify-self:stretch;min-width:0;min-height:0;
+  width:auto;height:auto;max-width:100%;object-fit:contain}
 /* a design with no content to put beside the media (an image the presenter talks over, its detail
-   in the notes) collapses rather than projecting an empty column */
-.stage.d-split:has(.cfit:not(:has(*))){grid-template-columns:1fr}
-.stage.d-split:has(.cfit:not(:has(*)))>.cbody{display:none}
-.stage.d-split:has(.cfit:not(:has(*)))>.smedia{grid-column:1/-1}
+   in the notes) collapses rather than projecting an empty column. `.bodyless` is set by the stage
+   macro, which renders the body and knows whether anything came out; the CSS-only spelling of the
+   same question — `:has(.cfit:not(:has(*)))` — is invalid (`:has()` cannot nest inside `:has()`),
+   so it was silently dropped and every media-only split kept a dead half. */
+.stage.d-split.bodyless{grid-template-columns:1fr}
+.stage.d-split.bodyless>.cbody{display:none}
+.stage.d-split.bodyless>.smedia{grid-column:1/-1}
 /* ── banded: media across the top, the content as a band under it */
 .stage.d-banded{display:flex;flex-direction:column}
-.stage.d-banded>.smedia{order:2;margin-bottom:2.4cqw}
+/* `flex-shrink:100` decides WHICH of the two gives up height when the column does not fit, and the
+   picture is the honest answer: it loses a little scale and stays whole, where the caption under it
+   would lose *words* — `.cbody` is `min-height:0` and `overflow:hidden`, so shrinking it clips text
+   outright, and below ~20px of usable height the fit pass bails out rather than scaling, leaving
+   the overflow on screen. Weighting the shrink (base × factor) sends essentially all of it to the
+   media while leaving `.cbody` shrinkable as a last resort, so a heavy body still reaches the fit
+   pass instead of pushing the picture off the slide. */
+.stage.d-banded>.smedia{order:2;margin-bottom:2.4cqw;min-height:0;flex-shrink:100}
 .stage.d-banded>.cbody{order:3}   /* keeps the base flex:1 1 auto, so the fit pass has a height */
 .stage.d-banded>.smedia .imgph{width:100%}
 .stage.d-banded>.smedia .imgph :is(img,video,iframe),.stage.d-banded>.smedia .imgph svg{max-height:32cqw}
+/* …and the picture is bounded by the box the flex line actually leaves it, not by that cap alone.
+   The cap is a share of the slide; what the media gets is whatever is left after the head and the
+   band under it, which on a crowded slide is less. `.smedia` was shrinkable (flex default) but the
+   frame inside it was not, so the picture kept its capped height, overflowed a box 90px shorter,
+   and — the frame being `overflow:visible` so an inline SVG's hairline is not clipped — painted
+   straight over the caption. Giving the frame the box's height makes the shrink reach the picture. */
+.stage.d-banded>.smedia>.imgph{height:100%;overflow:hidden}
+.stage.d-banded>.smedia>.imgph.svg>svg{max-height:100%}
 /* the band under a banded image is a caption, so it reads as one: the soft accent box a highlight
    uses. It sits on the shared stage child, not on one template's private class, so *any* template
    can take this design — but only when its content is prose. A structured body (cards, a grid, a
@@ -487,8 +546,12 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    Placing the media is the DESIGN block's job, and so is the split's track ratio; what is left
    here is how each content shape behaves once its column is only half the slide. Both sides share
    one rule — `.d-split` carries the shape, `.side-left` only the placement. */
-/* a lone image is the slide's whole body, so it may claim the height the text column would have */
-.stage.d-split:has(.cfit:not(:has(*))) :is(.imgph.svg svg,.imgph.has img,.imgph.has video,.imgph.has iframe){max-height:52cqw}
+/* A lone image claims the width the text column would have — the collapse above gives it the whole
+   track. It does NOT get extra *height*: the row is the same row either way, and the picture is
+   bounded by it (see `.d-split>.smedia` in the DESIGN block). The old rule here lifted the cap to
+   52cqw so a lone image could grow taller than its row; it never fired, because the selector that
+   guarded it was invalid — and the moment the guard was fixed it cropped every lone diagram
+   against the frame's `overflow:hidden`. A picture that outgrows its row is not bigger, it is cut. */
 .ccicards{display:flex;flex-direction:column;gap:1.8cqw}
 /* the comparison strip stays a grid at half width — columns must still read as columns, so
    collapsing to one row per cell would undo the point. It gives up type size and cell padding. */
@@ -537,6 +600,17 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .pc-pro{background:var(--call-blue)}.pc-con{background:var(--call-pink)}
 .pccol .ic{width:6cqw;height:6cqw}.pccol h3{margin:0;font-size:3.1cqw;font-weight:800;color:var(--ink)}
 .pccol p{margin:0;font-size:2.4cqw;color:var(--ink);line-height:1.35}
+/* One rule per line. `pros`/`cons` are a LIST of rules, so they stack: joined into a sentence
+   they read as one run-on line and the reader cannot count them, which is the whole job of this
+   slide. Size steps down as the list grows (the per-slide fit pass shrinks further if needed). */
+.pclist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.2cqw}
+.pclist li{position:relative;padding-left:2.8cqw;font-size:2.4cqw;color:var(--ink);line-height:1.3}
+.pclist li::before{content:"";position:absolute;left:.5cqw;top:.52em;width:1cqw;height:1cqw;
+  border-radius:50%;background:currentColor;opacity:.45}
+.pclist:has(li:nth-child(5)){gap:1cqw}
+.pclist:has(li:nth-child(5)) li{font-size:2.2cqw}
+.pclist:has(li:nth-child(7)){gap:.8cqw}
+.pclist:has(li:nth-child(7)) li{font-size:2cqw}
 /* speaker notes live in <aside class="notes"> — Reveal hides them on the slide, shows them in speaker view */
 @media(prefers-reduced-motion:reduce){.reveal .slides section{transition:none!important}}
 /* runtime theme switcher — small control, hidden in PDF export */
@@ -596,6 +670,56 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .secagnow{text-align:right}
 .secagnum{font-size:11cqw;font-weight:800;color:var(--red);font-family:var(--mono);line-height:.85;letter-spacing:-.02em}
 .secagtitle{font-size:4.8cqw;font-weight:800;color:var(--ink);margin:1.6cqw 0 0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+
+/* ── media that is not a picture ───────────────────────────────────────────────────────────
+   The stage places whatever `media` holds (see _macros.j2 `smedia`): a code panel or a small
+   aligned grid, beside the content, in any contained design. Both reuse the body-level classes
+   they already have — `.codebox`, `.compare` — so a supporting panel and a slide that *is* that
+   panel read as one piece. Only the two body-level assumptions have to be undone here: those
+   classes push themselves to the bottom of a full-width body (`margin-top:auto`), which in a
+   media column would strand them under the fold, and the code panel needs the column's height
+   rather than its own so a long snippet scrolls its own box instead of the slide. */
+.smedia>.mcode,.smedia>.mtable{margin-top:0;width:100%}
+.smedia>.mcode{height:100%;overflow:hidden;font-size:1.95cqw}
+.stage.d-banded>.smedia>:is(.mcode,.mtable){max-height:32cqw;overflow:hidden}
+.smedia>.mtable{align-self:center}
+.smedia>.mtable .chead{font-size:2.1cqw}
+.smedia>.mtable .crow{font-size:2cqw}
+.smedia>.mtable .crow>span{padding:1cqw 1.3cqw}
+/* A stat band under the body — the composition the catalog describes as "a stat pair as the lower
+   band of a content-image slide". It is the same `.stat` card as the `stat` template's, one size
+   down, because here it comments on a body rather than being the whole slide. Inside `.cfit`, so
+   it scales with the content it belongs to (unlike `highlights`, which are pinned to the edge). */
+.statband{margin-top:0}
+.statband>.stat{padding:2cqw 1.8cqw;gap:.6cqw}
+.statband .statn{font-size:5cqw}
+.statband .statl{font-size:1.9cqw}
+
+/* ── matrix: cells indexed by two named axes ───────────────────────────────────────────────
+   A confusion matrix, an impact/effort grid, a risk quadrant. What makes it this and not four
+   cards is that a cell's meaning comes from *where it sits* — so the axis names and tick labels
+   are laid out as chrome around the cell block, and the block itself is a plain grid whose track
+   counts come from the model. Three areas plus the cells, so the heads stay glued to the block at
+   any 2–3 count without a second rule per count. */
+.matrix{display:grid;gap:1.4cqw;margin-top:auto;
+  grid-template-columns:auto auto 1fr;
+  grid-template-areas:". . xlab" ". . xhead" "ylab yhead cells";}
+.mxlab,.mylab{font-size:1.9cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--body)}
+.mxlab{grid-area:xlab;text-align:center}
+.mylab{grid-area:ylab;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center}
+.mxhead{grid-area:xhead;display:grid;grid-template-columns:repeat(var(--mx,2),1fr);gap:1.4cqw}
+.myhead{grid-area:yhead;display:grid;grid-template-rows:repeat(var(--my,2),1fr);gap:1.4cqw}
+.mxhead>span,.myhead>span{font-size:2.2cqw;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center}
+.myhead>span{padding:0 1cqw;max-width:16cqw}
+.mgrid{grid-area:cells;display:grid;grid-template-columns:repeat(var(--mx,2),1fr);gap:1.4cqw}
+.mcell{background:var(--card);border-radius:1.6cqw;padding:2cqw 2.2cqw;display:flex;flex-direction:column;gap:.7cqw;
+  border-top:.5cqw solid transparent}
+.mcell h4{margin:0;font-size:2.5cqw;font-weight:800;color:var(--ink)}
+.mcell p{margin:0;font-size:2.1cqw;color:var(--body);line-height:1.3}
+/* valence reuses the deck's existing pair (`pros-cons` blue/pink), not a new colour: a matrix
+   cell that is "the good one" should read the same as a pro does three slides earlier. */
+.mcell.good{background:var(--call-blue)}
+.mcell.bad{background:var(--call-pink)}
 </style>
 <style>/* deck style "business" — corporate business-school look (inspired by iae.edu.ar): Montserrat
    (vendored variable font, OFL) with royal blue #1724A9 used for accents only, on clean white
@@ -687,12 +811,10 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <p class="quiz-a">5 %. El otro 95 % de las organizaciones no obtuvo retorno medible.</p>
 </div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>5 minutos (00–05). Votación 1 de 4, y primera lámina de la clase. Crear el evento de Slido antes de arrancar.</p><p>Abrí en frío con la pregunta: sin preámbulo, sin agenda previa. No adelantes nada del contenido, porque el reveal de la lámina siguiente es el gancho de la clase entera. Sesenta segundos de reloj para votar.</p><p>Con los minutos restantes declarás las reglas de la sesión online: cámara encendida si se puede, preguntas al chat que se contestan al cierre de cada bloque, cuatro votaciones a lo largo de la clase, break de siete minutos a las 20:10 que se respeta.</p><p>Antes de arrancar: compartir pantalla diez minutos antes, cronómetro visible.</p></aside></section><section class="slide" data-kind="big-number"><div class="stage d-full">
 <div class="shead"><span class="pill">Apertura</span><h2 class="stitle">La respuesta</h2></div><div class="cbody"><div class="cfit"><div class="bignumwrap"><p class="bignum">95 %</p><p class="bigcap">de las organizaciones que invirtieron en IA generativa no obtuvo retorno medible.</p></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>La mayoría invirtió sin haber definido qué iba a medir.</p></div></div><div class="highlights hl-source"><div class="highlight source"><p>MIT · Project NANDA, <a class="mdlink" href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener">The GenAI Divide: State of AI in Business 2025</a> (julio 2025)</p></div></div></div>
 <aside class="notes"><p>3 minutos (05–08). Dejá que el número respire antes de hablar. Mostrá la distribución de la votación y la distancia con la respuesta correcta.</p><p>La metodología importa para que no suene a titular: 52 entrevistas estructuradas a organizaciones, 153 líderes senior encuestados y más de 300 iniciativas públicas analizadas. El propio reporte aclara que sus cifras son «direccionalmente correctas», basadas en entrevistas y no en reportes oficiales de las empresas.</p><p>Aclará lo que el número no dice: que la IA no sirve. La lectura que te interesa instalar es la de la segunda línea, y de ahí sale el bloque de Métricas entero.</p></aside></section><section class="slide" data-kind="concept-breakdown"><div class="stage d-full">
@@ -701,7 +823,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M147-376q-45 0-76-31.21T40-483q0-44.58 31.21-75.79Q102.42-590 147-590v-123q0-24 18-42t42-18h166q0-45 31-76t76-31q45 0 76 31.21T587-773h166q24 0 42 18t18 42v123q45 0 76 31.21T920-483q0 44.58-31.21 75.79Q857.58-376 813-376v196q0 24-18 42t-42 18H207q-24 0-42-18t-18-42v-196Zm224.5-111.74q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74Zm274 0q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74ZM312-285h336v-60H312v60ZM207-180h546v-533H207v533Zm273-267Z"/></svg></span><h3>Distinguir</h3><p>Un agente real de un chatbot renombrado.</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M120-120v-76l60-60v136h-60Zm165 0v-236l60-60v296h-60Zm165 0v-296l60 61v235h-60Zm165 0v-235l60-60v295h-60Zm165 0v-396l60-60v456h-60ZM120-356v-85l280-278 160 160 280-281v85L560-474 400-634 120-356Z"/></svg></span><h3>Ponerle un número</h3><p>Al «anda bien», con umbral.</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>Estar dentro o fuera de ese 95 % no depende del modelo elegido. Depende de haber definido la medida antes de empezar.</p></div></div></div>
 <aside class="notes"><p>3 minutos (08–11). Es el contrato de la clase, no contenido.</p><p>Decí en voz alta las tres cosas que van a poder hacer al salir. No adelantes ninguna: nombralas y pasá.</p><p>La bisagra con las clases anteriores conviene decirla explícita: las dos primeras fueron el cómo, esta es el para qué y el cuánto. Sirve para desactivar el reclamo de que hoy no se construye nada.</p></aside></section><section class="slide" data-kind="concept-breakdown"><div class="stage d-full">
@@ -712,7 +833,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="eitem fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M120-120v-76l60-60v136h-60Zm165 0v-236l60-60v296h-60Zm165 0v-296l60 61v235h-60Zm165 0v-235l60-60v295h-60Zm165 0v-396l60-60v456h-60ZM120-356v-85l280-278 160 160 280-281v85L560-474 400-634 120-356Z"/></svg></span><h3>04 · Métricas</h3><p>Cómo se demuestra con números</p></div>
 <div class="eitem fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M295-320q-3-4 19.5-31.5T366-410q33-37 77-82 12-18 33-18t35 16q12 16 9 36.5T498-428q-55 33-98 58-38 21-70 37.5T295-320ZM430-40q-5 0-10-2t-8-7q-4-6-8-16.5T400-90q0-9 1-16.5t3-15.5q-27-5-45.5-27T340-200q0-4 3-21-74-26-119.5-83T165-451q-5 5-11 8t-14 3q-15 0-37.5-22.5T80-560q0-69 40.5-124.5T200-740q13 0 16.5 11.5T220-706q38-54 95.5-89T442-838q6-29 29-45.5t49-16.5v40q4-6 10-10 5-4 12.5-7t17.5-3q10 0 17.5 3t12.5 7q6 4 10 10-15 0-25 9t-13 22q54 14 100 46t78 77q0-11 3.5-22.5T760-740q39 0 79.5 55.5T880-560q0 75-22.5 97.5T820-440q-7 0-13.5-2.5T795-450q-14 100-68.5 159.5T582-211q3 14 13.5 22.5T620-180h23q7 0 12 4t7 10q5 16 17.5 30t23.5 23q8 7 7.5 16.5T702-82q-11 8-28 14t-44 8q-5 0-10-2t-8-7q-4-6-8-16.5t-4-24.5q0-9 1-16.5t3-15.5q-24-5-40.5-22T542-204q-15 2-30 3t-32 1q-26 0-50.5-2.5T382-210l-2 10q0 17 11.5 28.5T420-160h23q7 0 12 4t7 10q5 16 17.5 30T503-93q8 7 7.5 16.5T502-62q-11 8-28 14t-44 8Zm320-391q5-20 7.5-42t2.5-47q0-116-82-198t-198-82q-116 0-198 82t-82 198q0 24 2.5 46t7.5 42q5-20 13.5-39.5T243-508q-6-14-9.5-29.5T230-570q0-63 43.5-106.5T380-720q29 0 54.5 10.5T480-681q20-18 45.5-28.5T580-720q63 0 106.5 43.5T730-570q0 17-3.5 32.5T716-508q11 17 20 36.5t14 40.5ZM480-240q87 0 146.5-27t92.5-81q0-3 .5-6t.5-6q0-30-7-58t-21-53q-21 23-49.5 37T580-420q-8 0-16-1t-16-3q5-7 7.5-14.5T559-454q1-2 1-4v-4q5 1 10 1.5t10 .5q46 0 78-32t32-78q0-46-32-78t-78-32q-20 0-39 7.5T507-651l-27 24-27-24q-15-14-34-21.5t-39-7.5q-46 0-78 32t-32 78q0 41 25.5 70.5T359-462l-30 33q-18-7-33.5-17.5T268-471q-14 25-21 53t-7 58v10q34 54 94 82t146 28Zm57.5-280.5Q520-541 520-570t17.5-49.5Q555-640 580-640t42.5 20.5Q640-599 640-570t-17.5 49.5Q605-500 580-500t-42.5-20.5ZM595-590q7 0 11-4.5t4-10.5q0-6-4.5-10.5T595-620q-7 0-11 4.5t-4 10.5q0 7 4.5 11t10.5 4Zm-257.5 69.5Q320-541 320-570t17.5-49.5Q355-640 380-640t42.5 20.5Q440-599 440-570t-17.5 49.5Q405-500 380-500t-42.5-20.5ZM395-590q7 0 11-4.5t4-10.5q0-6-4.5-10.5T395-620q-7 0-11 4.5t-4 10.5q0 7 4.5 11t10.5 4Z"/></svg></span><h3>05 · Decidir</h3><p>El framework para decir sí o no</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>Lo que se llevan</b>: Una Ficha de Decisión de una página sobre una tarea real del trabajo de cada uno. Se arma después de clase y se sube al portafolio.</p></div></div></div>
 <aside class="notes"><p>4 minutos (11–15). Es la única lámina de agenda de la clase, así que vale la pena recorrerla entera.</p><p>Anclá cada bloque a la pregunta del jefe de Atlas: no son cinco temas sueltos, son las cinco cosas que hacen falta para contestar esa frase.</p><p>Cerrá anunciando el entregable. Que sepan desde el minuto quince que se van con tarea, y que la tarea es sobre una tarea propia, no sobre Faro.</p></aside></section><section class="slide" id="sec-1" data-kind="section-agenda"><div class="stage"><div class="secag">
@@ -730,14 +850,12 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M367-487q-47-47-47-113v-140q0-25 17.5-42.5T380-800q15 0 28.5 7t21.5 20q8-13 21.5-20t28.5-7q15 0 28.5 7t21.5 20q8-13 21.5-20t28.5-7q25 0 42.5 17.5T640-740v140q0 66-47 113t-113 47q-66 0-113-47Zm184-42q29-29 29-71v-120H380v120q0 42 29 71t71 29q42 0 71-29ZM160-120v-94q0-38 19-65t49-41q67-30 128.5-45T480-380q62 0 123 15.5t127.92 44.69q31.3 14.13 50.19 40.97Q800-252 800-214v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-266q-64-31-117-42.5T480-320q-57 0-111 11.5T252-266q-14 7-23 21.5t-9 30.5v34Zm260 0Zm0-540Z"/></svg></span><h3>El LLM</h3><p>Un asesor brillante detrás de un vidrio. Sabe todo, no toca nada. Cada paso lo ejecuta una persona.</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-420q0-100 70-170t170-70h240q100 0 170 70t70 170v420q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm0-60h600v-420q0-75-52.5-127.5T600-780H360q-75 0-127.5 52.5T180-600v420Zm130.5-330.59q-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5t-49.41-20.59Zm240 0q-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5t-49.41-20.59ZM290-180v-110q0-24.75 17.63-42.38Q325.25-350 350-350h260q24.75 0 42.38 17.62Q670-314.75 670-290v110h-60v-110H510v110h-60v-110H350v110h-60Zm-110 0h600-600Z"/></svg></span><h3>El agente</h3><p>Un analista junior con acceso al sistema. Recibe un objetivo, decide los pasos y los ejecuta.</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>La diferencia no está en cuánto sabe. Está en qué puede tocar y quién decide el próximo paso.</p></div></div></div>
 <aside class="notes"><p>3 minutos (15–18). Esto es vocabulario, no teoría.</p><p>Si preguntan por ChatGPT, la respuesta corta es que es un LLM, y que solo en algunos modos le dieron manos.</p><p>La analogía del vidrio funciona bien con esta audiencia porque todos manejaron alguna vez a un analista junior. Usala y no la expliques de más.</p></aside></section><section class="slide" data-kind="value-columns"><div class="stage d-full">
 <div class="shead"><span class="pill">Fundamentos</span><h2 class="stitle">El test de las tres preguntas</h2></div><div class="cbody"><div class="cfit"><div class="compare" style="--cc:3">
 <div class="chead"><span></span><span>LLM</span><span>Agente</span></div>
 <div class="crow"><span>¿Quién decide qué hacer?</span><span>La persona</span><span>El agente</span></div><div class="crow"><span>¿Puede tocar algo afuera?</span><span>No</span><span>Sí</span></div><div class="crow"><span>¿Mira si le salió bien?</span><span>No</span><span>Sí</span></div></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>Este es el filtro que usa el resto de la clase.</p></div></div></div>
 <aside class="notes"><p>2 minutos (18–20). Leé las tres filas y frená.</p><p>Pedí que la copien: vuelve en la lámina siguiente aplicada a cuatro casos concretos, en Agent washing convertida en preguntas para un proveedor, y en el cierre del bloque como definición.</p><p>Ninguna de las tres pregunta cuánto sabe el modelo. Ese es el punto.</p></aside></section><section class="slide" data-kind="concept-breakdown"><div class="stage d-full">
@@ -747,13 +865,11 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg></span><h3>Reglas fijas</h3><p>Si pasa A, hacé B. Cada excepción pide una regla nueva.</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M615-99q-8 8-19 12.5T573-82q-12 0-23.5-4.5T530-99l-79-78q-8-8-12.5-18t-5.5-21q-1-11 2.5-21t10.5-20l16-21-339-479 143-143 533 532q9 9 13.5 20t4.5 22q0 11-4.5 22.5T799-283L615-99ZM506-320l126-127-366-368-65 65 305 430Zm66 179 185-185-81-80-184 185 80 80Zm-66-179 126-127-126 127Z"/></svg></span><h3>LLM con plugins</h3><p>Contesta y puede llamar a una herramienta, pero la secuencia la arma una persona.</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>Si falta una de las tres condiciones del test, es otra cosa.</p></div></div></div>
 <aside class="notes"><p>4 minutos (20–24). Recorré las cuatro rápido, sin detenerte en ninguna: el valor está en el contraste acumulado, no en cada caso.</p><p>RPA conviene desplegarlo bien la primera vez que aparece, porque vuelve en el bloque de historia como una de las tres olas que fracasaron.</p><p>Cerrá aplicando el test de la lámina anterior a las cuatro columnas. Es la primera vez que se usa sobre casos concretos y ahí queda claro para qué sirve.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-split side-left">
 <div class="shead"><span class="pill">Fundamentos</span><h2 class="stitle">La anatomía formal</h2></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li>Sin medida de desempeño no hay agente. Hay una demo.</li></ul></div>
-
 </div></div>
 <div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: ca7a16307f8d492c4d31ee1ebb33e8161eb3aefaf7ba91a73c56747170b4bd1f -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 368" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
@@ -788,7 +904,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <aside class="notes"><p>4 minutos (24–28). Es Russell &amp; Norvig y no hace falta nombrarlos. Sin matemática: el agente percibe su entorno, actúa sobre él y persigue una medida de desempeño.</p><p>Las cuatro piezas, una por una: entorno son los sistemas, archivos, mails y la web; percepciones es lo que puede ver antes de decidir; acciones es lo que puede tocar; medida de desempeño es cómo se sabe si sirvió.</p><p>El punto de la lámina es la cuarta pieza. La definición formal ya exige una métrica: no es un agregado de la clase, viene con el concepto. Decí la frase en voz alta.</p><p>Avisá que la pieza «acciones» vuelve en el bloque 03 y que la medida de desempeño es el bloque 04 entero.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-banded">
 <div class="shead"><span class="pill">Fundamentos</span><h2 class="stitle">Tres niveles de autonomía</h2><p class="lead">«Agente» no es un interruptor de sí o no. Es una escala.</p></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li>El nivel se elige por cuánto cuesta el error y si se puede deshacer. Es una decisión de gestión.</li></ul></div>
-
 </div></div>
 <div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: 25e9ee46a6d7a3c3b38663a5996b05208069a7dc10bb4cb221dad35e608e7680 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 314" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
@@ -852,13 +967,11 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="shead"><span class="pill">Adopción</span><h2 class="stitle">Cuatro cifras, una pregunta</h2><p class="lead">Cuatro estudios dicen responder la misma pregunta.</p></div><div class="cbody"><div class="cfit"><div class="compare" style="--cc:2">
 <div class="chead"><span>Fuente</span><span>Adopción reportada</span></div>
 <div class="crow"><span>S&amp;P Global / McKinsey</span><span>31 %</span></div><div class="crow"><span>Encuestas de proveedores</span><span>51 %</span></div><div class="crow"><span>Google Cloud (2026)</span><span>70 %</span></div><div class="crow"><span>Gartner (Q1 2026)</span><span>80 %</span></div></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight note"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-180h400v-200h200v-400H180v600Zm0 60q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v420L600-120H180Zm120-300v-60h170v60H300Zm0-160v-60h360v60H300ZM180-180v-600 600Z"/></svg></span><p>«Tener un agente en producción» puede ser un piloto con cinco usuarios o un proceso crítico sin supervisión. Los proveedores tienen incentivo a definirlo ancho.</p></div><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>Regla de criterio</b>: La pregunta útil no es de dónde salió el número. Es qué contaron exactamente.</p></div></div><div class="highlights hl-source"><div class="highlight source"><p>Gartner Q1 2026 · <a class="mdlink" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey State of AI</a> (2025–2026) · S&amp;P Global · Google Cloud (2026)</p></div></div></div>
 <aside class="notes"><p>3 minutos (33–36). Abrí con el dato de contexto: la incorporación se disparó, 80 % dice tener al menos un agente en producción contra 33 % en 2024.</p><p>Esta lámina es un ejercicio de criterio, no un dato. La tabla existe para que el aula vea el rango, no para que se lleve un número. Preguntá cuál creen que es la verdadera antes de dar la lectura: alguien siempre elige la más baja por escepticismo y alguien la más alta por optimismo.</p><p>Ninguna es la verdadera y todas lo son, porque cada estudio contó algo distinto.</p><p>La regla del cierre es lo único que se llevan de acá, y sirve para cualquier informe de mercado que les crucen el resto del año.</p></aside></section><section class="slide" data-kind="stat"><div class="stage d-full">
 <div class="shead"><span class="pill">Adopción</span><h2 class="stitle">Adopción alta, retorno bajo</h2></div><div class="cbody"><div class="cfit"><div class="stats">
 <div class="stat fragment fade-up"><span class="statn">95 %</span><span class="statl">de las organizaciones, sin retorno medible — MIT · <a class="mdlink" href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener">Project NANDA</a>, jul 2025</span></div><div class="stat fragment fade-up"><span class="statn">39 %</span><span class="statl">reporta algún impacto en EBIT atribuible a IA, y la mayoría de ese grupo lo ubica por debajo del 5 % — <a class="mdlink" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey, State of AI</a></span></div><div class="stat fragment fade-up"><span class="statn">+40 %</span><span class="statl">de los proyectos de IA agéntica se cancelará antes de fines de 2027 — <a class="mdlink" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner</a>, jun 2025</span></div></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight note"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-180h400v-200h200v-400H180v600Zm0 60q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v420L600-120H180Zm120-300v-60h170v60H300Zm0-160v-60h360v60H300ZM180-180v-600 600Z"/></svg></span><p>Gartner cita tres causas para las cancelaciones: costos crecientes, valor de negocio poco claro y controles de riesgo insuficientes.</p></div><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>Ninguna de las explicaciones que dan los estudios es «el modelo no daba».</p></div></div></div>
 <aside class="notes"><p>3 minutos (36–39). Tres cifras y una conclusión. No las expliques una por una: leé las tres seguidas y frená en la última línea.</p><p>El 39 % de McKinsey es el más interesante para esta audiencia porque el titular suena bien hasta que se lee la letra chica: la mayoría de los que reportan impacto lo ubican por debajo del 5 %.</p><p>El dato de Gartner es el que más incomoda a quien está por pedir presupuesto. Dejalo caer sin dramatizar. Vuelve dos veces en el bloque de Métricas, así que conviene que quede fijado acá.</p><p>Si alguien pide la muestra del 40 %: el comunicado no da ninguna. Los 3.412 casos que sí figuran son asistentes a un webinar y miden postura de inversión, no cancelaciones. No los atribuyas al pronóstico.</p></aside></section><section class="slide" data-kind="concept-breakdown"><div class="stage d-full">
@@ -869,7 +982,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg></span><h3>4 · El flujo de trabajo quedó igual</h3><p>Se puso IA encima del proceso viejo en lugar de rediseñar el proceso.</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M220-180h150v-250h220v250h150v-390L480-765 220-570v390Zm-60 60v-480l320-240 320 240v480H530v-250H430v250H160Zm320-353Z"/></svg></span><h3>5 · Fragilidad ante la excepción</h3><p>Anda en el caso típico y se rompe en el borde, que es donde vive el trabajo real.</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-source"><div class="highlight source"><p><a class="mdlink" href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener">MIT Project NANDA</a> (2025) · <a class="mdlink" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner</a> (2025) · <a class="mdlink" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey State of AI</a> (2026)</p></div></div></div>
 <aside class="notes"><p>4 minutos (39–43). Cinco tarjetas. Ninguna causa es técnica y ese es el punto de la lámina.</p><p>La 1 y la 2 son la misma familia y conviene decirlo: el proyecto sin objetivo medible es el proyecto sin métrica, visto antes de arrancar. La frase del «Proyecto IA» suele arrancar risa de reconocimiento; dejala respirar.</p><p>La 5 es la que se conecta con el bloque de historia: las tres olas anteriores murieron exactamente por eso.</p></aside></section><section class="slide" data-kind="quiz"><div class="stage d-full">
@@ -886,7 +998,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <p class="quiz-a">Unos 130, de los miles que se anuncian como agénticos.</p>
 </div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>1,5 minutos (43–44,5). Votación 2 de 4. Sesenta segundos y no adelantes.</p><p>La correcta es C, unos 130, y se revela en la lámina siguiente. La mayoría vota A o B: el orden de magnitud es lo que sorprende.</p></aside></section><section class="slide" data-kind="process"><div class="stage d-full">
@@ -895,7 +1006,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="steprow"><span class="stepn">2</span><p>¿Qué pasa cuando el caso no está en el guion?</p></div>
 <div class="steprow"><span class="stepn">3</span><p>¿Cuál es la tasa de intervención humana de un cliente real?</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-source"><div class="highlight source"><p><a class="mdlink" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner, comunicado de prensa</a> (junio 2025)</p></div></div></div>
 <aside class="notes"><p>2,5 minutos (44,5–47). Pedí que anoten las tres preguntas. Son de uso inmediato: sirven en la próxima reunión con un proveedor y no requieren saber nada técnico.</p><p>Son el test de las tres preguntas de Fundamentos, traducido a lenguaje de compra.</p><p>La tercera es la que más incomoda del otro lado del escritorio, porque obliga a mostrar un número de un cliente concreto en vez de un caso de éxito genérico. Marcá que usa una métrica que todavía no vimos, y que el bloque de Métricas la define.</p></aside></section><section class="slide" data-kind="concept-breakdown"><div class="stage d-full">
@@ -904,13 +1014,11 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m479-333 43-43-74-74h182v-60H448l74-74-43-43-147 147 147 147ZM180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h205q5-35 32-57.5t63-22.5q36 0 63 22.5t32 57.5h205q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm0-60h600v-600H180v600Zm324.5-627.5Q515-818 515-832t-10.5-24.5Q494-867 480-867t-24.5 10.5Q445-846 445-832t10.5 24.5Q466-797 480-797t24.5-10.5ZM180-180v-600 600Z"/></svg></span><h3>2 · Empiezan por el back-office aburrido</h3><p>Los mejores retornos documentados están en soporte, revisión documental y procesos internos, lejos de las demos que se muestran al directorio.</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg></span><h3>3 · Eligen por la forma de la tarea</h3><p>Alto volumen · criterio de éxito claro · entra y sale texto · error reversible. La industria importa menos que esas cuatro características.</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-source"><div class="highlight source"><p><a class="mdlink" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey State of AI</a> · <a class="mdlink" href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener">MIT Project NANDA</a></p></div></div></div>
 <aside class="notes"><p>2 minutos (47–49). Es el contrapunto de la lámina de causas de fracaso, así que conviene decirlo como tal.</p><p>La 1 es la más difícil de vender internamente porque implica tocar el proceso antes de tocar la tecnología, y eso cuesta político. Nombralo.</p><p>La 3 es la bisagra con la lámina siguiente: esas cuatro características son exactamente el filtro que viene ahora.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-banded">
 <div class="shead"><span class="pill">Adopción</span><h2 class="stitle">El filtro de delegabilidad</h2></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li>Cada «no» es una alerta, no un freno.</li></ul></div>
-
 </div></div>
 <div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: b4f2bd5c5a57ac0731a9dd1a500f45c91c9bb0b59008dcd1504115cf39bf7169 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 426" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="15">
@@ -986,13 +1094,11 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ncard"><div class="strip">2</div><div class="nbody"><h4>¿Por qué ahora sí?</h4><p>Tres cerrojos que se abrieron entre 2022 y 2026.</p></div></div>
 <div class="ncard"><div class="strip">3</div><div class="nbody"><h4>¿Qué sigue sin funcionar?</h4><p>Un cerrojo que sigue cerrado, y que explica por qué el humano sigue en el medio.</p></div></div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>1 minuto (53–54). Decí la frase «si en algún momento suena a museo, párenme». Es el seguro contra el reclamo de exceso de teoría, que en esta materia llega siempre en el bloque histórico.</p><p>Las tres preguntas son el mapa del bloque. Nombralas y pasá: no expliques ninguna acá.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-banded">
 <div class="shead"><span class="pill">Historia</span><h2 class="stitle">Tres olas, la misma promesa</h2></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li>Las tres murieron por lo mismo: frágiles ante la excepción. Y la excepción es donde vive el trabajo real.</li></ul></div>
-
 </div></div>
 <div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: bd8de2a1ba4538fc16fe2e387dc076f582a404f54f1ac1c1975565aebff1149c -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 372" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
@@ -1058,19 +1164,16 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 </svg></div></div></div>
 <aside class="notes"><p>2 minutos (54–56). Recorré las tres columnas rápido: la audiencia vivió al menos dos de las tres y no necesita que se las expliques.</p><p>RPA es la que más resonancia tiene en este grupo porque muchos la tienen instalada hoy. La segunda frase de su columna es la importante: automatizaba el proceso malo tal cual estaba, que es la causa 4 de la lámina de fracasos vista desde 2010.</p><p>El remate es la línea de abajo, y es la vara para juzgar si esta vez es distinto.</p></aside></section><section class="slide" data-kind="single-point"><div class="stage d-full">
 <div class="shead"><span class="pill">Historia</span><h2 class="stitle">Cerrojo 1: planificar</h2><p class="lead">Entre 2022 y 2023 el modelo pasó de completar texto a descomponer un objetivo en pasos y decidir el siguiente según el resultado del anterior.</p></div><div class="cbody"><div class="cfit"><div class="callout pink"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m187-551 106 45q18-36 38.5-71t43.5-67l-79-16-109 109Zm154 81 133 133q57-26 107-59t81-64q81-81 119-166t41-192q-107 3-192 41T464-658q-31 31-64 81t-59 107Zm209-145.5q0-29.5 20-49.5t49.5-20q29.5 0 49.5 20t20 49.5q0 29.5-20 49.5t-49.5 20q-29.5 0-49.5-20t-20-49.5Zm5 432.5 109-109-16-79q-32 23-67 43.5T510-289l45 106Zm326-694q9 136-34 248T705-418l-2 2-2 2 22 110q3 15-1.5 29T706-250L535-78l-85-198-170-170-198-85 172-171q11-11 25-15.5t29-1.5l110 22q1-1 2-1.5t2-1.5q99-99 211-142.5T881-877ZM149-325q35-35 85.5-35.5T320-326q35 35 34.5 85.5T319-155q-26 26-80.5 43T75-80q15-109 31.5-164t42.5-81Zm42 43q-14 15-25 47t-19 82q50-8 82-19t47-25q19-17 19.5-42.5T278-284q-19-18-44.5-17.5T191-282Z"/></svg></span><p><b><a class="mdlink" href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener">AutoGPT</a> · marzo 2023</b> El primer intento ruidoso: autonomía total, sin supervisión. Se volvió viral y fracasó. Se quedaba en loops, gastaba dinero y no terminaba nada.</p></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>La lección de management, que sigue vigente</b>: La autonomía sin verificación no es un producto. Es una demo.</p></div></div></div>
 <aside class="notes"><p>2 minutos (56–58). No expliques cómo razona un modelo: la lección de esta lámina es de gestión.</p><p>AutoGPT funciona bien como anécdota porque el fracaso fue público y rápido. Quien lo vivió lo recuerda; quien no, entiende el arco igual.</p><p>La frase de cierre es la misma que ya dijiste en Fundamentos con otras palabras. Marcá la repetición: es deliberada.</p></aside></section><section class="slide" data-kind="content-text"><div class="stage d-full">
 <div class="shead"><span class="pill">Historia</span><h2 class="stitle">Qué es MCP</h2></div><div class="cbody"><div class="cfit"><div class="ctext"><p class="big2">MCP · <a class="mdlink" href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></p><div class="ctpanels">
 <div class="ctp">Un estándar único para que un modelo se conecte a herramientas y a datos: mails, archivos, bases, sistemas internos.</div><div class="ctp">Antes de MCP, cada conexión se programaba a medida contra cada proveedor. Con MCP, la misma conexión sirve para cualquier modelo que hable el protocolo.</div><div class="ctp">Los conectores que autorizaron en el Milestone 1 de Faro son esto: cada uno es un servidor MCP.</div></div></div>
-
 </div></div>
 </div>
 <aside class="notes"><p>2 minutos (58–60). Es la lámina de vocabulario del bloque. La sigla se despliega y se define antes de usarla en el argumento, porque la lámina siguiente se apoya entera en ella.</p><p>La comparación útil para esta audiencia es con un estándar de conector físico: mientras cada fabricante tenía el suyo, cambiar de proveedor costaba rehacer todo el cableado.</p><p>El callback a Faro es lo que hace concreto el concepto: ya usaron MCP sin saber cómo se llamaba.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-banded">
 <div class="shead"><span class="pill">Historia</span><h2 class="stitle">Cerrojo 2: las manos</h2><p class="lead">Un modelo que planifica pero no puede tocar nada es un consultor sin teléfono.</p></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li><b>La decisión de compra</b>: Un protocolo neutral abarata cambiar de proveedor.</li></ul></div>
-
 </div></div>
 <div class="highlights hl-source"><div class="highlight source"><p><a class="mdlink" href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">Anthropic dona MCP a la Agentic AI Foundation</a> (dic 2025)</p></div></div><div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: ea95861568ae237c8fb409649f608ee5e7985b9f8b550b1d49c97edf4d9c643c -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3B3535" text-anchor="middle">
@@ -1147,7 +1250,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg></span><h3>3 · Skills</h3><p>El procedimiento que se explica una vez</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M377-377v-205h205v205H377Zm60-60h85v-85h-85v85Zm-77 317v-80H260q-24 0-42-18t-18-42v-100h-80v-60h80v-124h-80v-60h80v-100q0-24 18-42t42-18h100v-76h60v76h124v-76h60v76h100q24 0 42 18t18 42v100h76v60h-76v124h76v60h-76v100q0 24-18 42t-42 18H604v80h-60v-80H420v80h-60Zm344-140v-444H260v444h444ZM480-480Z"/></svg></span><h3>4 · Memory</h3><p>La continuidad entre tareas</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight example"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M422.5-103.5Q399-127 399-161h162q0 34-23.5 57.5T480-80q-34 0-57.5-23.5ZM318-223v-60h324v60H318Zm5-121q-66-43-104.5-107.5T180-597q0-122 89-211t211-89q122 0 211 89t89 211q0 81-38 145.5T637-344H323Zm22-60h271q48-32 76-83t28-110q0-99-70.5-169.5T480-837q-99 0-169.5 70.5T240-597q0 59 28 110t77 83Zm135 0Z"/></svg></span><p>El <code>CLAUDE.md</code> del Milestone 3 de Faro es este cerrojo en la práctica: es lo que hace que la conversación del lunes siguiente no arranque de cero.</p></div></div></div>
 <aside class="notes"><p>2 minutos (62–64). Las cuatro piezas ya las vieron el martes pasado, así que esto es un repaso con etiqueta nueva: lo que hicieron a mano tiene un nombre y resuelve un problema histórico.</p><p>Los nombres van en inglés porque así los rotula la herramienta. Si alguien pregunta por qué no están traducidos, esa es la respuesta.</p><p>El callback a Faro es lo que cierra la lámina. No lo saltees: es la única prueba que tienen de que el cerrojo está abierto.</p></aside></section><section class="slide" data-kind="quiz"><div class="stage d-full">
@@ -1164,13 +1266,11 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <p class="quiz-a">60 %. 0,95 elevado a 10 da 0,60.</p>
 </div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>1 minuto (64–65). Votación 3 de 4. Sesenta segundos.</p><p>La correcta es D, 60 %. Al revelar decilo en voz alta: 0,95 elevado a 10 da 0,60.</p><p>La mayoría vota A o B. Esa distancia entre la intuición y la aritmética es el punto de la lámina siguiente, así que mostrá la distribución antes de pasar.</p></aside></section><section class="slide" data-kind="content+cards+image"><div class="stage d-split side-left">
 <div class="shead"><span class="pill">Historia</span><h2 class="stitle">La confiabilidad se compone</h2><p class="lead">Tres consecuencias de gestión</p></div><div class="cbody"><div class="cfit"><div class="ccicards">
-<div class="ccard sm fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg></span><h3>Cadenas cortas</h3><p>Cinco tareas de tres pasos, en vez de una de quince.</p></div><div class="ccard sm fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm361.5-65.68q8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5 12.82 0 21.32-8.68ZM454-348h60v-224h-60v224Zm26-122Z"/></svg></span><h3>Puntos de control donde el error es caro</h3><p>Ahí va la aprobación humana, no en todos lados.</p></div><div class="ccard sm fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></span><h3>Por eso el humano sigue en el medio</h3><p>No es desconfianza. Es aritmética.</p></div></div>
-</div></div>
+<div class="ccard sm fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg></span><h3>Cadenas cortas</h3><p>Cinco tareas de tres pasos, en vez de una de quince.</p></div><div class="ccard sm fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm361.5-65.68q8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5 12.82 0 21.32-8.68ZM454-348h60v-224h-60v224Zm26-122Z"/></svg></span><h3>Puntos de control donde el error es caro</h3><p>Ahí va la aprobación humana, no en todos lados.</p></div><div class="ccard sm fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></span><h3>Por eso el humano sigue en el medio</h3><p>No es desconfianza. Es aritmética.</p></div></div></div></div>
 <div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: 198920a26f1b792fbbdf3b3d57af23d5b7962959632785e897ef59eec4c5f276 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 380" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="12">
 <title>La confiabilidad se compone</title>
@@ -1245,7 +1345,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <aside class="notes"><p>3 minutos (65–68). Es la lámina más importante del bloque.</p><p>Decí la cuenta en voz alta otra vez: un agente que acierta 19 de cada 20 pasos falla cuatro de cada diez tareas de diez pasos. No porque el modelo sea malo, sino porque los errores se multiplican.</p><p>Las tres consecuencias son de diseño de proceso, no de tecnología, y por eso le pertenecen a esta audiencia. La tercera desactiva la frustración de quienes esperaban autonomía total: la aprobación humana tiene fundamento aritmético.</p><p>Esta lámina justifica el bloque siguiente entero. Si la cadena larga se rompe, hay que medir dónde se rompe.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-split side-right">
 <div class="shead"><span class="pill">Historia</span><h2 class="stitle">Automatizar o aumentar</h2></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li>La organización automatiza lo acotado y verificable. La persona se aumenta en lo ambiguo.</li></ul></div>
-
 </div></div>
 <div class="highlights hl-source"><div class="highlight source"><p><a class="mdlink" href="https://www.anthropic.com/economic-index" target="_blank" rel="noopener">Anthropic Economic Index</a> V3, septiembre 2025 (datos de agosto 2025). En el uso empresarial el 11 % restante queda sin clasificar.</p></div></div><div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: aa96762be0a97ffc4448d49d1426845cd60594bedea4f22b42eb6db594c1f398 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 428" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#3B3535">
@@ -1320,21 +1419,18 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg></span><h3>«Funciona bien»</h3></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M38-160v-94q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v94H38Zm700 0v-94q0-63-32-103.5T622-423q69 8 130 23.5t99 35.5q33 19 52 47t19 63v94H738ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108ZM98-220h520v-34q0-16-9.5-31T585-306q-72-32-121-43t-106-11q-57 0-106.5 11T130-306q-14 6-23 21t-9 31v34Zm324.5-346.5Q448-592 448-631t-25.5-64.5Q397-721 358-721t-64.5 25.5Q268-670 268-631t25.5 64.5Q319-541 358-541t64.5-25.5ZM358-220Zm0-411Z"/></svg></span><h3>«Al equipo le gusta»</h3></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>Ninguna de las tres es una métrica. «Funciona bien» es una opinión, y las opiniones producen ese 40 % de proyectos cancelados.</p></div></div><div class="highlights hl-source"><div class="highlight source"><p><a class="mdlink" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner 2025</a></p></div></div></div>
 <aside class="notes"><p>2 minutos (77–79). Pedí las respuestas al chat antes de mostrar las tres. Van a aparecer estas mismas o parientes cercanos, y que salgan del aula vale más que leerlas.</p><p>Es la misma pregunta del jefe de Atlas del minuto quince. Marcá el retorno: llevamos una hora y todavía no hay con qué contestarla.</p><p>No las descalifiques con dureza. Son respuestas razonables, y ese es el problema: suenan bien y no se pueden auditar.</p></aside></section><section class="slide" data-kind="value-columns"><div class="stage d-full">
 <div class="shead"><span class="pill">Métricas</span><h2 class="stitle">Cuatro preguntas, cuatro métricas</h2></div><div class="cbody"><div class="cfit"><div class="compare" style="--cc:3">
 <div class="chead"><span>La pregunta del negocio</span><span>La métrica</span><span>Cómo se mide</span></div>
 <div class="crow"><span>¿Termina el trabajo?</span><span>Tasa de tareas completadas</span><span>Tareas terminadas bien ÷ tareas intentadas</span></div><div class="crow"><span>¿Sin intervención?</span><span>Tasa de intervención humana</span><span>Tareas que necesitaron mano humana ÷ total</span></div><div class="crow"><span>¿Cuánto cuesta cada resultado bueno?</span><span>Costo por tarea exitosa</span><span>Costo total ÷ tareas completadas bien</span></div><div class="crow"><span>¿Cuánto tarda?</span><span>Tiempo hasta el entregable</span><span>Del pedido al resultado utilizable</span></div></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>Y la quinta, la que justifica a las otras cuatro</b>: ¿Qué indicador del negocio se movió? Horas liberadas · tiempo de ciclo · tasa de error · costo de la función.</p></div></div></div>
 <aside class="notes"><p>5 minutos (79–84). Es el corazón de la clase y la lámina que más despacio se recorre.</p><p>Las cuatro primeras son de operación y se miden dentro del agente. La quinta es de negocio y se mide afuera: es la única que le importa a quien firma el presupuesto, y las otras cuatro existen para explicarla.</p><p>Pedí que copien la tabla. En la Ficha de Decisión van a tener que elegir cuál de las cuatro familias manda en su tarea, y esta es la única lámina donde están las cuatro juntas.</p><p>Las dos siguientes profundizan la tercera y la segunda, que son las que más se miden mal.</p></aside></section><section class="slide" data-kind="value-columns"><div class="stage d-full">
 <div class="shead"><span class="pill">Métricas</span><h2 class="stitle">Costo por tarea exitosa</h2><p class="lead">Los reintentos y los fracasos se esconden en el promedio.</p></div><div class="cbody"><div class="cfit"><div class="compare" style="--cc:2">
 <div class="chead"><span>El reporte de los lunes de Faro</span><span></span></div>
 <div class="crow"><span>Costo total del mes</span><span>USD 40</span></div><div class="crow"><span>Corridas</span><span>4</span></div><div class="crow"><span>Costo por corrida</span><span>USD 10</span></div><div class="crow"><span>Corridas que salieron mal</span><span>1, se rehízo a mano</span></div><div class="crow"><span><b>Costo por reporte utilizable</b></span><span><b>USD 13,3</b></span></div></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight note"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-180h400v-200h200v-400H180v600Zm0 60q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v420L600-120H180Zm120-300v-60h170v60H300Zm0-160v-60h360v60H300ZM180-180v-600 600Z"/></svg></span><p>Y además consumió una hora de una persona.</p></div><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>La regla</b>: El denominador son los resultados que se usaron, no los intentos que se hicieron.</p></div></div></div>
 <aside class="notes"><p>3 minutos (84–87). Hacé la cuenta en pantalla, despacio: 40 dividido 4 da 10, pero 40 dividido 3 da 13,3.</p><p>El 33 % de diferencia sobre un ejemplo de cuatro corridas es lo que hace la lámina. Escalado a un proceso de mil corridas mensuales, es la diferencia entre un caso de negocio que cierra y uno que no.</p><p>La hora de la persona es lo que casi nadie suma. Si la contás al costo real, el número vuelve a moverse.</p></aside></section><section class="slide" data-kind="concept-breakdown"><div class="stage d-full">
@@ -1342,7 +1438,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg></span><h3>La pregunta de control</h3><p>¿La persona que antes hacía la tarea hoy hace menos trabajo, o hace el mismo trabajo con otro nombre?</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m627-287 45-45-159-160v-201h-60v225l174 181ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z"/></svg></span><h3>Y tiene que bajar con el tiempo</h3><p>Una tasa de intervención estable a los tres meses es la señal más clara de que el proyecto hay que rediseñarlo o cancelarlo.</p></div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>3 minutos (87–90). La pregunta de control es lo que se llevan: sirve para auditar cualquier proyecto propio o ajeno sin mirar una sola línea de código.</p><p>El caso del trabajo reubicado es más común de lo que parece y conviene ejemplificarlo: el analista que antes redactaba ahora revisa, y si revisar le lleva lo mismo, el proyecto no ahorró nada.</p><p>Si preguntan por el umbral económico: circula en la industria una regla gruesa de que la tarea agéntica debería costar bastante menos que la alternativa humana, y suele citarse un orden del 80 % más barato. No tiene estudio detrás, así que dala como referencia. El umbral que importa lo fija el costo del error.</p></aside></section><section class="slide" data-kind="process"><div class="stage d-full">
@@ -1353,7 +1448,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ncard"><div class="strip">4</div><div class="nbody"><h4>Contar</h4><p>Cuántos salieron bien solos, cuántos necesitaron corrección, cuántos salieron mal.</p></div></div>
 <div class="ncard"><div class="strip">5</div><div class="nbody"><h4>Repetir el mismo set en cada cambio de instrucciones</h4><p>Sin el mismo punto de comparación no hay forma de saber si mejoró.</p></div></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>Regla de oro</b>: El set de casos se arma <b>antes</b> de construir el agente. Armado después, se eligen los casos que el agente ya resuelve.</p></div></div></div>
 <aside class="notes"><p>5 minutos (90–95). Bajá la velocidad acá. Es la pieza más accionable de la clase entera y la única que pueden ejecutar el lunes sin ayuda técnica.</p><p>La palabra asusta más que la práctica, así que apoyate en la definición de arriba: es una planilla, no un proyecto técnico.</p><p>El paso 2 es el que separa las tareas delegables de las que no lo son, y remite al filtro del bloque de Adopción. Si no se puede escribir una línea diciendo qué es «bien» para ese caso, la tarea todavía no se delega.</p><p>Si preguntan por qué 10 y no 100: con 10 ya se ve si falla de forma sistemática o esporádica, que es la única distinción necesaria para decidir.</p><p>La regla de oro es la que más veces se viola. Decila última y en voz alta.</p></aside></section><section class="slide" data-kind="quiz"><div class="stage d-full">
@@ -1370,13 +1464,11 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <p class="quiz-a">Acá no hay respuesta correcta. La elección de cada uno es su umbral.</p>
 </div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>1 minuto (95–96). Votación 4 de 4. Es diagnóstica, no de conocimiento: cada respuesta es válida y describe la tarea de quien vota.</p><p>Mostrá la distribución y usala para entrar a la matriz. Si D gana, mejor todavía: es el argumento de la clase entera.</p><p>La palabra «umbral» aparece acá por primera vez aplicada a una decisión personal. Marcala: la elección de cada uno es su umbral.</p></aside></section><section class="slide" data-kind="content-image"><div class="stage d-banded">
 <div class="shead"><span class="pill">Métricas</span><h2 class="stitle">No todos los errores cuestan igual</h2><p class="lead">Cuando la tarea es decidir sí o no, el paso 4 del eval toma forma de <b>matriz de confusión</b>: las cuatro combinaciones posibles entre lo que el agente dijo y lo que era.</p></div><div class="cbody"><div class="cfit"><div class="citext">
 <ul class="cifacts"><li>En Faro, una falsa alarma cuesta cinco minutos de revisión. Una que se escapa puede costar un reporte mal enviado. Ese desbalance define dónde va el umbral y dónde va el humano.</li></ul></div>
-
 </div></div>
 <div class="smedia"><div class="imgph svg"><!-- talksmith-ascii-sha256: 75c6f886037dc2bc0bca2ebc816eeae024548f5763473b81264dbf14c7b46971 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 354" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3B3535">
@@ -1422,7 +1514,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M166-120v-94h127L187-576q-32-15-50-40.5T119-684q0-47 34.5-81.5T235-800q44 0 73 23.5t39 62.5h146v-59q0-12 9-21t21-9q11 0 18.5 8.5T549-775l75-72q8-8 20.5-10.5T670-854l158 76q9 5 12.5 14t-1.5 19q-5 10-14.5 12t-18.5-3l-155-75-98 99v52l98 103 155-76q10-5 19-2.5t14 12.5q5 10 1.5 20T827-588l-153 72q-14 7-27 6.5T624-520l-75-72q0 14-7.5 21t-18.5 7q-12 0-21-9t-9-21v-60H345q0 12-6.5 24.5T323-609l205 395h158v94H166Zm109-524q16-16 16-40t-16-40q-16-16-40-16t-40 16q-16 16-16 40t16 40q16 16 40 16t40-16Zm84 430h102L272-581q-3 2-10 4t-11 3l108 360Zm102 0Z"/></svg></span><h3>2 · ¿Quién firma?</h3><p>Toda salida tiene un dueño humano con nombre. Sin ese nombre, el agente está en piloto, no en producción.</p></div>
 <div class="ccard fragment fade-up"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM350-634h260v-96q0-54.17-37.88-92.08-37.88-37.92-92-37.92T388-822.08q-38 37.91-38 92.08v96ZM220-140v-434 434Z"/></svg></span><h3>3 · ¿Qué queda auditado?</h3><p>Permisos de carpeta · conectores de solo lectura primero · revisión humana antes de compartir.</p></div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>1 minuto (99–100). Es el puente con la clase de seguridad y gobierno del sábado: la tercera pregunta es exactamente lo que vieron ahí.</p><p>La segunda es la que más cuesta en la práctica, porque poner un nombre convierte un experimento en una responsabilidad. Esa fricción es deseable: es el filtro que separa piloto de producción.</p><p>Las tres van a la Ficha de Decisión, así que pedí que las anoten.</p></aside></section><section class="slide" data-kind="quote"><div class="stage cover"><div class="quotewrap"><p class="steyebrow">Métricas</p><p class="quotemark">&ldquo;</p><p class="quotetext">Sin nombrar la métrica y el umbral antes de construir, no hay delegación. Hay un experimento. Y los experimentos sin métrica son ese 40 % que se cancela.</p><p class="quoteattr">&mdash; <a class="mdlink" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner 2025</a></p></div></div><aside class="notes"><p>1 minuto (100–101). Leela y pasá.</p><p>Cierra el arco que abrió el 95 % de la primera lámina: la cifra del principio y esta frase dicen lo mismo desde los dos extremos de la clase.</p></aside></section><section class="slide" id="sec-5" data-kind="section-agenda"><div class="stage"><div class="secag">
@@ -1444,7 +1535,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="ncard"><div class="strip">5</div><div class="nbody"><h4>Quién firma</h4><p>Nombre y puesto del responsable de la salida</p></div></div>
 <div class="ncard"><div class="strip">6</div><div class="nbody"><h4>Los 10 casos</h4><p>De dónde salen y quién sabe la respuesta correcta</p></div></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p>El campo 4 es el que más cuesta y el más importante. El umbral para matarlo es el que nadie escribe, y el que evita que un proyecto muerto consuma presupuesto un año entero.</p></div></div></div>
 <aside class="notes"><p>7 minutos (101–108). Completala en vivo sobre Faro, campo por campo, con la ficha en pantalla y escribiendo de verdad.</p><p>Bajá la velocidad en el campo 4 y escribí los dos números en pantalla. Es el único momento de la clase donde ven un umbral concreto en vez de la idea de umbral.</p><p>No pidas que la completen ahora. La consigna es que la hagan después, sobre una tarea propia, y que la suban al portafolio del grupo.</p><p>Los campos 3 y 6 remiten a láminas concretas del bloque anterior. Si alguien se pierde, mandalos ahí en vez de reexplicar.</p></aside></section><section class="slide" data-kind="process"><div class="stage d-full">
@@ -1453,7 +1543,6 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="steprow"><span class="stepn">2</span><p>¿Los 10 casos existen de verdad, o son hipotéticos?</p></div>
 <div class="steprow"><span class="stepn">3</span><p>¿La persona que firma tiene nombre?</p></div>
 </div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight note"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-180h400v-200h200v-400H180v600Zm0 60q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v420L600-120H180Zm120-300v-60h170v60H300Zm0-160v-60h360v60H300ZM180-180v-600 600Z"/></svg></span><p>La primera presencial arranca leyendo tres fichas en voz alta.</p></div></div></div>
 <aside class="notes"><p>4 minutos (108–112). Es la rúbrica, así que decila como tal: con esas tres preguntas se corrige, y no hay una cuarta.</p><p>Las tres son las tres cosas que los estudios señalan como causa de fracaso, convertidas en criterio de corrección. Decilo: la rúbrica no es arbitraria, sale de la evidencia del bloque de Adopción.</p><p>Avisá que la primera presencial abre leyendo tres fichas en voz alta y que puede tocarle a cualquiera. Es lo que hace que se entregue en serio.</p></aside></section><section class="slide" data-kind="divider"><div class="stage cover"><div class="secdiv"><p class="sectitle">Conclusions</p></div></div></section><section class="slide" data-kind="process"><div class="stage d-full">
@@ -1464,18 +1553,16 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <div class="steprow"><span class="stepn">4</span><p>«Funciona bien» no es una métrica. Tareas completadas, intervención humana, costo por tarea exitosa y tiempo, sí.</p></div>
 <div class="steprow"><span class="stepn">5</span><p>Sin métrica y umbral antes de construir, no hay delegación. Hay un experimento.</p></div>
 </div>
-
 </div></div>
 </div>
 <aside class="notes"><p>4 minutos (112–116). Leé los cinco seguidos, sin comentar ninguno.</p><p>Después hacé la pausa: si alguno no quedó claro, al chat ahora. Esperá de verdad los treinta segundos. Es el único control de comprensión de la clase entera y se arruina si lo apurás.</p><p>El cierre hablado es la bisagra del curso: las dos clases anteriores enseñaron a construir un agente, esta enseñó a decidir si vale la pena.</p></aside></section><section class="slide" data-kind="closing-cta"><div class="stage d-full">
 <div class="shead"><span class="pill">Conclusions</span><h2 class="stitle">Antes de la próxima sesión</h2></div><div class="cbody"><div class="cfit"><div class="ctagrid">
 <div class="ctacard"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M160-120v-60h480v60H160Zm222-212L160-554l70-72 224 222-72 72Zm254-254L414-810l72-70 222 222-72 72Zm202 426L302-696l42-42 536 536-42 42Z"/></svg></span><h4>1 · La Ficha de Decisión, sobre una tarea propia</h4><p>Una página, seis campos, los dos umbrales con número. El handout está en la plataforma. Se sube al portafolio del grupo.</p></div><div class="ctacard"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M453-280h60v-240h-60v240Zm50.5-323.2q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg></span><h4>2 · La primera presencial arranca leyendo tres fichas</h4><p>En voz alta, con las tres preguntas de la rúbrica. Puede tocarle a cualquiera.</p></div><div class="ctacard"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M240-120v-720h288q98 0 165 67t67 165q0 98-67 165t-165 67H360v256H240Zm120-376h168q48 0 80-32t32-80q0-48-32-80t-80-32H360v224Z"/></svg></span><h4>3 · El parking lot de hoy</h4><p>Lo que quedó sin responder se contesta al inicio de la próxima clase.</p></div></div>
-
 </div></div>
 <div class="highlights hl-bottom fragment fade-up"><div class="highlight takeaway"><span class="ic"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-120v-680h343l19 86h238v370H544l-18.93-85H260v309h-60Zm300-452Zm95 168h145v-250H511l-19-86H260v251h316l19 85Z"/></svg></span><p><b>Preguntas.</b></p></div></div></div>
 <aside class="notes"><p>4 minutos (116–120), contando las preguntas.</p><p>Leé en voz alta lo que quedó anotado sin responder antes de abrir el micrófono. Es la regla de la materia funcionando en vivo: lo que no se contesta hoy se contesta al arrancar la próxima.</p><p>Dejá el resto del tiempo para preguntas abiertas. Lo que no llegue a contestarse va al parking lot de la próxima.</p></aside></section></div></div>
 <button class="deckanim" data-deck-anim-toggle type="button" aria-label="Toggle animations" title="Animations"><svg class="ic-anim-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg><svg class="ic-anim-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/><line x1="3" y1="21" x2="21" y2="3"/></svg></button>
-<button class="deckpdf" data-deck-pdf type="button" aria-label="Export to PDF" title="Export to PDF"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></button>
+<button class="deckpdf" data-deck-pdf type="button" aria-label="Export to PDF" title="Export to PDF (destination: Save as PDF)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></button>
 <button class="deckfull" data-deck-full type="button" aria-label="Toggle fullscreen" title="Fullscreen"><svg class="ic-fs-in" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="ic-fs-out" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>
 <button class="deckstyle" data-deck-style-toggle type="button" aria-label="Cycle deck style" title="Style"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 3 3 0 0 0 2.2-5 3 3 0 0 1 2.2-5H19a2 2 0 0 0 2-2c0-3.5-4-6-9-6z"/><circle cx="7.5" cy="10.5" r=".8"/><circle cx="12" cy="7.5" r=".8"/><circle cx="16.5" cy="10" r=".8"/></svg></button>
 <button class="deckthemes" data-deck-toggle type="button" aria-label="Alternar tema claro / oscuro" title="Tema claro / oscuro"><svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -1494,7 +1581,10 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 <script>
 function fitContent(cb){
   var cf=cb.querySelector('.cfit'); if(!cf) return;
-  var rw=cb.clientWidth, rh=cb.clientHeight; if(rh<20||rw<20) return;
+  var cs=getComputedStyle(cb);
+  var rw=cb.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),
+      rh=cb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  if(rh<20||rw<20) return;
   var s=1;                                   // solve: laid out at width rw/s, visual height (h*s) must fit rh
   // NB: an image's height cap (theme.css) is deliberately left in plain cqw — a share of the
   // *slide*, which does not grow when .cfit is laid out wider here. That is what lets a picture
@@ -1518,6 +1608,12 @@ function fitCover(st){                       // full-bleed text slides (quote/st
 function fitAll(scope){ var r=(scope||document);
   r.querySelectorAll('.reveal .slides section .cbody').forEach(fitContent);
   r.querySelectorAll('.reveal .slides section .stage.cover').forEach(fitCover); }
+// PDF export: Reveal re-lays the whole deck when it builds the print view (every slide moved into
+// its own `.pdf-page`, given a fresh width) and only then fires `pdf-ready`. The fit each slide got
+// on screen was measured against the old geometry, so re-fit the deck here or the export prints
+// mis-scaled bodies. The event bubbles to the document, so this listener can be installed before
+// Reveal.initialize — the print view is built during initialization, ahead of its promise.
+document.addEventListener('pdf-ready', function(){ fitAll(); });
 // Reveal already plays `data-autoplay` media on slide entry and pauses it on exit. This only
 // covers the one case it can't: a browser refuses a sound-on play() until the page has seen a
 // gesture, so on a deck opened straight onto a video slide the promise rejects and the clip sits
@@ -1553,12 +1649,16 @@ if(!canHash){document.addEventListener('click',function(ev){
   var el=document.getElementById(a.getAttribute('href').slice(1)); if(!el)return;
   var i=[].indexOf.call(document.querySelectorAll('.reveal .slides > section'), el);
   if(i<0)return; ev.preventDefault(); if(window.Reveal&&Reveal.slide)Reveal.slide(i);});}
+// `pdfPageHeightOffset:0` (Reveal defaults to -1): the offset shortens every `.pdf-page` to 719px
+// inside a 720px `@page`, so each exported page ends in a 1px band of the deck's `--page` colour
+// under the slide. The -1 exists for CLI printers that round the last device pixel onto a blank
+// page; Chrome's `@page`-sized export doesn't, and this deck exports through Chrome.
 Reveal.initialize({
   width:1280, height:720, margin:0, minScale:0.2, maxScale:2.0,
   controls:true, progress:true, slideNumber:'c/t',
   hash:canHash, respondToHashChanges:canHash, center:false,
   transition:'slide', backgroundTransition:'fade', overview:true, touch:true,
-  keyboard:true, pdfSeparateFragments:false, plugins:[ RevealNotes ]
+  keyboard:true, pdfSeparateFragments:false, pdfMaxPagesPerSlide:1, pdfPageHeightOffset:0, plugins:[ RevealNotes ]
 }).then(function(){ fitAll();
   try{deckAnim(document.documentElement.getAttribute('data-deck-anim')||'on');}catch(e){}
   playMedia(Reveal.getCurrentSlide());

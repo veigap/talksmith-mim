@@ -100,8 +100,37 @@ Antes de crear nada, **entendé la empresa que ya está corriendo**. Son cinco m
 Te enterás del cambio legislativo y hacés lo obvio: le **pedís al agente de marketing (CMO)** que escriba un blog sobre el tema.
 
 **Hacé esto** — 👤 con **`content-reviewer@example.com`** (esto es trabajo de tickets):
-1. En el proyecto **«Aumentar el reconocimiento de marca»**, creá una **task** de blog sobre el tema sensible y **asignásela al agente de marketing (CMO)** (ver *Ejemplo de trabajo* abajo).
-2. Dejá que fluya por el pipeline normal: CMO → Blog Content Manager (concept brief → draft) → compuertas del **Content Reviewer** → publicación.
+
+1. **Abrí el proyecto «Aumentar el reconocimiento de marca»** — el mismo que miraste en el Paso 0. Toda task tiene que colgar de un proyecto: es lo que la liga a un goal. Una task suelta, sin proyecto, Paperclip la rechaza.
+2. **Creá la task** (*Create Task*, dentro del proyecto). Estas son las casillas que importan:
+
+   | Casilla | Qué poner |
+   |---|---|
+   | **Título** | `Blog: reforma de integridad en la cadena de suministro (Ley 27.401)` |
+   | **Descripción** | Impacto en proveedores de Vaca Muerta. Enfoque técnico, para ingenieros de perforación y compras. Que salga esta semana. → el tema completo está en *Ejemplo de trabajo*, abajo |
+   | **Proyecto** | **«Aumentar el reconocimiento de marca»** — el que abriste en el paso anterior |
+   | **Asignado a** | **CMO** (el agente de marketing). **Un solo dueño por task**: no se asigna a un equipo. |
+   | **Estado inicial** | `todo` — así queda en la cola que el CMO levanta en su próxima corrida |
+
+3. **Guardate el identificador** que le queda (`ACMA-###`): es con lo que vas a seguir el ticket el resto del paso.
+4. **Ahora no la toques.** Dejá que fluya por el pipeline normal: CMO → Blog Content Manager (concept brief → draft) → compuertas del **Content Reviewer** → publicación. La gracia es ver quién la levanta, no empujarla vos.
+
+**Dónde lo vas monitoreando** — cuatro lugares, tenelos a mano:
+
+| Dónde mirás | Qué te muestra |
+|---|---|
+| **La task misma** (`ACMA-###`) | Su **estado** y su **thread**: cada agente que la toca deja escrito qué hizo y qué sigue. Es el registro del trabajo, no un chat. |
+| **El proyecto «Aumentar el reconocimiento de marca»** | El árbol de tasks. Si el CMO abre subtareas para el Blog Content Manager, te aparecen colgando de la tuya. |
+| **El tab de *Activity*** | El movimiento en vivo — el mismo que miraste en el Paso 0, ahora con tu ticket adentro: cuándo el CMO lo toma, el handoff al Blog Content Manager, cada decisión con su marca de tiempo. |
+| **`https://<maquina>/blogs/`** | El resultado, una vez que aprobás la última compuerta. |
+
+**El recorrido de estados**, para saber qué estás mirando:
+
+`todo` → *(el CMO lo toma en su corrida)* `in_progress` → `in_review` **← acá frena y te espera** → `done` → blog publicado.
+
+Cada `in_review` es una **compuerta humana**: nada avanza hasta que vos, desde `content-reviewer`, aprobás o rechazás. Vas a pasar por más de una (concept brief, draft, publicación).
+
+> ⏱️ **Paciencia con los tiempos.** El CMO levanta la cola en su **heartbeat**, no en el instante en que guardás la task: puede pasar un rato hasta que el estado se mueva de `todo`. Si nunca arranca, revisá dos cosas — que el **asignado** sea el CMO, y que la task esté **dentro del proyecto** de marca.
 
 > 🌐 **Dónde se publica.** Una vez aprobado, el blog queda publicado en **`https://<maquina>/blogs/`** — reemplazá `<maquina>` por la dirección de tu instancia de Paperclip. Ahí es donde vas a ver el resultado final del pipeline, y es el mismo lugar donde aparecerá el blog que dispare el Director en el Paso 3.
 

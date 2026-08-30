@@ -84,24 +84,24 @@
           ]
         }
       ],
-      "image": {
+      "notes": "El concepto-ancla de la charla. En la clase anterior, los conectores y Schedule extendieron qué puede hacer el chat; el agente cambia tu rol: en vez de pedir un paso intermedio, se describe un resultado completo que el agente planifica y ejecuta sobre archivos reales mientras vos supervisás. La lámina deja abierta la pregunta \"¿qué delegamos?\"; contestarla con la tabla y con un ejemplo concreto de ellos, el informe mensual del equipo entero. Pedir un dato suelto sigue siendo chat. Si se llevan una sola idea, que sea esta: el valor está en aprender a delegar un resultado y guiar el proceso. Usar la tabla para hacerlo concreto: la salida son archivos en el disco, no texto en una ventana. Anticipar la misión: vamos a \"contratar\" a Faro y entrenarlo una vez para que después trabaje solo. Cerrar citando a Anthropic: \"menos una sesión de chat, más asignarle tareas a un colega\". Tiempo objetivo: ~4 min.",
+      "media": {
         "src": "images/s1-2-1-chat-vs-agente.svg",
         "alt": "Chat contra agente: pedir pasos de a uno contra delegar un resultado completo"
       },
-      "layout": "image-left",
-      "notes": "El concepto-ancla de la charla. En la clase anterior, los conectores y Schedule extendieron qué puede hacer el chat; el agente cambia tu rol: en vez de pedir un paso intermedio, se describe un resultado completo que el agente planifica y ejecuta sobre archivos reales mientras vos supervisás. La lámina deja abierta la pregunta \"¿qué delegamos?\"; contestarla con la tabla y con un ejemplo concreto de ellos, el informe mensual del equipo entero. Pedir un dato suelto sigue siendo chat. Si se llevan una sola idea, que sea esta: el valor está en aprender a delegar un resultado y guiar el proceso. Usar la tabla para hacerlo concreto: la salida son archivos en el disco, no texto en una ventana. Anticipar la misión: vamos a \"contratar\" a Faro y entrenarlo una vez para que después trabaje solo. Cerrar citando a Anthropic: \"menos una sesión de chat, más asignarle tareas a un colega\". Tiempo objetivo: ~4 min."
+      "design": "split-left"
     },
     {
       "template": "content-image",
       "section": "Claude Cowork",
       "title": "El mapa: piezas que se apilan",
       "lead": "Idea clave: cada bloque resuelve un problema conocido y se apila sobre el anterior; cada tarea usa solo los que necesita.",
-      "image": {
+      "notes": "El mapa del arco completo, que empieza antes de esta clase: la base es el chat que la audiencia ya usa. La lámina es el diagrama y una línea de lead destacada, así que todo lo demás va hablado. Esa línea es la moraleja del mapa y conviene leerla en voz alta apenas aparece la lámina, antes de recorrer los bloques. La lectura en voz alta es bloque por bloque, cada uno con su frase-problema al lado. La mitad de abajo es la clase anterior y la de arriba lo que queda por recorrer, y ese corte conviene nombrarlo de entrada. De abajo hacia arriba, los tres que trajimos de la clase anterior: el chat respondía solo de memoria, los conectores traen información real y actúan, Schedule hace que corra solo. Un repaso de una línea por bloque alcanza; no volver a enseñarlos. Señalar \"estamos acá\": Cowork, donde la IA empieza a trabajar sobre carpetas y archivos reales. Los cinco de arriba son el roadmap de esta clase y cada uno tiene su sección: archivos `.md` para que la IA entienda el material (sección 2), Projects para agrupar el trabajo de un tema e Instrucciones para no repetir el contexto (sección 3), Skills para no repetir la tarea (sección 4) y Subagentes para delegar en paralelo (sección 5). Cuidado con la metáfora: los bloques se apilan y se combinan, cada tarea usa solo los que necesita. Decir que pueden volver a esta slide entre secciones para ubicarse. Al final, la pila entera es Faro. Tiempo objetivo: ~3 min.",
+      "media": {
         "src": "images/s1-3-1-mapa-piezas-apiladas.svg",
         "alt": "El mapa de piezas que se apilan, del chat a los subagentes, con el marcador de dónde estamos"
       },
-      "layout": "image-top",
-      "notes": "El mapa del arco completo, que empieza antes de esta clase: la base es el chat que la audiencia ya usa. La lámina es el diagrama y una línea de lead destacada, así que todo lo demás va hablado. Esa línea es la moraleja del mapa y conviene leerla en voz alta apenas aparece la lámina, antes de recorrer los bloques. La lectura en voz alta es bloque por bloque, cada uno con su frase-problema al lado. La mitad de abajo es la clase anterior y la de arriba lo que queda por recorrer, y ese corte conviene nombrarlo de entrada. De abajo hacia arriba, los tres que trajimos de la clase anterior: el chat respondía solo de memoria, los conectores traen información real y actúan, Schedule hace que corra solo. Un repaso de una línea por bloque alcanza; no volver a enseñarlos. Señalar \"estamos acá\": Cowork, donde la IA empieza a trabajar sobre carpetas y archivos reales. Los cinco de arriba son el roadmap de esta clase y cada uno tiene su sección: archivos `.md` para que la IA entienda el material (sección 2), Projects para agrupar el trabajo de un tema e Instrucciones para no repetir el contexto (sección 3), Skills para no repetir la tarea (sección 4) y Subagentes para delegar en paralelo (sección 5). Cuidado con la metáfora: los bloques se apilan y se combinan, cada tarea usa solo los que necesita. Decir que pueden volver a esta slide entre secciones para ubicarse. Al final, la pila entera es Faro. Tiempo objetivo: ~3 min."
+      "design": "banded"
     },
     {
       "template": "image-full",
@@ -118,10 +118,19 @@
       "title": "Knowledge & Output"
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Knowledge & Output",
       "title": "Qué lee el agente en la carpeta",
-      "rows": [
+      "highlights": [
+        {
+          "kind": "note",
+          "position": "bottom",
+          "label": "Nota",
+          "body": "El «LLM wiki» de Andrej Karpathy guarda el conocimiento propio en archivos .md estructurados que el modelo consulta directo. https://www.mindstudio.ai/blog/andrej-karpathy-llm-wiki-knowledge-base-claude-code"
+        }
+      ],
+      "notes": "La bisagra entre el cambio de rol y la mecánica. La audiencia ya sabe que delega un resultado; falta decir sobre qué trabaja el agente mientras lo hace. La respuesta es la carpeta, y lo que hay en una carpeta de trabajo casi nunca son datos sueltos: son notas, material de referencia y procedimientos, o sea conocimiento e instrucciones. Ese es el punto que justifica las tres láminas que siguen, así que conviene decirlo despacio.\n\nInsistir en que la carpeta se usa en las dos direcciones. El agente lee lo que hay adentro para entender el trabajo, y también deja ahí lo que produce: el borrador, el informe consolidado, las notas que va tomando en el camino. La carpeta es el material de entrada y el lugar donde aparece la entrega, así que conviene elegirla pensando en las dos cosas.\n\nDe ahí sale la pregunta del formato. Un `.docx` está hecho para que lo lea una persona y el agente lo atraviesa perdiendo estructura por el camino. El `.md` es texto plano con marcas simples, que es lo que el modelo lee mejor.\n\nLa nota al pie de la lámina deja el encuadre que a esta audiencia le va a sonar, el \"LLM wiki\" de Karpathy: el conocimiento propio en archivos `.md` estructurados que el modelo consulta directo, sin base de datos vectorial ni embeddings de por medio. Nombrarla al pasar y no detenerse ahí; el link está proyectado para quien quiera el detalle después. Atribuirla bien si alguien pregunta, porque la propuesta es de él y el artículo que la desarrolla es del equipo de MindStudio. Tiempo objetivo: ~2 min.",
+      "cards": [
         {
           "label": "Lee y escribe en la carpeta",
           "body": "Delegar un resultado significa que el agente trabaja sobre la carpeta: lee el material que hay ahí y escribe ahí mismo sus entregables y sus notas."
@@ -134,16 +143,7 @@
           "label": "Un formato que lea la máquina",
           "body": "Ese material necesita un formato pensado para que lo lea la máquina. Las apps de notas están hechas para lectura humana."
         }
-      ],
-      "highlights": [
-        {
-          "kind": "note",
-          "position": "bottom",
-          "label": "Nota",
-          "body": "El «LLM wiki» de Andrej Karpathy guarda el conocimiento propio en archivos .md estructurados que el modelo consulta directo. https://www.mindstudio.ai/blog/andrej-karpathy-llm-wiki-knowledge-base-claude-code"
-        }
-      ],
-      "notes": "La bisagra entre el cambio de rol y la mecánica. La audiencia ya sabe que delega un resultado; falta decir sobre qué trabaja el agente mientras lo hace. La respuesta es la carpeta, y lo que hay en una carpeta de trabajo casi nunca son datos sueltos: son notas, material de referencia y procedimientos, o sea conocimiento e instrucciones. Ese es el punto que justifica las tres láminas que siguen, así que conviene decirlo despacio.\n\nInsistir en que la carpeta se usa en las dos direcciones. El agente lee lo que hay adentro para entender el trabajo, y también deja ahí lo que produce: el borrador, el informe consolidado, las notas que va tomando en el camino. La carpeta es el material de entrada y el lugar donde aparece la entrega, así que conviene elegirla pensando en las dos cosas.\n\nDe ahí sale la pregunta del formato. Un `.docx` está hecho para que lo lea una persona y el agente lo atraviesa perdiendo estructura por el camino. El `.md` es texto plano con marcas simples, que es lo que el modelo lee mejor.\n\nLa nota al pie de la lámina deja el encuadre que a esta audiencia le va a sonar, el \"LLM wiki\" de Karpathy: el conocimiento propio en archivos `.md` estructurados que el modelo consulta directo, sin base de datos vectorial ni embeddings de por medio. Nombrarla al pasar y no detenerse ahí; el link está proyectado para quien quiera el detalle después. Atribuirla bien si alguien pregunta, porque la propuesta es de él y el artículo que la desarrolla es del equipo de MindStudio. Tiempo objetivo: ~2 min."
+      ]
     },
     {
       "template": "content-image",
@@ -159,11 +159,12 @@
           "body": "Puede llevar arriba una metadata que declara qué es el archivo y cuándo usarlo. Vuelve con las Skills (sección 4)."
         }
       ],
-      "image": {
+      "notes": "La sintaxis, después del porqué de la lámina anterior. La lámina contesta las dos preguntas de una: qué es un `.md` y qué pasa cuando se abre. El diagrama muestra el mismo archivo dos veces, un informe mensual de equipo cualquiera: a la izquierda tal como se escribe, a la derecha tal como se ve.\n\nRecorrer la correspondencia de izquierda a derecha, rápido y sin detenerse en detalle fino de formato: un `#` marca el título, `##` un subtítulo, `-` una viñeta, los asteriscos la negrita y las barras verticales una tabla. La idea es que las marcas son pocas y se aprenden en minutos. Insistir en que es un solo archivo, no dos: nadie \"convierte\" nada, el visor interpreta las marcas.\n\nSeñalar que es texto plano, sin formato propietario: se abre con cualquier editor, en cualquier computadora, y el mismo estándar funciona entre herramientas. Por eso es portable y versionable, y por eso el modelo trabaja mejor así: cuanto menos formato opaco haya entre el contenido y el modelo, mejor. Si hay conexión, mejor en vivo: abrir el archivo en un visor de Markdown y alternar entre fuente y render.\n\nLa metadata (el header YAML entre `---`) es la etiqueta del frasco: dice qué es el archivo y cuándo usarlo. La `description` de una Skill cumple exactamente esa función, con activación semántica y no por palabra clave; se retoma en la sección 4. La próxima slide baja todo esto a la práctica: en qué formato conviene trabajar. Tiempo objetivo: ~3 min.",
+      "media": {
         "src": "images/s2-2-1-md-texto-vs-render.svg",
         "alt": "El mismo archivo .md dos veces: a la izquierda el texto plano como se escribe, a la derecha ya formateado"
       },
-      "notes": "La sintaxis, después del porqué de la lámina anterior. La lámina contesta las dos preguntas de una: qué es un `.md` y qué pasa cuando se abre. El diagrama muestra el mismo archivo dos veces, un informe mensual de equipo cualquiera: a la izquierda tal como se escribe, a la derecha tal como se ve.\n\nRecorrer la correspondencia de izquierda a derecha, rápido y sin detenerse en detalle fino de formato: un `#` marca el título, `##` un subtítulo, `-` una viñeta, los asteriscos la negrita y las barras verticales una tabla. La idea es que las marcas son pocas y se aprenden en minutos. Insistir en que es un solo archivo, no dos: nadie \"convierte\" nada, el visor interpreta las marcas.\n\nSeñalar que es texto plano, sin formato propietario: se abre con cualquier editor, en cualquier computadora, y el mismo estándar funciona entre herramientas. Por eso es portable y versionable, y por eso el modelo trabaja mejor así: cuanto menos formato opaco haya entre el contenido y el modelo, mejor. Si hay conexión, mejor en vivo: abrir el archivo en un visor de Markdown y alternar entre fuente y render.\n\nLa metadata (el header YAML entre `---`) es la etiqueta del frasco: dice qué es el archivo y cuándo usarlo. La `description` de una Skill cumple exactamente esa función, con activación semántica y no por palabra clave; se retoma en la sección 4. La próxima slide baja todo esto a la práctica: en qué formato conviene trabajar. Tiempo objetivo: ~3 min."
+      "design": "split-right"
     },
     {
       "template": "content+cards+image",
@@ -188,11 +189,12 @@
           "body": "Se genera al final: .docx, PDF o slides salen de un único pedido cuando el trabajo ya está."
         }
       ],
-      "image": {
+      "notes": "La lámina de práctica de la sección, y el hábito concreto que se llevan. El beat que la sostiene es la iteración, no el trabajo en general: **con la IA nada sale bien a la primera**, y eso no es un defecto, es el modo de uso. Se pide, se lee lo que salió, se corrige, se vuelve a pedir. Decirlo de entrada y sin vergüenza, porque el que espera el resultado perfecto en el primer prompt se frustra y abandona.\n\nDe ahí sale la pregunta útil: si el trabajo son veinte vueltas, ¿sobre qué archivo conviene darlas? Esa es la lámina. Recorrer el diagrama en tres tiempos, cargando el peso en el del medio: el material entra **una vez** (primer pedido, \"convertime esto a `.md`\"), las vueltas pasan **todas** adentro de la caja de los `.md` —ahí está el bucle del dibujo— y el entregable sale **una vez**, al final.\n\nLos pedidos de ejemplo del diagrama conviene decirlos en voz alta porque son el tipo de vuelta real: \"sumá la región Sur\", \"acortá el resumen a cinco líneas\", \"poné la tabla antes del texto\". Ninguno es un pedido grande; el trabajo se construye acumulando pedidos chicos sobre el mismo archivo.\n\nEl porqué técnico, en una frase: en texto plano la IA ve la estructura directa y reescribe el archivo entero sin romper nada; en `.docx` o `.xlsx` cada vuelta atraviesa capas de formato que agregan ruido y errores, y a la quinta vuelta el documento está sucio. La analogía que cierra: el `.md` es la mesa de trabajo y el `.docx`/PDF es la vitrina. Nadie construye dentro de la vitrina.\n\nAterrizarlo con el ejemplo de la sección: el informe mensual vive como `.md` en el Project mientras el trabajo sigue abierto, y el PDF que recibe el jefe sale de un único pedido al final. Aplica igual a lo que el agente recuerda: Instrucciones y memoria del Project también son texto plano. Este mecanismo se da por enseñado más adelante, cuando la placa de la misión (6.1) nombre su entregable. Tiempo objetivo: ~4 min.",
+      "media": {
         "src": "images/s2-3-1-iteracion-en-md.svg",
         "alt": "Dónde vive la iteración: una entrada, muchas vueltas sobre los archivos .md, una entrega al final"
       },
-      "notes": "La lámina de práctica de la sección, y el hábito concreto que se llevan. El beat que la sostiene es la iteración, no el trabajo en general: **con la IA nada sale bien a la primera**, y eso no es un defecto, es el modo de uso. Se pide, se lee lo que salió, se corrige, se vuelve a pedir. Decirlo de entrada y sin vergüenza, porque el que espera el resultado perfecto en el primer prompt se frustra y abandona.\n\nDe ahí sale la pregunta útil: si el trabajo son veinte vueltas, ¿sobre qué archivo conviene darlas? Esa es la lámina. Recorrer el diagrama en tres tiempos, cargando el peso en el del medio: el material entra **una vez** (primer pedido, \"convertime esto a `.md`\"), las vueltas pasan **todas** adentro de la caja de los `.md` —ahí está el bucle del dibujo— y el entregable sale **una vez**, al final.\n\nLos pedidos de ejemplo del diagrama conviene decirlos en voz alta porque son el tipo de vuelta real: \"sumá la región Sur\", \"acortá el resumen a cinco líneas\", \"poné la tabla antes del texto\". Ninguno es un pedido grande; el trabajo se construye acumulando pedidos chicos sobre el mismo archivo.\n\nEl porqué técnico, en una frase: en texto plano la IA ve la estructura directa y reescribe el archivo entero sin romper nada; en `.docx` o `.xlsx` cada vuelta atraviesa capas de formato que agregan ruido y errores, y a la quinta vuelta el documento está sucio. La analogía que cierra: el `.md` es la mesa de trabajo y el `.docx`/PDF es la vitrina. Nadie construye dentro de la vitrina.\n\nAterrizarlo con el ejemplo de la sección: el informe mensual vive como `.md` en el Project mientras el trabajo sigue abierto, y el PDF que recibe el jefe sale de un único pedido al final. Aplica igual a lo que el agente recuerda: Instrucciones y memoria del Project también son texto plano. Este mecanismo se da por enseñado más adelante, cuando la placa de la misión (6.1) nombre su entregable. Tiempo objetivo: ~4 min."
+      "design": "split-right"
     },
     {
       "template": "section-agenda",
@@ -301,11 +303,12 @@
           "body": "Conviene que lo sean: es el lugar de las reglas no negociables."
         }
       ],
-      "image": {
+      "notes": "En lugar de re-explicarle el contexto a Claude cada vez, el usuario lo escribe una vez en las Instrucciones y queda fijo. Dónde viven: en el panel de contexto del Project (GUI), no un archivo que se edita a mano. La captura lo muestra, con Instructions rodeado arriba y debajo Memory, Context con la carpeta concedida y Scheduled.\n\nAprovechar la captura para cerrar las dos láminas anteriores. En esa misma pantalla están las tres capas que se enumeraron en 3.1 y la carpeta concedida de 3.2, así que sirve para que la audiencia ubique dónde vive cada cosa antes de entrar al ejemplo.\n\nUn detalle de forma, para decir al pasar: esta captura tiene la app en inglés (\"Instructions\") y la de la Sección 4 en español (\"Habilidades\"). Conviene avisarlo o unificar el idioma de la app antes de sacar capturas nuevas.\n\nLa lámina que sigue muestra unas Instrucciones completas. Tiempo objetivo: ~2 min.",
+      "media": {
         "src": "images/instructions.png",
         "alt": "Panel de contexto de un Project en la app de escritorio, con Instructions rodeado en violeta y debajo Memory, Context con la carpeta concedida y Scheduled"
       },
-      "notes": "En lugar de re-explicarle el contexto a Claude cada vez, el usuario lo escribe una vez en las Instrucciones y queda fijo. Dónde viven: en el panel de contexto del Project (GUI), no un archivo que se edita a mano. La captura lo muestra, con Instructions rodeado arriba y debajo Memory, Context con la carpeta concedida y Scheduled.\n\nAprovechar la captura para cerrar las dos láminas anteriores. En esa misma pantalla están las tres capas que se enumeraron en 3.1 y la carpeta concedida de 3.2, así que sirve para que la audiencia ubique dónde vive cada cosa antes de entrar al ejemplo.\n\nUn detalle de forma, para decir al pasar: esta captura tiene la app en inglés (\"Instructions\") y la de la Sección 4 en español (\"Habilidades\"). Conviene avisarlo o unificar el idioma de la app antes de sacar capturas nuevas.\n\nLa lámina que sigue muestra unas Instrucciones completas. Tiempo objetivo: ~2 min."
+      "design": "split-right"
     },
     {
       "template": "code-example",
@@ -371,10 +374,6 @@
           "body": "Se pide la tarea en español y Claude reconoce que el pedido coincide con la descripción de la Skill, y la carga solo. Ejemplo: «armame el informe de mayo con lo que hay en notas/»."
         }
       ],
-      "image": {
-        "src": "images/s4-2-1-dos-formas-de-usar-skill.svg",
-        "alt": "Las dos formas de usar una Skill: explícita con barra y automática por descripción, convergiendo en la ejecución"
-      },
       "highlights": [
         {
           "kind": "takeaway",
@@ -382,10 +381,15 @@
           "body": "Por eso la descripción de una Skill importa tanto: es lo que decide si se dispara sin que nadie la nombre."
         }
       ],
-      "notes": "La lámina que faltaba entre \"qué es una Skill\" y \"cómo se crea\": una Skill guardada no se usa de una sola manera. Decirlo con el ejemplo que ya conocen, `informe-mensual`.\n\nEl camino explícito es el que se demuestra más rápido: se tipea `/` en el chat, aparece la lista y se elige la Skill como si fuera un comando. Es el modo a usar cuando uno quiere estar seguro de que corre esa Skill y no otra. Vale el mismo tip de siempre: tipear `/` es la forma de ver qué hay disponible, y en Cowork la lista es corta.\n\nEl camino automático es el que más sorprende: no hace falta nombrarla. Se pide la tarea en español, \"armame el informe de mayo con lo que hay en `notas/`\", y Claude carga la Skill solo porque el pedido se parece a lo que dice su descripción. De ahí sale el consejo práctico que se llevan: al escribir una Skill, la descripción no es decoración, es el disparador. Una descripción vaga hace que la Skill nunca se active sola; una que nombra la tarea y las palabras con que la gente la pide, sí.\n\n**Nivel de certeza, para ser honestos si alguien pregunta.** El camino explícito está verificado de primera mano en la app. El mecanismo del camino automático —que la activación se decide comparando el pedido contra la `description`, de forma semántica y no por palabra clave— lo sostiene hoy el deck interno del equipo y no una fuente oficial de producto que tengamos citada. Es consistente con cómo se comporta la herramienta, pero conviene decirlo como \"así funciona en la práctica\" y no como una especificación publicada. **Pendiente de verificación** contra la documentación oficial antes de la clase.\n\nLas láminas que siguen recorren los caminos de creación; esta explica qué pasa una vez que la Skill existe. Tiempo objetivo: ~2 min."
+      "notes": "La lámina que faltaba entre \"qué es una Skill\" y \"cómo se crea\": una Skill guardada no se usa de una sola manera. Decirlo con el ejemplo que ya conocen, `informe-mensual`.\n\nEl camino explícito es el que se demuestra más rápido: se tipea `/` en el chat, aparece la lista y se elige la Skill como si fuera un comando. Es el modo a usar cuando uno quiere estar seguro de que corre esa Skill y no otra. Vale el mismo tip de siempre: tipear `/` es la forma de ver qué hay disponible, y en Cowork la lista es corta.\n\nEl camino automático es el que más sorprende: no hace falta nombrarla. Se pide la tarea en español, \"armame el informe de mayo con lo que hay en `notas/`\", y Claude carga la Skill solo porque el pedido se parece a lo que dice su descripción. De ahí sale el consejo práctico que se llevan: al escribir una Skill, la descripción no es decoración, es el disparador. Una descripción vaga hace que la Skill nunca se active sola; una que nombra la tarea y las palabras con que la gente la pide, sí.\n\n**Nivel de certeza, para ser honestos si alguien pregunta.** El camino explícito está verificado de primera mano en la app. El mecanismo del camino automático —que la activación se decide comparando el pedido contra la `description`, de forma semántica y no por palabra clave— lo sostiene hoy el deck interno del equipo y no una fuente oficial de producto que tengamos citada. Es consistente con cómo se comporta la herramienta, pero conviene decirlo como \"así funciona en la práctica\" y no como una especificación publicada. **Pendiente de verificación** contra la documentación oficial antes de la clase.\n\nLas láminas que siguen recorren los caminos de creación; esta explica qué pasa una vez que la Skill existe. Tiempo objetivo: ~2 min.",
+      "media": {
+        "src": "images/s4-2-1-dos-formas-de-usar-skill.svg",
+        "alt": "Las dos formas de usar una Skill: explícita con barra y automática por descripción, convergiendo en la ejecución"
+      },
+      "design": "split-right"
     },
     {
-      "template": "card-row",
+      "template": "concept-breakdown",
       "section": "Skills",
       "title": "Tres formas de crear una Skill",
       "lead": "Cuando la Skill que hace falta no existe todavía, hay tres caminos para crearla.",
@@ -411,7 +415,8 @@
           "body": "Guardar y habilitar la Skill en la lista de Habilidades, o parece que «no funciona»."
         }
       ],
-      "notes": "La lámina índice de la sección. Acá se nombran los tres caminos y no se desarrollan, porque cada uno tiene su propia lámina y llega enseguida.\n\nRecorrer las tarjetas en el orden en que van a aparecer. El panel es el camino explícito, el que muestra el menú entero y sirve para ubicar dónde vive la lista de Habilidades. El prompt es el que menos interrumpe a alguien que ya está trabajando, porque la Skill se pide en el mismo chat donde estaba la tarea. La grabación es la que más baja la barrera para esta audiencia: la tarea que cada uno repite todas las semanas la tiene en los dedos y no escrita en pasos.\n\nEl cierre conviene fijarlo antes de pasar de lámina. Los tres caminos desembocan en el mismo lugar, la Skill guardada y habilitada en la lista, que es la compuerta que el diagrama de la lámina siguiente desarrolla y la razón número uno de que a alguien \"no le funcione\".\n\nTiempo objetivo: ~1,5 min."
+      "notes": "La lámina índice de la sección. Acá se nombran los tres caminos y no se desarrollan, porque cada uno tiene su propia lámina y llega enseguida.\n\nRecorrer las tarjetas en el orden en que van a aparecer. El panel es el camino explícito, el que muestra el menú entero y sirve para ubicar dónde vive la lista de Habilidades. El prompt es el que menos interrumpe a alguien que ya está trabajando, porque la Skill se pide en el mismo chat donde estaba la tarea. La grabación es la que más baja la barrera para esta audiencia: la tarea que cada uno repite todas las semanas la tiene en los dedos y no escrita en pasos.\n\nEl cierre conviene fijarlo antes de pasar de lámina. Los tres caminos desembocan en el mismo lugar, la Skill guardada y habilitada en la lista, que es la compuerta que el diagrama de la lámina siguiente desarrolla y la razón número uno de que a alguien \"no le funcione\".\n\nTiempo objetivo: ~1,5 min.",
+      "format": "row"
     },
     {
       "template": "image-full",
@@ -489,11 +494,12 @@
           "body": "Planes Pro, Max y Team, en Cowork en Claude para Mac."
         }
       ],
-      "image": {
+      "notes": "El tercero de los tres caminos. Tiene dos puertas de entrada y conviene mostrar las dos, el botón \"+\" del compositor del chat, en \"Record a skill\", y la cuarta entrada del menú Agregar que se vio en 4.4. El pitch en una frase: se hace la tarea una vez con la grabación andando y Claude escribe la Skill a partir de eso. Para esta audiencia es el camino más accesible de los tres, porque la tarea que cada uno repite todas las semanas la tiene en los dedos y no en un instructivo.\n\nRecorrer el diagrama en cuatro tiempos, rápido. Uno, se graba mientras se trabaja y se narra en voz alta qué se hace y por qué; esa narración es la mitad del valor, porque una grabación muda deja a Claude adivinando el porqué de cada click. Dos, Claude abre una tarea de Cowork y revisa la grabación. Tres, propone una Skill, que puede ser nueva o una actualización de una que ya existe. Y cuatro, vuelve la trampa del Save de la lámina anterior: la Skill propuesta hay que revisarla, editarla y guardarla habilitada. Una vez guardada es una Skill como cualquier otra, editable desde el panel de Habilidades y también desde el chat con \"Editar con Claude\".\n\nLos límites, dichos en voz alta antes de que alguien lo intente en el recreo: Pro, Max y Team; por ahora solo en Cowork en Claude para Mac; unos 10 minutos de tope, así que conviene elegir una tarea corta o partirla en dos. Y el cuidado que más importa, nada de contraseñas ni de información sensible en pantalla mientras la grabación corre, que es el mismo criterio de la lámina de cuidados del cierre, donde la carpeta concedida es el control de privacidad.\n\nSi alguien pregunta qué pasa con la grabación después (si queda guardada, si se usa para entrenar), la documentación no lo dice y la respuesta honesta es que no lo sabemos; recomendar tratarla como cualquier material sensible y no afirmar nada más. Tiempo objetivo: ~3 min.",
+      "media": {
         "src": "images/s4-6-1-flujo-grabar-skill.svg",
         "alt": "El flujo de cuatro pasos para grabar una Skill, hasta la compuerta de guardar"
       },
-      "notes": "El tercero de los tres caminos. Tiene dos puertas de entrada y conviene mostrar las dos, el botón \"+\" del compositor del chat, en \"Record a skill\", y la cuarta entrada del menú Agregar que se vio en 4.4. El pitch en una frase: se hace la tarea una vez con la grabación andando y Claude escribe la Skill a partir de eso. Para esta audiencia es el camino más accesible de los tres, porque la tarea que cada uno repite todas las semanas la tiene en los dedos y no en un instructivo.\n\nRecorrer el diagrama en cuatro tiempos, rápido. Uno, se graba mientras se trabaja y se narra en voz alta qué se hace y por qué; esa narración es la mitad del valor, porque una grabación muda deja a Claude adivinando el porqué de cada click. Dos, Claude abre una tarea de Cowork y revisa la grabación. Tres, propone una Skill, que puede ser nueva o una actualización de una que ya existe. Y cuatro, vuelve la trampa del Save de la lámina anterior: la Skill propuesta hay que revisarla, editarla y guardarla habilitada. Una vez guardada es una Skill como cualquier otra, editable desde el panel de Habilidades y también desde el chat con \"Editar con Claude\".\n\nLos límites, dichos en voz alta antes de que alguien lo intente en el recreo: Pro, Max y Team; por ahora solo en Cowork en Claude para Mac; unos 10 minutos de tope, así que conviene elegir una tarea corta o partirla en dos. Y el cuidado que más importa, nada de contraseñas ni de información sensible en pantalla mientras la grabación corre, que es el mismo criterio de la lámina de cuidados del cierre, donde la carpeta concedida es el control de privacidad.\n\nSi alguien pregunta qué pasa con la grabación después (si queda guardada, si se usa para entrenar), la documentación no lo dice y la respuesta honesta es que no lo sabemos; recomendar tratarla como cualquier material sensible y no afirmar nada más. Tiempo objetivo: ~3 min."
+      "design": "split-right"
     },
     {
       "template": "section-agenda",
@@ -525,18 +531,28 @@
           "body": "Pedir el trabajo en partes separables («compará estas 8 propuestas»), que es lo que habilita el paralelo."
         }
       ],
-      "image": {
+      "notes": "Nivel avanzado: un subagente conviene cuando una sub-tarea es pesada o genera mucho texto intermedio que nadie necesita leer — corre aparte y vuelve con el resumen. No es opuesto de las Skills (se combinan); acá solo se enseña qué es. El ejemplo del fan-out: 8 propuestas de proveedores, un subagente por propuesta, corren en paralelo y el agente principal arma la tabla comparativa. Ser claro con el límite: en este caso todo pasa por debajo, lo decide Claude según la tarea, y **no hay pantalla** donde el usuario arme o edite estos subagentes. Lo accionable para la audiencia es cómo se pide el trabajo: si la tarea se puede partir en pedazos independientes, conviene decirlo así, porque es lo que habilita el paralelo. Alto nivel, sin internals. Si alguien pregunta por armarse uno propio, no contestarlo acá: es exactamente la lámina que sigue.\n\nLa transición a la lámina que sigue es la pregunta que alguien ya se está haciendo: \"¿y si yo quiero un subagente mío, con instrucciones fijas?\". Ahí va la respuesta. Tiempo objetivo: ~4 min.",
+      "media": {
         "src": "images/s5-1-1-subagentes-fanout.svg",
         "alt": "Un agente principal reparte el trabajo en subagentes con contexto propio y combina el resumen"
       },
-      "notes": "Nivel avanzado: un subagente conviene cuando una sub-tarea es pesada o genera mucho texto intermedio que nadie necesita leer — corre aparte y vuelve con el resumen. No es opuesto de las Skills (se combinan); acá solo se enseña qué es. El ejemplo del fan-out: 8 propuestas de proveedores, un subagente por propuesta, corren en paralelo y el agente principal arma la tabla comparativa. Ser claro con el límite: en este caso todo pasa por debajo, lo decide Claude según la tarea, y **no hay pantalla** donde el usuario arme o edite estos subagentes. Lo accionable para la audiencia es cómo se pide el trabajo: si la tarea se puede partir en pedazos independientes, conviene decirlo así, porque es lo que habilita el paralelo. Alto nivel, sin internals. Si alguien pregunta por armarse uno propio, no contestarlo acá: es exactamente la lámina que sigue.\n\nLa transición a la lámina que sigue es la pregunta que alguien ya se está haciendo: \"¿y si yo quiero un subagente mío, con instrucciones fijas?\". Ahí va la respuesta. Tiempo objetivo: ~4 min."
+      "design": "split-right"
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Subagentes",
       "title": "Armar un subagente propio",
       "lead": "En Cowork no hay un botón de «crear subagente». Un subagente es un archivo de texto, y para que quede disponible siempre se lo empaqueta en un plugin.",
-      "rows": [
+      "highlights": [
+        {
+          "kind": "important",
+          "position": "bottom",
+          "label": "No confundir con la lámina anterior",
+          "body": "Para paralelizar, Claude lanza subagentes solo, sin que nadie configure nada. Esto es el otro caso: cuando uno quiere un asistente propio, con instrucciones fijas, disponible siempre."
+        }
+      ],
+      "notes": "La lámina que contesta la pregunta que deja abierta la anterior: \"¿y si yo quiero uno mío?\". Arrancar por la frase de arriba, que es la que ordena todo: en Cowork **no hay una pantalla de crear subagente**. Eso no significa que no se pueda; significa que la pieza es un archivo, no un formulario.\n\nRecorrer las cuatro tarjetas sin tecnicismos. **Es un archivo `.md`**: el mismo formato que vieron en la sección 2, con un encabezado corto de cuatro campos y abajo, en español, las instrucciones. **La `description` es el disparador**: exactamente la misma idea que en las Skills (4.2), y conviene decirlo así, porque es el segundo lugar donde aparece el mismo principio — el texto de la descripción es lo que hace que la pieza se active sola. **Corre aparte**: ventana propia, y devuelve el resumen; eso ya se explicó en la lámina anterior, alcanza con nombrarlo. **Para que persista, un plugin**: acá está el punto práctico, y es el que se olvida — un archivo que quedó en la sesión de ayer no está mañana, así que si el subagente vale la pena, se empaqueta.\n\nEl bloque de ejemplo no se lee palabra por palabra. Señalar tres cosas y seguir: el nombre, la línea de descripción (que es la importante) y que lo de abajo es prosa en español, no código. Si la audiencia se pone incómoda con el formato, decir en voz alta lo que corresponde: nadie tiene que escribir esto a mano, se le pide a Claude que lo escriba.\n\nLa cita al pie es la que evita el malentendido más probable, así que conviene no saltearla: **son dos cosas distintas**. Los subagentes que Claude lanza solo para paralelizar (lámina anterior) no requieren configuración ninguna. Esto de acá es querer un asistente propio con instrucciones fijas. Nadie necesita lo segundo para aprovechar lo primero.\n\nSi preguntan por Claude Code: ahí los subagentes viven sueltos en `.claude/agents/` del proyecto o `~/.claude/agents/` del usuario, sin necesidad de plugin. Es otra herramienta y queda fuera de esta clase; contestarlo en una línea y volver.\n\nNivel de la lámina: es la más técnica del deck y es opcional en el recorrido. Si el tiempo aprieta, se puede dar en un minuto quedándose solo con las dos ideas ancla (es un archivo, y para que dure va en un plugin) y dejar el resto para quien pregunte. La lámina que sigue muestra el archivo entero. Tiempo objetivo: ~2 min.",
+      "cards": [
         {
           "label": "Es un archivo .md",
           "body": "Arriba, un encabezado con cuatro campos: name, description, tools y model. Abajo, en prosa, las instrucciones del asistente."
@@ -553,16 +569,7 @@
           "label": "Para que persista, un plugin",
           "body": "Los archivos de una sesión de Cowork no le sobreviven. Un plugin —manifiesto plugin.json + carpeta agents/— los deja instalados y disponibles siempre, junto con las Skills y conectores que se le sumen."
         }
-      ],
-      "highlights": [
-        {
-          "kind": "important",
-          "position": "bottom",
-          "label": "No confundir con la lámina anterior",
-          "body": "Para paralelizar, Claude lanza subagentes solo, sin que nadie configure nada. Esto es el otro caso: cuando uno quiere un asistente propio, con instrucciones fijas, disponible siempre."
-        }
-      ],
-      "notes": "La lámina que contesta la pregunta que deja abierta la anterior: \"¿y si yo quiero uno mío?\". Arrancar por la frase de arriba, que es la que ordena todo: en Cowork **no hay una pantalla de crear subagente**. Eso no significa que no se pueda; significa que la pieza es un archivo, no un formulario.\n\nRecorrer las cuatro tarjetas sin tecnicismos. **Es un archivo `.md`**: el mismo formato que vieron en la sección 2, con un encabezado corto de cuatro campos y abajo, en español, las instrucciones. **La `description` es el disparador**: exactamente la misma idea que en las Skills (4.2), y conviene decirlo así, porque es el segundo lugar donde aparece el mismo principio — el texto de la descripción es lo que hace que la pieza se active sola. **Corre aparte**: ventana propia, y devuelve el resumen; eso ya se explicó en la lámina anterior, alcanza con nombrarlo. **Para que persista, un plugin**: acá está el punto práctico, y es el que se olvida — un archivo que quedó en la sesión de ayer no está mañana, así que si el subagente vale la pena, se empaqueta.\n\nEl bloque de ejemplo no se lee palabra por palabra. Señalar tres cosas y seguir: el nombre, la línea de descripción (que es la importante) y que lo de abajo es prosa en español, no código. Si la audiencia se pone incómoda con el formato, decir en voz alta lo que corresponde: nadie tiene que escribir esto a mano, se le pide a Claude que lo escriba.\n\nLa cita al pie es la que evita el malentendido más probable, así que conviene no saltearla: **son dos cosas distintas**. Los subagentes que Claude lanza solo para paralelizar (lámina anterior) no requieren configuración ninguna. Esto de acá es querer un asistente propio con instrucciones fijas. Nadie necesita lo segundo para aprovechar lo primero.\n\nSi preguntan por Claude Code: ahí los subagentes viven sueltos en `.claude/agents/` del proyecto o `~/.claude/agents/` del usuario, sin necesidad de plugin. Es otra herramienta y queda fuera de esta clase; contestarlo en una línea y volver.\n\nNivel de la lámina: es la más técnica del deck y es opcional en el recorrido. Si el tiempo aprieta, se puede dar en un minuto quedándose solo con las dos ideas ancla (es un archivo, y para que dure va en un plugin) y dejar el resto para quien pregunte. La lámina que sigue muestra el archivo entero. Tiempo objetivo: ~2 min."
+      ]
     },
     {
       "template": "code-example",
@@ -658,12 +665,12 @@
           "body": "La parte 2 arranca del material que ya viene con la misión."
         }
       ],
-      "image": {
+      "notes": "Placa de misión con el mismo formato que la de la parte 1 de la clase anterior, para que se lea como el cierre del arco entero. Llega después de las conclusiones, así que la charla ya cerró y esto es la consigna con la que se van. Acá ya están todas las piezas sobre la mesa. Decir qué cambia respecto de la parte 1: Faro deja de vivir en el chat y pasa a trabajar sobre la carpeta real del equipo, con su Project, sus Instrucciones, sus archivos `.md` y sus Skills. Nombrar el entregable con el que cierra la misión, el tablero que se le lleva al jefe, y decir de dónde sale: no es una pieza nueva, se arma con el flujo de la sección 2, se consolida en `.md` mientras el trabajo está abierto y recién al final se le pide a Claude el formato de entrega. Decirlo con todas las letras, porque ahora importa más que antes: **la parte 2 no exige tener resuelta la parte 1**, que quedó como tarea de la clase anterior. Arranca del material incluido en la misión, la pila de notas en crudo que dejó el pasante, así que quien no la hizo entra igual. Si alguien sí viene de la parte 1, los conectores ya autorizados se reutilizan y el arranque es más corto. Cerrar la clase mandando al material de la misión y dejar la placa proyectada durante el Q&A. Tiempo objetivo: ~2 min.",
+      "media": {
         "src": "images/s6-1-1-mision-faro-cowork.svg",
         "alt": "Placa de la misión: Faro en Cowork, parte 2"
       },
-      "layout": "image-left",
-      "notes": "Placa de misión con el mismo formato que la de la parte 1 de la clase anterior, para que se lea como el cierre del arco entero. Llega después de las conclusiones, así que la charla ya cerró y esto es la consigna con la que se van. Acá ya están todas las piezas sobre la mesa. Decir qué cambia respecto de la parte 1: Faro deja de vivir en el chat y pasa a trabajar sobre la carpeta real del equipo, con su Project, sus Instrucciones, sus archivos `.md` y sus Skills. Nombrar el entregable con el que cierra la misión, el tablero que se le lleva al jefe, y decir de dónde sale: no es una pieza nueva, se arma con el flujo de la sección 2, se consolida en `.md` mientras el trabajo está abierto y recién al final se le pide a Claude el formato de entrega. Decirlo con todas las letras, porque ahora importa más que antes: **la parte 2 no exige tener resuelta la parte 1**, que quedó como tarea de la clase anterior. Arranca del material incluido en la misión, la pila de notas en crudo que dejó el pasante, así que quien no la hizo entra igual. Si alguien sí viene de la parte 1, los conectores ya autorizados se reutilizan y el arranque es más corto. Cerrar la clase mandando al material de la misión y dejar la placa proyectada durante el Q&A. Tiempo objetivo: ~2 min."
+      "design": "split-left"
     }
   ],
   "_source": {

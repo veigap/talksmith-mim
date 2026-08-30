@@ -29,21 +29,20 @@
         "label": "El futuro no va a ser de las empresas que simplemente usan IA.",
         "body": "Va a ser de los managers que están aumentados por ella."
       },
-      "aside": {
-        "image": {
-          "src": "images/s1-1-1-aside.png",
-          "alt": "Ilustración editorial abstracta: flujos de información y capas que evocan apertura y trabajo aumentado"
-        },
-        "side": "left"
-      },
-      "notes": "Es la primera lámina y es una sola frase: decirla, y hacer silencio. No explicarla — que quede colgada un segundo antes de arrancar.\n\nEs la tesis del curso comprimida en una línea, y funciona como promesa: todo lo que viene después —los datos, los objetivos, las misiones, las herramientas— existe para que, al terminar, esa frase los describa a ellos.\n\nContexto de la decisión (revisión 2026-07-16): esta lámina cerraba el deck. El presentador la movió al principio con esta nota: \"no va a ser conclusiones pero cierra perfecto toda la presentación\". Sirve como marco de apertura, y se puede volver a ella de palabra al cerrar el Día 1 — sin lámina, sólo la frase."
+      "notes": "Es la primera lámina y es una sola frase: decirla, y hacer silencio. No explicarla — que quede colgada un segundo antes de arrancar.\n\nEs la tesis del curso comprimida en una línea, y funciona como promesa: todo lo que viene después —los datos, los objetivos, las misiones, las herramientas— existe para que, al terminar, esa frase los describa a ellos.\n\nContexto de la decisión (revisión 2026-07-16): esta lámina cerraba el deck. El presentador la movió al principio con esta nota: \"no va a ser conclusiones pero cierra perfecto toda la presentación\". Sirve como marco de apertura, y se puede volver a ella de palabra al cerrar el Día 1 — sin lámina, sólo la frase.",
+      "design": "column-left",
+      "media": {
+        "src": "images/s1-1-1-aside.png",
+        "alt": "Ilustración editorial abstracta: flujos de información y capas que evocan apertura y trabajo aumentado"
+      }
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Qué pensamos y por qué",
       "title": "Human capital is not a toxic asset",
       "lead": "Vivienne Ming parte de una advertencia: entrenamos a muchas personas para competir con la IA en el terreno donde la máquina tiene ventaja. Donde queda corto AI:",
-      "rows": [
+      "notes": "Presentar el libro y aclarar el encuadre: Ming no propone competir contra la IA acumulando más respuestas. Propone desarrollar capacidades que importan cuando la respuesta no viene dada.\n\nRecorrer los tres bloques de izquierda a derecha. En el primero, usar un ejemplo simple: resumir miles de documentos con una consigna clara. En el segundo, marcar la precisión técnica: escalar el aprendizaje de patrones no garantiza comprensión causal. No decir que una IA jamás podrá razonar causalmente. En el tercero, llevarlo al trabajo del manager: definir qué problema vale la pena resolver, qué restricciones cuentan y quién responde por la decisión.\n\nLa transición a la próxima lámina es una pregunta: si la IA abarata las habilidades rutinarias, ¿qué vuelve valiosa a una persona?",
+      "cards": [
         {
           "label": "Problemas bien definidos",
           "body": "Cuando el objetivo, los datos y el criterio de éxito están claros, la IA puede buscar y evaluar respuestas a una escala que una persona no alcanza.",
@@ -60,14 +59,11 @@
           "icon": "psychology"
         }
       ],
-      "aside": {
-        "image": {
-          "src": "images/robot-proof-cover.jpg",
-          "alt": "Portada de Robot-Proof, de Vivienne Ming"
-        },
-        "side": "left"
-      },
-      "notes": "Presentar el libro y aclarar el encuadre: Ming no propone competir contra la IA acumulando más respuestas. Propone desarrollar capacidades que importan cuando la respuesta no viene dada.\n\nRecorrer los tres bloques de izquierda a derecha. En el primero, usar un ejemplo simple: resumir miles de documentos con una consigna clara. En el segundo, marcar la precisión técnica: escalar el aprendizaje de patrones no garantiza comprensión causal. No decir que una IA jamás podrá razonar causalmente. En el tercero, llevarlo al trabajo del manager: definir qué problema vale la pena resolver, qué restricciones cuentan y quién responde por la decisión.\n\nLa transición a la próxima lámina es una pregunta: si la IA abarata las habilidades rutinarias, ¿qué vuelve valiosa a una persona?"
+      "design": "column-left",
+      "media": {
+        "src": "images/robot-proof-cover.jpg",
+        "alt": "Portada de Robot-Proof, de Vivienne Ming"
+      }
     },
     {
       "template": "single-point",
@@ -83,16 +79,17 @@
       "template": "content-image",
       "section": "Qué pensamos y por qué",
       "title": "La ejecución se delega. La agencia crece.",
-      "image": {
-        "src": "images/s1-4-1-agentes-personas-agencia.png",
-        "alt": "Diagrama: a medida que los agentes toman la ejecución, las personas ganan agencia — crecen juntas, no en suma cero"
-      },
       "facts": [
         {
           "body": "A medida que los agentes toman más de la ejecución, las personas ganan más agencia: más espacio para dirigir el trabajo, decidir y ser dueñas del resultado."
         }
       ],
-      "notes": "Esta es la slide de la que cuelga todo el curso. Vale la pena decirla despacio y en primera persona: no creemos en el reemplazo, creemos en la amplificación — esto es lo que pensamos nosotros, y después mostramos los datos que lo sostienen.\n\nEl punto que suele destrabar la resistencia en el aula: no es que la IA hace tu trabajo y vos hacés menos. Es que la IA hace la ejecución y vos hacés más de lo que solo vos podés hacer — dirigir, decidir, responder por el resultado. Preguntar en voz alta: ¿cuánto de lo que hicieron esta semana era ejecución y cuánto era decisión?\n\nLa frase de la \"ecuación de la agencia\" es de Microsoft (Work Trend Index 2026), y la usamos como respaldo, no como autoridad única."
+      "notes": "Esta es la slide de la que cuelga todo el curso. Vale la pena decirla despacio y en primera persona: no creemos en el reemplazo, creemos en la amplificación — esto es lo que pensamos nosotros, y después mostramos los datos que lo sostienen.\n\nEl punto que suele destrabar la resistencia en el aula: no es que la IA hace tu trabajo y vos hacés menos. Es que la IA hace la ejecución y vos hacés más de lo que solo vos podés hacer — dirigir, decidir, responder por el resultado. Preguntar en voz alta: ¿cuánto de lo que hicieron esta semana era ejecución y cuánto era decisión?\n\nLa frase de la \"ecuación de la agencia\" es de Microsoft (Work Trend Index 2026), y la usamos como respaldo, no como autoridad única.",
+      "media": {
+        "src": "images/s1-4-1-agentes-personas-agencia.png",
+        "alt": "Diagrama: a medida que los agentes toman la ejecución, las personas ganan agencia — crecen juntas, no en suma cero"
+      },
+      "design": "split-right"
     },
     {
       "template": "stat",
@@ -206,11 +203,12 @@
       "title": "Cómo trabajamos"
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Cómo trabajamos",
       "title": "Tres reglas para que el tiempo valga",
       "lead": "Tres reglas, y las tres apuntan a lo mismo: que el tiempo que estamos juntos valga lo que cuesta.",
-      "rows": [
+      "notes": "Estas tres reglas son del presentador — vale decirlas en primera persona y no leerlas como reglamento de la escuela. Son tres a propósito: si fueran diez, no se acuerda ninguna.\n\nPantallas cerradas es la que más fricción genera. Decir la salvedad en la misma respiración que la regla: \"pantallas cerradas — salvo cuando trabajamos\".\n\nEstar presente es la regla blanda, pero es la que sostiene a las otras dos.\n\nPuntualidad — el presentador fue enfático con el \"en punto\".\n\nPuente a la slide siguiente: \"esas son las reglas de cómo trabajamos; ahora, con qué vamos a trabajar.\"",
+      "cards": [
         {
           "label": "Pantallas cerradas — salvo cuando trabajamos",
           "body": "Laptop, teléfono, tablet. Cerradas cuando conversamos; abiertas cuando construimos.",
@@ -226,15 +224,15 @@
           "body": "Los presenciales son bloques de 3,5 horas y arrancan a horario. Cada minuto tarde es contenido que no se recupera.",
           "icon": "schedule"
         }
-      ],
-      "notes": "Estas tres reglas son del presentador — vale decirlas en primera persona y no leerlas como reglamento de la escuela. Son tres a propósito: si fueran diez, no se acuerda ninguna.\n\nPantallas cerradas es la que más fricción genera. Decir la salvedad en la misma respiración que la regla: \"pantallas cerradas — salvo cuando trabajamos\".\n\nEstar presente es la regla blanda, pero es la que sostiene a las otras dos.\n\nPuntualidad — el presentador fue enfático con el \"en punto\".\n\nPuente a la slide siguiente: \"esas son las reglas de cómo trabajamos; ahora, con qué vamos a trabajar.\""
+      ]
     },
     {
-      "template": "icon-list",
+      "template": "concept-breakdown",
       "section": "Cómo trabajamos",
       "title": "Qué herramienta para qué trabajo",
       "lead": "Tres tipos de herramienta, tres para qué. No compiten entre sí: se complementan.",
-      "rows": [
+      "notes": "Esta lámina viene después del cronograma a propósito: Cowork y Paperclip acaban de aparecer nombrados en el recorrido, así que la pregunta \"¿qué son esas cosas?\" ya está viva en la sala.\n\nLas tres filas responden a \"¿para qué sirve cada una?\", no a \"¿cuál es mejor?\". Y las dos primeras (Automatización y Análisis de Datos) son Cowork — delegar; la tercera (Agentes) es Paperclip — orquestar.\n\nVolver a la slide 2.1 en una línea: estas son las herramientas de hoy. El foco sigue siendo el patrón, no el botón.",
+      "cards": [
         {
           "label": "Automatización",
           "body": "Claude Cowork: delegar un resultado y lograr que todo eso se repita solo la próxima vez.",
@@ -250,8 +248,7 @@
           "body": "Paperclip: orquestar una organización de agentes hacia un objetivo, con vos aprobando los pasos sensibles.",
           "icon": "robot"
         }
-      ],
-      "notes": "Esta lámina viene después del cronograma a propósito: Cowork y Paperclip acaban de aparecer nombrados en el recorrido, así que la pregunta \"¿qué son esas cosas?\" ya está viva en la sala.\n\nLas tres filas responden a \"¿para qué sirve cada una?\", no a \"¿cuál es mejor?\". Y las dos primeras (Automatización y Análisis de Datos) son Cowork — delegar; la tercera (Agentes) es Paperclip — orquestar.\n\nVolver a la slide 2.1 en una línea: estas son las herramientas de hoy. El foco sigue siendo el patrón, no el botón."
+      ]
     },
     {
       "template": "section-agenda",
@@ -289,14 +286,12 @@
         "label": "Cronograma, evaluación o logística",
         "body": "Conversemos ahora."
       },
-      "aside": {
-        "image": {
-          "src": "images/s6-1-1-aside.png",
-          "alt": "Ilustración editorial abstracta: líneas y cintas que se abren y convergen, evocando preguntas y reflexión compartida"
-        },
-        "side": "left"
-      },
-      "notes": "Es el cierre real del deck. Dejar espacio de verdad: si quedaron dudas sobre evaluación o cronograma, es mejor que salgan ahora y no a mitad de la primera misión.\n\nLas tres preguntas que más aparecen y que todavía no tienen respuesta cerrada: escala de calificación, mínimo de asistencia, y qué está permitido usar de IA en las entregas. Si salen, decir \"lo confirmamos la próxima\" en vez de improvisar — improvisar acá se convierte en compromiso.\n\nCuando se apaga el Q&A, transición operativa inmediata al Día 1: formación de equipos (recordar: una licencia de Cowork por grupo) y arranque del framing de IA y agentes.\n\nSe puede volver de palabra a la frase de apertura (1.1) sin cambiar de lámina: el futuro va a ser de los managers aumentados por ella — y hoy empieza eso."
+      "notes": "Es el cierre real del deck. Dejar espacio de verdad: si quedaron dudas sobre evaluación o cronograma, es mejor que salgan ahora y no a mitad de la primera misión.\n\nLas tres preguntas que más aparecen y que todavía no tienen respuesta cerrada: escala de calificación, mínimo de asistencia, y qué está permitido usar de IA en las entregas. Si salen, decir \"lo confirmamos la próxima\" en vez de improvisar — improvisar acá se convierte en compromiso.\n\nCuando se apaga el Q&A, transición operativa inmediata al Día 1: formación de equipos (recordar: una licencia de Cowork por grupo) y arranque del framing de IA y agentes.\n\nSe puede volver de palabra a la frase de apertura (1.1) sin cambiar de lámina: el futuro va a ser de los managers aumentados por ella — y hoy empieza eso.",
+      "design": "column-left",
+      "media": {
+        "src": "images/s6-1-1-aside.png",
+        "alt": "Ilustración editorial abstracta: líneas y cintas que se abren y convergen, evocando preguntas y reflexión compartida"
+      }
     }
   ],
   "_source": {
