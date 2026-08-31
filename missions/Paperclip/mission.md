@@ -18,24 +18,18 @@ A menos que la escales. Vas a sumar un **Director de Relaciones Institucionales*
 
 El verdadero premio no es el Director: **sos vos, dominando Paperclip** — orquestando agentes que hacen crecer a Atlas sin sumar cabezas.
 
-> 🔑 **Antes de arrancar — tenés dos cuentas.** En Atlas hay dos usuarios humanos, y a lo largo de la misión vas a **alternar entre los dos**. Tené las dos sesiones a mano (dos ventanas, o dos perfiles del navegador):
->
-> | Cuenta | Rol | Qué hacés con ella |
-> |---|---|---|
-> | **`austral-admin@example.com`** | Owner / board | **Crear el agente** (Paso 2) — y en general todo lo estructural: goals, proyectos, contratación. |
-> | **`content-reviewer@example.com`** | Operator | **Los tickets (tasks)** — crearlos, seguirlos, y hacer de **compuerta final**: aprobar o rechazar cada brief, draft y publicación (Pasos 1 y 3). |
->
-> Regla simple: **el organigrama se toca con admin; el trabajo del día a día, con content reviewer.** Cada paso te avisa con cuál entrar.
+> 🔑 **Antes de arrancar — con qué cuenta entrás.** Toda la misión se hace con **`austral-admin@example.com`**, el único usuario humano de Atlas. Con esa cuenta hacés lo estructural —goals, proyectos, contratar al agente— y también el trabajo del día a día: crear los tickets, seguirlos y **aprobar cada compuerta**. No tenés que cambiar de sesión en ningún momento.
 
-> 🧩 **Estado inicial (facilitador):** la org automatizada es la de `atlas-org-setup.md`, **sin el Director de Relaciones Institucionales** (lo recrea el participante). Dejá abierto el **proyecto** *«Aumentar el reconocimiento de marca»*.
+> ⚠️ **Al entrar, el navegador te va a decir que el sitio «no es seguro».** Es esperado: esta es la máquina del curso, no un sitio público. Elegí **Avanzado → Continuar al sitio** (el botón cambia de nombre según el navegador) y seguí normal.
 
 ---
 
 ## 🎯 Lo que vamos a hacer
 
-Escalar esa automatización: que la IA **también vigile el riesgo**, no solo escriba. Primero **mirás lo que ya existe** (Paso 0: el organigrama y las fichas del CMO y el CLO — así aprendés de qué está hecho un agente). Después, tres pasos:
+Escalar esa automatización: que la IA **también vigile el riesgo**, no solo escriba. Son cuatro pasos, y el primero es solo mirar:
 
-1. **A mano:** le pedís al **agente de marketing (CMO)** que reaccione — y chocás con el límite (es cómo nació el blog que hubo que bajar).
+0. **Explorar:** recorrés la empresa que ya está corriendo — el organigrama, y las fichas del CMO y el CLO. Así aprendés de qué está hecho un agente antes de crear uno.
+1. **A mano:** le pedís al **agente de marketing (CMO)** que reaccione. Funciona, pero el arranque depende de vos: si no te enterás del cambio, no pasa nada — y el CMO encuadra un tema sensible sin mirada legal. Así nació el blog que hubo que bajar.
 2. **Automatizado:** sumás un **Director de Relaciones Institucionales** —un agente, con su **goal** y su **proyecto**— y un **heartbeat semanal** que detecta el riesgo y le pasa el trabajo al agente de marketing.
 3. **Una corrida:** lo disparás una vez y ves el ciclo completo.
 
@@ -50,8 +44,8 @@ Todo sin código: creás y conectás piezas de Paperclip (agentes, goals, proyec
 | **Anatomía de un agente** (rol, `reportsTo`, `capabilities`, presupuesto) | Paso 0: leés las fichas del CMO y el CLO |
 | **Leer un organigrama de agentes** | Paso 0: ubicás quién reporta a quién |
 | **Delegar en un agente existente** | Paso 1: le pedís al agente de marketing un blog |
-| **El pipeline con compuertas humanas** | El blog fluye CMO → Blog Content Manager → gates del Content Reviewer |
-| **Crear un goal y ladderarlo al de compañía** | Paso 2: creás el goal «Anticipación regulatoria» |
+| **El pipeline con compuertas humanas** | El blog fluye CMO → Blog Content Manager → tus aprobaciones |
+| **Crear un goal y colgarlo del goal padre** | Paso 2: creás el goal «Anticipación regulatoria» |
 | **Crear un proyecto como casa del agente** | Paso 2: creás el proyecto «Radar Regulatorio» |
 | **Contratar un agente** (Board Direct Hire) | Paso 2: levantás al Director de Relaciones Institucionales |
 | **Escribir las `capabilities` de un agente** | Paso 2: le escribís la rutina del heartbeat y las reglas de delegación |
@@ -77,14 +71,14 @@ Tres piezas enganchan todo — una **escalera de goals** y una **costura**:
 
 ## 🪜 La misión, paso a paso
 
-### Paso 0 — Reconocimiento: mirá lo que ya existe
+### Paso 0 — Explorar: mirá lo que ya existe
 
 Antes de crear nada, **entendé la empresa que ya está corriendo**. Son cinco minutos y te ahorran todo el Paso 2: la mejor forma de aprender a crear un agente es leer dos que ya funcionan.
 
-**Hacé esto** — 👤 alcanza con **`content-reviewer@example.com`** (acá solo mirás; si no llegás a ver la configuración interna de un agente, entrá con 🔑 admin):
+**Hacé esto** — acá solo mirás, no cambiás nada:
 
 1. **Abrí el organigrama (org chart) de Atlas.** Ubicá al **CEO** arriba y de quién cuelga cada uno: **CMO** (marketing), **CLO** (legales), y el **Blog Content Manager** colgando del CMO. Registrá también que **no existe** ningún Director de Relaciones Institucionales — ese es el hueco que vas a llenar vos.
-2. **Leé la ficha del CMO y la del CLO, completas.** No te importa tanto *qué dicen* como **de qué partes están hechas**. Mirá las casillas: nombre y título, **`reportsTo`** (de quién depende), el rol / expertise, las **`capabilities`** —las instrucciones en texto plano que definen su comportamiento—, presupuesto y heartbeat. **Ese es, casilla por casilla, el mismo formulario que vas a completar en el Paso 2.**
+2. **Leé la ficha del CMO y la del CLO, completas.** No te importa tanto *qué dicen* como **de qué partes están hechas**. Mirá las casillas: nombre y título, **`reportsTo`** (de quién depende), el rol / expertise, presupuesto y heartbeat. Después **entrá a la definición del agente y recorré sus solapas**: hay varias, y cada una te muestra una parte distinta del puesto. La que más importa es **Instructions** — ahí está el texto plano de sus **`capabilities`**, que es lo que define cómo se comporta, y es la pieza que más vas a trabajar en el Paso 2. **La ficha es, casilla por casilla, el mismo formulario que vas a completar entonces.**
 3. **Mirá el timeline.** Es la historia de la empresa en orden cronológico: cuándo se contrató cada agente, cuándo arrancó cada proyecto, cómo se fue armando Atlas hasta hoy. Te da el "cómo llegamos acá" que el organigrama, que es una foto, no te cuenta.
 4. **Abrí el tab de *Activity*.** Acá ves a los agentes **trabajando**: cada corrida, cada task que alguien tomó, cada handoff, cada decisión, con su marca de tiempo. Es la prueba de que esto no es un chatbot esperando que le escribas — hay una empresa moviéndose sola. Prestale atención al **ritmo**: quién se despierta, cada cuánto, y qué deja hecho.
 5. **Date una vuelta por lo que ya produjo:** el proyecto **«Aumentar el reconocimiento de marca»** y los blogs ya publicados en `https://<maquina>/blogs/`. Eso es el output que la máquina genera hoy, antes de que vos la toques.
@@ -99,7 +93,7 @@ Antes de crear nada, **entendé la empresa que ya está corriendo**. Son cinco m
 
 Te enterás del cambio legislativo y hacés lo obvio: le **pedís al agente de marketing (CMO)** que escriba un blog sobre el tema.
 
-**Hacé esto** — 👤 con **`content-reviewer@example.com`** (esto es trabajo de tickets):
+**Hacé esto** — esto es trabajo de tickets:
 
 1. **Abrí el proyecto «Aumentar el reconocimiento de marca»** — el mismo que miraste en el Paso 0. Toda task tiene que colgar de un proyecto: es lo que la liga a un goal. Una task suelta, sin proyecto, Paperclip la rechaza.
 2. **Creá la task** (*Create Task*, dentro del proyecto). Estas son las casillas que importan:
@@ -113,7 +107,7 @@ Te enterás del cambio legislativo y hacés lo obvio: le **pedís al agente de m
    | **Estado inicial** | `todo` — así queda en la cola que el CMO levanta en su próxima corrida |
 
 3. **Guardate el identificador** que le queda (`ACMA-###`): es con lo que vas a seguir el ticket el resto del paso.
-4. **Ahora no la toques.** Dejá que fluya por el pipeline normal: CMO → Blog Content Manager (concept brief → draft) → compuertas del **Content Reviewer** → publicación. La gracia es ver quién la levanta, no empujarla vos.
+4. **Ahora no la toques.** Dejá que fluya por el pipeline normal: CMO → Blog Content Manager (concept brief → draft) → **tus compuertas de aprobación** → publicación. La gracia es ver quién la levanta, no empujarla vos.
 
 **Dónde lo vas monitoreando** — cuatro lugares, tenelos a mano:
 
@@ -128,7 +122,7 @@ Te enterás del cambio legislativo y hacés lo obvio: le **pedís al agente de m
 
 `todo` → *(el CMO lo toma en su corrida)* `in_progress` → `in_review` **← acá frena y te espera** → `done` → blog publicado.
 
-Cada `in_review` es una **compuerta humana**: nada avanza hasta que vos, desde `content-reviewer`, aprobás o rechazás. Vas a pasar por más de una (concept brief, draft, publicación).
+Cada `in_review` es una **compuerta humana**: nada avanza hasta que vos aprobás o rechazás. Vas a pasar por más de una (concept brief, draft, publicación).
 
 > ⏱️ **Paciencia con los tiempos.** El CMO levanta la cola en su **heartbeat**, no en el instante en que guardás la task: puede pasar un rato hasta que el estado se mueva de `todo`. Si nunca arranca, revisá dos cosas — que el **asignado** sea el CMO, y que la task esté **dentro del proyecto** de marca.
 
@@ -148,8 +142,8 @@ Cada `in_review` es una **compuerta humana**: nada avanza hasta que vos, desde `
 
 En lugar de pedir blogs uno por uno, **contratás al agente cuyo trabajo es verlos venir** — y le das un **goal** y un **proyecto** propios para que la historia quede conectada (ver *Cómo se conecta la historia*).
 
-**Hacé esto** — 🔑 cambiá a **`austral-admin@example.com`**: crear agentes es facultad del board, y `content-reviewer` no puede hacerlo.
-1. **Creá el goal** del Director: *«Anticipación regulatoria»*, y ladderálo explícitamente al goal de compañía (los riesgos regulatorios son materia prima del contenido de marca).
+**Hacé esto** — seguís con la misma cuenta: crear agentes es facultad del board, y `austral-admin` la tiene.
+1. **Creá el goal** del Director: *«Anticipación regulatoria»*. En el campo **parent** elegí el **goal de compañía**: todo goal nuevo tiene que colgar de un padre, si no queda suelto (los riesgos regulatorios son materia prima del contenido de marca).
 2. **Creá el proyecto** *«Radar Regulatorio»*, propiedad del Director: es la casa del heartbeat y de las notas de riesgo.
 3. **Contratá el agente** con la definición de rol existente (abajo). Como entrás como **board** (la cuenta admin), es contratación directa (**Board Direct Hire**): no hace falta approval. Confirmá que reporta al **CEO**, junto al CMO y el CLO.
 4. **Escribí sus `capabilities` / instrucciones** con la rutina del heartbeat y las reglas de delegación (abajo) — el detalle nuevo de "qué tiene que hacer".
@@ -166,7 +160,7 @@ En lugar de pedir blogs uno por uno, **contratás al agente cuyo trabajo es verl
 > 3. **Si hay algo material:** creá una **task «nota de riesgo»** en el proyecto *Radar Regulatorio* y **proponé un blog** creando una **task en el proyecto «Aumentar el reconocimiento de marca», asignada al CMO**, con un brief acotado (plantilla abajo). En temas de **alta sensibilidad** (corrupción/transparencia), la revisión del **CLO es obligatoria** antes de que el blog avance; en baja/media, opcional.
 > 4. **Si no hay nada material esta semana:** dejá una **task visible de "sin acción"** y cerrá la corrida.
 >
-> **Barreras (guardrails):** el contenido es *técnico y factual*, nunca militancia partidaria ni lobby, y **no acusa a personas ni empresas puntuales**; posiciona a Atlas como autoridad técnica y de cumplimiento (consistente con el objetivo SEO de marca); el **Content Reviewer** humano sigue siendo la compuerta final; el Director **propone y arma el brief**, no escribe ni publica el blog.
+> **Barreras (guardrails):** el contenido es *técnico y factual*, nunca militancia partidaria ni lobby, y **no acusa a personas ni empresas puntuales**; posiciona a Atlas como autoridad técnica y de cumplimiento (consistente con el objetivo SEO de marca); la **aprobación humana** sigue siendo la compuerta final; el Director **propone y arma el brief**, no escribe ni publica el blog.
 
 #### 2c. Plantilla de brief del blog (lo que el Director pone en la descripción de la task)
 
@@ -187,9 +181,9 @@ En lugar de pedir blogs uno por uno, **contratás al agente cuyo trabajo es verl
 Disparás una única corrida del heartbeat y seguís la cadena.
 
 **Hacé esto:**
-1. 🔑 Con **`austral-admin@example.com`** (es gestión del agente): dispará una corrida del heartbeat del Director a mano (**Run heartbeat now** / on-demand).
+1. Dispará una corrida del heartbeat del Director a mano (**Run heartbeat now** / on-demand).
 2. Miralo en el **tab de *Activity*** y en el **timeline** —las mismas vistas del Paso 0, ahora con tu agente adentro—: **investiga → encuentra el riesgo legislativo → crea la task «nota de riesgo» en Radar → crea la task de blog en el proyecto de marca, asignada al CMO.**
-3. 👤 Volvé a **`content-reviewer@example.com`**: dejá que el CMO tome la task y arranque el pipeline normal (concept brief → draft), y **aprobá las compuertas** desde esa cuenta. Una vez aprobado, **abrí `https://<maquina>/blogs/` para ver el blog publicado**.
+3. Dejá que el CMO tome la task y arranque el pipeline normal (concept brief → draft), y **aprobá las compuertas**. Una vez aprobado, **abrí `https://<maquina>/blogs/` para ver el blog publicado**.
 
 > 🏁 **Éxito:** un solo heartbeat produjo (a) una task «nota de riesgo» y (b) una **task de blog en el proyecto de marca, a cargo del CMO**, y el blog entró al pipeline — **sin ningún pedido manual de tu parte.** El flujo reactivo del Paso 1 ahora es proactivo y lo posee el agente correcto.
 

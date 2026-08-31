@@ -14,8 +14,7 @@ Its current operating goal is **organic brand positioning through technical cont
 
 | Person | Role in Atlas | Function |
 |---|---|---|
-| **Austral Admin** (`austral-admin@example.com`) | Owner | Instance admin / board owner — creates the org and agents, top authority. |
-| **Content Reviewer** (`content-reviewer@example.com`) | Operator | The human sign-off gate — approves/rejects every blog brief, draft, and publish request. |
+| **Austral Admin** (`austral-admin@example.com`) | Owner | The only human. Instance admin / board owner — creates the org and agents, and is the sign-off gate: approves/rejects every blog brief, draft, and publish request. |
 
 ### Agents (all AI, DeepSeek-backed)
 
@@ -45,9 +44,9 @@ Marketing is the active production line. A request becomes **one ticket** that c
 
 1. **CMO** turns a request (e.g. *"blog about Vaca Muerta"*) into a delegation ticket and hands it to the **Blog Content Manager**.
 2. Blog Content Manager produces two living documents on that ticket:
-   - **Concept brief** → *gate 1* (Content Reviewer approves).
-   - **Full draft** → *gate 2* (Content Reviewer approves).
-3. **Final review & publish** → *gate 3*. The Content Reviewer's approval **is** the publish authorization; the post ships live and the ticket closes.
+   - **Concept brief** → *gate 1* (the Owner approves).
+   - **Full draft** → *gate 2* (the Owner approves).
+3. **Final review & publish** → *gate 3*. The Owner's approval **is** the publish authorization; the post ships live and the ticket closes.
 
 The ticket stays assigned to the Blog Content Manager the whole way; each human approval simply wakes it to the next phase.
 
