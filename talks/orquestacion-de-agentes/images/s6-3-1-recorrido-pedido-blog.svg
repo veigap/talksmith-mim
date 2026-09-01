@@ -1,4 +1,4 @@
-<!-- talksmith-ascii-sha256: ca261502baae8f8c0de1f1411672d616ab556c517a1b50cdd255549773dc5202 -->
+<!-- talksmith-ascii-sha256: 8170060fddfe8bfc834e51cc01a41875dae1bfed4ec2efe0227ba6fbcce87581 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="54 13 1112 1153" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
 <title>Cómo se publica un blog en Atlas</title>
 <desc>Seis pasos y dos aprobaciones numeradas, más un escalamiento que sólo se abre con riesgo alto; el trabajo cambia de dueño una sola vez.</desc>
@@ -56,7 +56,7 @@
 <line x1="915.0" y1="760" x2="915.0" y2="794" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
 <polygon points="735.0,838.0 761.0,796 1069.0,796 1095.0,838.0 1069.0,880 761.0,880" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
 <text x="915.0" y="823.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 2</text>
-<text x="915.0" y="843.0" font-size="13" fill="#DA1B2E" text-anchor="middle">content-reviewer</text>
+<text x="915.0" y="843.0" font-size="13" fill="#DA1B2E" text-anchor="middle">el board</text>
 <text x="915.0" y="863.0" font-size="13" fill="#DA1B2E" text-anchor="middle">aprobar = publicar</text>
 <line x1="915.0" y1="880" x2="915.0" y2="912" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
 <rect x="700" y="914" width="430" height="76" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
@@ -64,10 +64,10 @@
 <line x1="746" y1="926" x2="746" y2="978" stroke="#F2EEEE" stroke-width="2"/>
 <text x="762" y="957.0" font-size="14" fill="#1F1E1E">corre /blog-publisher</text>
 <line x1="915.0" y1="990" x2="915.0" y2="1020" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="765.0" y="1022" width="300" height="52" rx="5" fill="#1F1E1E"/>
+<rect x="765.0" y="1022" width="300" height="52" rx="5" fill="#FFFFFF" stroke="#1F1E1E" stroke-width="3.2"/>
 
-<text x="915.0" y="1045" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">BLOG PUBLICADO</text>
-<text x="915.0" y="1063" font-size="12.5" fill="#FFFFFF" text-anchor="middle">ticket done</text>
+<text x="915.0" y="1045" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">BLOG PUBLICADO</text>
+<text x="915.0" y="1063" font-size="12.5" fill="#3B3535" text-anchor="middle">ticket done</text>
 <line x1="90" y1="1084" x2="1130" y2="1084" stroke="#D8D4D4" stroke-width="1.5"/>
 <text x="90" y="1108" font-size="13" fill="#3B3535">En la APROBACIÓN 2 el humano puede pedir cambios: el agente reescribe el mismo documento y vuelve a pedir la misma</text>
 <text x="90" y="1128" font-size="13" fill="#3B3535">aprobación. Nunca se abre un ticket nuevo.</text>
