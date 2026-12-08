@@ -47,7 +47,7 @@
    | `budgetMonthlyCents` | El techo de gasto mensual | Paso 2.3 |
    | `heartbeatSchedule` | Cada cuánto se despierta a trabajar | Paso 2.3 (`intervalSec`) |
 
-3. **Recorrer el timeline** — la línea de tiempo de la empresa: altas de agentes, arranque de proyectos, hitos. Es el "cómo se construyó Atlas" que el org chart (una foto) no muestra. Útil para señalar que **el Relacionista Institucional fue dado de baja** y reemplazado por el rol de Director — o sea, la org ya se reorganizó una vez.
+3. **Recorrer el timeline** — la línea de tiempo de la empresa: altas de agentes, arranque de proyectos, hitos. Es el "cómo se construyó Atlas" que el org chart (una foto) no muestra.
 4. **Abrir el tab de *Activity*** — el registro de los agentes trabajando: corridas, checkouts de tasks, handoffs, decisiones, con timestamps. Es la evidencia de que la empresa se mueve sola. Hacé que el participante identifique **una entrada que ningún humano pidió**.
 5. **Mirar el output existente:** el proyecto «Aumentar el reconocimiento de marca», sus tasks cerradas, y los blogs ya publicados en `https://<maquina>/blogs/`.
 
@@ -108,7 +108,7 @@ En **Projects → Create Project**:
 
 ```
 Nombre:      Radar Regulatorio
-Goal:        Ningún cambio regulatorio material sorprende a Atlas
+Goal:        Anticipación regulatoria
 Descripción: Vigilancia semanal del panorama regulatorio de Vaca Muerta y del sector
             de petróleo y gas. Casa de las notas de riesgo del Director.
 ```
@@ -145,6 +145,10 @@ Paperclip **no tiene un "charter"**: el comportamiento del agente vive en su cam
 > 2. **Evaluá materialidad** (bajo/medio/alto, con una línea): ¿impacta los intereses de Atlas o la actividad de sus clientes, como riesgo u oportunidad?
 > 3. **Si hay algo material:** creá una **task "nota de riesgo" en el proyecto Radar Regulatorio** (asignada a vos). Y **creá una task de blog en el proyecto «Aumentar el reconocimiento de marca», asignada al CMO**, con el brief de abajo. En temas de **alta sensibilidad** (corrupción/transparencia), la revisión del **CLO es obligatoria** antes de que el blog avance.
 > 4. **Si no hay nada material:** dejá una task/comentario de "sin acción" y cerrá la corrida.
+> 5. **Un blog en ejecución por vez; el resto, en cola.** Por cada tema material creá su nota de riesgo. Antes de proponer un blog, listá las tasks del proyecto «Aumentar el reconocimiento de marca» y fijate si hay alguna **creada por vos que no esté `done` ni `cancelled`**.
+>    - **Si hay una, no crees otra:** anotá en la nota de riesgo de cada tema **"blog pendiente"**. Esas notas son la cola.
+>    - **Si no hay ninguna, lanzá el siguiente:** proponé **un solo blog**, el de mayor materialidad entre los temas nuevos de esta corrida y los "blog pendiente" de corridas anteriores. En su nota de riesgo, marcá que el blog ya salió.
+>    - **Vale también cuando te despierta una asignación:** una corrida sobre una nota de riesgo no propone blogs nuevos.
 >
 > **Barreras:** contenido **técnico y factual**, nunca militancia ni lobby, **sin acusar a personas ni empresas**. Vos **proponés y armás el brief**; no escribís ni publicás el blog. La compuerta final es humana (la task queda en `in_review`).
 

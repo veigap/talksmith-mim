@@ -1,10 +1,10 @@
 ---
-presentation: Agentes Inteligentes — Master in Management (MiM), IAE Business School, Universidad Austral
+presentation: Agentes Inteligentes — DIAA, Universidad Austral
 class: Orquestación de Agentes — coordinación, Tasks y gobernanza
 research: research/corpus/
 description: Slides are grouped into Sections. Each Section contains one or more Slides.
 presenter: Paulo Veiga, Marco Sorondo y Claudio Righetti
-audience: Profesionales y estudiantes de negocios con fundamentos de programación (MiM). Buscan aplicar AI a problemas de gestión y comprender cómo se construyen, revisan y gobiernan herramientas de software.
+audience: Profesionales y estudiantes de negocios con fundamentos de programación (DIAA). Buscan aplicar AI a problemas de gestión y comprender cómo se construyen, revisan y gobiernan herramientas de software.
 duration: 2 horas
 date: sábado 28 de noviembre de 2026
 ---
@@ -1163,7 +1163,7 @@ Un audit trail es el registro append-only de lo que pasó: qué leyó cada agent
 
 ### Speaker notes
 
-Advertencia técnica que vale decir en clase, porque es exactamente el tipo de matiz que un MiM tiene que aprender a detectar: en un deployment self-hosted sobre Postgres, la inmutabilidad es una política, no una propiedad criptográfica. Nada en el material capturado describe evidencia de manipulación. "Append-only" describe cómo se usa la tabla, no una garantía sobre quién puede tocarla.
+Advertencia técnica que vale decir en clase, porque es exactamente el tipo de matiz que un alumno del DIAA tiene que aprender a detectar: en un deployment self-hosted sobre Postgres, la inmutabilidad es una política, no una propiedad criptográfica. Nada en el material capturado describe evidencia de manipulación. "Append-only" describe cómo se usa la tabla, no una garantía sobre quién puede tocarla.
 
 Para el negocio: un audit trail sirve si alguien lo lee. La pregunta útil es quién en la organización lo revisa y cada cuánto.
 
@@ -1860,7 +1860,7 @@ El escalamiento es el que más discusión da y conviene dictarlo con precisión.
 
 La sección `LEGAL - MUST HONOR` de la delegación es el mecanismo que hace que la revisión legal sobreviva al handoff. El CMO transcribe cada condición del veredicto reescrita como regla concreta de producción, del tipo «no nombrar competidores» o «toda afirmación fáctica tiene que ser verificable y citada». Con un GO limpio escribe «Legal: GO, sin condiciones». Tiene prohibido delegar sin esa sección. Es la respuesta concreta a la pregunta de cómo se transporta una decisión de gobierno de un agente a otro.
 
-Un punto de gestión que la sala del MiM agradece: delegar no es completar. El CMO no marca su pedido como hecho cuando lo entrega; lo deja abierto y lo cierra recién cuando el hijo termina. Un manager que da por cerrado lo que delegó pierde el hilo del resultado.
+Un punto de gestión que la sala del DIAA agradece: delegar no es completar. El CMO no marca su pedido como hecho cuando lo entrega; lo deja abierto y lo cierra recién cuando el hijo termina. Un manager que da por cerrado lo que delegó pierde el hilo del resultado.
 
 Del lado del Blog Content Manager, tres reglas que explican la forma del dibujo. Todo pasa en un solo ticket, sin sub-tickets ni cadenas de dependencias. Escribe el brief y el contenido final de corrido, sin pedir permiso en el medio, y abre una sola tarjeta al final. Y el brief y el contenido son documentos sobre el ticket, con revisiones, no adjuntos: se ven en el panel Documents y guardan su historia. El brief sigue existiendo aunque ya no se apruebe: es donde queda escrito el porqué del post, y el que aprueba lo tiene al lado cuando lee el contenido.
 

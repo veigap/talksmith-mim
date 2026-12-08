@@ -2,7 +2,7 @@
 """Render a mission's Markdown to an institutional PDF (Universidad Austral).
 
 Usage:
-    /usr/bin/python3 missions/build_mission_pdf.py missions/Paperclip/mission.md [-o out.pdf]
+    /usr/bin/python3 missions/build_mission_pdf.py missions/Paperclip/mission.md --program DIAA [-o out.pdf]
 
 The Markdown is the source of truth and is never modified: this script only changes the look.
 It converts the subset of Markdown the missions use (headings, paragraphs, lists, tables,
@@ -24,6 +24,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 LOGO = REPO / "config" / "logo-universidad-austral.png"  # official, from austral.edu.ar
+DEFAULT_PROGRAM = "Master in Management (MiM)"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 EMOJI_RE = re.compile(
@@ -201,7 +202,7 @@ CSS = """
   margin: 24mm 20mm 20mm 20mm;
   @top-left { content: "Universidad Austral"; font: 600 7.5pt 'Helvetica Neue', Arial, sans-serif; color: #1D24AB; letter-spacing: .08em; text-transform: uppercase; vertical-align: bottom; padding-bottom: 4mm; }
   @top-right { content: "__DOCTITLE__"; font: 7.5pt 'Helvetica Neue', Arial, sans-serif; color: #6b7280; vertical-align: bottom; padding-bottom: 4mm; }
-  @bottom-left { content: "Master in Management (MiM) · Agentes Inteligentes"; font: 7.5pt 'Helvetica Neue', Arial, sans-serif; color: #6b7280; vertical-align: top; padding-top: 4mm; }
+  @bottom-left { content: "__PROGRAM__ · Agentes Inteligentes"; font: 7.5pt 'Helvetica Neue', Arial, sans-serif; color: #6b7280; vertical-align: top; padding-top: 4mm; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 600 7.5pt 'Helvetica Neue', Arial, sans-serif; color: #1D24AB; vertical-align: top; padding-top: 4mm; }
 }
 @page :first {
@@ -261,7 +262,7 @@ figcaption { font-size: 8pt; color: var(--muted); font-style: italic; margin-top
 """
 
 
-def build(md_path: Path) -> str:
+def build(md_path: Path, program: str = DEFAULT_PROGRAM) -> str:
     text = md_path.read_text(encoding="utf-8")
     lines = text.splitlines()
     body = render_blocks(lines, md_path.parent)
@@ -271,11 +272,11 @@ def build(md_path: Path) -> str:
     title_m = re.search(r"<h1>(.*?)</h1>", body)
     title = re.sub(r"<[^>]+>", "", title_m.group(1)) if title_m else md_path.stem
     plain_title = html.unescape(title)
-    css = CSS.replace("__DOCTITLE__", plain_title.replace('"', "").replace("\\", ""))
+    css = CSS.replace("__DOCTITLE__", plain_title.replace('"', "").replace("\\", "")).replace("__PROGRAM__", program.replace('"', ""))
     masthead = (
         '<header class="masthead">'
         f'<img src="{data_uri(LOGO)}" alt="Universidad Austral">'
-        '<div class="inst"><div class="program">Master in Management (MiM)</div>'
+        f'<div class="inst"><div class="program">{html.escape(program)}</div>'
         '<div class="program">Agentes Inteligentes</div></div>'
         '<div class="kind">Consigna<b>Misión</b></div>'
         "</header>"
@@ -292,10 +293,11 @@ def main() -> int:
     ap.add_argument("md", type=Path)
     ap.add_argument("-o", "--out", type=Path)
     ap.add_argument("--html", type=Path, help="also keep the intermediate HTML here")
+    ap.add_argument("--program", default=DEFAULT_PROGRAM, help='course shown on the page, e.g. "DIAA"')
     a = ap.parse_args()
     md = a.md.resolve()
     out = (a.out or md.with_suffix(".pdf")).resolve()
-    doc = build(md)
+    doc = build(md, a.program)
     with tempfile.TemporaryDirectory() as td:
         h = Path(a.html).resolve() if a.html else Path(td) / "mission.html"
         h.write_text(doc, encoding="utf-8")
