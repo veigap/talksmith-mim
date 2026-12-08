@@ -32,8 +32,12 @@
 .slide i,.slide em{font-style:italic}
 /* struck text is a *superseded* value, not a deleted one — it stays legible, just demoted */
 .slide del,.slide s{text-decoration:line-through;opacity:.55}
+/* inline code is a *chip*, not a panel: it stays in the flow of the sentence and takes the ink
+   of whatever component it sits in. The hairline is what marks it as code on a card whose own
+   fill is already close to `--code-bg`, where the tint alone disappeared. The block panel
+   (`.codebox` below) is the other half of this: same idea, editor-sized. */
 .slide code{font-family:var(--mono);font-size:.92em;background:var(--code-bg);
-  border-radius:.4cqw;padding:0 .3em;color:inherit}
+  border:.08cqw solid rgba(128,128,128,.28);border-radius:.4cqw;padding:0 .3em;color:inherit}
 .slide a.mdlink{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:.18em}
 /* ---- Reveal theme — aligned with Talksmith strict tokens (fonts, palette) ---- */
 .reveal{font-family:var(--sans);color:var(--fi);-webkit-font-smoothing:antialiased}
@@ -167,8 +171,12 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    macro, which renders the body and knows whether anything came out; the CSS-only spelling of the
    same question — `:has(.cfit:not(:has(*)))` — is invalid (`:has()` cannot nest inside `:has()`),
    so it was silently dropped and every media-only split kept a dead half. */
+/* Removing the empty box is true of **every** design — a banded or bleed slide with no body
+   emitted `<div class="cbody"><div class="cfit"></div></div>` all the same, and it reads on the
+   canvas as a blank note nobody can explain. Only the two rules that re-flow the *split* grid are
+   split-specific; the collapse itself is not, and writing it that way left the other designs out. */
+.stage.bodyless>.cbody{display:none}
 .stage.d-split.bodyless{grid-template-columns:1fr}
-.stage.d-split.bodyless>.cbody{display:none}
 .stage.d-split.bodyless>.smedia{grid-column:1/-1}
 /* ── banded: media across the top, the content as a band under it */
 .stage.d-banded{display:flex;flex-direction:column}
@@ -181,6 +189,17 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    pass instead of pushing the picture off the slide. */
 .stage.d-banded>.smedia{order:2;margin-bottom:2.4cqw;min-height:0;flex-shrink:100}
 .stage.d-banded>.cbody{order:3}   /* keeps the base flex:1 1 auto, so the fit pass has a height */
+/* …which is right for a prose caption and wrong for a **structured** body. A card grid or a step
+   list claims its natural height as its flex basis — most of the slide — so the column always
+   overflowed and the 100× shrink sent the whole deficit to the media: the picture collapsed to 0px
+   and vanished, silently, on every banded slide with cards or steps. Such a body is scaled by the
+   fit pass anyway, so it needn't claim anything: both sides start from a zero basis and split the
+   room by weight, the picture fitting its share (`object-fit:contain`) and the body scaling into
+   its own. Same selector the caption box below opts out by. */
+.stage.d-banded:has(>.cbody :is(.cards,.ccicards,.editgrid,.cardrow,.numrow,.steps,.compare,.stats))>.smedia{
+  flex:1 1 0;min-height:10cqw}
+.stage.d-banded:has(>.cbody :is(.cards,.ccicards,.editgrid,.cardrow,.numrow,.steps,.compare,.stats))>.cbody{
+  flex:1.3 1 0;min-height:10cqw}
 .stage.d-banded>.smedia .imgph{width:100%}
 .stage.d-banded>.smedia .imgph :is(img,video,iframe),.stage.d-banded>.smedia .imgph svg{max-height:32cqw}
 /* …and the picture is bounded by the box the flex line actually leaves it, not by that cap alone.
@@ -227,9 +246,19 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    a cropping design has to carry it itself. */
 .d-column>.smedia .imgph.has :is(img,video,iframe),.d-bleed>.smedia .imgph.has :is(img,video,iframe){
   width:100%;height:100%;max-height:none;object-fit:cover}
+/* Animated diagrams. The SVG carries its own animation, authored for that diagram
+   (`animate-svg`), scoped under a `ts-anim-*` class on its root; the deck only decides when it
+   plays — whatever it animates. Off the present slide every animation in it is removed, so it
+   starts over each time the slide is entered rather than having played out at page load. Off as
+   well with the animations toggle off and in the print view — and so in the PDF and the `.pptx`,
+   which are measured from it. With no animation the diagram is its still: complete, no narration. */
+.reveal .slides section:not(.present) :is(svg[class*="ts-anim-"],svg[class*="ts-anim-"] *),
+:root[data-deck-anim=off] :is(svg[class*="ts-anim-"],svg[class*="ts-anim-"] *),
+html.print-pdf :is(svg[class*="ts-anim-"],svg[class*="ts-anim-"] *),
+.reveal-print :is(svg[class*="ts-anim-"],svg[class*="ts-anim-"] *){animation:none!important}
 .d-column>.smedia .imgph.svg svg,.d-bleed>.smedia .imgph.svg svg{
   width:100%;height:100%;max-height:none}
-.big{font-size:6.2cqw;font-weight:800;color:var(--ink);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.big{font-size:calc(6.2cqw*var(--fit,1));font-weight:800;color:var(--ink);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
 /* section divider — big red section number + title, with an accent rule */
 .secdiv{display:flex;flex-direction:column;gap:1.4cqw}
 .secnum{font-size:3.4cqw;font-weight:800;color:var(--red);font-family:var(--mono);letter-spacing:.05em;line-height:1}
@@ -280,8 +309,12 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 /* card count drives the grid; 2-up is the default (also covers 4 as 2x2) */
 .cards{display:grid;gap:2.2cqw;margin-top:auto;grid-template-columns:1fr 1fr}
 .cards:has(>.ccard:only-child){grid-template-columns:1fr}
-/* exactly 3: two on top, the third spanning the full width below */
-.cards:has(>.ccard:nth-child(3):last-child)>.ccard:last-child{grid-column:1/-1}
+/* exactly 3: one row of three, as the catalog says. Beside a side image the body is about half
+   as wide and three columns could not hold a label, so there it stays two on top and the third
+   across the width. */
+.cards:has(>.ccard:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+:is(.d-split,.d-column,.d-bleed) .cards:has(>.ccard:nth-child(3):last-child){grid-template-columns:1fr 1fr}
+:is(.d-split,.d-column,.d-bleed) .cards:has(>.ccard:nth-child(3):last-child)>.ccard:last-child{grid-column:1/-1}
 /* 5 or more: three columns */
 .cards:has(>.ccard:nth-child(5)){grid-template-columns:repeat(3,1fr)}
 /* icon leads on the left, spanning label + body — no dead row above the text */
@@ -293,6 +326,10 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    icon sits on the label's line instead of spanning a row that isn't there */
 .ccard:not(:has(p))>.ic{grid-row:1;align-self:center}
 .ccard:not(:has(p)){align-content:center}
+/* no icon (`icon: "none"`, or the slide's `icons: "none"`): the template emits no `.ic`, so the icon
+   track goes too — label and body take the whole card instead of indenting past an empty slot */
+.ccard:not(:has(>.ic)),.eitem:not(:has(>.ic)){grid-template-columns:1fr}
+.ccard:not(:has(>.ic))>*,.eitem:not(:has(>.ic))>*{grid-column:1}
 /* `format: editorial` — the labeled set without the card. No panel, no radius, no wide padding:
    a small icon leads the label and the body is indented under it, separated by a hairline and
    white space instead of a box. It is the same content as the `grid` format, composed flat, and
@@ -333,7 +370,14 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .rcard{background:var(--card);border-radius:2cqw;padding:2.6cqw 2.2cqw;display:flex;flex-direction:column;gap:1.2cqw}
 .chip{width:6cqw;height:6cqw;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:0 0 auto}
 .chip svg{width:62%;height:62%}.rcard h3{margin:0;font-size:2.8cqw;font-weight:800;color:var(--ink)}.rcard p{margin:0;font-size:2.2cqw;color:var(--body);line-height:1.3}
-.numrow{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:auto}
+/* step count drives the grid, like .cards/.figs: rows of three on a six-track grid, so a short
+   last row is centred under the full ones instead of leaving empty cells (5 → 3 + 2 centred,
+   7 → 3 + 3 + 1 centred); 2 → two halves and 4 → 2×2, never 3 + 1. */
+.numrow{display:grid;grid-template-columns:repeat(6,1fr);gap:2.2cqw;margin-top:auto}
+.numrow>.ncard{grid-column:span 2}
+.numrow>.ncard:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
+.numrow>.ncard:last-child:nth-child(3n+1){grid-column:3/span 2}
+.numrow:is(:has(>.ncard:nth-child(2):last-child),:has(>.ncard:nth-child(4):last-child))>.ncard{grid-column:span 3}
 .ncard{background:var(--slide);border:1px solid var(--card);border-radius:1.4cqw;display:flex;overflow:hidden}
 .ncard .strip{background:var(--card);width:6cqw;display:grid;place-items:center;font-weight:800;color:var(--body);font-size:3.2cqw;flex:0 0 auto}
 .ncard .nbody{padding:2.2cqw}.ncard h4{margin:0 0 .8cqw;font-size:2.7cqw;color:var(--ink);font-weight:800}.ncard p{margin:0;font-size:2.15cqw;color:var(--body);line-height:1.3}
@@ -355,47 +399,81 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    split design it is a *column*, where that `auto` fights the grid's own centring. The rule is
    conditioned in the DESIGN block, not dropped. */
 /* ── concept-columns — N terms explained side by side ─────────────────────────────────────────
-   Not a table: the columns share no row structure, so they are **top-aligned** and never
-   stretched to a common height — forcing a shared baseline would invent an alignment the content
-   does not have (which is exactly what `.compare` below *does* have, and why it is a grid).
-   The column count drives the density, in CSS via `:has()` — nothing upstream computes a class. */
+   Not a table: the columns share no row structure, so their **content** is top-aligned and never
+   distributed to a shared baseline — forcing one would invent an alignment the content does not
+   have (which is exactly what `.compare` below *does* have, and why it is a grid). The *panels*
+   do share a height: that is a surface matching its neighbours, not a row aligning to one.
+   Each column is a panel — card fill, accent rule on top — for the same reason
+   every other labeled set in this deck is: three columns of bare prose read as one wall of text,
+   and nothing on the canvas says the three are parallel things rather than one argument in three
+   paragraphs. The column count drives the density, in CSS via `:has()` — nothing upstream
+   computes a class. */
 /* the block title — a second-level heading that names what the columns are (`IA Tradicional vs.
    Foundation Models`), distinct from the slide's own H2 above it and from the `lead`, which is a
    framing sentence rather than a name. Sized between the two so the order reads: slide title →
    block title → column term. */
 .ccsub{margin:0 0 1.8cqw;font-size:3cqw;font-weight:800;color:var(--ink);line-height:1.15}
-.conccols{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:2.4cqw;align-items:start;margin-top:auto}
+.conccols{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:2.2cqw;align-items:stretch;margin-top:auto}
 .conccols:has(>.conccol:nth-child(2):last-child){--n:2}
 .conccols:has(>.conccol:nth-child(4)){--n:4}
-.conccol{display:flex;flex-direction:column;gap:1.1cqw;min-width:0;padding:.4cqw 0}
+/* An icon (only ever one the author named — none is inferred here) rides **with the term**, not
+   on a line of its own above it: stacked, it read as a
+   third element in the column and pushed the title down; beside the title it does what an icon is
+   for, which is to label the thing it sits next to. Same relationship the cards have. Everything
+   after the title spans both tracks, so the prose keeps the full width of the panel. */
+.conccol{display:grid;grid-template-columns:auto 1fr;column-gap:1.1cqw;row-gap:1cqw;
+  align-content:start;min-width:0;
+  background:var(--card);border-radius:1.8cqw;padding:2.1cqw 2cqw;border-top:.5cqw solid var(--red)}
+.conccol>.ic{grid-column:1;grid-row:1;align-self:center;width:3.6cqw;height:3.6cqw}
+.conccol>h3{grid-column:2;grid-row:1}
+.conccol>:not(.ic):not(h3){grid-column:1/-1}
+/* a column with no icon — the default — keeps the full width for its title */
+.conccol:not(:has(>.ic))>h3{grid-column:1/-1}
 .conccol h3{margin:0;font-size:2.7cqw;font-weight:800;color:var(--ink);line-height:1.15;text-wrap:balance}
 .ccdef{margin:0;font-size:2.1cqw;color:var(--body);line-height:1.35}
-.ccflab{margin:.4cqw 0 0;font-size:2.1cqw;font-weight:800;color:var(--ink)}
+/* `text_label` names the sub-section that follows it (`Mitigación`, `En producción`) — an
+   eyebrow, not a sentence: set small, uppercase and in the accent, it reads as a label instead of
+   competing with the term above it. Its colon is dropped in the template, the way every other
+   label in the deck drops it. */
+.ccflab{margin:.5cqw 0 -.3cqw;font-size:1.75cqw;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--red)}
 .ccfeat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7cqw}
 .ccfeat li{position:relative;padding-left:2cqw;font-size:2cqw;color:var(--body);line-height:1.3}
 .ccfeat li::before{content:"";position:absolute;left:0;top:.75cqw;width:.8cqw;height:.8cqw;border-radius:50%;background:var(--red)}
 .ccfree{margin:0;font-size:2cqw;color:var(--body);line-height:1.35}
 .ccex{margin:auto 0 0;padding-top:.6cqw;font-size:2cqw;font-weight:800;color:var(--ink);line-height:1.3}
-/* the emphasised column is the one the slide is *about* — the subject the others define by
-   contrast, not a verdict. It takes the accent panel and inverts wholesale, so nothing inside it
-   has to know it is emphasised (the bullet marker included, which flips to the panel's own ink). */
-.conccol.em{background:var(--red);border-radius:1.6cqw;padding:2.2cqw 2cqw;color:#fff}
-.conccol.em h3,.conccol.em .ccflab,.conccol.em .ccex,.conccol.em .ccdef,.conccol.em .ccfeat li{color:#fff}
-.conccol.em .ccfeat li::before{background:#fff}
-.conccol.em .ccfree{color:#fff}
-.conccol.em b{color:#fff}
+/* The emphasised column is the one the slide is *about* — the subject the others define by
+   contrast, **not a verdict**. It used to take the full accent panel and invert to white ink,
+   and against a plain neighbour that reads as a scorecard: the red one is the wrong answer and
+   the pale one is the right one (or the other way round — the point is the reader is being told
+   a result that isn't there). Two columns of the same slide are not an A/B test.
+   So emphasis is now *weight*, not colour reversal: the same card, tinted a little toward the
+   deck's accent and given a heavier rule and an accent heading. Nothing inside inverts, which is
+   also what keeps an inline `code` chip legible in there. */
+.conccol.em{background:color-mix(in srgb, var(--red) 12%, var(--card));border-top-width:1cqw}
+.conccol.em h3{color:var(--red)}
 /* four across is the tight case — one step down keeps the measure readable rather than leaving it
    to the fit pass, which shrinks the whole slide */
+.conccols:has(>.conccol:nth-child(4)) .conccol{padding:1.7cqw 1.5cqw;gap:.8cqw}
+.conccols:has(>.conccol:nth-child(4)) .conccol>.ic{width:3cqw;height:3cqw}
+.conccols:has(>.conccol:nth-child(4)) .ccflab{font-size:1.6cqw}
 .conccols:has(>.conccol:nth-child(4)) .conccol h3{font-size:2.3cqw}
 .conccols:has(>.conccol:nth-child(4)) .ccdef{font-size:1.85cqw}
-.conccols:has(>.conccol:nth-child(4)) .ccflab{font-size:1.85cqw}
 .conccols:has(>.conccol:nth-child(4)) .ccfeat li{font-size:1.8cqw}
 .conccols:has(>.conccol:nth-child(4)) .ccex,
 .conccols:has(>.conccol:nth-child(4)) .ccfree{font-size:1.8cqw}
-.compare{margin-top:auto;display:flex;flex-direction:column;gap:1.2cqw}
-.chead,.crow{display:grid;grid-template-columns:repeat(var(--cc,3),1fr);gap:1.6cqw;align-items:center}
-.chead{font-weight:800;color:var(--ink);font-size:2.5cqw;padding-bottom:.6cqw;border-bottom:.4cqw solid var(--card)}
-.crow{font-size:2.3cqw;color:var(--body)}.crow>span{background:var(--card);padding:1.4cqw 1.8cqw;border-radius:1.2cqw}.crow>span:first-child{font-weight:700;color:var(--ink);background:transparent;padding-left:0}
+/* One token sizes the whole strip — head, rows and the padding inside each cell — so a place
+   that needs it smaller (beside content, or a table with more rows than the room holds) sets
+   `--cmp-fs` once instead of restating three font sizes and a padding, and `fitTable` in the deck
+   script can shrink it the same way `fitCode` shrinks a code panel. Everything below is in `em`
+   of that token for exactly that reason. */
+.compare{--cmp-fs:2.5cqw;margin-top:auto;display:flex;flex-direction:column;gap:.48em;font-size:var(--cmp-fs)}
+.chead,.crow{display:grid;grid-template-columns:repeat(var(--cc,3),1fr);gap:.64em;align-items:center}
+.chead{font-weight:800;color:var(--ink);font-size:1em;padding-bottom:.24em;border-bottom:.16em solid var(--card)}
+.crow{font-size:.92em;color:var(--body)}.crow>span{background:var(--card);padding:.61em .78em;border-radius:.52em}
+/* the row-label (factor) column, only on a `.compare.fac` (set by
+   the `cmptable` macro: `factor`, else 3+ columns or an empty first header). A 2-column table defaults to data. */
+.compare.fac .crow>span:first-child{font-weight:700;color:var(--ink);background:transparent;padding-left:0}
 /* stat count drives the grid, capped at 4 across (5+ wrap into rows of 4) */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw;margin-top:auto}
 .stats:has(>.stat:only-child){grid-template-columns:1fr}
@@ -403,7 +481,15 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .stats:has(>.stat:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
 .stat{background:var(--card);border-radius:2cqw;padding:3cqw 2.4cqw;display:flex;flex-direction:column;gap:1cqw}
 .statn{font-size:6cqw;font-weight:800;color:var(--red);line-height:1;letter-spacing:-.02em}.statl{font-size:2.1cqw;color:var(--body);line-height:1.25}
+/* figure count drives the grid, like .cards/.stats: 1 → one centred column, 2 → two, 4 → 2×2,
+   3 and 5+ → rows of three. A fixed three left a third of the slide empty under two figures. */
 .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:auto}
+.figs:has(>.figc:only-child){grid-template-columns:minmax(0,56%);justify-content:center}
+.figs:has(>.figc:nth-child(2):last-child),.figs:has(>.figc:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+/* two rows (4+): a width-bound picture keeps its height however the body is scaled, so the fit
+   pass could only clip the second row. A cap in plain cqw (a share of the slide — see fitContent)
+   lets the pictures give up height instead. */
+.figs:has(>.figc:nth-child(4)) .imgph :is(svg,img,video){max-height:13cqw}
 .figc{display:flex;flex-direction:column;gap:1cqw}.figc h4{margin:.6cqw 0 0;font-size:2.6cqw;font-weight:800;color:var(--ink)}.figc p{margin:0;font-size:2.1cqw;color:var(--body);line-height:1.25}
 .imgph{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#e4e4e4 6px,#e4e4e4 12px);border:1px solid #ddd;border-radius:1.4cqw;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}.imgph span{font-family:var(--mono);font-size:1.9cqw;color:#999}
 /* a real image sizes to its own aspect ratio (never cropped) — the placeholder keeps 16:9 */
@@ -460,6 +546,16 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    to `inset:0` the box is definite, and object-fit/preserveAspectRatio centre the picture in it. */
 .iffill .imgph.svg svg,.iffill .imgph.has :is(img,video,iframe){position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}
 .iffill .imgph.has :is(img,video){object-fit:scale-down}
+/* A non-picture exhibit in the fill — a code panel (an un-rendered ASCII figure in the `--draft`
+   view) or an aligned grid. Unlike a picture it has no letterbox to hide in, so it keeps the
+   header's side margins, takes the height its content needs (`fitCode` shrinks it past that) and
+   centres in the area rather than drawing a slab across all of it. */
+.iffill:has(>.mcode,>.mtable){display:flex;align-items:center;justify-content:center;padding:0 5.5cqw 2.4cqw}
+.iffill>:is(.mcode,.mtable){width:100%;max-height:100%;margin:0}
+/* The one highlight image-full renders is its `source` (see image-full.j2): a citation line under
+   the fill, on the header's margins. `.iffill` is `flex:1 1 auto; min-height:0`, so it is the fill
+   that gives up the line's height — the band is never pushed off the slide. */
+.stage.imgfull>.hl-source{margin-top:0;padding:1.2cqw 5.5cqw 2.4cqw}
 .citext{display:flex;flex-direction:column;gap:1.6cqw}
 .cifacts{list-style:none;margin:.4cqw 0 0;padding:0;display:flex;flex-direction:column;gap:1.2cqw}
 .cifacts li{position:relative;padding-left:2.4cqw;font-size:2.5cqw;line-height:1.3;color:var(--body)}
@@ -518,9 +614,7 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .ccicards{display:flex;flex-direction:column;gap:1.8cqw}
 /* the comparison strip stays a grid at half width — columns must still read as columns, so
    collapsing to one row per cell would undo the point. It gives up type size and cell padding. */
-.stage.d-split .compare{margin-top:0}
-.stage.d-split .chead{font-size:2.2cqw}
-.stage.d-split .crow{font-size:2.05cqw}.stage.d-split .crow>span{padding:1.1cqw 1.3cqw}
+.stage.d-split .compare{margin-top:0;--cmp-fs:2.2cqw}
 /* the numbered list and the step rows tighten beside a diagram, like they do past 6 items */
 .stage.d-split .steprow p{font-size:2.25cqw}
 .stage.d-split .steprow p b{font-weight:800;color:var(--ink)}
@@ -529,8 +623,118 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    body-plus-media pair, so it is a template shape rather than a design. */
 .split:not(:has(.explain)),.split:not(:has(.codebox)){grid-template-columns:1fr}
 .split{display:grid;grid-template-columns:1fr 1.05fr;gap:3cqw;margin-top:auto;align-items:center}
+/* The body panel is **bounded**, and that bound is what makes the type fit work: `fitCode`
+   (the deck script) shrinks the code until it fits this box, so a long snippet reads smaller
+   instead of being cut at some line count the renderer picked. In `cqw` — a share of the
+   slide — on purpose: the fit pass lays `.cfit` out wider and scales it back, and a cap that
+   inflated along with it would leave the panel unbounded again. */
+.split .codebox{max-height:40cqw}
 .explain p{margin:0 0 1.4cqw;font-size:2.5cqw;color:var(--body);line-height:1.35}
-.codebox{background:var(--code-bg);border-radius:2cqw;padding:2.6cqw;font-family:var(--mono);font-size:2.05cqw;line-height:1.55;color:var(--ink);overflow:hidden}
+/* ── the code surface (`.codebox`) ────────────────────────────────────────────────────────
+   Code is not prose on a card, and the panel stops pretending otherwise: it is a small **editor
+   window** — title bar, language badge, a syntax palette — in both deck themes and every deck
+   style. Its ground **follows the deck theme**: white with VS Code's Light+ palette on a light
+   deck, the dark editor with Dark+ on a dark one. It used to be dark everywhere, on the theory
+   that code reads as code only on a dark editor; projected on a light deck, that black block was
+   the one surface where the text could not be read. `--code-bg` keeps its own job, which is the
+   tint behind *inline* `code` inside a sentence — a different thing at a different size.
+   Everything is still a token, so a deck style can repaint the panel without touching markup.
+   The `.hljs-*` classes are highlight.js's output vocabulary (vendored, inlined, run in the
+   page — see html_style.py "code panels"); this block is the only place their look is decided. */
+/* `--cb-grow` is how far past the authored size `fitCode` may take this panel when the slide has
+   room to spare, as a multiple of it. The size below is the size a *full* snippet wants; a short
+   one used to be projected at it anyway, leaving a screen of air and an example the back row
+   can't read. Raise it for a deck of small snippets, lower it to 1 to pin the panel to the sheet. */
+/* Light+ is the default; the dark deck swaps in Dark+ just below. */
+.codebox{--cb-grow:1.5;
+  --cb-bg:#FFFFFF;--cb-bar:#F3F3F3;--cb-fg:#1F1F1F;--cb-hair:#D8D8DC;--cb-dim:#6E6E78;
+  --cb-shadow:rgba(0,0,0,.10);--t-strong:#000000;
+  --t-com:#008000;--t-str:#A31515;--t-num:#098658;--t-kw:#0000FF;--t-typ:#267F99;
+  --t-fn:#795E26;--t-var:#001080;--t-del:#CD3131;
+  background:var(--cb-bg);color:var(--cb-fg);border-radius:1.6cqw;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 .5cqw 2cqw var(--cb-shadow);
+  /* the hairline is the window's edge: on a light deck it is what separates a white panel from a
+     white slide, and on a dark deck the ground it sits on is nearly the panel's own colour and the
+     shadow under it is invisible. */
+  border:.12cqw solid var(--cb-hair)}
+:root[data-deck-theme=dark] .codebox{
+  --cb-bg:#1E1E1E;--cb-bar:#252526;--cb-fg:#D4D4D4;--cb-hair:#3C3C41;--cb-dim:#8A8A94;
+  --cb-shadow:rgba(0,0,0,.22);--t-strong:#FFFFFF;
+  --t-com:#6A9955;--t-str:#CE9178;--t-num:#B5CEA8;--t-kw:#569CD6;--t-typ:#4EC9B0;
+  --t-fn:#DCDCAA;--t-var:#9CDCFE;--t-del:#F14C4C}
+/* The title bar — window dots + the language: an editor's own way of saying "this is code". It
+   is **chrome, not content**, so it is sized off `--cb-fs`, the size the code itself ended up at
+   (set by `fitCode` after it fits the snippet; the fallback is the authored size, for a page with
+   no script). Everything here is then in `em` of that. Fixed `cqw` was the first spelling and it
+   inverted the hierarchy: a long snippet shrank to 8px while the bar kept its full height, so the
+   loudest thing on the panel was the part that says nothing. */
+.cbbar{font-size:calc(var(--cb-fs, 2.05cqw)*.6);
+  display:flex;align-items:center;gap:.6em;padding:.5em 1em;background:var(--cb-bar);
+  border-bottom:.12cqw solid var(--cb-hair);flex:none}
+.cbdot{width:.62em;height:.62em;border-radius:50%;background:#4D4D55}
+.cbdot:first-child{background:#FF5F57}.cbdot:nth-child(2){background:#FEBC2E}.cbdot:nth-child(3){background:#28C840}
+.cblang{margin-left:auto;font-family:var(--mono);font-size:.92em;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cb-dim)}
+/* Fullscreen — the bar's last control puts this one panel on the whole screen (the Fullscreen API
+   on the `.codebox`, `_CODE_FULL` in html_style.py), for the snippet the back row can't read at
+   slide size. Hidden until the script has confirmed the browser can do it, so a page without
+   script, the print view and an export never show a control that does nothing. */
+.cbfull{display:none;margin-left:auto;width:1.25em;height:1.25em;align-items:center;justify-content:center;
+  font:inherit;padding:0;border:0;border-radius:.3em;background:none;color:var(--cb-dim);cursor:pointer;opacity:.7}
+.cblang~.cbfull{margin-left:-.2em}
+.cbfull:hover{opacity:1;background:var(--cb-hair)}
+.cbfull svg{width:1em;height:1em}
+:root[data-cb-full] .cbfull{display:flex}
+.cbfull .ic-fs-out,.codebox:fullscreen .cbfull .ic-fs-in{display:none}
+.codebox:fullscreen .cbfull .ic-fs-out{display:block}
+html.print-pdf .cbfull{display:none}
+@media print{.cbfull{display:none}}
+/* On screen the panel is the window. The `!important` beats the inline `max-height` fitCode left
+   on it for the slide; `vw`/`vh` replace the `cqw` sizes, which would still measure the slide. */
+.codebox:fullscreen{width:100vw;height:100vh;max-height:none!important;border:0;border-radius:0;box-shadow:none}
+.codebox:fullscreen .cbbar{padding:.6em 1.4em}
+.codebox:fullscreen .cbcode{padding:3vh 4vw;overflow:auto}
+/* Image zoom — a click on a content picture (not a `column-*`/`bleed` decoration) opens a clone of it in `.decklb`, a modal <dialog>
+   (`_IMG_ZOOM` in html_style.py; it only sets `--ar`, the picture's aspect ratio). The sizing is
+   here: the largest box of that ratio inside 94% × 90% of the window, so a small picture grows
+   instead of sitting at its slide size. The cursor only advertises it once the script is armed. */
+:root[data-img-zoom] .reveal .slides :is(.imgph.has:not(.vid)>img,.imgph.svg>svg):not(.stage:is(.d-column,.d-bleed)>.smedia *){cursor:zoom-in}
+.decklb{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;
+  border:0;outline:0;background:rgba(8,8,10,.88);color:#fff;place-items:center;cursor:zoom-out}
+.decklb[open]{display:grid}
+.decklb::backdrop{background:transparent}
+.lbfig{aspect-ratio:var(--ar,16/9);width:min(94vw,calc(90vh*var(--ar,1.7778)));background:#fff;
+  border-radius:8px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.45);cursor:default}
+.lbfig>:is(img,svg){display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.lbclose{position:fixed;top:16px;right:16px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;
+  cursor:pointer;opacity:.8;transition:opacity .15s,background .15s}
+.lbclose:hover{opacity:1;background:rgba(255,255,255,.15)}
+.lbclose svg{width:18px;height:18px}
+/* `pre-wrap`, not `pre`: a line wider than the panel wraps instead of being clipped at the edge,
+   and its own indentation survives the wrap. `overflow-wrap` only breaks what still doesn't fit
+   (a URL, a long identifier), so ordinary code breaks at its spaces. */
+.cbcode{margin:0;padding:2.2cqw 2.4cqw;font-family:var(--mono);font-size:2.05cqw;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;overflow:hidden;flex:1 1 auto}
+/* inside the panel `<code>` *is* the panel — none of the inline-chip styling applies to it */
+.cbcode code,.cbcode code.hljs{display:block;background:none;border:0;padding:0;border-radius:0;font-family:inherit;font-size:inherit;color:var(--cb-fg)}
+/* highlight.js token vocabulary → VS Code Light+ / Dark+ (the tokens above) */
+.hljs-comment,.hljs-quote{color:var(--t-com);font-style:italic}
+.hljs-keyword,.hljs-literal,.hljs-symbol,.hljs-selector-tag,.hljs-name{color:var(--t-kw)}
+.hljs-built_in,.hljs-type,.hljs-class,.hljs-title.class_,.hljs-title.class_.inherited__{color:var(--t-typ)}
+.hljs-title,.hljs-title.function_,.hljs-section,.hljs-meta{color:var(--t-fn)}
+.hljs-string,.hljs-regexp,.hljs-char.escape_,.hljs-link,.hljs-template-tag{color:var(--t-str)}
+.hljs-number{color:var(--t-num)}
+/* Markdown is a first-class grammar here, because a **prompt** is markdown: shown in a panel its
+   `#`, its numbered steps and its `**` are the artifact, not formatting to be applied. So the
+   pieces that carry a prompt's structure each get their own ink — the list markers apart from the
+   code spans they sit next to, so a step reads as a step and a `field` reads as a value. */
+.hljs-bullet{color:var(--t-var)}
+.hljs-code{color:var(--t-str)}
+.hljs-strong{color:var(--t-strong)}
+.hljs-attr,.hljs-attribute,.hljs-variable,.hljs-template-variable,.hljs-property,.hljs-params,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id{color:var(--t-var)}
+.hljs-tag{color:var(--cb-dim)}
+.hljs-deletion{color:var(--t-del)}.hljs-addition{color:var(--t-com)}
+.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}
 .ctext{margin:auto 0}.big2{font-size:4cqw;font-weight:700;color:var(--ink);line-height:1.15;margin:0;text-wrap:balance}
 /* fallback / lead+points — a lead statement + accented point panels (never plain paragraphs) */
 .leadpoints{display:flex;flex-direction:column;gap:2.6cqw}
@@ -539,10 +743,13 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .ctpanels{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:3cqw}.ctp{background:var(--card);border-radius:1.6cqw;padding:2.4cqw;font-size:2.2cqw;color:var(--body);font-weight:600}
 .ctagrid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2cqw;margin-top:auto}
 .ctacard{background:var(--card);border-radius:2cqw;padding:2.4cqw;display:flex;flex-direction:column;gap:.8cqw}.ctacard .ic{width:4.6cqw;height:4.6cqw}.ctacard h4{margin:0;font-size:2.7cqw;font-weight:800;color:var(--ink)}.ctacard p{margin:0;font-size:2.1cqw;color:var(--red);font-family:var(--mono)}
-.hero{margin:auto;max-width:86%;display:flex;flex-direction:column;gap:2.4cqw}.qa{font-size:9cqw;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.02em;text-wrap:balance}.qc{font-size:2.4cqw;color:var(--body);font-family:var(--mono)}
+/* `--fit` (set by `fitCover` in the deck script, 1 when unset) scales only the **display** line of
+   the full-bleed text slides — `.big`, `.qa`, `.quotemark`, `.quotetext`. A long line shrinks and
+   re-wraps at the full measure; the eyebrow, sub-line and attribution keep their reading size. */
+.hero{margin:auto;max-width:86%;display:flex;flex-direction:column;gap:2.4cqw}.qa{font-size:calc(9cqw*var(--fit,1));font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.02em;text-wrap:balance}.qc{font-size:2.4cqw;color:var(--body);font-family:var(--mono)}
 /* quote — a pull-quote with attribution (a claim in someone's voice, vs the `statement` template) */
-.quotewrap{margin:auto 0;max-width:90%}.quotemark{font-size:12cqw;line-height:.5;color:var(--red);margin:0 0 1cqw;font-weight:800}
-.quotetext{font-size:5cqw;font-weight:700;color:var(--ink);line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.quotewrap{margin:auto 0;max-width:90%}.quotemark{font-size:calc(12cqw*var(--fit,1));line-height:.5;color:var(--red);margin:0 0 1cqw;font-weight:800}
+.quotetext{font-size:calc(5cqw*var(--fit,1));font-weight:700;color:var(--ink);line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .quoteattr{font-size:2.4cqw;color:var(--body);margin:3cqw 0 0;font-weight:600}
 /* timeline — a dated/milestone sequence (time-anchored, vs the `process` steps) */
 .timeline{display:flex;flex-direction:column;gap:2.2cqw;border-left:.5cqw solid var(--card);padding-left:3.5cqw;margin-left:1.5cqw}
@@ -623,13 +830,39 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
 .dsitem.on::after{content:"✓";color:var(--red);font-weight:700}
 .reveal.print-pdf ~ .deckstylemenu,html.print-pdf .deckstylemenu{display:none}
 @media print{.deckstylemenu{display:none}}
+/* portrait phone — a full-screen ask to turn sideways (markup + rotate action: html_style.py
+   `_ROTATE`). Shown only by this query, so turning the phone dismisses it; the button needs
+   fullscreen + orientation lock, which the script flags as `.can-rotate`. */
+.deckrotate{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;padding:32px;background:var(--page);color:var(--fi);
+  font-family:var(--sans);text-align:center}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:640px){
+  :root:not(.rotate-skip) .deckrotate{display:flex}}
+.deckrotate svg{color:var(--red)}
+.deckrotate .ph{transform-origin:12px 12px;animation:deckrotate 2.4s ease-in-out infinite}
+@keyframes deckrotate{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){.deckrotate .ph{animation:none}}
+.deckrotate p{margin:0 0 6px;max-width:22em;font-size:17px;line-height:1.4}
+.deckrotate button{font-family:var(--sans);font-size:15px;cursor:pointer;border-radius:999px}
+.drgo{display:none;padding:10px 22px;border:0;background:var(--red);color:#fff;font-weight:600}
+:root.can-rotate .drgo{display:block}
+.drskip{padding:8px 16px;border:1px solid var(--hair);background:transparent;color:var(--fm)}
+@media print{.deckrotate{display:none!important}}
 /* section separator — roadmap list (left) + the current section big (right) */
-.secag{margin:auto 0;display:grid;grid-template-columns:1.05fr .95fr;gap:5cqw;align-items:center}
-.secaglist{display:flex;flex-direction:column;gap:1.5cqw}
-.secagrow{display:flex;gap:2.2cqw;align-items:baseline;font-size:2.7cqw;color:var(--fm);font-weight:600;text-decoration:none;transition:color .12s}
+.secag{margin:auto 0;display:grid;grid-template-columns:1.25fr .75fr;gap:4cqw;align-items:center}
+/* The roadmap is read from the back of the room, so its type follows the section count instead of
+   one size for every deck: a fixed 2.7cqw left a five-section agenda filling under half the slide
+   and too small to read projected. `--sa` steps down only as rows are added (floor = the old size,
+   which ten rows still fit). The inactive numbers use the muted ink, not the hairline colour —
+   on a projector `--hair` disappears. */
+.secaglist{--sa:3.8cqw;display:flex;flex-direction:column;gap:calc(var(--sa)*.5)}
+.secaglist:has(>.secagrow:nth-child(5)){--sa:3.4cqw}
+.secaglist:has(>.secagrow:nth-child(7)){--sa:3cqw}
+.secaglist:has(>.secagrow:nth-child(9)){--sa:2.7cqw}
+.secagrow{display:flex;gap:calc(var(--sa)*.8);align-items:baseline;font-size:var(--sa);line-height:1.15;color:var(--fm);font-weight:600;text-decoration:none;transition:color .12s}
 .secagrow:hover{color:var(--ink)}.secagrow:hover .secagn{color:var(--red)}
-.secagrow .secagn{font-family:var(--mono);font-size:2cqw;color:var(--hair);min-width:3.2cqw}
-.secagrow.on{color:var(--ink);font-weight:800}.secagrow.on .secagn{color:var(--red)}
+.secagrow .secagn{font-family:var(--mono);font-size:calc(var(--sa)*.74);color:var(--fm);opacity:.7;min-width:calc(var(--sa)*1.2)}
+.secagrow.on{color:var(--ink);font-weight:800}.secagrow.on .secagn{color:var(--red);opacity:1}
 .secagnow{text-align:right}
 .secagnum{font-size:11cqw;font-weight:800;color:var(--red);font-family:var(--mono);line-height:.85;letter-spacing:-.02em}
 .secagtitle{font-size:4.8cqw;font-weight:800;color:var(--ink);margin:1.6cqw 0 0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
@@ -640,15 +873,43 @@ html.deck-ui .reveal .controls .navigate-left,html.deck-ui .reveal .controls .na
    they already have — `.codebox`, `.compare` — so a supporting panel and a slide that *is* that
    panel read as one piece. Only the two body-level assumptions have to be undone here: those
    classes push themselves to the bottom of a full-width body (`margin-top:auto`), which in a
-   media column would strand them under the fold, and the code panel needs the column's height
-   rather than its own so a long snippet scrolls its own box instead of the slide. */
+   media column would strand them under the fold, and the code panel is capped at the column's
+   height so a long snippet is bounded by its own box rather than by the slide. It is a *cap*,
+   not a height: given the column outright, a four-line snippet drew a half-empty dark slab down
+   the side of the slide. It takes the height its code needs and centres in the column. */
 .smedia>.mcode,.smedia>.mtable{margin-top:0;width:100%}
-.smedia>.mcode{height:100%;overflow:hidden;font-size:1.95cqw}
+/* a panel standing beside content is a supporting exhibit, not the slide: it gives up type
+   size and chrome padding so the content it supports keeps its own, and it is allowed less of
+   `--cb-grow`'s headroom for the same reason — an exhibit that outgrows the point it illustrates
+   has stopped supporting it. */
+.smedia>.mcode{max-height:100%;align-self:center;overflow:hidden;--cb-grow:1.25}
+.smedia>.mcode .cbcode{font-size:1.85cqw;padding:1.8cqw 2cqw}
+.smedia>.mcode .cbbar{padding:.8cqw 1.4cqw}
 .stage.d-banded>.smedia>:is(.mcode,.mtable){max-height:32cqw;overflow:hidden}
-.smedia>.mtable{align-self:center}
-.smedia>.mtable .chead{font-size:2.1cqw}
-.smedia>.mtable .crow{font-size:2cqw}
-.smedia>.mtable .crow>span{padding:1cqw 1.3cqw}
+/* Bounded for the same reason the code panel is: a supporting table with more rows than the
+   column holds used to lay itself out at full height and simply run off the bottom of the slide,
+   over the footer and past the frame — the rows below the fold were gone and nothing said so.
+   The cap gives `fitTable` a box to solve against; it shrinks the strip's type until every row is
+   inside it. `overflow` is the backstop for the case even the floor cannot fit. */
+.smedia>.mtable{align-self:center;max-height:100%;overflow:hidden}
+.smedia>.mtable{--cmp-fs:2.1cqw}
+/* ── a picture set as media: `media: {images:[…]}`, 2–3 pictures shared by the slide ─────────
+   `smedia` emits one ordinary picture frame per entry, side by side under `.smedia`, so every
+   rule a design already writes for *its* picture (contained in a split, cropped in a column or
+   bleed, stretched to its box) applies to each one unchanged. All that is new is dividing the
+   box: the media becomes a grid of equal cells, and each frame's `height:100%` then resolves
+   against its cell instead of the whole column. The axis follows the shape of the box — a tall
+   box (a split or column half) stacks them, a wide one (a band, the bleed, `image-full`'s fill)
+   sets them side by side. Selected by count, so a one-entry set is just a picture. */
+.smedia:has(>.imgph+.imgph),.iffill:has(>.imgph+.imgph){display:grid;gap:1.6cqw;
+  grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+.stage:is(.d-banded,.d-bleed)>.smedia:has(>.imgph+.imgph),.iffill:has(>.imgph+.imgph){
+  grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr)}
+.stage.d-banded>.smedia:has(>.imgph+.imgph){gap:2.4cqw}
+/* `image-full` pins its one frame to the fill (`inset:0`); two pinned frames would sit on top of
+   each other, so in a set each frame takes its grid cell and pins its picture to *that*. */
+.iffill:has(>.imgph+.imgph)>.imgph{position:relative;inset:auto;width:auto;height:auto}
 /* A stat band under the body — the composition the catalog describes as "a stat pair as the lower
    band of a content-image slide". It is the same `.stat` card as the `stat` template's, one size
    down, because here it comments on a body rather than being the whole slide. Inside `.cfit`, so
@@ -710,6 +971,10 @@ body.tsindex{font-family:var(--sans);color:var(--fi);
   box-shadow:0 6px 22px rgba(0,0,0,.09)}
 .tsindex .deck:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
+/* the talk's delivery date heads the card: the list is in delivery order, so this is what the
+   eye scans down. The render date stays in the meta line, dimmed — it is housekeeping. */
+.tsindex .ddate{margin:0;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;
+  color:var(--red)}
 .tsindex .dt{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0}
 .tsindex .dsub{margin:0;color:var(--fm);font-size:13.5px;line-height:1.45}
 /* meta pushes to the card's foot so cards with a 1-line and a 3-line subtitle still align */
@@ -717,6 +982,7 @@ body.tsindex{font-family:var(--sans);color:var(--fi);
   padding-top:12px;border-top:1px solid var(--hair);
   font-family:var(--mono);font-size:11.5px;color:var(--fm)}
 .tsindex .dmeta .sep{opacity:.45}
+.tsindex .dmeta .drender{opacity:.7}
 
 /* a live view is a moving target, not a deliverable — say so on the card itself */
 .tsindex .badge{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.04em;
@@ -740,91 +1006,51 @@ body.tsindex{font-family:var(--sans);color:var(--fi);
   </header>
   <ul class="decks">
     <li>
-      <a class="deck" href="talks/orquestacion-de-agentes/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
-<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Orquestación de Agentes — coordinación, Tasks y gobernanza</p>        <p class="dmeta">
-<span>52 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo y Claudio Righetti</span><span class="sep">·</span>          <span>renderizada 2026-09-01</span>
+      <a class="deck" href="talks/hiperparametros-ai/output/html/index.html">
+<p class="ddate">2026-07-07</p>        <p class="dt">Inteligencia Artificial: de lo conceptual a lo práctico</p>
+<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Parámetros críticos en AI: las perillas que cambian la respuesta</p>        <p class="dmeta">
+<span>21 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Profesor, IAE Business School</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
         </p>
       </a>
     </li>
     <li>
       <a class="deck" href="talks/seguridad-governance-ai/output/html/index.html">
-        <p class="dt">Inteligencia Artificial: de lo conceptual a lo práctico</p>
+<p class="ddate">2026-07-10</p>        <p class="dt">Inteligencia Artificial: de lo conceptual a lo práctico</p>
 <p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Seguridad e IA para Managers</p>        <p class="dmeta">
-<span>73 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Profesor, IAE Business School</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
-        </p>
-      </a>
-    </li>
-    <li>
-      <a class="deck" href="talks/matriz-confusion-agente/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
-<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Lectura adicional de la Clase 4 — La matriz de confusión adentro del agente</p>        <p class="dmeta">
-<span>17 diapositivas</span><span class="sep">·</span><span>Claudio Righetti y Paulo Veiga</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
+<span>73 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Profesor, IAE Business School</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
         </p>
       </a>
     </li>
     <li>
       <a class="deck" href="talks/intro-curso-mim/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
+<p class="ddate">2026-08-01</p>        <p class="dt">Agentes Inteligentes</p>
 <p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Bienvenidos</p>        <p class="dmeta">
 <span>19 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, IAE Business School
-Claudio Righetti, IAE Business School</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
-        </p>
-      </a>
-    </li>
-    <li>
-      <a class="deck" href="talks/hiperparametros-ai/output/html/index.html">
-        <p class="dt">Inteligencia Artificial: de lo conceptual a lo práctico</p>
-<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Parámetros críticos en AI: las perillas que cambian la respuesta</p>        <p class="dmeta">
-<span>21 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Profesor, IAE Business School</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
-        </p>
-      </a>
-    </li>
-    <li>
-      <a class="deck" href="talks/claude-desktop-chat/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
-<p class="dsub">Master in Management (MiM), IAE Business School</p><p class="dsub">Claude Desktop - Chat</p>        <p class="dmeta">
-<span>32 diapositivas</span><span class="sep">·</span><span>Paulo Veiga y Marco Sánchez Sorondo</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
-        </p>
-      </a>
-    </li>
-    <li>
-      <a class="deck" href="talks/claude-cowork/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
-<p class="dsub">Master in Management (MiM), IAE Business School</p><p class="dsub">Claude Cowork</p>        <p class="dmeta">
-<span>31 diapositivas</span><span class="sep">·</span><span>Paulo Veiga y Marco Sánchez Sorondo</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
+Claudio Righetti, IAE Business School</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
         </p>
       </a>
     </li>
     <li>
       <a class="deck" href="talks/claude-cowork-part2/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
+<p class="ddate">2026-08-04</p>        <p class="dt">Agentes Inteligentes</p>
 <p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Cowork: Artifacts, conocimiento y extensiones</p>        <p class="dmeta">
-<span>52 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo, Claudio Righetti</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
+<span>52 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo, Claudio Righetti</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
         </p>
       </a>
     </li>
     <li>
       <a class="deck" href="talks/agent-fundamentals/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
+<p class="ddate">2026-08-11</p>        <p class="dt">Agentes Inteligentes</p>
 <p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Clase 4 — Agent Fundamentals: adopción, historia y métricas</p>        <p class="dmeta">
-<span>49 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo y Claudio Righetti</span><span class="sep">·</span>          <span>renderizada 2026-08-28</span>
+<span>49 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo y Claudio Righetti</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
         </p>
       </a>
     </li>
     <li>
-      <a class="deck" href="talks/ia-para-equipos/output/html/index.html">
-        <p class="dt">Agentes Inteligentes</p>
-<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">IA para equipos de trabajo</p>        <p class="dmeta">
-<span>29 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo y Claudio Righetti</span><span class="sep">·</span>          <span>renderizada 2026-08-25</span>
-        </p>
-      </a>
-    </li>
-    <li>
-      <a class="deck" href="talks/mision-kickoff-parte2/output/html/index.html">
-        <p class="dt">mision kickoff parte2</p>
-        <p class="dmeta">
-          <span>renderizada 2026-08-03</span>
+      <a class="deck" href="talks/matriz-confusion-agente/output/html/index.html">
+<p class="ddate">2026-08-11</p>        <p class="dt">Agentes Inteligentes</p>
+<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Lectura adicional de la Clase 4 — La matriz de confusión adentro del agente</p>        <p class="dmeta">
+<span>17 diapositivas</span><span class="sep">·</span><span>Claudio Righetti y Paulo Veiga</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
         </p>
       </a>
     </li>
@@ -832,7 +1058,47 @@ Claudio Righetti, IAE Business School</span><span class="sep">·</span>         
       <a class="deck" href="talks/mision-kickoff-parte1/output/html/index.html">
         <p class="dt">mision kickoff parte1</p>
         <p class="dmeta">
-          <span>renderizada 2026-08-03</span>
+          <span class="drender">renderizada 2026-08-03</span>
+        </p>
+      </a>
+    </li>
+    <li>
+      <a class="deck" href="talks/mision-kickoff-parte2/output/html/index.html">
+        <p class="dt">mision kickoff parte2</p>
+        <p class="dmeta">
+          <span class="drender">renderizada 2026-08-03</span>
+        </p>
+      </a>
+    </li>
+    <li>
+      <a class="deck" href="talks/ia-para-equipos/output/html/index.html">
+<p class="ddate">Viernes 28 de agosto de 2026</p>        <p class="dt">Agentes Inteligentes</p>
+<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">IA para equipos de trabajo</p>        <p class="dmeta">
+<span>29 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo y Claudio Righetti</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-25</span>
+        </p>
+      </a>
+    </li>
+    <li>
+      <a class="deck" href="talks/claude-cowork/output/html/index.html">
+<p class="ddate">Julio 2026</p>        <p class="dt">Agentes Inteligentes</p>
+<p class="dsub">Master in Management (MiM), IAE Business School</p><p class="dsub">Claude Cowork</p>        <p class="dmeta">
+<span>31 diapositivas</span><span class="sep">·</span><span>Paulo Veiga y Marco Sánchez Sorondo</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
+        </p>
+      </a>
+    </li>
+    <li>
+      <a class="deck" href="talks/claude-desktop-chat/output/html/index.html">
+<p class="ddate">Julio 2026</p>        <p class="dt">Agentes Inteligentes</p>
+<p class="dsub">Master in Management (MiM), IAE Business School</p><p class="dsub">Claude Desktop - Chat</p>        <p class="dmeta">
+<span>32 diapositivas</span><span class="sep">·</span><span>Paulo Veiga y Marco Sánchez Sorondo</span><span class="sep">·</span>          <span class="drender">renderizada 2026-08-28</span>
+        </p>
+      </a>
+    </li>
+    <li>
+      <a class="deck" href="talks/orquestacion-de-agentes/output/html/index.html">
+<p class="ddate">sábado 28 de noviembre de 2026</p>        <p class="dt">Agentes Inteligentes</p>
+<p class="dsub">Master in Management (MiM), IAE Business School, Universidad Austral</p><p class="dsub">Orquestación de Agentes — coordinación, Tasks y gobernanza</p>        <p class="dmeta">
+<span>52 diapositivas</span><span class="sep">·</span><span>Paulo Veiga, Marco Sorondo y Claudio Righetti</span><span class="sep">·</span>          <span class="drender">renderizada 2026-12-08</span>
         </p>
       </a>
     </li>

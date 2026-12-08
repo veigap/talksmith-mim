@@ -21,4 +21,13 @@
 intent: la arquitectura orchestrator-worker que produjo la mejora medida; es la forma de referencia del resto de la seccion.
 emphasize: el rombo (lead arriba, tres subagentes en paralelo abajo); los self-loops de cada subagente, que son la iteracion interna que permite devolver hallazgos destilados; Memory afuera del lead.
 labels: Consulta, Lead agent (orchestrator), Memory (plan), Search subagent 1-3, Citations subagent, Informe final.
+terms: Lead agent, orchestrator, Memory, plan, Search subagent, Citations subagent
+animation:
+  1. Llega la Consulta y entra al Lead agent (orchestrator).
+  2. El Lead agent escribe su plan en Memory (plan), afuera de su propia ventana.
+  3. El Lead despacha a los tres Search subagent a la vez: las tres flechas salen juntas, en paralelo, no una detras de otra.
+  4. Cada Search subagent gira en su propio self-loop mientras busca; los tres trabajan al mismo tiempo y no se hablan entre ellos.
+  5. Cada uno devuelve al Lead algo chico, un hallazgo destilado, no todo lo que leyo.
+  6. El Lead pasa los hallazgos al Citations subagent, que agrega las citas.
+  7. Sale el Informe final.
 -->

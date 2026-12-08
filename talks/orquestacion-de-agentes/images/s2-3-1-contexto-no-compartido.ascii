@@ -27,4 +27,11 @@
 intent: mostrar que cada subagente hereda el contexto del lead pero no ve el del hermano; la pila de fichas junto a cada caja es lo que ese agente puede ver.
 emphasize: que la pila de Subagent 1 tiene [G][B1] y NO [B2], y la de Subagent 2 tiene [G][B2] y NO [B1]; la pila completa de cuatro fichas recien aparece en la caja que combina.
 labels: leyenda [G] [B1] [B2] [P] al pie del diagrama.
+animation:
+  1. Entra la Task al Agent de arriba ("breaks down task") y junto a el aparece su ficha [G], el contexto del lead.
+  2. El Agent parte la tarea: bajan dos flechas, una a Subagent 1 y otra a Subagent 2.
+  3. Cada subagente recibe una copia de [G]: la ficha viaja del lead a la pila de cada uno.
+  4. Los dos trabajan a la vez: Subagent 1 suma [B1] a su pila y Subagent 2 suma [B2] a la suya. Ninguna ficha cruza entre los hermanos; [B2] nunca llega a la pila de Subagent 1 ni [B1] a la de Subagent 2.
+  5. Los dos resultados bajan al Agent que combina ("combines the results") y recien ahi se juntan [G], [B1] y [B2], mas [P], el trabajo de combinacion: la unica pila completa de cuatro fichas.
+  6. Sale el Result.
 -->

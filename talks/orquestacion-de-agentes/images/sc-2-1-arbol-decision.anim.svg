@@ -1,0 +1,109 @@
+<svg class="ts-anim-sc-2-1-arbol-decision" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 532" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+<title>El árbol de decisión</title>
+<desc>Árbol de decisión en tres preguntas encadenadas: si la tarea vale ~15x los tokens de un chat, si los agentes escriben sobre estado compartido y si cada acción queda en una Task con dueño y rastro; termina en organización gobernable o en agentes actuando sin gobierno. Animado: las preguntas aparecen una a una; cada rama lateral termina en su hoja y un punto recorre la columna central hasta organización gobernable.</desc>
+<style>/* talksmith-animation */
+.ts-anim-sc-2-1-arbol-decision .q1{animation:ts-anim-sc-2-1-arbol-decision-in 0.6s ease-out 0.0s both}
+.ts-anim-sc-2-1-arbol-decision .l-q1no{stroke-dasharray:90px 90px;animation:ts-anim-sc-2-1-arbol-decision-draw90 0.7s linear 1.2s both}
+.ts-anim-sc-2-1-arbol-decision .t-q1no{animation:ts-anim-sc-2-1-arbol-decision-in 0.4s ease-out 1.2s both}
+.ts-anim-sc-2-1-arbol-decision .h-q1no{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 1.9s both}
+.ts-anim-sc-2-1-arbol-decision .f1{animation:ts-anim-sc-2-1-arbol-decision-in 0.5s ease-out 1.9s both}
+.ts-anim-sc-2-1-arbol-decision .t-q1si{animation:ts-anim-sc-2-1-arbol-decision-in 0.4s ease-out 3.0s both}
+.ts-anim-sc-2-1-arbol-decision .k1{animation:ts-anim-sc-2-1-arbol-decision-tok50a 1.3s linear 3.0s both}
+.ts-anim-sc-2-1-arbol-decision .l-q1si{stroke-dasharray:50px 50px;animation:ts-anim-sc-2-1-arbol-decision-draw50 0.8s linear 3.2s both}
+.ts-anim-sc-2-1-arbol-decision .h-q1si{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 4.0s both}
+.ts-anim-sc-2-1-arbol-decision .q2{animation:ts-anim-sc-2-1-arbol-decision-in 0.6s ease-out 4.0s both}
+.ts-anim-sc-2-1-arbol-decision .l-q2si{stroke-dasharray:90px 90px;animation:ts-anim-sc-2-1-arbol-decision-draw90 0.7s linear 5.4s both}
+.ts-anim-sc-2-1-arbol-decision .t-q2si{animation:ts-anim-sc-2-1-arbol-decision-in 0.4s ease-out 5.4s both}
+.ts-anim-sc-2-1-arbol-decision .h-q2si{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 6.1s both}
+.ts-anim-sc-2-1-arbol-decision .f2{animation:ts-anim-sc-2-1-arbol-decision-in 0.5s ease-out 6.1s both}
+.ts-anim-sc-2-1-arbol-decision .t-q2no{animation:ts-anim-sc-2-1-arbol-decision-in 0.4s ease-out 7.2s both}
+.ts-anim-sc-2-1-arbol-decision .k2{animation:ts-anim-sc-2-1-arbol-decision-tok50b 1.3s linear 7.2s both}
+.ts-anim-sc-2-1-arbol-decision .l-q2no{stroke-dasharray:50px 50px;animation:ts-anim-sc-2-1-arbol-decision-draw50 0.8s linear 7.4s both}
+.ts-anim-sc-2-1-arbol-decision .h-q2no{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 8.2s both}
+.ts-anim-sc-2-1-arbol-decision .sup{animation:ts-anim-sc-2-1-arbol-decision-in 0.5s ease-out 8.2s both}
+.ts-anim-sc-2-1-arbol-decision .k3{animation:ts-anim-sc-2-1-arbol-decision-tok40 1.14s linear 9.2s both}
+.ts-anim-sc-2-1-arbol-decision .l-sup{stroke-dasharray:40px 40px;animation:ts-anim-sc-2-1-arbol-decision-draw40 0.64s linear 9.4s both}
+.ts-anim-sc-2-1-arbol-decision .h-sup{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 10.04s both}
+.ts-anim-sc-2-1-arbol-decision .q3{animation:ts-anim-sc-2-1-arbol-decision-in 0.6s ease-out 10.04s both}
+.ts-anim-sc-2-1-arbol-decision .l-q3no{stroke-dasharray:90px 90px;animation:ts-anim-sc-2-1-arbol-decision-draw90 0.7s linear 11.2s both}
+.ts-anim-sc-2-1-arbol-decision .t-q3no{animation:ts-anim-sc-2-1-arbol-decision-in 0.4s ease-out 11.2s both}
+.ts-anim-sc-2-1-arbol-decision .h-q3no{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 11.9s both}
+.ts-anim-sc-2-1-arbol-decision .f3{animation:ts-anim-sc-2-1-arbol-decision-in 0.5s ease-out 11.9s both}
+.ts-anim-sc-2-1-arbol-decision .t-q3si{animation:ts-anim-sc-2-1-arbol-decision-in 0.4s ease-out 13.0s both}
+.ts-anim-sc-2-1-arbol-decision .k4{animation:ts-anim-sc-2-1-arbol-decision-tok50c 1.3s linear 13.0s both}
+.ts-anim-sc-2-1-arbol-decision .l-q3si{stroke-dasharray:50px 50px;animation:ts-anim-sc-2-1-arbol-decision-draw50 0.8s linear 13.2s both}
+.ts-anim-sc-2-1-arbol-decision .h-q3si{animation:ts-anim-sc-2-1-arbol-decision-in 0.15s ease-out 14.0s both}
+.ts-anim-sc-2-1-arbol-decision .fin{animation:ts-anim-sc-2-1-arbol-decision-in 0.6s ease-out 14.0s both}
+@keyframes ts-anim-sc-2-1-arbol-decision-in{from{opacity:0}to{opacity:1}}
+@keyframes ts-anim-sc-2-1-arbol-decision-draw90{from{stroke-dashoffset:90px}to{stroke-dashoffset:0px}}
+@keyframes ts-anim-sc-2-1-arbol-decision-draw50{from{stroke-dashoffset:50px}to{stroke-dashoffset:0px}}
+@keyframes ts-anim-sc-2-1-arbol-decision-draw40{from{stroke-dashoffset:40px}to{stroke-dashoffset:0px}}
+@keyframes ts-anim-sc-2-1-arbol-decision-tok50a{0%{opacity:0;transform:translate(574px,90px)}15.38%{opacity:1;transform:translate(574px,90px)}76.92%{opacity:1;transform:translate(574px,140px)}100%{opacity:0;transform:translate(574px,140px)}}
+@keyframes ts-anim-sc-2-1-arbol-decision-tok50b{0%{opacity:0;transform:translate(574px,206px)}15.38%{opacity:1;transform:translate(574px,206px)}76.92%{opacity:1;transform:translate(574px,256px)}100%{opacity:0;transform:translate(574px,256px)}}
+@keyframes ts-anim-sc-2-1-arbol-decision-tok40{0%{opacity:0;transform:translate(574px,300px)}17.54%{opacity:1;transform:translate(574px,300px)}73.68%{opacity:1;transform:translate(574px,340px)}100%{opacity:0;transform:translate(574px,340px)}}
+@keyframes ts-anim-sc-2-1-arbol-decision-tok50c{0%{opacity:0;transform:translate(574px,406px)}15.38%{opacity:1;transform:translate(574px,406px)}76.92%{opacity:1;transform:translate(574px,456px)}100%{opacity:0;transform:translate(574px,456px)}}
+@media (prefers-reduced-motion:reduce){.ts-anim-sc-2-1-arbol-decision *{animation:none!important}}
+</style>
+<rect x="0" y="0" width="798" height="532" fill="#ffffff"/>
+<g stroke="#3B3535" stroke-width="2" fill="none">
+<line class="l-q1si" x1="574" y1="90" x2="574" y2="140"/>
+<line class="l-q2no" x1="574" y1="206" x2="574" y2="256"/>
+<line class="l-sup" x1="574" y1="300" x2="574" y2="340"/>
+<line class="l-q3si" x1="574" y1="406" x2="574" y2="456"/>
+<line class="l-q1no" x1="374" y1="57" x2="284" y2="57"/>
+<line class="l-q2si" x1="374" y1="173" x2="284" y2="173"/>
+<line class="l-q3no" x1="374" y1="373" x2="284" y2="373"/>
+</g>
+<g fill="#3B3535" stroke="none">
+<polygon class="h-q1si" points="580,129 574,140 568,129"/>
+<polygon class="h-q2no" points="580,245 574,256 568,245"/>
+<polygon class="h-sup" points="580,329 574,340 568,329"/>
+<polygon class="h-q3si" points="580,445 574,456 568,445"/>
+<polygon class="h-q1no" points="295,63 284,57 295,51"/>
+<polygon class="h-q2si" points="295,179 284,173 295,167"/>
+<polygon class="h-q3no" points="295,379 284,373 295,367"/>
+</g>
+<g fill="#DA1B2E" stroke="none">
+<circle class="k1" cx="0" cy="0" r="6" opacity="0"/>
+<circle class="k2" cx="0" cy="0" r="6" opacity="0"/>
+<circle class="k3" cx="0" cy="0" r="6" opacity="0"/>
+<circle class="k4" cx="0" cy="0" r="6" opacity="0"/>
+</g>
+<g font-size="15" font-weight="bold">
+<text class="t-q1si" x="586" y="120">sí</text>
+<text class="t-q2no" x="586" y="236">no</text>
+<text class="t-q3si" x="586" y="436">sí</text>
+<text class="t-q1no" x="329" y="49" text-anchor="middle">no</text>
+<text class="t-q2si" x="329" y="165" text-anchor="middle">sí</text>
+<text class="t-q3no" x="329" y="365" text-anchor="middle">no</text>
+</g>
+<g fill="#ffffff" stroke="#3B3535" stroke-width="2">
+<rect class="q1" x="374" y="24" width="400" height="66" rx="8"/>
+<rect class="q2" x="374" y="140" width="400" height="66" rx="8"/>
+<rect class="q3" x="374" y="340" width="400" height="66" rx="8"/>
+</g>
+<g font-size="17" font-weight="bold" fill="#1F1E1E" text-anchor="middle">
+<text class="q1" x="574" y="52">¿La tarea vale ~15x los tokens</text>
+<text class="q1" x="574" y="73">de un chat?</text>
+<text class="q2" x="574" y="168">¿Los agentes escriben sobre</text>
+<text class="q2" x="574" y="189">estado compartido?</text>
+<text class="q3" x="574" y="368">¿Cada acción queda en una Task</text>
+<text class="q3" x="574" y="389">con dueño y rastro?</text>
+</g>
+<g fill="#F2EEEE" stroke="#D8D2CE" stroke-width="1.5">
+<rect class="f1" x="24" y="35" width="260" height="44" rx="22"/>
+<rect class="f2" x="24" y="145" width="260" height="56" rx="28"/>
+<rect class="f3" x="24" y="345" width="260" height="56" rx="28"/>
+<rect class="sup" x="444" y="256" width="260" height="44" rx="8"/>
+</g>
+<g font-size="15" text-anchor="middle">
+<text class="f1" x="154" y="62">un solo hilo</text>
+<text class="f2" x="154" y="169">un solo hilo, o límites</text>
+<text class="f2" x="154" y="187">explícitos entre escritores</text>
+<text class="f3" x="154" y="369" font-weight="bold">agentes actuando</text>
+<text class="f3" x="154" y="387" font-weight="bold">sin gobierno</text>
+<text class="sup" x="574" y="283">supervisor con fan-out</text>
+</g>
+<rect class="fin" x="424" y="456" width="300" height="52" rx="26" fill="#DA1B2E"/>
+<text class="fin" x="574" y="488" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">organización gobernable</text>
+</svg>

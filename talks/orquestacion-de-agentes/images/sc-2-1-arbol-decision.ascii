@@ -26,4 +26,9 @@
 intent: arbol de decision que resume la clase entera en tres preguntas encadenadas; es la herramienta que la audiencia se lleva.
 emphasize: las tres preguntas como nodos de decision; las dos hojas finales opuestas (agentes actuando sin gobierno / organizacion gobernable).
 labels: las tres preguntas, las ramas si/no, y las cuatro hojas terminales.
+animation:
+  1. Aparece solo la primera pregunta: si la tarea vale ~15x los tokens de un chat. La rama "no" termina en "un solo hilo"; el recorrido sigue por "si".
+  2. Recien entonces aparece la segunda pregunta, si los agentes escriben sobre estado compartido. La rama "si" termina en "un solo hilo, o limites explicitos entre escritores"; el recorrido sigue por "no" hasta "supervisor con fan-out".
+  3. Aparece la tercera pregunta, si cada accion queda en una Task con dueno y rastro. La rama "no" termina en "agentes actuando sin gobierno".
+  4. El recorrido sigue por "si" y termina en "organizacion gobernable", la hoja a la que apunta la clase. El arbol queda completo, con las cuatro hojas visibles.
 -->

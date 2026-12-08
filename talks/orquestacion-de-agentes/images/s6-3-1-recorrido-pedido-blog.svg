@@ -1,74 +1,106 @@
-<!-- talksmith-ascii-sha256: 8170060fddfe8bfc834e51cc01a41875dae1bfed4ec2efe0227ba6fbcce87581 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 13 1112 1153" font-family="Helvetica, Arial, sans-serif" fill="#3B3535" font-size="14">
+<!-- talksmith-ascii-sha256: fb3641e26e6f065d0f7ab95f2eac8faea161cbe55f1e7613be3e001afe57f8fe -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 7 1040 808" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
 <title>Cómo se publica un blog en Atlas</title>
-<desc>Seis pasos y dos aprobaciones numeradas, más un escalamiento que sólo se abre con riesgo alto; el trabajo cambia de dueño una sola vez.</desc>
-<rect x="0" y="0" width="1250" height="1166" fill="#FFFFFF"/>
-<defs><marker id="ad" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#3B3535"/></marker><marker id="am" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 Z" fill="#DA1B2E"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L14,6 L0,12 Z" fill="#DA1B2E"/></marker></defs>
-<text x="285.0" y="60" font-size="16" font-weight="bold" fill="#1F1E1E" text-anchor="middle">CMO</text>
-<line x1="90" y1="74" x2="480" y2="74" stroke="#D8D4D4" stroke-width="2"/>
-<text x="915.0" y="60" font-size="16" font-weight="bold" fill="#1F1E1E" text-anchor="middle">BLOG CONTENT MANAGER</text>
-<line x1="700" y1="74" x2="1130" y2="74" stroke="#D8D4D4" stroke-width="2"/>
-<rect x="160.0" y="118" width="250" height="36" rx="5" fill="#F2EEEE"/>
-<text x="285.0" y="141" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">PEDIDO DE BLOG</text>
-<line x1="285.0" y1="154" x2="285.0" y2="184" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="90" y="186" width="390" height="92" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="116" y="238.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">1</text>
-<line x1="136" y1="198" x2="136" y2="266" stroke="#F2EEEE" stroke-width="2"/>
-<text x="152" y="227.0" font-size="14" fill="#1F1E1E">entiende el pedido y</text>
-<text x="152" y="247.0" font-size="14" fill="#1F1E1E">propone tres ángulos</text>
-<line x1="285.0" y1="278" x2="285.0" y2="310" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<polygon points="120.0,344.0 146.0,312 424.0,312 450.0,344.0 424.0,376 146.0,376" fill="#F7BBC1" stroke="#DA1B2E" stroke-width="2.2"/>
-<text x="285.0" y="339.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 1</text>
-<text x="285.0" y="359.0" font-size="13" fill="#DA1B2E" text-anchor="middle">el board elige 1 de 3</text>
-<line x1="285.0" y1="376" x2="285.0" y2="406" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="90" y="408" width="390" height="80" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="116" y="454.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">2</text>
-<line x1="136" y1="420" x2="136" y2="476" stroke="#F2EEEE" stroke-width="2"/>
-<text x="152" y="443.0" font-size="14" fill="#1F1E1E">pide revisión legal al CLO,</text>
-<text x="152" y="463.0" font-size="14" fill="#1F1E1E">en el mismo ticket</text>
-<line x1="285.0" y1="488" x2="285.0" y2="518" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="90" y="520" width="390" height="96" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="116" y="574.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">3</text>
-<line x1="136" y1="532" x2="136" y2="604" stroke="#F2EEEE" stroke-width="2"/>
-<text x="152" y="553.0" font-size="14" fill="#1F1E1E">el CLO dictamina</text>
-<text x="152" y="573.0" font-size="14" fill="#1F1E1E">GO / CON CONDICIONES</text>
-<text x="152" y="593.0" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#1F1E1E">/ NO-GO</text>
-<circle cx="285.0" cy="640" r="4.5" fill="#3B3535"/>
-<line x1="285.0" y1="616" x2="285.0" y2="676" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<path d="M 285.0 640 H 750.0" fill="none" stroke="#DA1B2E" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#am)"/>
-<text x="303.0" y="634" font-size="12.5" font-weight="bold" fill="#DA1B2E">solo si el riesgo es alto</text>
-<text x="303.0" y="666" font-size="12.5" fill="#3B3535">camino normal</text>
-<polygon points="750.0,630.0 776.0,596 1054.0,596 1080.0,630.0 1054.0,664 776.0,664" fill="#FFFFFF" stroke="#DA1B2E" stroke-width="2.2" stroke-dasharray="7 5"/>
-<text x="915.0" y="615.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">ESCALAMIENTO</text>
-<text x="915.0" y="635.0" font-size="13" fill="#DA1B2E" text-anchor="middle">el board decide</text>
-<text x="915.0" y="655.0" font-size="13" fill="#DA1B2E" text-anchor="middle">seguir o descartar</text>
-<rect x="90" y="680" width="390" height="76" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="116" y="724.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">4</text>
-<line x1="136" y1="692" x2="136" y2="744" stroke="#F2EEEE" stroke-width="2"/>
-<text x="152" y="723.0" font-size="14" fill="#1F1E1E">delega UNA subtask</text>
-<path d="M 480 718 H 686" fill="none" stroke="#DA1B2E" stroke-width="3.6" marker-end="url(#ar)"/>
-<text x="590.0" y="706" font-size="14" font-weight="bold" fill="#DA1B2E" text-anchor="middle">handoff</text>
-<rect x="700" y="680" width="430" height="80" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="726" y="726.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">5</text>
-<line x1="746" y1="692" x2="746" y2="748" stroke="#F2EEEE" stroke-width="2"/>
-<text x="762" y="715.0" font-size="14" fill="#1F1E1E">escribe el brief y</text>
-<text x="762" y="735.0" font-size="14" fill="#1F1E1E">el contenido final</text>
-<line x1="915.0" y1="760" x2="915.0" y2="794" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<polygon points="735.0,838.0 761.0,796 1069.0,796 1095.0,838.0 1069.0,880 761.0,880" fill="#F9D2D6" stroke="#DA1B2E" stroke-width="2.2"/>
-<text x="915.0" y="823.0" font-size="15" font-weight="bold" fill="#1F1E1E" text-anchor="middle">APROBACIÓN 2</text>
-<text x="915.0" y="843.0" font-size="13" fill="#DA1B2E" text-anchor="middle">el board</text>
-<text x="915.0" y="863.0" font-size="13" fill="#DA1B2E" text-anchor="middle">aprobar = publicar</text>
-<line x1="915.0" y1="880" x2="915.0" y2="912" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="700" y="914" width="430" height="76" rx="5" fill="#FFFFFF" stroke="#3B3535" stroke-width="2"/>
-<text x="726" y="958.0" font-size="19" font-weight="bold" fill="#DA1B2E" text-anchor="middle">6</text>
-<line x1="746" y1="926" x2="746" y2="978" stroke="#F2EEEE" stroke-width="2"/>
-<text x="762" y="957.0" font-size="14" fill="#1F1E1E">corre /blog-publisher</text>
-<line x1="915.0" y1="990" x2="915.0" y2="1020" stroke="#3B3535" stroke-width="2" marker-end="url(#ad)"/>
-<rect x="765.0" y="1022" width="300" height="52" rx="5" fill="#FFFFFF" stroke="#1F1E1E" stroke-width="3.2"/>
+<desc>Esta es la lámina donde la clase ve la Task de la sección 3 haciendo su trabajo en un sistema que corre.</desc>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3B3535"/></marker>
+<marker id="ahr" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DA1B2E"/></marker>
+<marker id="ahb" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="16" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1F1E1E"/></marker>
+</defs>
+<rect x="10" y="7" width="1040" height="808" fill="#ffffff"/>
 
-<text x="915.0" y="1045" font-size="14" font-weight="bold" fill="#1F1E1E" text-anchor="middle">BLOG PUBLICADO</text>
-<text x="915.0" y="1063" font-size="12.5" fill="#3B3535" text-anchor="middle">ticket done</text>
-<line x1="90" y1="1084" x2="1130" y2="1084" stroke="#D8D4D4" stroke-width="1.5"/>
-<text x="90" y="1108" font-size="13" fill="#3B3535">En la APROBACIÓN 2 el humano puede pedir cambios: el agente reescribe el mismo documento y vuelve a pedir la misma</text>
-<text x="90" y="1128" font-size="13" fill="#3B3535">aprobación. Nunca se abre un ticket nuevo.</text>
+<!-- lane headers and divider -->
+<text x="325" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F1E1E">CMO</text>
+<line x1="30" y1="52" x2="615" y2="52" stroke="#1F1E1E" stroke-width="2"/>
+<text x="860" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F1E1E">BLOG CONTENT MANAGER</text>
+<line x1="665" y1="52" x2="1030" y2="52" stroke="#1F1E1E" stroke-width="2"/>
+<line x1="640" y1="24" x2="640" y2="744" stroke="#D8D2CE" stroke-width="2" stroke-dasharray="6 6"/>
+
+<!-- arrows, left lane -->
+<g stroke="#3B3535" stroke-width="2" fill="none" marker-end="url(#ah)">
+<line x1="420" y1="94" x2="420" y2="116"/>
+<line x1="420" y1="156" x2="420" y2="178"/>
+<line x1="420" y1="238" x2="420" y2="260"/>
+<line x1="420" y1="300" x2="420" y2="322"/>
+<line x1="420" y1="420" x2="420" y2="470"/>
+<line x1="860" y1="510" x2="860" y2="532"/>
+<line x1="860" y1="604" x2="860" y2="626"/>
+<line x1="860" y1="666" x2="860" y2="688"/>
+</g>
+<line x1="420" y1="376" x2="420" y2="420" stroke="#3B3535" stroke-width="2"/>
+<circle cx="420" cy="420" r="5" fill="#3B3535"/>
+<text x="432" y="451" font-size="14" font-style="italic" font-family="Arial, Helvetica, sans-serif">camino normal</text>
+
+<!-- entry -->
+<rect x="330" y="64" width="180" height="30" rx="15" fill="#ffffff" stroke="#1F1E1E" stroke-width="2"/>
+<text x="420" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F1E1E">PEDIDO DE BLOG</text>
+
+<!-- step boxes -->
+<g fill="#F2EEEE" stroke="#D8D2CE" stroke-width="1.5">
+<rect x="250" y="116" width="340" height="40" rx="4"/>
+<rect x="250" y="260" width="340" height="40" rx="4"/>
+<rect x="250" y="322" width="340" height="54" rx="4"/>
+<rect x="250" y="470" width="340" height="40" rx="4"/>
+<rect x="690" y="470" width="340" height="40" rx="4"/>
+<rect x="690" y="626" width="340" height="40" rx="4"/>
+</g>
+<g fill="#3B3535">
+<circle cx="272" cy="136" r="13"/>
+<circle cx="272" cy="280" r="13"/>
+<circle cx="272" cy="349" r="13"/>
+<circle cx="272" cy="490" r="13"/>
+<circle cx="712" cy="490" r="13"/>
+<circle cx="712" cy="646" r="13"/>
+</g>
+<g fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">
+<text x="272" y="141">1</text>
+<text x="272" y="285">2</text>
+<text x="272" y="354">3</text>
+<text x="272" y="495">4</text>
+<text x="712" y="495">5</text>
+<text x="712" y="651">6</text>
+</g>
+<g font-size="15">
+<text x="296" y="141">Entiende el pedido y propone 3 ángulos</text>
+<text x="296" y="285">Pide revisión legal al CLO</text>
+<text x="296" y="343">El CLO dictamina</text>
+<text x="296" y="364" font-size="14" font-weight="bold">GO · GO CON CONDICIONES · NO-GO</text>
+<text x="296" y="495">Delega UNA subtask</text>
+<text x="736" y="495">Escribe el brief y el contenido final</text>
+<text x="736" y="651">Corre</text>
+<text x="783" y="651" font-family="'Andale Mono', monospace" fill="#1F1E1E">/blog-publisher</text>
+</g>
+
+<!-- approvals -->
+<polygon points="310,178 530,178 550,208 530,238 310,238 290,208" fill="#DA1B2E"/>
+<text x="420" y="204" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">APROBACIÓN 1</text>
+<text x="420" y="225" text-anchor="middle" font-size="15" fill="#ffffff">el board elige 1 de 3</text>
+
+<polygon points="750,532 970,532 990,568 970,604 750,604 730,568" fill="#DA1B2E"/>
+<text x="860" y="556" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">APROBACIÓN 2</text>
+<text x="860" y="575" text-anchor="middle" font-size="15" fill="#ffffff">el board</text>
+<text x="860" y="594" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">aprobar = publicar</text>
+
+<!-- escalation branch, inside CMO lane -->
+<line x1="415" y1="420" x2="210" y2="420" stroke="#DA1B2E" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#ahr)"/>
+<text x="318" y="410" text-anchor="middle" font-size="14" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#DA1B2E">solo si el riesgo es alto</text>
+<polygon points="50,382 190,382 210,420 190,458 50,458 30,420" fill="#ffffff" stroke="#DA1B2E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="120" y="405" text-anchor="middle" font-size="15" font-weight="bold" fill="#DA1B2E">ESCALAMIENTO</text>
+<text x="120" y="425" text-anchor="middle" font-size="14">el board decide:</text>
+<text x="120" y="443" text-anchor="middle" font-size="14">seguir o descartar</text>
+
+<!-- handoff -->
+<rect x="606" y="463" width="68" height="20" fill="#ffffff"/>
+<text x="640" y="478" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F1E1E">handoff</text>
+<line x1="590" y1="490" x2="690" y2="490" stroke="#1F1E1E" stroke-width="4" marker-end="url(#ahb)"/>
+
+<!-- exit -->
+<rect x="750" y="688" width="220" height="48" rx="24" fill="#ffffff" stroke="#1F1E1E" stroke-width="2"/>
+<text x="860" y="709" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F1E1E">BLOG PUBLICADO</text>
+<text x="860" y="727" text-anchor="middle" font-size="13">ticket done</text>
+
+<!-- footnote -->
+<line x1="30" y1="756" x2="1030" y2="756" stroke="#D8D2CE" stroke-width="1"/>
+<text x="30" y="777" font-size="13">En la APROBACIÓN 2 el humano puede pedir cambios: el agente reescribe el mismo documento y vuelve a pedir</text>
+<text x="30" y="795" font-size="13">la misma aprobación. Nunca se abre un ticket nuevo.</text>
 </svg>

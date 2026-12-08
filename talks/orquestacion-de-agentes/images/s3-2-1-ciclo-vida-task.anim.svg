@@ -1,0 +1,167 @@
+<svg class="ts-anim-s3-2-1-ciclo-vida-task" xmlns="http://www.w3.org/2000/svg" viewBox="25 0 820 685" font-family="Helvetica, Arial, sans-serif" fill="#3B3535">
+<title>Ciclo de vida de una Task</title>
+<desc>El estado inicial no está nombrado en ninguna fuente: (creado) marca el arranque del recorrido, y PARKED y CANCELLED son rótulos de la clase para dos salidas que Paperclip documenta sin nombrar.</desc>
+<style>/* talksmith-animation */
+.ts-anim-s3-2-1-ciclo-vida-task .t1 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k1 0.65s linear 0.90s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t1{animation:ts-anim-s3-2-1-ciclo-vida-task-k2 0.65s linear 0.90s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h1{animation:ts-anim-s3-2-1-ciclo-vida-task-k3 0.85s linear 0.30s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c1{animation:ts-anim-s3-2-1-ciclo-vida-task-k4 2.40s linear 0.30s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h2{animation:ts-anim-s3-2-1-ciclo-vida-task-k5 1.95s linear 1.40s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t2 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k6 0.94s linear 3.10s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t2{animation:ts-anim-s3-2-1-ciclo-vida-task-k7 0.94s linear 3.10s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .note-bl{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.40s ease-out 4.34s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c2{animation:ts-anim-s3-2-1-ciclo-vida-task-k8 2.99s linear 2.80s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h3{animation:ts-anim-s3-2-1-ciclo-vida-task-k9 2.55s linear 3.89s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t3 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k10 0.94s linear 6.19s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t3{animation:ts-anim-s3-2-1-ciclo-vida-task-k11 0.94s linear 6.19s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c3{animation:ts-anim-s3-2-1-ciclo-vida-task-k12 2.39s linear 5.89s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h4{animation:ts-anim-s3-2-1-ciclo-vida-task-k13 1.95s linear 6.98s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t4 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k14 1.08s linear 8.68s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t4{animation:ts-anim-s3-2-1-ciclo-vida-task-k15 1.08s linear 8.68s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c4{animation:ts-anim-s3-2-1-ciclo-vida-task-k16 3.33s linear 8.38s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h5{animation:ts-anim-s3-2-1-ciclo-vida-task-k17 2.75s linear 9.61s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t5 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k18 2.69s linear 12.11s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t5{animation:ts-anim-s3-2-1-ciclo-vida-task-k19 2.69s linear 12.11s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c5{animation:ts-anim-s3-2-1-ciclo-vida-task-k20 4.14s linear 11.81s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h6{animation:ts-anim-s3-2-1-ciclo-vida-task-k21 1.95s linear 14.65s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t6 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k22 1.08s linear 16.35s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t6{animation:ts-anim-s3-2-1-ciclo-vida-task-k23 1.08s linear 16.35s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c6{animation:ts-anim-s3-2-1-ciclo-vida-task-k24 2.53s linear 16.05s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h7{animation:ts-anim-s3-2-1-ciclo-vida-task-k25 1.95s linear 17.28s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t7 .ball{animation:ts-anim-s3-2-1-ciclo-vida-task-k26 0.65s linear 18.98s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .t7{animation:ts-anim-s3-2-1-ciclo-vida-task-k27 0.65s linear 18.98s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c7{animation:ts-anim-s3-2-1-ciclo-vida-task-k28 2.10s linear 18.68s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xp-draw{stroke-dasharray:360px 360px;animation:ts-anim-s3-2-1-ciclo-vida-task-k29 1.10s linear 20.88s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xp-line{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.01s ease-out 21.98s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xp-label{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.30s ease-out 21.36s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xp-box{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.35s ease-out 21.98s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c8{animation:ts-anim-s3-2-1-ciclo-vida-task-k30 1.55s linear 22.08s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xc-draw{stroke-dasharray:520px 520px;animation:ts-anim-s3-2-1-ciclo-vida-task-k31 1.30s linear 23.38s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xc-line{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.01s ease-out 24.68s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xc-label{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.30s ease-out 24.05s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .xc-box{animation:ts-anim-s3-2-1-ciclo-vida-task-in 0.35s ease-out 24.68s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .c9{animation:ts-anim-s3-2-1-ciclo-vida-task-k32 1.85s linear 24.78s 1 normal both}
+.ts-anim-s3-2-1-ciclo-vida-task .h8{animation:ts-anim-s3-2-1-ciclo-vida-task-k33 7.15s linear 19.48s 1 normal both}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-in{from{opacity:0}to{opacity:1}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k1{0.00%{transform:translate(290px,40px)}23.08%{transform:translate(290px,56px)}76.92%{transform:translate(290px,100px)}100.00%{transform:translate(290px,130px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k2{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k3{0%{opacity:0}29.41%,70.59%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k4{0%{opacity:0}10.42%,89.58%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k5{0%{opacity:0}7.69%,87.18%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k6{0.00%{transform:translate(290px,130px)}15.98%{transform:translate(390px,118px)}84.02%{transform:translate(620px,118px)}100.00%{transform:translate(720px,130px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k7{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k8{0%{opacity:0}8.36%,91.64%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k9{0%{opacity:0}5.88%,90.20%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k10{0.00%{transform:translate(720px,130px)}15.98%{transform:translate(620px,142px)}84.02%{transform:translate(390px,142px)}100.00%{transform:translate(290px,130px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k11{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k12{0%{opacity:0}10.47%,89.53%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k13{0%{opacity:0}7.69%,87.18%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k14{0.00%{transform:translate(290px,130px)}13.92%{transform:translate(240px,160px)}86.08%{transform:translate(240px,440px)}100.00%{transform:translate(290px,470px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k15{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k16{0%{opacity:0}7.51%,92.49%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k17{0%{opacity:0}5.45%,90.91%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k18{0.00%{transform:translate(290px,470px)}5.57%{transform:translate(230px,500px)}18.58%{transform:translate(230px,545px)}37.15%{transform:translate(50px,545px)}79.98%{transform:translate(50px,130px)}94.43%{transform:translate(190px,130px)}100.00%{transform:translate(290px,130px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k19{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k20{0%{opacity:0}6.04%,93.96%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k21{0%{opacity:0}7.69%,87.18%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k22{0.00%{transform:translate(290px,130px)}13.92%{transform:translate(240px,160px)}86.08%{transform:translate(240px,440px)}100.00%{transform:translate(290px,470px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k23{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k24{0%{opacity:0}9.89%,90.11%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k25{0%{opacity:0}7.69%,87.18%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k26{0.00%{transform:translate(290px,470px)}23.08%{transform:translate(350px,500px)}76.92%{transform:translate(350px,600px)}100.00%{transform:translate(350px,630px)}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k27{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k28{0%{opacity:0}11.90%,88.10%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k29{0%{stroke-dashoffset:360px;opacity:1}99.9%{stroke-dashoffset:0px;opacity:1}100%{stroke-dashoffset:0px;opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k30{0%{opacity:0}16.13%,83.87%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k31{0%{stroke-dashoffset:520px;opacity:1}99.9%{stroke-dashoffset:0px;opacity:1}100%{stroke-dashoffset:0px;opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k32{0%{opacity:0}13.51%,86.49%{opacity:1}100%{opacity:0}}
+@keyframes ts-anim-s3-2-1-ciclo-vida-task-k33{0%{opacity:0}2.10%,96.50%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ts-anim-s3-2-1-ciclo-vida-task *{animation:none!important}}
+</style>
+<defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#3B3535"/></marker>
+<marker id="ar" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#DA1B2E"/></marker>
+</defs>
+<rect x="25" y="0" width="820" height="685" fill="#FFFFFF"/>
+<rect class="h1" x="229" y="18" width="122" height="44" rx="22" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h2" x="184" y="94" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h3" x="614" y="94" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h4" x="184" y="94" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h5" x="184" y="434" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h6" x="184" y="94" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h7" x="184" y="434" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<rect class="h8" x="244" y="594" width="212" height="72" rx="10" fill="none" stroke="#B8E6F5" stroke-width="8" opacity="0"/>
+<g fill="none" stroke="#3B3535" stroke-width="2">
+<path d="M290,56 V100" marker-end="url(#ah)"/>
+<path d="M390,118 H620" marker-end="url(#ah)"/>
+<path d="M620,142 H390" marker-end="url(#ah)"/>
+<path class="xp-line" d="M360,160 V260 H620" marker-end="url(#ah)"/>
+<path class="xc-line" d="M300,160 V360 H620" marker-end="url(#ah)"/>
+<path d="M240,160 V440" marker-end="url(#ah)"/>
+<path d="M350,500 V600" marker-end="url(#ah)"/>
+<path d="M230,500 V545 H50 V130 H190" stroke="#DA1B2E" stroke-width="2.5" marker-end="url(#ar)"/>
+</g>
+<path class="xp-draw" d="M360,160 V260 H620" fill="none" stroke="#3B3535" stroke-width="2" opacity="0"/>
+<path class="xc-draw" d="M300,160 V360 H620" fill="none" stroke="#3B3535" stroke-width="2" opacity="0"/>
+<g class="t1" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g class="t2" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g class="t3" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g class="t4" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g class="t5" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g class="t6" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g class="t7" opacity="0"><g class="ball"><circle r="8" fill="#B8E6F5" stroke="#1F1E1E" stroke-width="2"/></g></g>
+<g fill="#F2EEEE" stroke="#3B3535" stroke-width="2">
+<rect x="190" y="100" width="200" height="60" rx="6"/>
+<rect x="620" y="100" width="200" height="60" rx="6"/>
+<rect x="190" y="440" width="200" height="60" rx="6"/>
+<rect x="250" y="600" width="200" height="60" rx="6"/>
+<rect x="540" y="606" width="28" height="18" rx="3"/>
+</g>
+<g fill="#FFFFFF" stroke="#8C8484" stroke-width="2" stroke-dasharray="6 4">
+<rect x="235" y="24" width="110" height="32" rx="16"/>
+<rect class="xp-box" x="620" y="236" width="200" height="48" rx="6"/>
+<rect class="xc-box" x="620" y="336" width="200" height="48" rx="6"/>
+<rect x="540" y="636" width="28" height="18" rx="3"/>
+</g>
+<g font-size="18" font-weight="bold" text-anchor="middle" fill="#1F1E1E">
+<text x="290" y="136">IN PROGRESS</text>
+<text x="720" y="136">BLOCKED</text>
+<text x="290" y="476">IN REVIEW</text>
+<text x="350" y="636">DONE</text>
+</g>
+<g font-size="18" font-weight="bold" text-anchor="middle" fill="#7A7272">
+<text class="xp-box" x="720" y="266">PARKED</text>
+<text class="xc-box" x="720" y="366">CANCELLED</text>
+</g>
+<text x="290" y="45" font-size="15" text-anchor="middle" fill="#7A7272">(creado)</text>
+<g font-size="15">
+<text x="505" y="108" text-anchor="middle">se traba</text>
+<text x="505" y="164" text-anchor="middle">se destraba</text>
+<text class="xp-label" x="490" y="250" text-anchor="middle">tope de gasto</text>
+<text class="xc-label" x="460" y="350" text-anchor="middle">un humano cancela</text>
+<text x="250" y="420">el agente entrega</text>
+<text x="360" y="555">approve</text>
+<text x="140" y="568" text-anchor="middle" fill="#DA1B2E" font-weight="bold">request changes</text>
+</g>
+<g font-size="13" fill="#7A7272" text-anchor="middle">
+<text class="note-bl" x="720" y="184">nombra dueño y acción</text>
+<text class="note-bl" x="720" y="201">de desbloqueo</text>
+<text class="xp-box" x="720" y="304">el trabajo queda estacionado</text>
+<text class="xc-box" x="720" y="404">desde cualquier estado</text>
+</g>
+<g font-size="13">
+<text x="578" y="620">estado que nombra Paperclip</text>
+<text x="578" y="650" fill="#7A7272">rótulo de la clase, no del producto</text>
+</g>
+<g font-size="16" fill="#3B3535" text-anchor="middle">
+<g class="c1" opacity="0"><text x="625" y="505">Nace una Task y entra a IN PROGRESS</text></g>
+<g class="c2" opacity="0"><text x="625" y="505">Se traba: la Task pasa a BLOCKED</text></g>
+<g class="c3" opacity="0"><text x="625" y="505">Se destraba: vuelve a IN PROGRESS</text></g>
+<g class="c4" opacity="0"><text x="625" y="505">El agente entrega: pasa a IN REVIEW</text></g>
+<g class="c5" opacity="0"><text x="625" y="496">Request changes: la misma Task</text><text x="625" y="517">vuelve a IN PROGRESS</text></g>
+<g class="c6" opacity="0"><text x="625" y="496">El agente entrega otra vez:</text><text x="625" y="517">la misma Task vuelve a IN REVIEW</text></g>
+<g class="c7" opacity="0"><text x="625" y="505">Approve: la Task llega a DONE y se queda ahí</text></g>
+<g class="c8" opacity="0"><text x="625" y="505">Salida posible, fuera del recorrido: PARKED</text></g>
+<g class="c9" opacity="0"><text x="625" y="505">Otra salida posible: CANCELLED</text></g>
+</g>
+</svg>

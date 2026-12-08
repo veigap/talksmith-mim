@@ -381,7 +381,7 @@ Si la sala pregunta si esto es propio de Anthropic, la respuesta honesta es que 
 
 La arquitectura que hoy tiene la mejor medición publicada es orchestrator-worker: un agente principal planifica y despacha subagentes especializados que trabajan en paralelo, cada uno con su propia ventana de contexto.
 
-![Arquitectura orchestrator-worker: un lead agent despacha tres subagentes de busqueda en paralelo](images/s2-2-1-orchestrator-worker.png)
+![Arquitectura orchestrator-worker: un lead agent despacha tres subagentes de busqueda en paralelo](images/s2-2-1-orchestrator-worker.svg)
 <!-- ascii-source:
                         Consulta
                             |
@@ -406,6 +406,15 @@ La arquitectura que hoy tiene la mejor medición publicada es orchestrator-worke
 intent: la arquitectura orchestrator-worker que produjo la mejora medida; es la forma de referencia del resto de la seccion.
 emphasize: el rombo (lead arriba, tres subagentes en paralelo abajo); los self-loops de cada subagente, que son la iteracion interna que permite devolver hallazgos destilados; Memory afuera del lead.
 labels: Consulta, Lead agent (orchestrator), Memory (plan), Search subagent 1-3, Citations subagent, Informe final.
+terms: Lead agent, orchestrator, Memory, plan, Search subagent, Citations subagent
+animation:
+  1. Llega la Consulta y entra al Lead agent (orchestrator).
+  2. El Lead agent escribe su plan en Memory (plan), afuera de su propia ventana.
+  3. El Lead despacha a los tres Search subagent a la vez: las tres flechas salen juntas, en paralelo, no una detras de otra.
+  4. Cada Search subagent gira en su propio self-loop mientras busca; los tres trabajan al mismo tiempo y no se hablan entre ellos.
+  5. Cada uno devuelve al Lead algo chico, un hallazgo destilado, no todo lo que leyo.
+  6. El Lead pasa los hallazgos al Citations subagent, que agrega las citas.
+  7. Sale el Informe final.
 -->
 
 ### Sources
@@ -430,7 +439,7 @@ Los self-loops de cada subagente importan: cada uno itera adentro antes de devol
 
 Darle a cada subagente todo el contexto del que planificó no alcanza. Cada uno sigue sin ver el trabajo del hermano, así que los dos toman decisiones que el otro no conoce y el choque aparece recién al final, cuando alguien tiene que combinar.
 
-![Cada subagente hereda el contexto del lead pero no ve el de su hermano](images/s2-3-1-contexto-no-compartido.png)
+![Cada subagente hereda el contexto del lead pero no ve el de su hermano](images/s2-3-1-contexto-no-compartido.anim.svg)
 <!-- ascii-source:
                               Task
                                |
@@ -461,6 +470,13 @@ Darle a cada subagente todo el contexto del que planificó no alcanza. Cada uno 
 intent: mostrar que cada subagente hereda el contexto del lead pero no ve el del hermano; la pila de fichas junto a cada caja es lo que ese agente puede ver.
 emphasize: que la pila de Subagent 1 tiene [G][B1] y NO [B2], y la de Subagent 2 tiene [G][B2] y NO [B1]; la pila completa de cuatro fichas recien aparece en la caja que combina.
 labels: leyenda [G] [B1] [B2] [P] al pie del diagrama.
+animation:
+  1. Entra la Task al Agent de arriba ("breaks down task") y junto a el aparece su ficha [G], el contexto del lead.
+  2. El Agent parte la tarea: bajan dos flechas, una a Subagent 1 y otra a Subagent 2.
+  3. Cada subagente recibe una copia de [G]: la ficha viaja del lead a la pila de cada uno.
+  4. Los dos trabajan a la vez: Subagent 1 suma [B1] a su pila y Subagent 2 suma [B2] a la suya. Ninguna ficha cruza entre los hermanos; [B2] nunca llega a la pila de Subagent 1 ni [B1] a la de Subagent 2.
+  5. Los dos resultados bajan al Agent que combina ("combines the results") y recien ahi se juntan [G], [B1] y [B2], mas [P], el trabajo de combinacion: la unica pila completa de cuatro fichas.
+  6. Sale el Result.
 -->
 
 `Cognition, jun-2025`
@@ -711,7 +727,7 @@ Nota de inconsistencia del corpus que conviene tener a mano: el ciclo de vida ap
 
 Paperclip nombra cuatro estados. `PARKED` y `CANCELLED` son rótulos de la clase para dos salidas que el producto documenta sin decir dónde cae el trabajo.
 
-![Maquina de estados de una Task: las cuatro cajas del sitio mas PARKED y CANCELLED](images/s3-2-1-ciclo-vida-task.png)
+![Maquina de estados de una Task: las cuatro cajas del sitio mas PARKED y CANCELLED](images/s3-2-1-ciclo-vida-task.anim.svg)
 <!-- ascii-source:
                 (creado)
                     |
@@ -749,6 +765,15 @@ Paperclip nombra cuatro estados. `PARKED` y `CANCELLED` son rótulos de la clase
 intent: la maquina de estados de una Task: las cuatro cajas que nombra el sitio de Paperclip mas dos salidas documentadas cuyo estado resultante la fuente nunca nombra. blocked es un desvio del que se vuelve.
 emphasize: las cuatro cajas canonicas (IN PROGRESS, BLOCKED, IN REVIEW, DONE) dibujadas todas iguales entre si; PARKED y CANCELLED con una convencion visual claramente distinta (contorno punteado y rotulo en gris, igual que (creado)), porque son rotulos de la clase y no nombres del producto; el par de flechas de ida y vuelta entre IN PROGRESS y BLOCKED; la vuelta larga de IN REVIEW a IN PROGRESS por request changes.
 labels: (creado) es el arranque implicito y la fuente no lo nombra. IN PROGRESS, BLOCKED, IN REVIEW y DONE son los cuatro estados del sitio. PARKED y CANCELLED son etiquetas de la clase, dibujarlas distintas de las cuatro cajas canonicas. La flecha a CANCELLED sale de IN PROGRESS por legibilidad y el control aplica desde cualquier estado, que es lo que dice la anotacion "desde cualquier estado". De PARKED no sale flecha de vuelta porque la fuente no documenta el retorno. Aristas: se traba, se destraba, tope de gasto, un humano cancela, el agente entrega, request changes, approve.
+terms: IN PROGRESS, BLOCKED, IN REVIEW, DONE, PARKED, CANCELLED, request changes, approve
+animation:
+  1. Una ficha que representa una Task nace en (creado) y entra a IN PROGRESS.
+  2. La Task se traba: la ficha viaja a BLOCKED por "se traba" y aparece la nota de que nombra dueno y accion de desbloqueo.
+  3. Se destraba: la ficha vuelve a IN PROGRESS por "se destraba". BLOCKED es un desvio del que se vuelve.
+  4. El agente entrega: la ficha baja a IN REVIEW.
+  5. El revisor pide cambios: la ficha hace la vuelta larga de "request changes" hasta IN PROGRESS y vuelve a bajar a IN REVIEW por "el agente entrega". Es la misma Task, no una nueva.
+  6. Approve: la ficha llega a DONE y se queda ahi.
+  7. Recien al final aparecen, sin ficha que las recorra, las dos salidas de la clase en su gris punteado: "tope de gasto" hacia PARKED y "un humano cancela" hacia CANCELLED. Son caminos posibles, no parte del recorrido que se acaba de ver.
 -->
 
 `Paperclip, ago-2026 · PARKED y CANCELLED, rótulos de la clase`
@@ -871,7 +896,7 @@ Si alguien pregunta qué pasa cuando el plan cambia: la aprobación se resetea y
 
 El trabajo huérfano, el que no sirve a ningún objetivo, queda marcado.
 
-![Cadena de objetivos de cuatro niveles, de la mision a la Task](images/s3-5-1-linaje-objetivos.png)
+![Cadena de objetivos de cuatro niveles, de la mision a la Task](images/s3-5-1-linaje-objetivos.svg)
 <!-- ascii-source:
    (@)  MISSION        Make $1mm ARR with the #1 AI note-taking app
          |
@@ -978,7 +1003,7 @@ Para el negocio: un audit trail sirve si alguien lo lee. La pregunta útil es qu
 
 ### Content
 
-![La Task sostiene tres funciones a la vez: unidad de trabajo, registro de decision y rastro de auditoria](images/s3-8-1-task-tres-trabajos.png)
+![La Task sostiene tres funciones a la vez: unidad de trabajo, registro de decision y rastro de auditoria](images/s3-8-1-task-tres-trabajos.svg)
 <!-- ascii-source:
                      +--------------------------------+
                      |              TASK              |
@@ -1094,7 +1119,7 @@ Las dos palabras que quedan sin desplegar acá son runtime y self-hosted. `self-
 
 Los agentes tienen rol, título, línea de reporte y descripción de puesto. Las instrucciones del rol persisten en cada tarea que el agente toma.
 
-![Organigrama de agentes de un equipo de marketing de contenidos](images/s4-2-1-org-chart-agentes.png)
+![Organigrama de agentes de un equipo de marketing de contenidos](images/s4-2-1-org-chart-agentes.svg)
 <!-- ascii-source:
   CEO  (claude_local)
   Mision: Grow newsletter to 50K subscribers
@@ -1271,7 +1296,7 @@ Sobre si el tope realmente frena, la formulación honesta: frena en el borde de 
 
 ### Content
 
-![Tarjeta de aprobacion: el gate de gobernanza hecho interfaz](images/s4-7-1-tarjeta-aprobacion.png)
+![Tarjeta de aprobacion: el gate de gobernanza hecho interfaz](images/s4-7-1-tarjeta-aprobacion.svg)
 <!-- ascii-source:
    +---------------------------------------------+
    |  Awaiting your approval                     |
@@ -1507,7 +1532,7 @@ Hay una inconsistencia en la base que conviene conocer por si aparece proyectada
 
 ### Content
 
-![Recorrido de un pedido de blog: seis pasos, dos aprobaciones numeradas y un escalamiento excepcional](images/s6-3-1-recorrido-pedido-blog.png)
+![Recorrido de un pedido de blog: seis pasos, dos aprobaciones numeradas y un escalamiento excepcional](images/s6-3-1-recorrido-pedido-blog.anim.svg)
 <!-- ascii-source:
               CMO                                BLOG CONTENT MANAGER
       =================                   ==============================
@@ -1573,7 +1598,7 @@ intent: el recorrido completo de un pedido de blog dentro de la empresa de agent
 
 que muestra, en orden: un pedido de blog entra y lo toma el CMO. (1) El CMO entiende el pedido y propone tres angulos distintos. APROBACION 1: el board elige uno de los tres. (2) El CMO le pide revision legal al CLO, en comentarios sobre el mismo ticket. (3) El CLO dictamina GO, GO CON CONDICIONES o NO-GO. Si el riesgo es alto, y SOLO en ese caso, se abre el ESCALAMIENTO: el board decide si sigue o se descarta; el camino normal lo saltea. (4) El CMO delega UNA sola subtask al Blog Content Manager: ese es el handoff, el unico cruce entre los dos carriles. (5) El Blog Content Manager escribe el brief y el contenido final, los dos como documentos sobre el ticket, sin pedir aprobacion en el medio. APROBACION 2: el board otra vez, y esta aprobacion ademas autoriza publicar. (6) Corre /blog-publisher y el blog queda publicado, con el ticket cerrado.
 
-layout: dos carriles verticales lado a lado. Carril izquierdo rotulado CMO, con los pasos 1 a 4, la APROBACION 1 y la rama del ESCALAMIENTO. Carril derecho rotulado BLOG CONTENT MANAGER, con los pasos 5 y 6 y la APROBACION 2. El flujo baja por el carril izquierdo, cruza una sola vez al derecho por el handoff del paso 4 al paso 5, y sigue bajando. El carril derecho es mas corto que el izquierdo: no rellenar el hueco con adornos, el desbalance es informacion (el trabajo de gobierno esta arriba, la produccion abajo). Formato de lamina apaisado: preferir dos columnas anchas y equilibradas antes que una sola columna alta y flaca. Los rotulos de carril arriba de cada columna, como encabezados.
+layout: dos carriles verticales lado a lado. Carril izquierdo rotulado CMO, con los pasos 1 a 4, la APROBACION 1 y la rama del ESCALAMIENTO. Carril derecho rotulado BLOG CONTENT MANAGER, con los pasos 5 y 6 y la APROBACION 2. El flujo baja por el carril izquierdo, cruza una sola vez al derecho por el handoff del paso 4 al paso 5, y sigue bajando. El carril derecho es mas corto que el izquierdo: no rellenar el hueco con adornos, el desbalance es informacion (el trabajo de gobierno esta arriba, la produccion abajo). Formato de lamina apaisado: preferir dos columnas anchas y equilibradas antes que una sola columna alta y flaca. Los rotulos de carril arriba de cada columna, como encabezados. La rama del ESCALAMIENTO vive entera dentro del carril izquierdo, el del CMO, a la izquierda de la division entre carriles: sale de la bifurcacion despues del paso 3 hacia el borde exterior izquierdo o como desvio corto en el mismo carril, nunca hacia el carril derecho. Su caja punteada no queda debajo del rotulo BLOG CONTENT MANAGER ni pegada al paso 5. Fuera de la flecha de handoff, ninguna flecha ni caja cruza la division entre carriles; en el ASCII la rama se dibujo hacia la derecha solo por falta de espacio.
 
 emphasize: LA DISTINCION VISUAL ENTRE PASO Y APROBACION ES LO MAS IMPORTANTE DEL DIBUJO. Un paso de trabajo y una aprobacion humana tienen que verse como dos especies distintas a tres metros de distancia: distinta forma, distinto peso, distinto color. Los pasos son cajas rectangulares sobrias y numeradas del 1 al 6. Las aprobaciones son la parada del camino y tienen que resaltar: forma propia (rombo, pastilla o hexagono, lo que la gramatica del deck permita), color de acento, y el nombre de quien decide escrito junto a cada una, legible, no en letra chica.
 
@@ -1586,6 +1611,15 @@ labels: PEDIDO DE BLOG (entrada), CMO y BLOG CONTENT MANAGER (rotulos de carril)
 avoid: no encerrar varios pasos dentro de una misma caja grande: cada paso y cada aprobacion es su propio nodo. No usar el mismo color para pasos y aprobaciones. No numerar el ESCALAMIENTO ni dibujarlo en la linea principal como si fuera obligatorio. No agregar aprobaciones intermedias para el brief ni para el draft: no existen, y una version anterior de este dibujo las tenia. No agregar iconos de personas ni de robots. No traducir ningun rotulo al ingles.
 
 text: los rotulos van en español. El texto de las cajas puede acortarse para que entre, pero los rotulos APROBACION 1, ESCALAMIENTO y APROBACION 2 y los nombres de quien decide se conservan completos.
+animation:
+  1. Entra el PEDIDO DE BLOG por arriba del carril del CMO. Una sola ficha, el ticket, recorre todo el camino de principio a fin.
+  2. Paso 1: el CMO entiende el pedido y salen tres angulos posibles.
+  3. APROBACION 1: el ticket se detiene en la parada del board; de los tres angulos queda uno.
+  4. Pasos 2 y 3: el pedido de revision legal al CLO y el dictamen del CLO (GO / CONDICIONES / NO-GO).
+  5. En la bifurcacion el ticket sigue por "camino normal" y saltea el ESCALAMIENTO; la rama punteada queda visible como posible, pero nada la recorre.
+  6. Paso 4 y handoff: el ticket cruza al carril del BLOG CONTENT MANAGER por la flecha de handoff, el unico cruce entre carriles. Cambia de dueno, no de ticket.
+  7. Paso 5 y APROBACION 2: el Blog Content Manager escribe el brief y el contenido final, y el ticket se detiene en la segunda parada del board (aprobar = publicar).
+  8. Paso 6: corre /blog-publisher y aparece BLOG PUBLICADO, ticket done. Al final asoma la nota al pie del bucle de revision.
 -->
 
 ### Sources
@@ -1688,7 +1722,7 @@ La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a de
 
 ### Content
 
-![Arbol de decision que resume la clase en tres preguntas encadenadas](images/sc-2-1-arbol-decision.png)
+![Arbol de decision que resume la clase en tres preguntas encadenadas](images/sc-2-1-arbol-decision.anim.svg)
 <!-- ascii-source:
         La tarea vale ~15x los tokens de un chat?
                         |
@@ -1718,6 +1752,11 @@ La quinta cierra la mitad de Paperclip y evita que la clase termine sonando a de
 intent: arbol de decision que resume la clase entera en tres preguntas encadenadas; es la herramienta que la audiencia se lleva.
 emphasize: las tres preguntas como nodos de decision; las dos hojas finales opuestas (agentes actuando sin gobierno / organizacion gobernable).
 labels: las tres preguntas, las ramas si/no, y las cuatro hojas terminales.
+animation:
+  1. Aparece solo la primera pregunta: si la tarea vale ~15x los tokens de un chat. La rama "no" termina en "un solo hilo"; el recorrido sigue por "si".
+  2. Recien entonces aparece la segunda pregunta, si los agentes escriben sobre estado compartido. La rama "si" termina en "un solo hilo, o limites explicitos entre escritores"; el recorrido sigue por "no" hasta "supervisor con fan-out".
+  3. Aparece la tercera pregunta, si cada accion queda en una Task con dueno y rastro. La rama "no" termina en "agentes actuando sin gobierno".
+  4. El recorrido sigue por "si" y termina en "organizacion gobernable", la hoja a la que apunta la clase. El arbol queda completo, con las cuatro hojas visibles.
 -->
 
 ### Sources

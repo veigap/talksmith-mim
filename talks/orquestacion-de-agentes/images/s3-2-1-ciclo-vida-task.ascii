@@ -34,4 +34,13 @@
 intent: la maquina de estados de una Task: las cuatro cajas que nombra el sitio de Paperclip mas dos salidas documentadas cuyo estado resultante la fuente nunca nombra. blocked es un desvio del que se vuelve.
 emphasize: las cuatro cajas canonicas (IN PROGRESS, BLOCKED, IN REVIEW, DONE) dibujadas todas iguales entre si; PARKED y CANCELLED con una convencion visual claramente distinta (contorno punteado y rotulo en gris, igual que (creado)), porque son rotulos de la clase y no nombres del producto; el par de flechas de ida y vuelta entre IN PROGRESS y BLOCKED; la vuelta larga de IN REVIEW a IN PROGRESS por request changes.
 labels: (creado) es el arranque implicito y la fuente no lo nombra. IN PROGRESS, BLOCKED, IN REVIEW y DONE son los cuatro estados del sitio. PARKED y CANCELLED son etiquetas de la clase, dibujarlas distintas de las cuatro cajas canonicas. La flecha a CANCELLED sale de IN PROGRESS por legibilidad y el control aplica desde cualquier estado, que es lo que dice la anotacion "desde cualquier estado". De PARKED no sale flecha de vuelta porque la fuente no documenta el retorno. Aristas: se traba, se destraba, tope de gasto, un humano cancela, el agente entrega, request changes, approve.
+terms: IN PROGRESS, BLOCKED, IN REVIEW, DONE, PARKED, CANCELLED, request changes, approve
+animation:
+  1. Una ficha que representa una Task nace en (creado) y entra a IN PROGRESS.
+  2. La Task se traba: la ficha viaja a BLOCKED por "se traba" y aparece la nota de que nombra dueno y accion de desbloqueo.
+  3. Se destraba: la ficha vuelve a IN PROGRESS por "se destraba". BLOCKED es un desvio del que se vuelve.
+  4. El agente entrega: la ficha baja a IN REVIEW.
+  5. El revisor pide cambios: la ficha hace la vuelta larga de "request changes" hasta IN PROGRESS y vuelve a bajar a IN REVIEW por "el agente entrega". Es la misma Task, no una nueva.
+  6. Approve: la ficha llega a DONE y se queda ahi.
+  7. Recien al final aparecen, sin ficha que las recorra, las dos salidas de la clase en su gris punteado: "tope de gasto" hacia PARKED y "un humano cancela" hacia CANCELLED. Son caminos posibles, no parte del recorrido que se acaba de ver.
 -->
