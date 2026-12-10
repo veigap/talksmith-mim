@@ -1,0 +1,34 @@
+url: "https://paperclipcloud.com/"
+fetched_at: "2026-12-10T13:22:23Z"
+title: "PaperclipCloud — Managed Paperclip Hosting | Deploy in 60 Seconds"
+http_status: 200
+byte_size: 58432
+assets:
+  - { src: "/agents/claude.png", absolute: "https://paperclipcloud.com/agents/claude.png", saved_as: "claude.png", alt: "Claude Code" }
+  - { src: "/agents/codex.png", absolute: "https://paperclipcloud.com/agents/codex.png", saved_as: "codex.png", alt: "Codex" }
+  - { src: "/agents/opencode.png", absolute: "https://paperclipcloud.com/agents/opencode.png", saved_as: "opencode.png", alt: "OpenCode" }
+  - { src: "/agents/pi.svg", absolute: "https://paperclipcloud.com/agents/pi.svg", saved_as: "pi.svg", alt: "PI Agent" }
+  - { src: "/agents/hermes.ico", absolute: "https://paperclipcloud.com/agents/hermes.ico", saved_as: "hermes.ico", alt: "Hermes" }
+  - { src: "/agents/openclaw.png", absolute: "https://paperclipcloud.com/agents/openclaw.png", saved_as: "openclaw.png", alt: "OpenClaw" }
+  - { src: "https://laundrygo.id/laundrygo-go-gray.svg", absolute: "https://laundrygo.id/laundrygo-go-gray.svg", saved_as: "laundrygo-go-gray.svg", alt: "LaundryGO" }
+  - { src: "/logos/mucuans.png", absolute: "https://paperclipcloud.com/logos/mucuans.png", saved_as: "mucuans.png", alt: "Mucuans" }
+  - { src: "/logos/netroneats.png", absolute: "https://paperclipcloud.com/logos/netroneats.png", saved_as: "netroneats.png", alt: "NetronEats" }
+  - { src: "/logos/newyou-play.png", absolute: "https://paperclipcloud.com/logos/newyou-play.png", saved_as: "newyou-play.png", alt: "NewYou" }
+  - { src: "/logos/darisini.svg", absolute: "https://paperclipcloud.com/logos/darisini.svg", saved_as: "darisini.svg", alt: "Darisini" }
+  - { src: "/logos/quran.png", absolute: "https://paperclipcloud.com/logos/quran.png", saved_as: "quran.png", alt: "Quran.com" }
+  - { src: "/logos/posi.png", absolute: "https://paperclipcloud.com/logos/posi.png", saved_as: "posi.png", alt: "POSI" }
+  - { src: "/logos/mimpi.svg", absolute: "https://paperclipcloud.com/logos/mimpi.svg", saved_as: "mimpi.svg", alt: "mimpi.mu" }
+  - { src: "/logos/itb.png", absolute: "https://paperclipcloud.com/logos/itb.png", saved_as: "itb.png", alt: "ITB" }
+  - { src: "/logos/lumina.svg", absolute: "https://paperclipcloud.com/logos/lumina.svg", saved_as: "lumina.svg", alt: "Lumina Technologies" }
+  - { src: "/logos/anvil.png", absolute: "https://paperclipcloud.com/logos/anvil.png", saved_as: "anvil.png", alt: "Anvil Robotics" }
+  - { src: "https://laundrygo.id/laundrygo-go-gray.svg", absolute: "https://laundrygo.id/laundrygo-go-gray.svg", saved_as: "laundrygo-go-gray.svg", alt: "LaundryGO", deduped: True }
+  - { src: "/logos/mucuans.png", absolute: "https://paperclipcloud.com/logos/mucuans.png", saved_as: "mucuans.png", alt: "Mucuans", deduped: True }
+  - { src: "/logos/netroneats.png", absolute: "https://paperclipcloud.com/logos/netroneats.png", saved_as: "netroneats.png", alt: "NetronEats", deduped: True }
+  - { src: "/logos/newyou-play.png", absolute: "https://paperclipcloud.com/logos/newyou-play.png", saved_as: "newyou-play.png", alt: "NewYou", deduped: True }
+  - { src: "/logos/darisini.svg", absolute: "https://paperclipcloud.com/logos/darisini.svg", saved_as: "darisini.svg", alt: "Darisini", deduped: True }
+  - { src: "/logos/quran.png", absolute: "https://paperclipcloud.com/logos/quran.png", saved_as: "quran.png", alt: "Quran.com", deduped: True }
+  - { src: "/logos/posi.png", absolute: "https://paperclipcloud.com/logos/posi.png", saved_as: "posi.png", alt: "POSI", deduped: True }
+  - { src: "/logos/mimpi.svg", absolute: "https://paperclipcloud.com/logos/mimpi.svg", saved_as: "mimpi.svg", alt: "mimpi.mu", deduped: True }
+  - { src: "/logos/itb.png", absolute: "https://paperclipcloud.com/logos/itb.png", saved_as: "itb.png", alt: "ITB", deduped: True }
+  - { src: "/logos/lumina.svg", absolute: "https://paperclipcloud.com/logos/lumina.svg", saved_as: "lumina.svg", alt: "Lumina Technologies", deduped: True }
+  - { src: "/logos/anvil.png", absolute: "https://paperclipcloud.com/logos/anvil.png", saved_as: "anvil.png", alt: "Anvil Robotics", deduped: True }

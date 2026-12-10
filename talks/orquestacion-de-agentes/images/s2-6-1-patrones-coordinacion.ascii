@@ -1,0 +1,33 @@
+               SUPERVISOR                                       RED ADAPTATIVA
+
+             +-----------+                                       +---------+
+             |  USUARIO  |                                       | USUARIO |
+             +-----------+                                       +---------+
+          pedido |     ^ respuesta
+                 v     |                        inicio                              agente actual
++-------------------------------------+     +--------------+   +--------------+   +--------------+
+|             ORQUESTADOR             |     |   Agente 1   |<->|   Agente 2   |<->|   Agente 3   |
+|            [orquestacion]           |     |[orquestacion]|   |[orquestacion]|   |[orquestacion]|
+| razona . planifica . rutea . revisa |     +--------------+   +--------------+   +--------------+
++-------------------------------------+              ^          ^                    ^       ^
+      ^            ^            ^                     \        /                    /         \
+      |            |            |                      v      v                    v           v
+      v            v            v                   +--------------+   +--------------+   +--------------+
+ +----------+ +----------+ +----------+             |   Agente 4   |<->|   Agente 5   |   |   Agente 6   |
+ | Agente 1 | | Agente 2 | | Agente 3 |             |[orquestacion]|   |[orquestacion]|   |[orquestacion]|
+ +----------+ +----------+ +----------+             +--------------+   +--------------+   +--------------+
+
+<!-- ascii-note:
+intent: dos patrones de coordinacion lado a lado, redibujados y simplificados de Kore.ai; la unica diferencia estructural que muestran es donde vive la orquestacion, en un solo nodo (supervisor) o replicada en cada agente (red adaptativa). La caja USUARIO de la red va sin ningun conector a proposito, fiel a la fuente, que nunca dice como entra un pedido.
+emphasize: la etiqueta [orquestacion], una sola en el ORQUESTADOR del panel izquierdo contra una en cada agente del panel derecho.
+labels: titulos de panel SUPERVISOR y RED ADAPTATIVA; USUARIO (dos veces); flechas pedido y respuesta; ORQUESTADOR con razona · planifica · rutea · revisa; Agente 1-3 a la izquierda y Agente 1-6 a la derecha; rotulos inicio (Agente 1) y agente actual (Agente 3); etiqueta [orquestacion], que en el dibujo va con tilde: orquestación.
+animation:
+  1. El pedido baja del USUARIO al ORQUESTADOR por su propia flecha, "pedido".
+  2. El ORQUESTADOR parte la tarea y la despacha a Agente 1, Agente 2 y Agente 3 a la vez: las tres flechas salen juntas.
+  3. Los tres agentes devuelven su resultado al ORQUESTADOR, cada uno por su conexion; ninguno habla con otro.
+  4. El ORQUESTADOR sintetiza y la respuesta sube al USUARIO por la flecha "respuesta", distinta de la del pedido.
+  5. En el panel derecho la tarea aparece en Agente 1, marcado "inicio".
+  6. La tarea salta por las aristas, de agente en agente: de Agente 1 a Agente 4, de Agente 4 a Agente 5 y de Agente 5 a Agente 3. El marcador "agente actual" viaja con ella, y en cada parada el agente que la tiene decide si la ejecuta, la delega o la enriquece antes de pasarla.
+  7. La caja USUARIO del panel derecho queda desconectada todo el tiempo: ninguna flecha entra ni sale de ella.
+  8. La tarea se detiene en Agente 3 con el marcador "agente actual" encima, y el diagrama queda como esta dibujado.
+-->

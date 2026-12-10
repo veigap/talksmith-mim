@@ -1,0 +1,32 @@
++---------------------------------------------+
+| PAP-1043 · QA pass on new routes            |<---- Clave
+|                                             |      con ella la nombran una aprobación,
+|                                             |      un log o una Task bloqueada
+| Assignee   Vera · QA                        |<---- Asignado
+|                                             |      un agente por vez; a ese nombre
+|                                             |      apunta quien pausa o cancela
+| Status     Blocked by 1042                  |<---- Estado
+|                                             |      el manager recorre el trabajo
+|                                             |      sin abrir ninguna Task
++---------------------------------------------+
+| Definition of done                          |<---- Definition of done
+|   [ ] cada ruta nueva abre                  |      escrita antes de empezar; la verifica
+|   [ ] ningún link roto                      |      alguien que no hizo el trabajo
+|   [ ] evidencia adjunta                     |
++---------------------------------------------+
+| Thread                                      |<---- Hilo
+|   Vera: las rutas no están publicadas.      |      qué pasó, dónde está y qué sigue;
+|   Espero a PAP-1042 y reviso en preview.    |      lo lee un auditor después
++---------------------------------------------+
+| Runs 2 · Cost $0.38                         |<---- Costo
+|                                             |      cada corrida registra comandos,
+|                                             |      commits, comentarios y costos.
+|                                             |      Es el recibo de la Task
++---------------------------------------------+
+
+<!-- ascii-note:
+intent: anatomia de una Task abierta. A la izquierda, la maqueta de una sola tarjeta tal como se ve en el detalle del tablero; a la derecha, cada una de sus seis partes con la decision que habilita.
+emphasize: la seccion Definition of done de la tarjeta (las tres casillas), el campo que mas se saltea en la practica. Solo esa seccion lleva el acento; las seis llamadas van todas iguales.
+labels: la tarjeta es una maqueta de interfaz (encabezado con clave y titulo, filas de campos, separadores) y debe leerse como producto, no como diagrama. Los seis rotulos de llamada son Clave, Asignado, Estado, Definition of done, Hilo y Costo, en negrita, con su definicion debajo en texto regular. Cada flecha sale del rotulo y apunta a la fila de la tarjeta que nombra. Los [ ] son casillas sin marcar.
+terms: Task, PAP-1043, QA pass on new routes, Assignee, QA, Status, Blocked by, Definition of done, Thread, preview, Runs, Cost, link, log, manager, commits
+-->

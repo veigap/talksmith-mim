@@ -1,0 +1,18 @@
+url: "https://paperclip.ing/product/open-source/"
+fetched_at: "2026-12-10T13:22:14Z"
+title: "Open-Source, Self-Hosted AI Agent Platform | Paperclip AI"
+http_status: 200
+byte_size: 208354
+assets:
+  - { src: "/OpenAI-white-monoblossom.svg", absolute: "https://paperclip.ing/OpenAI-white-monoblossom.svg", saved_as: "OpenAI-white-monoblossom.svg", alt: "OpenAI" }
+  - { src: "/google-gemini.svg", absolute: "https://paperclip.ing/google-gemini.svg", saved_as: "google-gemini.svg", alt: "Gemini" }
+  - { src: "/opencode-logo-dark.svg", absolute: "https://paperclip.ing/opencode-logo-dark.svg", saved_as: "opencode-logo-dark.svg", alt: "OpenCode" }
+  - { src: "/authors/dotta.jpg", absolute: "https://paperclip.ing/authors/dotta.jpg", saved_as: "dotta.jpg", alt: "" }
+  - { src: "/authors/devin-foley.jpg", absolute: "https://paperclip.ing/authors/devin-foley.jpg", saved_as: "devin-foley.jpg", alt: "" }
+  - { src: "/agent-avatars/arctic-blue-rest.svg", absolute: "https://paperclip.ing/agent-avatars/arctic-blue-rest.svg", saved_as: "arctic-blue-rest.svg", alt: "" }
+  - { src: "/agent-avatars/coral-mint-rest.svg", absolute: "https://paperclip.ing/agent-avatars/coral-mint-rest.svg", saved_as: "coral-mint-rest.svg", alt: "" }
+  - { src: "/agent-avatars/golden-hour-rest.svg", absolute: "https://paperclip.ing/agent-avatars/golden-hour-rest.svg", saved_as: "golden-hour-rest.svg", alt: "" }
+  - { src: "/authors/dotta.jpg", absolute: "https://paperclip.ing/authors/dotta.jpg", saved_as: "dotta.jpg", alt: "", deduped: True }
+  - { src: "/agent-avatars/arctic-blue-rest.svg", absolute: "https://paperclip.ing/agent-avatars/arctic-blue-rest.svg", saved_as: "arctic-blue-rest.svg", alt: "", deduped: True }
+  - { src: "/authors/devin-foley.jpg", absolute: "https://paperclip.ing/authors/devin-foley.jpg", saved_as: "devin-foley.jpg", alt: "", deduped: True }
+  - { src: "/agent-avatars/coral-mint-rest.svg", absolute: "https://paperclip.ing/agent-avatars/coral-mint-rest.svg", saved_as: "coral-mint-rest.svg", alt: "", deduped: True }

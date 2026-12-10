@@ -1,11 +1,11 @@
 {
  "mode": "final",
  "slides": 52,
- "rendered": "2026-12-08T09:39:21",
+ "rendered": "2026-12-10T12:21:24",
  "source": {
   "file": "final.md",
-  "sha256": "c789b27a1de2eb7dec0fdd2b950797e7e723972ecfd802059e0af398118328c1",
-  "bytes": 238338
+  "sha256": "31f59e81ea67e91ef91468aa912e9ac2d6a23e1a8dbf40c88befbdab519689cf",
+  "bytes": 261203
  },
  "title": "Agentes Inteligentes",
  "institution": "DIAA, Universidad Austral",
